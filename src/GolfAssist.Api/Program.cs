@@ -1,0 +1,181 @@
+using System.Diagnostics;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using System.Threading.RateLimiting;
+using GolfAssist.Api;
+using GolfAssist.Core;
+using GolfAssist.Core.Data;
+using GolfAssist.Core.Events;
+using GolfAssist.Core.Messaging;
+using GolfAssist.Core.Rag;
+using GolfAssist.Core.Reports;
+using GolfAssist.Core.Search;
+using GolfAssist.Mcp;
+using GolfAssist.Providers;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.AI;
+using Microsoft.Extensions.Options;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddGolfAssist(builder.Configuration);
+builder.Services.ConfigureHttpJsonOptions(o =>
+{
+    o.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower;
+    o.SerializerOptions.PropertyNameCaseInsensitive = true;
+});
+builder.Services.AddMcpServer(o => o.ServerInfo = new() { Name = "golf-assist", Version = "0.1.0" })
+    .WithHttpTransport(o => o.Stateless = true)
+    .WithTools<CourseTools>(GolfAssist.Core.Data.Json.Options);
+builder.Services.AddHostedService<QueueWorker>();
+
+// Per-IP daily limit plus a global daily cap (cost guard). /healthz is never limited.
+var rl = builder.Configuration.GetSection("GolfAssist:RateLimit").Get<RateLimitOptions>() ?? new RateLimitOptions();
+var window = TimeSpan.FromSeconds(Math.Max(1, rl.WindowSeconds));
+builder.Services.AddRateLimiter(o =>
+{
+    o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    o.GlobalLimiter = PartitionedRateLimiter.CreateChained(
+        PartitionedRateLimiter.Create<HttpContext, string>(ctx => Limited(ctx)
+            ? RateLimitPartition.GetFixedWindowLimiter("ip:" + (ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown"),
+                _ => new FixedWindowRateLimiterOptions { PermitLimit = rl.PerIpPerDay, Window = window, QueueLimit = 0 })
+            : RateLimitPartition.GetNoLimiter("free")),
+        PartitionedRateLimiter.Create<HttpContext, string>(ctx => Limited(ctx)
+            ? RateLimitPartition.GetFixedWindowLimiter("global",
+                _ => new FixedWindowRateLimiterOptions { PermitLimit = rl.GlobalPerDay, Window = window, QueueLimit = 0 })
+            : RateLimitPartition.GetNoLimiter("free")));
+    o.OnRejected = async (ctx, ct) =>
+    {
+        ctx.HttpContext.Response.Headers.RetryAfter = ((int)window.TotalSeconds).ToString();
+        await ctx.HttpContext.Response.WriteAsJsonAsync(new { error = "Daily limit reached. Please try again tomorrow." }, ct);
+    };
+});
+static bool Limited(HttpContext ctx) => ctx.Request.Path.StartsWithSegments("/api") || ctx.Request.Path.StartsWithSegments("/mcp");
+
+var app = builder.Build();
+await app.Services.WarmUpGolfAssistAsync();
+
+// Kill switch: read live from configuration on every request.
+app.Use(async (ctx, next) =>
+{
+    var opts = ctx.RequestServices.GetRequiredService<IOptionsMonitor<GolfAssistOptions>>().CurrentValue;
+    var p = ctx.Request.Path;
+    if (opts.KillSwitch && (p.StartsWithSegments("/api") || p.StartsWithSegments("/mcp") || p.StartsWithSegments("/hooks")))
+    {
+        ctx.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
+        await ctx.Response.WriteAsJsonAsync(new { error = "The assistant is paused. Please use the directory search." });
+        return;
+    }
+    await next();
+});
+app.UseRateLimiter();
+
+app.MapGet("/healthz", (CourseStore s, CourseIndex i) => Results.Ok(new { status = "ok", courses = s.Courses.Count, indexed = i.Count, data_generated_on = s.Meta.GeneratedOn }));
+
+var api = app.MapGroup("/api");
+api.MapGet("/search", async (CourseSearchService search, IEventStream events,
+    [FromQuery] string? location, [FromQuery(Name = "radius_miles")] double? radiusMiles, [FromQuery] int? holes,
+    [FromQuery(Name = "max_fee")] decimal? maxFee, [FromQuery(Name = "visitor_friendly")] bool? visitorFriendly,
+    [FromQuery(Name = "course_type")] string? courseType, [FromQuery] string? sort, [FromQuery] int? limit) =>
+{
+    if (holes is not (null or 9 or 18)) return Results.BadRequest(new { error = "holes must be 9 or 18" });
+    if (location is { Length: > 60 }) return Results.BadRequest(new { error = "location is too long" });
+    if (maxFee is < 0) return Results.BadRequest(new { error = "max_fee must be positive" });
+    var sw = Stopwatch.StartNew();
+    var r = search.Search(new SearchQuery
+    {
+        Location = location, RadiusMiles = radiusMiles ?? 15, Holes = holes, MaxFee = maxFee, VisitorFriendly = visitorFriendly,
+        CourseType = courseType, Sort = sort, Limit = limit ?? 20,
+    });
+    await Publish(events, EventKinds.Search, location, sw.Elapsed.TotalMilliseconds, r.Results.Count, null, null, null);
+    return Results.Ok(r);
+});
+api.MapGet("/courses/{id:int}", (int id, CourseStore s) => s.Get(id) is { } c ? Results.Ok(CourseTools.ToDetail(c)) : Results.NotFound());
+api.MapGet("/counties", (CourseSearchService s) => Results.Ok(s.Counties()));
+api.MapPost("/ask", async (AskRequest req, AnswerService answers, IEventStream events, IServiceProvider sp, CancellationToken ct) =>
+{
+    if (string.IsNullOrWhiteSpace(req.Question)) return Results.BadRequest(new { error = "question is required" });
+    var mode = string.Equals(req.Mode, "llm", StringComparison.OrdinalIgnoreCase) && sp.GetService<IChatClient>() != null ? AnswerMode.Llm : AnswerMode.NoLlm;
+    var sw = Stopwatch.StartNew();
+    var r = await answers.AskAsync(req.Question, mode, ct);
+    var id = Guid.NewGuid().ToString("n");
+    await Publish(events, EventKinds.Ask, req.Question, sw.Elapsed.TotalMilliseconds, r.Citations.Count, r.Mode, null, id);
+    return Results.Ok(new AskApiResponse(id, r));
+});
+api.MapPost("/feedback", async (FeedbackRequest req, IEventStream events) =>
+{
+    if (req.Rating is not (1 or -1) || string.IsNullOrWhiteSpace(req.AnswerId) || req.AnswerId.Length > 64)
+        return Results.BadRequest(new { error = "rating must be 1 or -1 with an answer_id" });
+    await Publish(events, EventKinds.Rating, null, 0, 0, null, req.Rating, req.AnswerId);
+    return Results.Accepted();
+});
+
+// Activity dashboard (off unless GolfAssist:Events:Enabled = true; demos only)
+app.MapGet("/api/activity/aggregates", (IEventStream s, IEventReader r, TimeProvider t, [FromQuery] int? hours) =>
+    !s.Enabled ? Results.NotFound() : Results.Ok(ActivityAggregator.Compute(r.Since(t.GetUtcNow().AddDays(-2)), t.GetUtcNow(), Math.Clamp(hours ?? 24, 1, 48))));
+app.MapGet("/dashboard", (IEventStream s, IWebHostEnvironment env) =>
+    !s.Enabled ? Results.NotFound() : Results.File(Path.Combine(env.WebRootPath ?? Path.Combine(AppContext.BaseDirectory, "wwwroot"), "dashboard.html"), "text/html"));
+
+// WordPress webhooks (HMAC-signed). Off when GolfAssist:Hooks:Secret is empty.
+app.MapPost("/hooks/course-changed", async (HttpRequest http, IMessageQueue q, IOptionsMonitor<GolfAssistOptions> o) =>
+{
+    var (ok, body, err) = await ReadSigned(http, o.CurrentValue.Hooks.Secret);
+    if (!ok) return err!;
+    var evt = JsonSerializer.Deserialize<CourseChanged>(body, Json.Options);
+    if (evt is null || evt.CourseId <= 0) return Results.BadRequest(new { error = "course_id is required" });
+    await q.SendAsync(QueueNames.Reindex, JsonSerializer.Serialize(evt, Json.Options), $"{evt.CourseId}:{evt.Modified}");
+    return Results.Accepted();
+});
+app.MapPost("/hooks/report-change", async (HttpRequest http, IMessageQueue q, CourseStore store, IOptionsMonitor<GolfAssistOptions> o) =>
+{
+    var (ok, body, err) = await ReadSigned(http, o.CurrentValue.Hooks.Secret);
+    if (!ok) return err!;
+    var rep = JsonSerializer.Deserialize<ChangeReport>(body, Json.Options);
+    if (rep is null || string.IsNullOrWhiteSpace(rep.ReportId) || rep.ReportId.Length > 64 || store.Get(rep.CourseId) is null)
+        return Results.BadRequest(new { error = "report_id and a published course_id are required" });
+    await q.SendAsync(QueueNames.ReportChange, JsonSerializer.Serialize(rep, Json.Options), "report:" + rep.ReportId);
+    return Results.Accepted();
+});
+
+// Admin (X-Admin-Token). Off when GolfAssist:Admin:Token is empty.
+var admin = app.MapGroup("/admin").AddEndpointFilter(async (ctx, next) =>
+{
+    var token = ctx.HttpContext.RequestServices.GetRequiredService<IOptionsMonitor<GolfAssistOptions>>().CurrentValue.Admin.Token;
+    var given = ctx.HttpContext.Request.Headers["X-Admin-Token"].ToString();
+    if (string.IsNullOrEmpty(token)) return Results.NotFound();
+    return CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(token), Encoding.UTF8.GetBytes(given)) ? await next(ctx) : Results.Unauthorized();
+});
+admin.MapGet("/queues", async (IMessageQueue q) =>
+{
+    var list = new List<object>();
+    foreach (var n in QueueNames.All)
+        list.Add(new { queue = n, pending = await q.PendingCountAsync(n), dead_letters = (await q.PeekDeadLettersAsync(n)).Count });
+    return Results.Ok(list);
+});
+admin.MapGet("/dead-letters", async (IMessageQueue q, [FromQuery] string queue) =>
+    QueueNames.All.Contains(queue) ? Results.Ok(await q.PeekDeadLettersAsync(queue)) : Results.BadRequest(new { error = "unknown queue" }));
+admin.MapPost("/dead-letters/replay", async (IMessageQueue q, [FromQuery] string queue, [FromQuery] string? id) =>
+    QueueNames.All.Contains(queue) ? Results.Ok(new { replayed = await q.ReplayDeadLettersAsync(queue, id) }) : Results.BadRequest(new { error = "unknown queue" }));
+admin.MapGet("/suggestions", async (ISuggestionStore s) => Results.Ok(await s.ListAsync()));
+
+app.MapMcp("/mcp");
+app.Run();
+
+static async Task Publish(IEventStream s, string kind, string? text, double ms, int n, string? mode, int? rating, string? answerId)
+{
+    if (!s.Enabled) return;
+    try { await s.PublishAsync(new GolfAssist.Core.Events.ActivityEvent(DateTimeOffset.UtcNow, kind, Anonymiser.Scrub(text), Math.Round(ms, 1), n, mode, rating, answerId)); }
+    catch { /* activity streaming must never break a visitor's request */ }
+}
+
+static async Task<(bool Ok, string Body, IResult? Error)> ReadSigned(HttpRequest http, string? secret)
+{
+    if (string.IsNullOrEmpty(secret)) return (false, "", Results.NotFound());
+    if (http.ContentLength > 16_384) return (false, "", Results.StatusCode(StatusCodes.Status413PayloadTooLarge));
+    using var reader = new StreamReader(http.Body);
+    var body = await reader.ReadToEndAsync();
+    return WebhookSignature.Verify(secret, body, http.Headers[WebhookSignature.Header])
+        ? (true, body, null) : (false, "", Results.Unauthorized());
+}
+
+public partial class Program;

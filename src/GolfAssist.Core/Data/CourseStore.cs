@@ -1,0 +1,98 @@
+using System.Text.Json;
+
+namespace GolfAssist.Core.Data;
+
+/// <summary>Read-only, in-memory store of the exported courses. Loaded once at start-up.</summary>
+public sealed class CourseStore
+{
+    private readonly object _gate = new();
+    private Dictionary<int, Course> _byId;
+    private Course[] _snapshot;
+
+    public CourseStore(IEnumerable<Course> courses, CourseFileMeta? meta = null, string? path = null)
+    {
+        _snapshot = courses.OrderBy(c => c.Id).ToArray();
+        _byId = _snapshot.ToDictionary(c => c.Id);
+        Meta = meta ?? new CourseFileMeta { Count = _snapshot.Length };
+        Path = path;
+    }
+
+    /// <summary>An immutable snapshot; safe to enumerate while the re-index worker updates the store.</summary>
+    public IReadOnlyList<Course> Courses => Volatile.Read(ref _snapshot);
+    public CourseFileMeta Meta { get; }
+    public string? Path { get; }
+
+    public Course? Get(int id) => Volatile.Read(ref _byId).GetValueOrDefault(id);
+
+    /// <summary>Replace or add one course (re-index flow). Copy-on-write so readers never see a half update.</summary>
+    public void Upsert(Course c)
+    {
+        lock (_gate)
+        {
+            var d = new Dictionary<int, Course>(_byId) { [c.Id] = c };
+            Volatile.Write(ref _snapshot, d.Values.OrderBy(x => x.Id).ToArray());
+            Volatile.Write(ref _byId, d);
+        }
+    }
+
+    public bool Remove(int id)
+    {
+        lock (_gate)
+        {
+            if (!_byId.ContainsKey(id)) return false;
+            var d = new Dictionary<int, Course>(_byId);
+            d.Remove(id);
+            Volatile.Write(ref _snapshot, d.Values.OrderBy(x => x.Id).ToArray());
+            Volatile.Write(ref _byId, d);
+            return true;
+        }
+    }
+
+    public static CourseStore Load(string path)
+    {
+        using var fs = File.OpenRead(path);
+        var file = JsonSerializer.Deserialize<CourseFile>(fs, Json.Options)
+                   ?? throw new InvalidDataException($"Could not read courses from {path}");
+        return new CourseStore(file.Courses, file.Meta, path);
+    }
+}
+
+/// <summary>Finds data files: an explicit path first, then data/courses.json (full export), then the committed sample.</summary>
+public static class DataPaths
+{
+    public static string ResolveCourses(string? configured) =>
+        Resolve(configured, "data/courses.json", "data/sample/courses.sample.json")
+        ?? throw new FileNotFoundException("No courses file found. Run tools/exporter or set GolfAssist:DataPath.");
+
+    public static string? ResolveGeo(string? configured) => Resolve(configured, "data/geo/postcode-centroids.json");
+
+    private static string? Resolve(string? configured, params string[] relative)
+    {
+        if (!string.IsNullOrWhiteSpace(configured))
+        {
+            if (File.Exists(configured)) return System.IO.Path.GetFullPath(configured);
+            foreach (var root in Roots())
+            {
+                var p = System.IO.Path.Combine(root, configured);
+                if (File.Exists(p)) return p;
+            }
+            throw new FileNotFoundException($"Configured data file not found: {configured}");
+        }
+        foreach (var rel in relative)
+            foreach (var root in Roots())
+            {
+                var p = System.IO.Path.Combine(root, rel);
+                if (File.Exists(p)) return p;
+            }
+        return null;
+    }
+
+    private static IEnumerable<string> Roots()
+    {
+        foreach (var start in new[] { Directory.GetCurrentDirectory(), AppContext.BaseDirectory })
+        {
+            var d = new DirectoryInfo(start);
+            for (var i = 0; d != null && i < 8; i++, d = d.Parent) yield return d.FullName;
+        }
+    }
+}

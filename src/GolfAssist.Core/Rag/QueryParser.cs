@@ -1,0 +1,130 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
+using GolfAssist.Core.Data;
+using GolfAssist.Core.Geo;
+
+namespace GolfAssist.Core.Rag;
+
+public sealed record ParsedQuery
+{
+    public int? Holes { get; init; }
+    public decimal? MaxFee { get; init; }
+    public double? RadiusMiles { get; init; }
+    public bool? VisitorFriendly { get; init; }
+    public string? CourseType { get; init; }
+    public string? Location { get; init; }
+    /// <summary>"near X" where X is not in our postcode or place data: answer "unknown" rather than guess.</summary>
+    public string? UnresolvedLocation { get; init; }
+    public bool SortByFee { get; init; }
+    public IReadOnlyList<int> NamedCourseIds { get; init; } = [];
+    public bool AsksUnknownDetail { get; init; }
+    public bool AsksFee { get; init; }
+    public bool AsksStatus { get; init; }
+    public bool HasFilters => Holes != null || MaxFee != null || VisitorFriendly != null || CourseType != null || Location != null || SortByFee;
+}
+
+/// <summary>Rule-based parsing of a visitor's question into structured filters. No model involved.</summary>
+public sealed partial class QueryParser(CourseStore store, IGeocoder geocoder)
+{
+    private static readonly string[] Suffixes =
+        ["golf and country club", "golf country club", "golf club", "golf course", "golf centre", "golf links", "golfing society", "golf", "gc"];
+
+    public ParsedQuery Parse(string question)
+    {
+        var q = question.Trim();
+        var lower = q.ToLowerInvariant();
+        int? holes = NineHole().IsMatch(lower) ? 9 : EighteenHole().IsMatch(lower) ? 18 : null;
+        decimal? max = null;
+        var mf = MaxFee().Match(lower);
+        if (!mf.Success) mf = FeeOrLess().Match(lower);
+        if (mf.Success) max = decimal.Parse(mf.Groups["n"].Value, CultureInfo.InvariantCulture);
+        double? radius = null;
+        var mr = Radius().Match(lower);
+        if (mr.Success) radius = double.Parse(mr.Groups["n"].Value, CultureInfo.InvariantCulture);
+        bool? visitors = Visitor().IsMatch(lower) ? true : null;
+        var type = lower switch
+        {
+            _ when Regex.IsMatch(lower, @"\blinks\b") => "links",
+            _ when lower.Contains("parkland") => "parkland",
+            _ when lower.Contains("heathland") => "heathland",
+            _ when Regex.IsMatch(lower, @"driving range") => "driving_range",
+            _ when lower.Contains("footgolf") => "footgolf",
+            _ when Regex.IsMatch(lower, @"\bpar[ -]?3\b|pitch and putt") => "par3",
+            _ when Regex.IsMatch(lower, @"crazy golf|mini golf|adventure golf") => "adventure",
+            _ => null,
+        };
+        var location = FindLocation(q, out var locationKeys);
+        var named = FindNamed(lower, locationKeys);
+        if (named.Count > 0 && type == "links" && named.All(id => store.Get(id)?.Name.Contains("Links", StringComparison.OrdinalIgnoreCase) == true))
+            type = null; // "links" was part of a course name, not a style filter
+        return new ParsedQuery
+        {
+            Holes = holes, MaxFee = max, RadiusMiles = radius, VisitorFriendly = visitors, CourseType = type,
+            Location = location, UnresolvedLocation = location == null ? Unresolved(q) : null, SortByFee = Cheapest().IsMatch(lower), NamedCourseIds = named,
+            AsksUnknownDetail = UnknownDetail().IsMatch(lower),
+            AsksFee = Regex.IsMatch(lower, @"\bfees?\b|\bprice|\bcost|how much|£"),
+            AsksStatus = Regex.IsMatch(lower, @"\bopen\b|\bclosed\b|re-?open"),
+        };
+    }
+
+    private string? FindLocation(string q, out HashSet<string> keys)
+    {
+        keys = [];
+        foreach (Match m in LocationPhrase().Matches(q))
+        {
+            var words = m.Groups["loc"].Value.Trim().TrimEnd('?', '.', ',', '!').Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            for (var n = Math.Min(words.Length, 4); n >= 1; n--)
+            {
+                var cand = string.Join(' ', words.Take(n));
+                if (geocoder.Resolve(cand) != null)
+                {
+                    keys.Add(LocalGeocoder.Key(cand));
+                    return cand;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static string? Unresolved(string q)
+    {
+        var m = NearPhrase().Match(q);
+        return m.Success ? m.Groups["loc"].Value.Trim().TrimEnd('?', '.', ',', '!') : null;
+    }
+
+    private List<int> FindNamed(string lower, HashSet<string> locationKeys)
+    {
+        var qk = " " + LocalGeocoder.Key(lower) + " ";
+        var hits = new List<(int Id, int Len)>();
+        foreach (var c in store.Courses)
+        {
+            var full = LocalGeocoder.Key(c.Name);
+            var core = Core(full);
+            if (full.Length >= 5 && qk.Contains(" " + full + " ")) hits.Add((c.Id, full.Length + 100));
+            else if (core.Length >= 5 && qk.Contains(" " + core + " ") && !locationKeys.Contains(core) && geocoder.Resolve(core) == null)
+                hits.Add((c.Id, core.Length));
+        }
+        if (hits.Count == 0) return [];
+        var best = hits.Max(h => h.Len);
+        return hits.Where(h => h.Len == best).Select(h => h.Id).Take(3).ToList();
+    }
+
+    private static string Core(string key)
+    {
+        var k = Regex.Replace(key, @"\s*\(.*$", "");
+        foreach (var s in Suffixes)
+            if (k.EndsWith(" " + s)) return k[..^(s.Length + 1)].Trim();
+        return k;
+    }
+
+    [GeneratedRegex(@"(?<!\d)(9|nine)[\s-]*holes?\b")] private static partial Regex NineHole();
+    [GeneratedRegex(@"(?<!\d)(18|eighteen)[\s-]*holes?\b")] private static partial Regex EighteenHole();
+    [GeneratedRegex(@"(under|below|less than|up to|max(imum)?|no more than|cheaper than|within)\s*£\s?(?<n>\d+(\.\d{1,2})?)")] private static partial Regex MaxFee();
+    [GeneratedRegex(@"£\s?(?<n>\d+(\.\d{1,2})?)\s*(or less|or under|max)")] private static partial Regex FeeOrLess();
+    [GeneratedRegex(@"within\s+(?<n>\d+(\.\d+)?)\s*(miles|mi)\b")] private static partial Regex Radius();
+    [GeneratedRegex(@"visitor[- ]?friendly|visitors?\s+(are\s+)?welcome|welcomes?\s+visitors|pay[- ]and[- ]play|non[- ]members?|open to visitors|public course")] private static partial Regex Visitor();
+    [GeneratedRegex(@"\bcheapest\b|\blowest (green )?fee|\bcheap\b|\bbudget\b")] private static partial Regex Cheapest();
+    [GeneratedRegex(@"christmas|boxing day|new year|bank holiday|opening (hours|times)|what time|tee[- ]?times?|availability|available|phone|telephone|e-?mail|contact|membership|weather|parking|\bdogs?\b|open on (mon|tue|wed|thu|fri|sat|sun)")] private static partial Regex UnknownDetail();
+    [GeneratedRegex(@"\b(?:near|around|close to)\s+(?<loc>[A-Za-z0-9][A-Za-z0-9' .-]{1,40}?)(?=\s+(?:under|below|with|for|that|which|and|less|up|within|cheaper|no|max|where|who)\b|[?.,!]|$)", RegexOptions.IgnoreCase)] private static partial Regex NearPhrase();
+    [GeneratedRegex(@"\b(?:near|around|close to|in|of)\s+(?<loc>[A-Za-z0-9][A-Za-z0-9' .-]{1,40}?)(?=\s+(?:under|below|with|for|that|which|and|less|up|within|cheaper|no|max|where|who)\b|[?.,!]|$)", RegexOptions.IgnoreCase)] private static partial Regex LocationPhrase();
+}

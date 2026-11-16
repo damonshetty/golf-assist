@@ -1,0 +1,2751 @@
+{
+    "meta": {
+        "generated_on": "2026-11-16",
+        "source": "Golf Directory test site (read-only export). Facts checked on each club's own website.",
+        "count": 59,
+        "note": "Fixed fixture for tests and CI. Regenerate with tools/exporter."
+    },
+    "courses": [
+        {
+            "id": 18868,
+            "name": "Atlantic Reach Resort",
+            "listing_url": "http://localhost:8083/places/atlantic-reach-resort/",
+            "official_url": "https://atlanticreach.co.uk/",
+            "holes": [],
+            "par": null,
+            "types": [
+                "Crazy, mini and adventure golf"
+            ],
+            "style": [],
+            "town": "St Columb Major",
+            "county": "Cornwall",
+            "country": "England",
+            "postcode_district": "TR8",
+            "lat": 50.404715,
+            "lng": -4.952896,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": null,
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "bar_food",
+                "accommodation",
+                "adventure_golf"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-08",
+            "source_url": "https://atlanticreach.co.uk/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 18872,
+            "name": "Holywell Bay Golf",
+            "listing_url": "http://localhost:8083/places/holywell-bay-golf/",
+            "official_url": "https://holywellbaygolf.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Par 3 / pitch and putt",
+                "Crazy, mini and adventure golf"
+            ],
+            "style": [],
+            "town": "Newquay",
+            "county": "Cornwall",
+            "country": "England",
+            "postcode_district": "TR8",
+            "lat": 50.386612,
+            "lng": -5.131267,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "pay_and_play",
+                "times": null,
+                "rules": "No dress code, no handicap needed, no booking required.",
+                "handicap_certificate": "not_required",
+                "dress_code": "No dress code"
+            },
+            "facilities": [
+                "pro_shop",
+                "lessons",
+                "bar_food",
+                "par3_course",
+                "adventure_golf",
+                "hire_clubs"
+            ],
+            "fees": [
+                {
+                    "kind": "unspecified",
+                    "label": "From price",
+                    "gbp": 22,
+                    "covers": "Prices correct as of 1st January 2026",
+                    "season": "Prices correct as of 1st January 2026",
+                    "checked_on": "2026-10-08",
+                    "source_url": "https://holywellbaygolf.co.uk/prices-and-opening-times/",
+                    "season_ended": false,
+                    "is_hand_rechecked": false
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://holywellbaygolf.co.uk/prices-and-opening-times/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 18874,
+            "name": "Launceston Golf Club",
+            "listing_url": "http://localhost:8083/places/launceston-golf-club/",
+            "official_url": "https://www.launcestongolfclub.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": 70,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Launceston",
+            "county": "Cornwall",
+            "country": "England",
+            "postcode_district": "PL15",
+            "lat": 50.646726,
+            "lng": -4.373542,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "lessons",
+                "bar_food"
+            ],
+            "fees": [
+                {
+                    "kind": "unspecified",
+                    "label": "From price",
+                    "gbp": 50,
+                    "covers": "High Season - 1st April 2026 to 31st Oct 2026",
+                    "season": "High Season - 1st April 2026 to 31st Oct 2026",
+                    "checked_on": "2026-10-08",
+                    "source_url": "https://www.launcestongolfclub.co.uk/visitors/green-fees/",
+                    "season_ended": true,
+                    "is_hand_rechecked": false
+                },
+                {
+                    "kind": "eighteen_hole",
+                    "label": "Current season",
+                    "gbp": 28,
+                    "covers": "18 holes",
+                    "season": "Low Season (1 Nov 2026 - 31 Mar 2027): £28",
+                    "checked_on": "2026-11-02",
+                    "source_url": "https://www.launcestongolfclub.co.uk/visitors/green-fees/",
+                    "season_ended": false,
+                    "is_hand_rechecked": true
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.launcestongolfclub.co.uk/visitors/green-fees/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 18876,
+            "name": "Praa Sands Golf Course (Praa Sands Holiday Park)",
+            "listing_url": "http://localhost:8083/places/praa-sands-golf-course-praa-sands-holiday-park/",
+            "official_url": "https://haulfrynholidays.co.uk/our-parks/cornwall/praa-sands/park-facilities/",
+            "holes": [
+                9
+            ],
+            "par": 62,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Marazion",
+            "county": "Cornwall",
+            "country": "England",
+            "postcode_district": null,
+            "lat": 50.112194,
+            "lng": -5.386176,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "pay_and_play",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": "not_required",
+                "dress_code": null
+            },
+            "facilities": [
+                "bar_food",
+                "accommodation"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-08",
+            "source_url": "https://haulfrynholidays.co.uk/our-parks/cornwall/praa-sands/park-facilities/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 18880,
+            "name": "Treloy Golf Club",
+            "listing_url": "http://localhost:8083/places/treloy-golf-club/",
+            "official_url": "https://treloygolfclub.co.uk/",
+            "holes": [
+                9
+            ],
+            "par": null,
+            "types": [
+                "Golf courses",
+                "Driving ranges"
+            ],
+            "style": [],
+            "town": "Newquay",
+            "county": "Cornwall",
+            "country": "England",
+            "postcode_district": "TR8",
+            "lat": 50.424222,
+            "lng": -5.017274,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "lessons",
+                "bar_food",
+                "hire_buggies",
+                "hire_trolleys",
+                "hire_clubs"
+            ],
+            "fees": [
+                {
+                    "kind": "nine_hole",
+                    "label": "From price",
+                    "gbp": 21,
+                    "covers": "9 holes, adult",
+                    "season": "current (undated list)",
+                    "checked_on": null,
+                    "source_url": "https://treloygolfclub.co.uk/green-fees/",
+                    "season_ended": false,
+                    "is_hand_rechecked": false
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://treloygolfclub.co.uk/course-and-club/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 18941,
+            "name": "Crail Golfing Society",
+            "listing_url": "http://localhost:8083/places/crail-golfing-society/",
+            "official_url": "https://crailgolfingsociety.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses",
+                "Links",
+                "Driving ranges"
+            ],
+            "style": [
+                "Links"
+            ],
+            "town": "Crail",
+            "county": "Fife",
+            "country": "Scotland",
+            "postcode_district": "KY10",
+            "lat": 56.279341,
+            "lng": -2.594897,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "lessons",
+                "bar_food",
+                "hire_buggies"
+            ],
+            "fees": [
+                {
+                    "kind": "unspecified",
+                    "label": "From price",
+                    "gbp": 90,
+                    "covers": "single round, 1-31 October 2026",
+                    "season": "1-31 October 2026",
+                    "checked_on": "2026-10-08",
+                    "source_url": "https://crailgolfingsociety.co.uk/golf/2026-green-fees/",
+                    "season_ended": true,
+                    "is_hand_rechecked": false
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://crailgolfingsociety.co.uk/book-tee-time",
+            "source_type": "official_site"
+        },
+        {
+            "id": 18949,
+            "name": "Dumbarnie Links",
+            "listing_url": "http://localhost:8083/places/dumbarnie-links/",
+            "official_url": "https://www.dumbarnielinks.com/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses",
+                "Links"
+            ],
+            "style": [
+                "Links"
+            ],
+            "town": "Upper Largo",
+            "county": "Fife",
+            "country": "Scotland",
+            "postcode_district": "KY8",
+            "lat": 56.215544,
+            "lng": -2.883813,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "bar_food",
+                "hire_buggies",
+                "hire_clubs"
+            ],
+            "fees": [
+                {
+                    "kind": "unspecified",
+                    "label": "From price",
+                    "gbp": 350,
+                    "covers": "visitor round",
+                    "season": "2026 season (course open 3 April - 27 October 2026)",
+                    "checked_on": "2026-10-08",
+                    "source_url": "https://www.dumbarnielinks.com/wp-content/uploads/sites/8984/2026/04/Dumbarnie-VisitorGuide_2026.pdf",
+                    "season_ended": true,
+                    "is_hand_rechecked": false
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.dumbarnielinks.com/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 18951,
+            "name": "The Golf House Club, Elie",
+            "listing_url": "http://localhost:8083/places/the-golf-house-club-elie/",
+            "official_url": "https://www.golfhouseclub.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses",
+                "Links"
+            ],
+            "style": [
+                "Links"
+            ],
+            "town": "Pittenweem",
+            "county": "Fife",
+            "country": "Scotland",
+            "postcode_district": "KY9",
+            "lat": 56.186632,
+            "lng": -2.838436,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "bar_food"
+            ],
+            "fees": [
+                {
+                    "kind": "unspecified",
+                    "label": "From price",
+                    "gbp": 165,
+                    "covers": null,
+                    "season": "2026/27 shoulder season (October)",
+                    "checked_on": "2026-10-08",
+                    "source_url": "https://www.golfhouseclub.co.uk/green_fees",
+                    "season_ended": true,
+                    "is_hand_rechecked": false
+                },
+                {
+                    "kind": "unspecified",
+                    "label": "Current season",
+                    "gbp": 90,
+                    "covers": "adult",
+                    "season": "Low Season 2026/27 (November - March): £90",
+                    "checked_on": "2026-11-02",
+                    "source_url": "https://www.golfhouseclub.co.uk/green_fees",
+                    "season_ended": false,
+                    "is_hand_rechecked": true
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.golfhouseclub.co.uk/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 18956,
+            "name": "Kingsbarns Golf Links",
+            "listing_url": "http://localhost:8083/places/kingsbarns-golf-links/",
+            "official_url": "https://www.kingsbarns.com/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses",
+                "Links"
+            ],
+            "style": [
+                "Links"
+            ],
+            "town": "St Andrews",
+            "county": "Fife",
+            "country": "Scotland",
+            "postcode_district": "KY16",
+            "lat": 56.296563,
+            "lng": -2.649327,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "bar_food"
+            ],
+            "fees": [
+                {
+                    "kind": "unspecified",
+                    "label": "From price",
+                    "gbp": 486,
+                    "covers": "1 round, 1 May - 8 November 2026",
+                    "season": "1 May - 8 November 2026",
+                    "checked_on": "2026-10-08",
+                    "source_url": "https://www.kingsbarns.com/reservations",
+                    "season_ended": false,
+                    "is_hand_rechecked": false
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.kingsbarns.com/reservations",
+            "source_type": "official_site"
+        },
+        {
+            "id": 18958,
+            "name": "Leven Links",
+            "listing_url": "http://localhost:8083/places/leven-links/",
+            "official_url": "https://www.leven-links.com/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses",
+                "Links"
+            ],
+            "style": [
+                "Links"
+            ],
+            "town": "Leven",
+            "county": "Fife",
+            "country": "Scotland",
+            "postcode_district": "KY8",
+            "lat": 56.202034,
+            "lng": -2.98925,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "bar_food",
+                "hire_buggies",
+                "hire_trolleys"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.leven-links.com/play/book-online/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 18961,
+            "name": "Lundin Golf Club",
+            "listing_url": "http://localhost:8083/places/lundin-golf-club/",
+            "official_url": "https://lundingolfclub.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses",
+                "Links"
+            ],
+            "style": [
+                "Links"
+            ],
+            "town": "Lundin Links",
+            "county": "Fife",
+            "country": "Scotland",
+            "postcode_district": "KY8",
+            "lat": 56.211809,
+            "lng": -2.95656,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_some_days",
+                "times": "Mon-Fri 09:32-15:59; Saturday after 15:00; Sunday from 11:32. No visitors on Saturdays in winter.",
+                "rules": null,
+                "handicap_certificate": "not_required",
+                "dress_code": "Smart casual on the course and in the clubhouse; no denim jeans, sports shorts, collarless shirts, shell suits or tracksuit bottoms"
+            },
+            "facilities": [
+                "pro_shop",
+                "lessons",
+                "bar_food",
+                "hire_buggies",
+                "hire_trolleys"
+            ],
+            "fees": [
+                {
+                    "kind": "unspecified",
+                    "label": "From price",
+                    "gbp": 145,
+                    "covers": "1 round before 1:30pm, October, standard rate",
+                    "season": "October (2026 & 2027 list)",
+                    "checked_on": "2026-10-08",
+                    "source_url": "https://lundingolfclub.co.uk/greenfees-and-booking/",
+                    "season_ended": true,
+                    "is_hand_rechecked": false
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://lundingolfclub.co.uk/greenfees-and-booking/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 18965,
+            "name": "Scotscraig Golfing Club",
+            "listing_url": "http://localhost:8083/places/scotscraig-golfing-club/",
+            "official_url": "https://scotscraiggolfingclub.com/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses",
+                "Links"
+            ],
+            "style": [
+                "Links"
+            ],
+            "town": "Tayport",
+            "county": "Fife",
+            "country": "Scotland",
+            "postcode_district": "DD6",
+            "lat": 56.442172,
+            "lng": -2.874481,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": "not_required",
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "lessons",
+                "bar_food",
+                "hire_buggies"
+            ],
+            "fees": [
+                {
+                    "kind": "unspecified",
+                    "label": "From price",
+                    "gbp": 225,
+                    "covers": "1 round, visitor, 1 May - 31 October 2026",
+                    "season": "1 May - 31 October 2026",
+                    "checked_on": "2026-10-08",
+                    "source_url": "https://scotscraiggolfingclub.com/visitors",
+                    "season_ended": true,
+                    "is_hand_rechecked": false
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://scotscraiggolfingclub.com/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19237,
+            "name": "Queensbury Golf Club",
+            "listing_url": "http://localhost:8083/places/queensbury-golf-club/",
+            "official_url": "https://queensburygc.co.uk/",
+            "holes": [
+                9
+            ],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Queensbury",
+            "county": "West Yorkshire",
+            "country": "England",
+            "postcode_district": "BD13",
+            "lat": 53.763807,
+            "lng": -1.838292,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_some_days",
+                "times": "Mon - Fri; Saturdays after 4pm; Sundays after 2pm (pre-booked only)",
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "bar_food"
+            ],
+            "fees": [
+                {
+                    "kind": "eighteen_hole",
+                    "label": "From price",
+                    "gbp": 25,
+                    "covers": "Mon to Friday, 18 holes (9-hole course)",
+                    "season": "Visitor green fees 1st April 2026 - 31 Mar 2027",
+                    "checked_on": "2026-10-08",
+                    "source_url": "https://queensburygc.co.uk/fees-%26-opens",
+                    "season_ended": false,
+                    "is_hand_rechecked": false
+                },
+                {
+                    "kind": "nine_hole",
+                    "label": "9-hole visitor fee",
+                    "gbp": 15,
+                    "covers": "9 holes",
+                    "season": "1 Apr 2026 to 31 Mar 2027, Monday to Friday",
+                    "checked_on": "2026-11-03",
+                    "source_url": "https://queensburygc.co.uk/fees-%26-opens",
+                    "season_ended": false,
+                    "is_hand_rechecked": true
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://queensburygc.co.uk/fees-%26-opens",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19243,
+            "name": "Hebden Bridge Golf Club",
+            "listing_url": "http://localhost:8083/places/hebden-bridge-golf-club/",
+            "official_url": "https://hebdenbridgegolfclub.co.uk/",
+            "holes": [
+                9
+            ],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Hebden Bridge",
+            "county": "West Yorkshire",
+            "country": "England",
+            "postcode_district": "HX7",
+            "lat": 53.741565,
+            "lng": -1.989487,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_some_days",
+                "times": "Not during Saturday competition times or Sunday mornings; book and pay in advance on BRS",
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [],
+            "fees": [
+                {
+                    "kind": "eighteen_hole",
+                    "label": "From price",
+                    "gbp": 25,
+                    "covers": "18 holes (9-hole course), 2026 Green Fees",
+                    "season": "2026 Green Fees",
+                    "checked_on": "2026-10-08",
+                    "source_url": "https://hebdenbridgegolfclub.co.uk/green-fees",
+                    "season_ended": false,
+                    "is_hand_rechecked": false
+                },
+                {
+                    "kind": "nine_hole",
+                    "label": "9-hole visitor fee",
+                    "gbp": 20,
+                    "covers": "9 holes",
+                    "season": "2026 green fees",
+                    "checked_on": "2026-11-03",
+                    "source_url": "https://hebdenbridgegolfclub.co.uk/green-fees",
+                    "season_ended": false,
+                    "is_hand_rechecked": true
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://hebdenbridgegolfclub.co.uk/green-fees",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19352,
+            "name": "Douglas Valley Golf Club",
+            "listing_url": "http://localhost:8083/places/douglas-valley-golf-club/",
+            "official_url": "https://douglasvalleygolfclub.co.uk/",
+            "holes": [
+                9
+            ],
+            "par": 32,
+            "types": [
+                "Golf courses",
+                "Driving ranges"
+            ],
+            "style": [],
+            "town": "Bolton",
+            "county": "Greater Manchester",
+            "country": "England",
+            "postcode_district": "BL6",
+            "lat": 53.600326,
+            "lng": -2.586227,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "pay_and_play",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "lessons",
+                "bar_food"
+            ],
+            "fees": [
+                {
+                    "kind": "unspecified",
+                    "label": "From price",
+                    "gbp": 15,
+                    "covers": "Adults (18 and over), Summer Green Fees (from June 1st 2026)",
+                    "season": "Summer Green Fees (from June 1st 2026)",
+                    "checked_on": "2026-10-08",
+                    "source_url": "https://douglasvalleygolfclub.co.uk/green-fees/",
+                    "season_ended": false,
+                    "is_hand_rechecked": false
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://douglasvalleygolfclub.co.uk/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19353,
+            "name": "Dunscar Golf Club",
+            "listing_url": "http://localhost:8083/places/dunscar-golf-club/",
+            "official_url": "https://dunscargolfclub.com/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Bolton",
+            "county": "Greater Manchester",
+            "country": "England",
+            "postcode_district": "BL7",
+            "lat": 53.620327,
+            "lng": -2.444978,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "bar_food",
+                "hire_buggies",
+                "hire_trolleys"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-08",
+            "source_url": "https://dunscargolfclub.com/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19354,
+            "name": "Westhoughton Golf Club",
+            "listing_url": "http://localhost:8083/places/westhoughton-golf-club/",
+            "official_url": "https://www.westhoughtongolfclub.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Westhoughton",
+            "county": "Greater Manchester",
+            "country": "England",
+            "postcode_district": "BL5",
+            "lat": 53.552405,
+            "lng": -2.532808,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "bar_food",
+                "hire_buggies"
+            ],
+            "fees": [
+                {
+                    "kind": "eighteen_hole",
+                    "label": "From price",
+                    "gbp": 25,
+                    "covers": "Week day visitors, 18 holes",
+                    "season": "Summer Season green fees (updated 07/04/26)",
+                    "checked_on": "2026-10-08",
+                    "source_url": "https://www.westhoughtongolfclub.co.uk/",
+                    "season_ended": false,
+                    "is_hand_rechecked": false
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.westhoughtongolfclub.co.uk/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19355,
+            "name": "Regent Park Golf Course",
+            "listing_url": "http://localhost:8083/places/regent-park-golf-course/",
+            "official_url": "https://regentparkgolfcourse.com/",
+            "holes": [],
+            "par": null,
+            "types": [
+                "Golf courses",
+                "Driving ranges"
+            ],
+            "style": [],
+            "town": "Westhoughton",
+            "county": "Greater Manchester",
+            "country": "England",
+            "postcode_district": "BL6",
+            "lat": 53.57865,
+            "lng": -2.505112,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "pay_and_play",
+                "times": "Sunrise to sunset; tee off as late as 8pm",
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "lessons",
+                "bar_food"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-08",
+            "source_url": "https://regentparkgolfcourse.com/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19356,
+            "name": "Wigan Golf Club",
+            "listing_url": "http://localhost:8083/places/wigan-golf-club/",
+            "official_url": "https://www.wigangolfclub.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": 70,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Wigan",
+            "county": "Greater Manchester",
+            "country": "England",
+            "postcode_district": "WN1",
+            "lat": 53.590587,
+            "lng": -2.622911,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "lessons",
+                "bar_food",
+                "hire_buggies",
+                "hire_trolleys"
+            ],
+            "fees": [
+                {
+                    "kind": "unspecified",
+                    "label": "From price",
+                    "gbp": 40,
+                    "covers": "Monday-Friday, per round",
+                    "season": "Summer Rates 27th April 2026 - 1st November 2026",
+                    "checked_on": "2026-10-08",
+                    "source_url": "https://www.wigangolfclub.co.uk/green_fees",
+                    "season_ended": true,
+                    "is_hand_rechecked": false
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.wigangolfclub.co.uk/green_fees",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19366,
+            "name": "Chorley Golf Club",
+            "listing_url": "http://localhost:8083/places/chorley-golf-club/",
+            "official_url": "https://www.chorleygolfclub.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Chorley",
+            "county": "Lancashire",
+            "country": "England",
+            "postcode_district": "PR6",
+            "lat": 53.635379,
+            "lng": -2.59867,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": "Book up to 5 days ahead midweek and 3 days for Sunday",
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "lessons",
+                "bar_food",
+                "hire_buggies",
+                "hire_trolleys"
+            ],
+            "fees": [
+                {
+                    "kind": "eighteen_hole",
+                    "label": "From price",
+                    "gbp": 45,
+                    "covers": "Visitor 18 holes, weekdays until 12pm",
+                    "season": "current (undated), weekdays until 12pm",
+                    "checked_on": null,
+                    "source_url": "https://www.chorleygolfclub.co.uk/green-fees-and-booking",
+                    "season_ended": false,
+                    "is_hand_rechecked": false
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.chorleygolfclub.co.uk/green-fees-and-booking",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19369,
+            "name": "Dean Wood Golf Club",
+            "listing_url": "http://localhost:8083/places/dean-wood-golf-club/",
+            "official_url": "https://www.deanwoodgolfclub.co.uk/",
+            "holes": [],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Skelmersdale",
+            "county": "Lancashire",
+            "country": "England",
+            "postcode_district": "WN8",
+            "lat": 53.547524,
+            "lng": -2.719401,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "bar_food"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.deanwoodgolfclub.co.uk/green-fees",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19370,
+            "name": "Duxbury Park Golf Course",
+            "listing_url": "http://localhost:8083/places/duxbury-park-golf-course/",
+            "official_url": "https://www.loyalteegolf.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses",
+                "Driving ranges"
+            ],
+            "style": [],
+            "town": "Chorley",
+            "county": "Lancashire",
+            "country": "England",
+            "postcode_district": "PR7",
+            "lat": 53.631085,
+            "lng": -2.625434,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "lessons",
+                "bar_food",
+                "hire_buggies",
+                "hire_trolleys",
+                "hire_clubs"
+            ],
+            "fees": [
+                {
+                    "kind": "unspecified",
+                    "label": "From price",
+                    "gbp": 20,
+                    "covers": "Green fee per person",
+                    "season": "current (undated), 'Prices from £20 per person', book online for best price",
+                    "checked_on": "2026-11-02",
+                    "source_url": "https://www.loyalteegolf.co.uk/duxbury-park-golf-course/pay-play/",
+                    "season_ended": false,
+                    "is_hand_rechecked": true
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.loyalteegolf.co.uk/duxbury-park-golf-course/pay-play/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19387,
+            "name": "Ormskirk Golf Club",
+            "listing_url": "http://localhost:8083/places/ormskirk-golf-club/",
+            "official_url": "https://www.ormskirkgolfclub.com/",
+            "holes": [],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Ormskirk",
+            "county": "Lancashire",
+            "country": "England",
+            "postcode_district": "L40",
+            "lat": 53.575221,
+            "lng": -2.846226,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [],
+            "fees": [],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.ormskirkgolfclub.com/visitors",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19393,
+            "name": "Shaw Hill Golf & Spa Hotel",
+            "listing_url": "http://localhost:8083/places/shaw-hill-golf-spa-hotel/",
+            "official_url": "https://www.shaw-hill.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": 72,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Chorley",
+            "county": "Lancashire",
+            "country": "England",
+            "postcode_district": "PR6",
+            "lat": 53.683755,
+            "lng": -2.641001,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "bar_food",
+                "accommodation",
+                "hire_buggies"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.shaw-hill.co.uk/golf",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19421,
+            "name": "Ashton-in-Makerfield Golf Club",
+            "listing_url": "http://localhost:8083/places/ashton-in-makerfield-golf-club/",
+            "official_url": "https://www.ashton-in-makerfieldgolfclub.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Wigan",
+            "county": "Merseyside",
+            "country": "England",
+            "postcode_district": "WN4",
+            "lat": 53.482993,
+            "lng": -2.661388,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "bar_food"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.ashton-in-makerfieldgolfclub.co.uk/green_fees",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19422,
+            "name": "Grange Park Golf Club",
+            "listing_url": "http://localhost:8083/places/grange-park-golf-club/",
+            "official_url": "https://www.grangeparkgolfclub.co.uk/",
+            "holes": [],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "St Helens",
+            "county": "Merseyside",
+            "country": "England",
+            "postcode_district": "WA10",
+            "lat": 53.442283,
+            "lng": -2.765022,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "bar_food",
+                "hire_buggies"
+            ],
+            "fees": [
+                {
+                    "kind": "eighteen_hole",
+                    "label": "From price",
+                    "gbp": 70,
+                    "covers": "Weekdays, 18 holes",
+                    "season": "Summer 1 April - 31 October, current (undated)",
+                    "checked_on": null,
+                    "source_url": "https://www.grangeparkgolfclub.co.uk/green_fees",
+                    "season_ended": true,
+                    "is_hand_rechecked": false
+                },
+                {
+                    "kind": "eighteen_hole",
+                    "label": "Current season",
+                    "gbp": 45,
+                    "covers": "18 holes, weekdays",
+                    "season": "Winter 1 November -: £45",
+                    "checked_on": "2026-11-02",
+                    "source_url": "https://www.grangeparkgolfclub.co.uk/green_fees",
+                    "season_ended": false,
+                    "is_hand_rechecked": true
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.grangeparkgolfclub.co.uk/green_fees",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19433,
+            "name": "Gathurst Golf Club",
+            "listing_url": "http://localhost:8083/places/gathurst-golf-club/",
+            "official_url": "https://www.gathurstgc.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Wigan",
+            "county": "Greater Manchester",
+            "country": "England",
+            "postcode_district": "WN6",
+            "lat": 53.570829,
+            "lng": -2.699181,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_some_days",
+                "times": "Monday to Friday, booking required",
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "bar_food",
+                "hire_buggies"
+            ],
+            "fees": [
+                {
+                    "kind": "unspecified",
+                    "label": "From price",
+                    "gbp": 40,
+                    "covers": "Monday to Friday",
+                    "season": "Summer Rates (Apr-Oct), current (undated)",
+                    "checked_on": null,
+                    "source_url": "https://www.gathurstgc.co.uk/golf/visitors-green-fees/",
+                    "season_ended": true,
+                    "is_hand_rechecked": false
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.gathurstgc.co.uk/golf/visitors-green-fees/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19434,
+            "name": "Haigh Hall Golf Club",
+            "listing_url": "http://localhost:8083/places/haigh-hall-golf-club/",
+            "official_url": "https://haighhall-golfclub.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Wigan",
+            "county": "Greater Manchester",
+            "country": "England",
+            "postcode_district": "WN2",
+            "lat": 53.573202,
+            "lng": -2.610401,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "pay_and_play",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "lessons"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-08",
+            "source_url": "https://haighhall-golfclub.co.uk/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19435,
+            "name": "Haydock Park Golf Club",
+            "listing_url": "http://localhost:8083/places/haydock-park-golf-club/",
+            "official_url": "https://www.haydockparkgc.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": 70,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Newton-le-Willows",
+            "county": "Greater Manchester",
+            "country": "England",
+            "postcode_district": "WA12",
+            "lat": 53.463232,
+            "lng": -2.610345,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "lessons",
+                "bar_food",
+                "hire_buggies"
+            ],
+            "fees": [
+                {
+                    "kind": "eighteen_hole",
+                    "label": "From price",
+                    "gbp": 45,
+                    "covers": "Weekday, 18 holes per person, Green Fee - summer 26",
+                    "season": "Green Fee - summer 26",
+                    "checked_on": "2026-10-08",
+                    "source_url": "https://www.haydockparkgc.co.uk/visitors_info",
+                    "season_ended": false,
+                    "is_hand_rechecked": false
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.haydockparkgc.co.uk/visitors_info",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19436,
+            "name": "Hindley Hall Golf Club",
+            "listing_url": "http://localhost:8083/places/hindley-hall-golf-club/",
+            "official_url": "https://www.hindleyhallgolfclub.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Hindley",
+            "county": "Greater Manchester",
+            "country": "England",
+            "postcode_district": "WN2",
+            "lat": 53.549056,
+            "lng": -2.57976,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "bar_food"
+            ],
+            "fees": [
+                {
+                    "kind": "eighteen_hole",
+                    "label": "From price",
+                    "gbp": 35,
+                    "covers": "Standard visitor, 18 holes, Monday to Friday",
+                    "season": "current (undated)",
+                    "checked_on": null,
+                    "source_url": "https://www.hindleyhallgolfclub.co.uk/green_fees",
+                    "season_ended": false,
+                    "is_hand_rechecked": false
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.hindleyhallgolfclub.co.uk/green_fees",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19437,
+            "name": "Porters Wood Golf Course",
+            "listing_url": "http://localhost:8083/places/porters-wood-golf-course/",
+            "official_url": "https://porterswoodgolfcourse.co.uk/",
+            "holes": [
+                9
+            ],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Wigan",
+            "county": "Greater Manchester",
+            "country": "England",
+            "postcode_district": "WN5",
+            "lat": 53.552657,
+            "lng": -2.700572,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "pay_and_play",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [],
+            "fees": [
+                {
+                    "kind": "eighteen_hole",
+                    "label": "From price",
+                    "gbp": 16,
+                    "covers": "Adult 18 holes",
+                    "season": "current (undated)",
+                    "checked_on": null,
+                    "source_url": "https://porterswoodgolfcourse.co.uk/",
+                    "season_ended": false,
+                    "is_hand_rechecked": false
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://porterswoodgolfcourse.co.uk/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19536,
+            "name": "Birchwood Golf Club",
+            "listing_url": "http://localhost:8083/places/birchwood-golf-club/",
+            "official_url": "https://www.birchwoodgolfclub.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Warrington",
+            "county": "Cheshire",
+            "country": "England",
+            "postcode_district": "WA3",
+            "lat": 53.431137,
+            "lng": -2.530955,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": "Visitor tee times can be booked up to 9 days in advance",
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop"
+            ],
+            "fees": [
+                {
+                    "kind": "eighteen_hole",
+                    "label": "From price",
+                    "gbp": 35,
+                    "covers": "18 holes",
+                    "season": "Weekday - Casual Visitor, with effect from 1 April 2026: March/October 2026",
+                    "checked_on": "2026-10-08",
+                    "source_url": "https://www.birchwoodgolfclub.co.uk/greenfees",
+                    "season_ended": true,
+                    "is_hand_rechecked": false
+                },
+                {
+                    "kind": "eighteen_hole",
+                    "label": "Current season",
+                    "gbp": 20,
+                    "covers": "Weekday casual visitor, 18 holes",
+                    "season": "1st Nov 2026 - 28 Feb 2027: £20",
+                    "checked_on": "2026-11-02",
+                    "source_url": "https://www.birchwoodgolfclub.co.uk/greenfees",
+                    "season_ended": false,
+                    "is_hand_rechecked": true
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.birchwoodgolfclub.co.uk/greenfees",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19537,
+            "name": "Croft Golf Centre",
+            "listing_url": "http://localhost:8083/places/croft-golf-centre/",
+            "official_url": "https://www.croftgolfcentre.co.uk/",
+            "holes": [],
+            "par": null,
+            "types": [
+                "Golf courses",
+                "Driving ranges"
+            ],
+            "style": [],
+            "town": "Warrington",
+            "county": "Cheshire",
+            "country": "England",
+            "postcode_district": "WA3",
+            "lat": 53.43419,
+            "lng": -2.536633,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": null,
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "lessons"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.croftgolfcentre.co.uk/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 19538,
+            "name": "Leigh Golf Club",
+            "listing_url": "http://localhost:8083/places/leigh-golf-club/",
+            "official_url": "https://www.leighgolf.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Warrington",
+            "county": "Cheshire",
+            "country": "England",
+            "postcode_district": "WA3",
+            "lat": 53.459694,
+            "lng": -2.535613,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": null,
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "lessons"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.leighgolf.co.uk/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 20104,
+            "name": "Great Lever and Farnworth Golf Club",
+            "listing_url": "http://localhost:8083/places/great-lever-and-farnworth-golf-club/",
+            "official_url": "https://greatleverandfarnworthgolfclub.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": 69,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Farnworth",
+            "county": "Greater Manchester",
+            "country": "England",
+            "postcode_district": "BL4",
+            "lat": 53.551809,
+            "lng": -2.442013,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "bar_food"
+            ],
+            "fees": [
+                {
+                    "kind": "unspecified",
+                    "label": "From price",
+                    "gbp": 20,
+                    "covers": "Visitor Fees ... Monday – Thursday £20",
+                    "season": "current (undated)",
+                    "checked_on": null,
+                    "source_url": "https://greatleverandfarnworthgolfclub.co.uk/visitor-fees/",
+                    "season_ended": false,
+                    "is_hand_rechecked": false
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://greatleverandfarnworthgolfclub.co.uk/visitor-fees/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 20105,
+            "name": "Bolton Old Links Golf Club",
+            "listing_url": "http://localhost:8083/places/bolton-old-links-golf-club/",
+            "official_url": "https://www.boltonoldlinks.com/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Bolton",
+            "county": "Greater Manchester",
+            "country": "England",
+            "postcode_district": "BL1",
+            "lat": 53.594106,
+            "lng": -2.483634,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "lessons",
+                "bar_food",
+                "simulators",
+                "hire_buggies",
+                "hire_trolleys"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.boltonoldlinks.com/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 20164,
+            "name": "Looe Golf Club",
+            "listing_url": "http://localhost:8083/places/looe-golf-club/",
+            "official_url": "https://www.looegolfclub.com/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Looe",
+            "county": "Cornwall",
+            "country": "England",
+            "postcode_district": null,
+            "lat": 50.391659,
+            "lng": -4.429528,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "bar_food",
+                "hire_buggies",
+                "hire_trolleys"
+            ],
+            "fees": [
+                {
+                    "kind": "eighteen_hole",
+                    "label": "From price",
+                    "gbp": 30,
+                    "covers": "Winter Rates 1st October 26 - 31st March 27 18 HOLES ... Single £30",
+                    "season": "Winter, 1 October 2026 - 31 March 2027",
+                    "checked_on": "2026-10-08",
+                    "source_url": "https://www.looegolfclub.com/golf/green-fees/",
+                    "season_ended": false,
+                    "is_hand_rechecked": false
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.looegolfclub.com/golf/green-fees/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 20168,
+            "name": "Gillyflower Golf",
+            "listing_url": "http://localhost:8083/places/gillyflower-golf/",
+            "official_url": "https://www.gillyflowerfarm.com/",
+            "holes": [],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Lostwithiel",
+            "county": "Cornwall",
+            "country": "England",
+            "postcode_district": "PL22",
+            "lat": 50.413477,
+            "lng": -4.664341,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": null,
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [],
+            "fees": [],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.gillyflowerfarm.com/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 20172,
+            "name": "St Austell Golf Club",
+            "listing_url": "http://localhost:8083/places/st-austell-golf-club/",
+            "official_url": "https://staustellgolf.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": 69,
+            "types": [
+                "Golf courses",
+                "Driving ranges"
+            ],
+            "style": [],
+            "town": "St Austell",
+            "county": "Cornwall",
+            "country": "England",
+            "postcode_district": "PL26",
+            "lat": 50.326842,
+            "lng": -4.812217,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "lessons",
+                "bar_food",
+                "hire_clubs"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-08",
+            "source_url": "https://staustellgolf.co.uk/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 20173,
+            "name": "St Enodoc Golf Club",
+            "listing_url": "http://localhost:8083/places/st-enodoc-golf-club/",
+            "official_url": "https://www.st-enodoc.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses",
+                "Links"
+            ],
+            "style": [
+                "Links"
+            ],
+            "town": "Wadebridge",
+            "county": "Cornwall",
+            "country": "England",
+            "postcode_district": "PL27",
+            "lat": 50.547567,
+            "lng": -4.90908,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "bar_food",
+                "hire_buggies"
+            ],
+            "fees": [
+                {
+                    "kind": "unspecified",
+                    "label": "From price",
+                    "gbp": 175,
+                    "covers": "Church Green Fees 2026 Adult Peak (May - Oct) £175",
+                    "season": "2026, Peak (May - October)",
+                    "checked_on": "2026-10-08",
+                    "source_url": "https://www.st-enodoc.co.uk/visitors/green-fees-visitor-information/",
+                    "season_ended": true,
+                    "is_hand_rechecked": false
+                },
+                {
+                    "kind": "unspecified",
+                    "label": "Current season",
+                    "gbp": 135,
+                    "covers": "Church Course, adult",
+                    "season": "Shoulder (Mar, Apr, Nov) 2026: £135",
+                    "checked_on": "2026-11-02",
+                    "source_url": "https://www.st-enodoc.co.uk/visitors/green-fees-visitor-information/",
+                    "season_ended": false,
+                    "is_hand_rechecked": true
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.st-enodoc.co.uk/visitors/green-fees-visitor-information/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 20200,
+            "name": "Ivyleaf Golf Centre",
+            "listing_url": "http://localhost:8083/places/ivyleaf-golf-centre/",
+            "official_url": "https://www.ivyleafgolf.com/",
+            "holes": [
+                9
+            ],
+            "par": null,
+            "types": [
+                "Golf courses",
+                "Driving ranges"
+            ],
+            "style": [],
+            "town": "Bude",
+            "county": "Cornwall",
+            "country": "England",
+            "postcode_district": "EX23",
+            "lat": 50.851803,
+            "lng": -4.503925,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "pay_and_play",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": "not_required",
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "simulators",
+                "hire_buggies",
+                "hire_clubs",
+                "hire_trolleys"
+            ],
+            "fees": [
+                {
+                    "kind": "unspecified",
+                    "label": "From price",
+                    "gbp": 22.5,
+                    "covers": "Golf Green Fees ... 9 Holes £14.00 9 Holes (under 18) £12.00 18 Holes £22.50",
+                    "season": "current (undated)",
+                    "checked_on": null,
+                    "source_url": "https://www.ivyleafgolf.com/golf-prices/",
+                    "season_ended": false,
+                    "is_hand_rechecked": false
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.ivyleafgolf.com/golf-prices/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 20539,
+            "name": "Woolley Park Golf Club",
+            "listing_url": "http://localhost:8083/places/woolley-park-golf-club/",
+            "official_url": "https://woolleyparkgolfclub.co.uk/",
+            "holes": [
+                18,
+                9
+            ],
+            "par": null,
+            "types": [
+                "Golf courses",
+                "Driving ranges"
+            ],
+            "style": [],
+            "town": "Wakefield",
+            "county": "West Yorkshire",
+            "country": "England",
+            "postcode_district": "WF4",
+            "lat": 53.61161,
+            "lng": -1.505011,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "simulators",
+                "hire_buggies",
+                "hire_trolleys"
+            ],
+            "fees": [
+                {
+                    "kind": "eighteen_hole",
+                    "label": "From price",
+                    "gbp": 46.5,
+                    "covers": "Main Course Midweek ... £46.50 for 18 Holes",
+                    "season": "from 1 April 2026",
+                    "checked_on": "2026-10-08",
+                    "source_url": "https://woolleyparkgolfclub.co.uk/prices",
+                    "season_ended": false,
+                    "is_hand_rechecked": false
+                },
+                {
+                    "kind": "nine_hole",
+                    "label": "9-hole visitor fee",
+                    "gbp": 26,
+                    "covers": "9 holes",
+                    "season": "Prices valid from 1 Apr 2026, Main Course midweek",
+                    "checked_on": "2026-11-03",
+                    "source_url": "https://woolleyparkgolfclub.co.uk/prices",
+                    "season_ended": false,
+                    "is_hand_rechecked": true
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://woolleyparkgolfclub.co.uk/prices",
+            "source_type": "official_site"
+        },
+        {
+            "id": 20543,
+            "name": "Alder Root Golf Club",
+            "listing_url": "http://localhost:8083/places/alder-root-golf-club/",
+            "official_url": "https://www.alderrootgolfclub.co.uk/",
+            "holes": [],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Warrington",
+            "county": "Cheshire",
+            "country": "England",
+            "postcode_district": "WA2",
+            "lat": 53.434623,
+            "lng": -2.621654,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "lessons",
+                "bar_food",
+                "hire_buggies"
+            ],
+            "fees": [
+                {
+                    "kind": "eighteen_hole",
+                    "label": "From price",
+                    "gbp": 35,
+                    "covers": "Visitor Green Fees 2026 ... Midweek Visitor Fees ... Visitor Individual 18 holes - £35",
+                    "season": "2026",
+                    "checked_on": "2026-10-08",
+                    "source_url": "https://www.alderrootgolfclub.co.uk/visitor-green-fees-1",
+                    "season_ended": false,
+                    "is_hand_rechecked": false
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.alderrootgolfclub.co.uk/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 20544,
+            "name": "Poulton Park Golf Club",
+            "listing_url": "http://localhost:8083/places/poulton-park-golf-club/",
+            "official_url": "https://www.poultonparkgolfclub.co.uk/",
+            "holes": [
+                9
+            ],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Warrington",
+            "county": "Cheshire",
+            "country": "England",
+            "postcode_district": "WA2",
+            "lat": 53.419557,
+            "lng": -2.550332,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "lessons",
+                "bar_food"
+            ],
+            "fees": [
+                {
+                    "kind": "eighteen_hole",
+                    "label": "From price",
+                    "gbp": 35,
+                    "covers": "18 Hole | Monday – Friday Start Date End Date Fee 01-April-26 23-October-26 £35.00",
+                    "season": "1 April - 23 October 2026",
+                    "checked_on": "2026-10-08",
+                    "source_url": "https://www.poultonparkgolfclub.co.uk/green-fees-and-booking",
+                    "season_ended": true,
+                    "is_hand_rechecked": false
+                },
+                {
+                    "kind": "nine_hole",
+                    "label": "9-hole visitor fee",
+                    "gbp": 15,
+                    "covers": "9 holes",
+                    "season": "24 Oct 2026 to 31 Mar 2027, Monday to Friday",
+                    "checked_on": "2026-11-03",
+                    "source_url": "https://www.poultonparkgolfclub.co.uk/green-fees-and-booking",
+                    "season_ended": false,
+                    "is_hand_rechecked": true
+                }
+            ],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.poultonparkgolfclub.co.uk/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 20576,
+            "name": "Pennington Golf Club",
+            "listing_url": "http://localhost:8083/places/pennington-golf-club/",
+            "official_url": "https://www.penningtongolfclub.co.uk/",
+            "holes": [
+                9
+            ],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Leigh",
+            "county": "Greater Manchester",
+            "country": "England",
+            "postcode_district": null,
+            "lat": 53.485338,
+            "lng": -2.534667,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": null,
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.penningtongolfclub.co.uk/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 20757,
+            "name": "St Andrews Links",
+            "listing_url": "http://localhost:8083/places/st-andrews-links/",
+            "official_url": "https://www.standrews.com/golf/courses",
+            "holes": [
+                9
+            ],
+            "par": null,
+            "types": [
+                "Golf courses",
+                "Links",
+                "Driving ranges"
+            ],
+            "style": [
+                "Links"
+            ],
+            "town": "St Andrews",
+            "county": "Fife",
+            "country": "Scotland",
+            "postcode_district": "KY16",
+            "lat": 56.349334,
+            "lng": -2.809943,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": "The Old Course is closed on Sundays.",
+                "rules": "Old Course: a handicap certificate is needed (maximum 36 for men and ladies). Most Old Course tee times come through the daily ballot, entered two days ahead (at least two players). The New Course is mainly walk-on at the starter's hut. Visitors book the other courses with the online tee time request form or by phone.",
+                "handicap_certificate": null,
+                "dress_code": "Golf clothing that is not scruffy or torn; soft spikes asked for. Smart/casual in the clubhouses."
+            },
+            "facilities": [
+                "pro_shop",
+                "lessons",
+                "bar_food",
+                "hire_trolleys",
+                "hire_clubs"
+            ],
+            "fees": [
+                {
+                    "kind": "eighteen_hole",
+                    "label": "From price",
+                    "gbp": 60,
+                    "covers": "Strathtyrum Course, adult, 18 holes",
+                    "season": "High Season, 20 April to 18 October 2026",
+                    "checked_on": null,
+                    "source_url": "https://www.standrews.com/golf/courses/old-course",
+                    "season_ended": true,
+                    "is_hand_rechecked": false
+                }
+            ],
+            "last_checked": "2026-10-09",
+            "source_url": "https://www.standrews.com/golf/courses/old-course",
+            "source_type": "official_site"
+        },
+        {
+            "id": 20767,
+            "name": "Sycamores Golf Centre",
+            "listing_url": "http://localhost:8083/places/sycamores-golf-centre/",
+            "official_url": "https://www.sycamoresgolfcentre.co.uk/",
+            "holes": [],
+            "par": null,
+            "types": [
+                "Driving ranges"
+            ],
+            "style": [],
+            "town": "Warrington",
+            "county": "Greater Manchester",
+            "country": "England",
+            "postcode_district": "WA3",
+            "lat": 53.485643,
+            "lng": -2.605767,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "pay_and_play",
+                "times": null,
+                "rules": "No booking needed (reservations are not taken). Children are welcome on the range but must be supervised by someone over 18.",
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "lessons",
+                "hire_clubs"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-09",
+            "source_url": "https://www.sycamoresgolfcentre.co.uk/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 20821,
+            "name": "Gator Adventure Golf",
+            "listing_url": "http://localhost:8083/places/gator-adventure-golf/",
+            "official_url": "https://www.escapeentertainmentvenue.co.uk/",
+            "holes": [],
+            "par": null,
+            "types": [
+                "Crazy, mini and adventure golf"
+            ],
+            "style": [],
+            "town": "Chorley",
+            "county": "Lancashire",
+            "country": "England",
+            "postcode_district": "PR7",
+            "lat": 53.654151,
+            "lng": -2.628892,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": null,
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "bar_food"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-08",
+            "source_url": "https://www.escapeentertainmentvenue.co.uk/gator-adventure-golf/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 21134,
+            "name": "Bolton Golf Club",
+            "listing_url": "http://localhost:8083/places/bolton-golf-club/",
+            "official_url": "https://www.boltongolfclub.co.uk/",
+            "holes": [],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Bolton",
+            "county": "Greater Manchester",
+            "country": "England",
+            "postcode_district": "BL6",
+            "lat": 53.581291,
+            "lng": -2.511705,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "lessons",
+                "hire_buggies"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-18",
+            "source_url": "https://www.boltongolfclub.co.uk/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 21136,
+            "name": "Deane Golf Club",
+            "listing_url": "http://localhost:8083/places/deane-golf-club/",
+            "official_url": "https://www.deanegolfclub.com/",
+            "holes": [],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Bolton",
+            "county": "Greater Manchester",
+            "country": "England",
+            "postcode_district": "BL3",
+            "lat": 53.568669,
+            "lng": -2.468807,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "lessons",
+                "bar_food"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-18",
+            "source_url": "https://www.deanegolfclub.com/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 21192,
+            "name": "Houghwood Golf Course",
+            "listing_url": "http://localhost:8083/places/houghwood-golf-course/",
+            "official_url": "https://www.houghwoodgolfclub.co.uk/",
+            "holes": [],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "St Helens",
+            "county": "Merseyside",
+            "country": "England",
+            "postcode_district": "WA11",
+            "lat": 53.509334,
+            "lng": -2.730824,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "lessons",
+                "bar_food"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-18",
+            "source_url": "https://www.houghwoodgolfclub.co.uk/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 21211,
+            "name": "Cawdor Castle Golf Course",
+            "listing_url": "http://localhost:8083/places/cawdor-castle-golf-course/",
+            "official_url": "https://www.cawdorcastle.com/",
+            "holes": [
+                9
+            ],
+            "par": 32,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Nairn",
+            "county": "Highland",
+            "country": "Scotland",
+            "postcode_district": "IV12",
+            "lat": 57.519913,
+            "lng": -3.91825,
+            "status": "temporarily_closed",
+            "reopens_on": "2027-04-24",
+            "visitor_policy": {
+                "access": "pay_and_play",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "hire_clubs"
+            ],
+            "fees": [],
+            "last_checked": "2026-11-03",
+            "source_url": "https://www.cawdorcastle.com/cawdor-attractions/golf-at-cawdor-castle/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 21505,
+            "name": "Hart Common Golf Club",
+            "listing_url": "http://localhost:8083/places/hart-common-golf-club/",
+            "official_url": "https://www.hartcommongolfclub.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses",
+                "Driving ranges"
+            ],
+            "style": [],
+            "town": "Westhoughton",
+            "county": "Greater Manchester",
+            "country": "England",
+            "postcode_district": "BL5",
+            "lat": 53.541607,
+            "lng": -2.54626,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "lessons",
+                "hire_buggies"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-18",
+            "source_url": "https://www.hartcommongolfclub.co.uk/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 21507,
+            "name": "Berrington Hall Golf Club",
+            "listing_url": "http://localhost:8083/places/berrington-hall-golf-club/",
+            "official_url": "https://berringtonhallgolfclub.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Rainford",
+            "county": "Merseyside",
+            "country": "England",
+            "postcode_district": "WA11",
+            "lat": 53.475601,
+            "lng": -2.766558,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": null,
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "bar_food"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-18",
+            "source_url": "https://berringtonhallgolfclub.co.uk/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 21655,
+            "name": "Elland Golf Club",
+            "listing_url": "http://localhost:8083/places/elland-golf-club/",
+            "official_url": "https://www.ellandgolfclub.co.uk/",
+            "holes": [
+                9
+            ],
+            "par": null,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Elland",
+            "county": "West Yorkshire",
+            "country": "England",
+            "postcode_district": "HX5",
+            "lat": 53.678852,
+            "lng": -1.854286,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "bar_food"
+            ],
+            "fees": [
+                {
+                    "kind": "nine_hole",
+                    "label": "From price",
+                    "gbp": 15,
+                    "covers": "9 Hole Rates, midweek or weekend",
+                    "season": "Winter Rates 4th Oct 2026 to 31st Mar 2027",
+                    "checked_on": "2026-10-19",
+                    "source_url": "https://www.ellandgolfclub.co.uk/greenfees",
+                    "season_ended": false,
+                    "is_hand_rechecked": false
+                },
+                {
+                    "kind": "nine_hole",
+                    "label": "9-hole visitor fee",
+                    "gbp": 15,
+                    "covers": "9 holes",
+                    "season": "Winter rates 4 Oct 2026 to 31 Mar 2027, midweek or weekend",
+                    "checked_on": "2026-11-03",
+                    "source_url": "https://www.ellandgolfclub.co.uk/greenfees",
+                    "season_ended": false,
+                    "is_hand_rechecked": true
+                }
+            ],
+            "last_checked": "2026-10-19",
+            "source_url": "https://www.ellandgolfclub.co.uk/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 21656,
+            "name": "Whitsand Bay Golf Club",
+            "listing_url": "http://localhost:8083/places/whitsand-bay-golf-club/",
+            "official_url": "https://www.whitsandbaygolf.com/",
+            "holes": [
+                18
+            ],
+            "par": 70,
+            "types": [
+                "Golf courses"
+            ],
+            "style": [],
+            "town": "Torpoint",
+            "county": "Cornwall",
+            "country": "England",
+            "postcode_district": "PL11",
+            "lat": 50.364903,
+            "lng": -4.300038,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "visitors_welcome",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "pro_shop",
+                "lessons",
+                "bar_food"
+            ],
+            "fees": [
+                {
+                    "kind": "unspecified",
+                    "label": "From price",
+                    "gbp": 38,
+                    "covers": "Summer weekday visitor green fee",
+                    "season": "Summer (21st March – 31st Oct)",
+                    "checked_on": "2026-10-19",
+                    "source_url": "https://www.whitsandbaygolf.com/visitors/",
+                    "season_ended": true,
+                    "is_hand_rechecked": false
+                },
+                {
+                    "kind": "unspecified",
+                    "label": "Current season",
+                    "gbp": 35,
+                    "covers": "Weekday",
+                    "season": "Winter (1st Nov - 31st March): £35",
+                    "checked_on": "2026-11-02",
+                    "source_url": "https://www.whitsandbaygolf.com/visitors/",
+                    "season_ended": false,
+                    "is_hand_rechecked": true
+                }
+            ],
+            "last_checked": "2026-10-19",
+            "source_url": "https://www.whitsandbaygolf.com/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 21755,
+            "name": "Euxton Golf Centre",
+            "listing_url": "http://localhost:8083/places/euxton-golf-centre/",
+            "official_url": "https://euxtonpark.co.uk/",
+            "holes": [],
+            "par": null,
+            "types": [
+                "Driving ranges",
+                "Footgolf"
+            ],
+            "style": [],
+            "town": "Chorley",
+            "county": "Lancashire",
+            "country": "England",
+            "postcode_district": "PR7",
+            "lat": 53.670025,
+            "lng": -2.650871,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "pay_and_play",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "lessons",
+                "bar_food",
+                "footgolf"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-19",
+            "source_url": "https://euxtonpark.co.uk/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 21765,
+            "name": "Jurassic Cove Adventure Golf",
+            "listing_url": "http://localhost:8083/places/jurassic-cove-adventure-golf/",
+            "official_url": "https://www.bents.co.uk/",
+            "holes": [
+                18
+            ],
+            "par": null,
+            "types": [
+                "Crazy, mini and adventure golf"
+            ],
+            "style": [],
+            "town": "Warrington",
+            "county": "Cheshire",
+            "country": "England",
+            "postcode_district": "WA3",
+            "lat": 53.474836,
+            "lng": -2.496123,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "pay_and_play",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "adventure_golf"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-19",
+            "source_url": "https://www.bents.co.uk/destination-bents/bents-attractions/jurassic-cove-adventure-golf/",
+            "source_type": "official_site"
+        },
+        {
+            "id": 21818,
+            "name": "Boomers and Swingers",
+            "listing_url": "http://localhost:8083/places/boomers-and-swingers/",
+            "official_url": "https://www.boomersandswingers.golf/",
+            "holes": [],
+            "par": null,
+            "types": [
+                "Driving ranges",
+                "Footgolf"
+            ],
+            "style": [],
+            "town": "Astley",
+            "county": "Greater Manchester",
+            "country": "England",
+            "postcode_district": "M29",
+            "lat": 53.493214,
+            "lng": -2.473705,
+            "status": "open",
+            "reopens_on": null,
+            "visitor_policy": {
+                "access": "pay_and_play",
+                "times": null,
+                "rules": null,
+                "handicap_certificate": null,
+                "dress_code": null
+            },
+            "facilities": [
+                "lessons",
+                "footgolf",
+                "simulators"
+            ],
+            "fees": [],
+            "last_checked": "2026-10-19",
+            "source_url": "https://www.boomersandswingers.golf/",
+            "source_type": "official_site"
+        }
+    ]
+}

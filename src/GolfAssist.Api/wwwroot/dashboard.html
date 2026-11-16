@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Golf Assist: activity (demo)</title>
+<style>
+  body { font: 15px/1.4 system-ui, sans-serif; margin: 2rem; color: #1b2a1f; background: #f6f8f5; }
+  h1 { font-size: 1.3rem; margin: 0 0 .25rem; }
+  .muted { color: #5b6b5f; font-size: .85rem; }
+  .cards { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+  .card { background: #fff; border: 1px solid #dfe6dd; border-radius: 8px; padding: .8rem 1rem; min-width: 9rem; }
+  .card b { display: block; font-size: 1.5rem; }
+  .bars { display: flex; align-items: flex-end; gap: 3px; height: 160px; background: #fff; border: 1px solid #dfe6dd; border-radius: 8px; padding: 10px; }
+  .bar { flex: 1; background: #2f7d4a; min-height: 1px; position: relative; }
+  .bar span { position: absolute; bottom: -1.3rem; left: 50%; transform: translateX(-50%); font-size: .65rem; color: #5b6b5f; }
+</style>
+</head>
+<body>
+<h1>Golf Assist activity <span class="muted">(demo only; anonymised, no IPs)</span></h1>
+<div class="muted" id="range">Loading…</div>
+<div class="cards">
+  <div class="card">Questions (24 h)<b id="q">–</b></div>
+  <div class="card">p50 latency<b id="p50">–</b></div>
+  <div class="card">p95 latency<b id="p95">–</b></div>
+  <div class="card">Helpful ratio<b id="ratio">–</b><span class="muted" id="votes"></span></div>
+</div>
+<h2 class="muted">Questions per hour</h2>
+<div class="bars" id="bars"></div>
+<script>
+async function load() {
+  const r = await fetch('/api/activity/aggregates?hours=24');
+  if (!r.ok) { document.getElementById('range').textContent = 'Activity streaming is off.'; return; }
+  const a = await r.json();
+  const hours = a.questions_per_hour, max = Math.max(1, ...hours.map(h => h.questions));
+  document.getElementById('range').textContent = 'From ' + new Date(a.from).toLocaleString() + ' to ' + new Date(a.to).toLocaleString();
+  document.getElementById('q').textContent = hours.reduce((s, h) => s + h.questions, 0);
+  document.getElementById('p50').textContent = a.latency_p50_ms == null ? '–' : a.latency_p50_ms + ' ms';
+  document.getElementById('p95').textContent = a.latency_p95_ms == null ? '–' : a.latency_p95_ms + ' ms';
+  document.getElementById('ratio').textContent = a.rating_ratio == null ? '–' : Math.round(a.rating_ratio * 100) + '%';
+  document.getElementById('votes').textContent = ' ' + a.ratings_up + ' up / ' + a.ratings_down + ' down';
+  const bars = document.getElementById('bars'); bars.textContent = '';
+  hours.forEach((h, i) => {
+    const d = document.createElement('div'); d.className = 'bar';
+    d.style.height = (100 * h.questions / max) + '%'; d.title = new Date(h.hour).getHours() + ':00 – ' + h.questions;
+    if (i % 3 === 0) { const s = document.createElement('span'); s.textContent = new Date(h.hour).getHours() + 'h'; d.appendChild(s); }
+    bars.appendChild(d);
+  });
+}
+load(); setInterval(load, 15000);
+</script>
+</body>
+</html>

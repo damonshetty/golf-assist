@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/eval/">
+    <Project Path="eval/GolfAssist.Eval/GolfAssist.Eval.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/GolfAssist.Api/GolfAssist.Api.csproj" />
+    <Project Path="src/GolfAssist.Core/GolfAssist.Core.csproj" />
+    <Project Path="src/GolfAssist.Mcp/GolfAssist.Mcp.csproj" />
+    <Project Path="src/GolfAssist.McpServer/GolfAssist.McpServer.csproj" />
+    <Project Path="src/GolfAssist.Providers/GolfAssist.Providers.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GolfAssist.Tests/GolfAssist.Tests.csproj" />
+  </Folder>
+</Solution>

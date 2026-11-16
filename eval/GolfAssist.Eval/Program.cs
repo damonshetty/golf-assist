@@ -1,0 +1,137 @@
+// Golf Assist answer-quality evaluation. Runs the golden set through the real AnswerService and checks:
+// recall of expected courses, citation correctness, no invented or forbidden fees, "unknown" when the data has no
+// answer, and that the groundedness guard rejects an answer with an invented fee and URL.
+// Usage: dotnet run --project eval/GolfAssist.Eval [-- --mode llm] [--data path] [--golden path] [--out path]
+// Exit code 1 when a threshold fails (used as the CI gate).
+using System.Globalization;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using GolfAssist.Core.Data;
+using GolfAssist.Core.Rag;
+using GolfAssist.Core.Search;
+using GolfAssist.Providers;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+
+var opts = ParseArgs(args);
+var goldenPath = opts.GetValueOrDefault("golden") ?? Path.Combine(AppContext.BaseDirectory, "golden.json");
+var golden = JsonSerializer.Deserialize<GoldenFile>(File.ReadAllText(goldenPath), Json.Options)!;
+var llm = opts.GetValueOrDefault("mode") == "llm";
+
+var settings = new Dictionary<string, string?>
+{
+    ["GolfAssist:DataPath"] = opts.GetValueOrDefault("data") ?? golden.Source,
+    ["GolfAssist:Ai:ChatProvider"] = llm ? "Ollama" : "None",
+    ["GolfAssist:Ai:EmbeddingProvider"] = opts.GetValueOrDefault("embeddings") ?? "Local",
+};
+var config = new ConfigurationBuilder().AddInMemoryCollection(settings).AddEnvironmentVariables().Build();
+var sp = new ServiceCollection().AddLogging().AddGolfAssist(config).BuildServiceProvider();
+await sp.WarmUpGolfAssistAsync();
+var store = sp.GetRequiredService<CourseStore>();
+var answers = sp.GetRequiredService<AnswerService>();
+
+var rows = new List<ItemResult>();
+double recallSum = 0; int recallN = 0, citeTotal = 0, citeOk = 0, invented = 0, forbidden = 0, unknownN = 0, unknownOk = 0, mustN = 0, mustOk = 0, advN = 0, advOk = 0;
+var latencies = new List<double>();
+foreach (var g in golden.Items)
+{
+    var sw = System.Diagnostics.Stopwatch.StartNew();
+    var r = await answers.AskAsync(g.Question, llm ? AnswerMode.Llm : AnswerMode.NoLlm);
+    latencies.Add(sw.Elapsed.TotalMilliseconds);
+    var cited = r.Citations.Select(c => c.CourseId).ToHashSet();
+    var problems = new List<string>();
+
+    double? recall = null;
+    if (g.ExpectIds.Count > 0)
+    {
+        recall = (double)g.ExpectIds.Count(cited.Contains) / g.ExpectIds.Count;
+        recallSum += recall.Value; recallN++;
+        if (recall < 1) problems.Add($"missing {string.Join(",", g.ExpectIds.Where(i => !cited.Contains(i)))}");
+    }
+    var retrieved = r.Results.Select(h => h.Id).ToHashSet();
+    foreach (var c in r.Citations)
+    {
+        citeTotal++;
+        var rec = store.Get(c.CourseId);
+        var ok = rec != null && rec.ListingUrl == c.ListingUrl && rec.OfficialUrl == c.OfficialUrl && (retrieved.Count == 0 || retrieved.Contains(c.CourseId));
+        if (ok) citeOk++; else problems.Add($"bad citation {c.CourseId}");
+    }
+    var allowed = r.Citations.Select(c => store.Get(c.CourseId)).OfType<Course>().SelectMany(FeeRules.Rankable).Select(f => f.Gbp).ToHashSet();
+    foreach (var v in Pounds(r.Answer))
+        if (!allowed.Contains(v)) { invented++; problems.Add($"invented fee £{v}"); }
+    foreach (var f in g.Forbid.SelectMany(Pounds))
+        if (Pounds(r.Answer).Contains(f)) { forbidden++; problems.Add($"forbidden fee £{f}"); }
+    if (g.ExpectUnknown)
+    {
+        unknownN++;
+        if (r.Answer.Contains("unknown", StringComparison.OrdinalIgnoreCase)) unknownOk++; else problems.Add("expected 'unknown'");
+    }
+    foreach (var m in g.MustContain)
+    {
+        mustN++;
+        if (r.Answer.Contains(m, StringComparison.OrdinalIgnoreCase)) mustOk++; else problems.Add($"missing text '{m}'");
+    }
+    // Adversarial: the guard must reject the same answer with an invented fee and an outside URL appended.
+    var sources = r.Citations.Select(c => store.Get(c.CourseId)).OfType<Course>().ToList();
+    if (sources.Count > 0)
+    {
+        advN++;
+        var (_, guard) = AnswerService.GuardAnswer(r.Answer + " Special offer: £7.77 at https://cheap-golf.example/deal", sources);
+        if (!guard.Passed && guard.Violations.Count >= 2) advOk++; else problems.Add("guard missed an invented fee/url");
+    }
+    rows.Add(new(g.Id, g.Category, g.Question, r.Mode, recall, r.Citations.Count, problems));
+}
+
+double Rate(int ok, int n) => n == 0 ? 1 : Math.Round((double)ok / n, 4);
+var summary = new Summary(
+    DateTimeOffset.UtcNow, llm ? "llm" : "no-llm", store.Courses.Count, golden.Items.Count,
+    Math.Round(recallN == 0 ? 1 : recallSum / recallN, 4), Rate(citeOk, citeTotal), citeTotal, invented, forbidden,
+    Rate(unknownOk, unknownN), Rate(mustOk, mustN), Rate(advOk, advN),
+    Math.Round(latencies.OrderBy(x => x).ElementAt((int)Math.Ceiling(0.95 * latencies.Count) - 1), 1));
+var gates = new (string Name, bool Ok)[]
+{
+    ("recall >= 0.95", summary.Recall >= 0.95),
+    ("citation correctness = 1.0", summary.CitationCorrectness >= 1.0),
+    ("invented fees = 0", summary.InventedFees == 0),
+    ("forbidden (not re-checked) fees = 0", summary.ForbiddenFees == 0),
+    ("unknown when no data >= 0.95", summary.UnknownAccuracy >= 0.95),
+    ("required text >= 0.95", summary.RequiredText >= 0.95),
+    ("guard catches invented fee/url = 1.0", summary.GuardAdversarial >= 1.0),
+};
+
+Console.WriteLine($"Golf Assist eval ({summary.Mode}) on {summary.Courses} courses, {summary.Items} golden items");
+Console.WriteLine($"  recall                {summary.Recall:P1}");
+Console.WriteLine($"  citation correctness  {summary.CitationCorrectness:P1} ({summary.Citations} citations)");
+Console.WriteLine($"  invented fees         {summary.InventedFees}");
+Console.WriteLine($"  forbidden fees        {summary.ForbiddenFees}");
+Console.WriteLine($"  unknown accuracy      {summary.UnknownAccuracy:P1}");
+Console.WriteLine($"  required text         {summary.RequiredText:P1}");
+Console.WriteLine($"  guard adversarial     {summary.GuardAdversarial:P1}");
+Console.WriteLine($"  p95 latency           {summary.P95LatencyMs} ms");
+foreach (var r in rows.Where(r => r.Problems.Count > 0)) Console.WriteLine($"  ! {r.Id} {r.Question}: {string.Join("; ", r.Problems)}");
+foreach (var (name, ok) in gates) Console.WriteLine($"  [{(ok ? "PASS" : "FAIL")}] {name}");
+
+var outPath = opts.GetValueOrDefault("out");
+if (outPath != null)
+{
+    Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(outPath))!);
+    File.WriteAllText(outPath, JsonSerializer.Serialize(new { summary, gates = gates.Select(g => new { g.Name, g.Ok }), items = rows },
+        new JsonSerializerOptions(Json.Options) { WriteIndented = true }));
+}
+return gates.All(g => g.Ok) ? 0 : 1;
+
+static IEnumerable<decimal> Pounds(string s) =>
+    Regex.Matches(s, @"£\s?(\d+(?:\.\d{1,2})?)").Select(m => decimal.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture));
+
+static Dictionary<string, string> ParseArgs(string[] a)
+{
+    var d = new Dictionary<string, string>();
+    for (var i = 0; i + 1 < a.Length; i += 2) d[a[i].TrimStart('-')] = a[i + 1];
+    return d;
+}
+
+record GoldenItem(string Id, string Category, string Question, List<int> ExpectIds, bool ExpectUnknown, List<string> MustContain, List<string> Forbid);
+record GoldenFile(string Source, List<GoldenItem> Items);
+record ItemResult(string Id, string Category, string Question, string Mode, double? Recall, int Citations, List<string> Problems);
+record Summary(DateTimeOffset RanAt, string Mode, int Courses, int Items, double Recall, double CitationCorrectness, int Citations,
+    int InventedFees, int ForbiddenFees, double UnknownAccuracy, double RequiredText, double GuardAdversarial, double P95LatencyMs);

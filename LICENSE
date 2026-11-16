@@ -1,0 +1,10 @@
+Copyright (c) 2026 Damon Shetty. All rights reserved.
+
+This repository and its contents (source code, documentation, tests, infrastructure definitions and data fixtures)
+are proprietary. No licence is granted to use, copy, modify, merge, publish, distribute, sublicense or sell any part
+of it without the prior written permission of the copyright holder.
+
+Viewing this repository does not grant any rights in it.
+
+Third-party data included in data/ is used under its own licence; see DATA-CREDITS.md. Third-party packages are
+used under their own licences.

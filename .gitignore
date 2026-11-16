@@ -31,3 +31,5 @@ infra/.terraform/
 !infra/example.tfvars
 crash.log
 eval/factcheck/snapshots/
+ops-flags.json
+.release/

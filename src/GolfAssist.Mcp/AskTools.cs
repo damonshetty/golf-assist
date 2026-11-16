@@ -7,7 +7,7 @@ namespace GolfAssist.Mcp;
 
 /// <summary>The same grounded question answering as POST /api/ask, as an MCP tool (interface v1, used by the eval suite).</summary>
 [McpServerToolType]
-public sealed class AskTools(AnswerService answers, CourseIndex index, CourseStore store)
+public sealed class AskTools(AnswerService answers, CourseIndex index, CourseStore store, Microsoft.Extensions.Options.IOptionsMonitor<GolfAssist.Core.GolfAssistOptions> flags)
 {
     private static readonly SemaphoreSlim Warm = new(1, 1);
 
@@ -23,7 +23,7 @@ public sealed class AskTools(AnswerService answers, CourseIndex index, CourseSto
             await Warm.WaitAsync(ct);
             try { if (index.Count == 0) await index.BuildAsync(store.Courses, ct); } finally { Warm.Release(); }
         }
-        var m = string.Equals(mode, "llm", StringComparison.OrdinalIgnoreCase) && answers.ChatModelId != null ? AnswerMode.Llm : AnswerMode.NoLlm;
+        var m = string.Equals(mode, "llm", StringComparison.OrdinalIgnoreCase) && answers.ChatModelId != null && flags.CurrentValue.Features.LlmAnswers ? AnswerMode.Llm : AnswerMode.NoLlm;
         return await answers.AskAsync(question ?? "", m, ct);
     }
 }

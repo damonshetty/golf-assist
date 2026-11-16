@@ -17,6 +17,41 @@ public sealed class GolfAssistOptions
     public EventsOptions Events { get; set; } = new();
     public HooksOptions Hooks { get; set; } = new();
     public AdminOptions Admin { get; set; } = new();
+    public TelemetryOptions Telemetry { get; set; } = new();
+    public FeatureOptions Features { get; set; } = new();
+    public OpsOptions Ops { get; set; } = new();
+}
+
+public sealed class TelemetryOptions
+{
+    /// <summary>none (default, tests/CI) | console | otlp (local collector / Aspire dashboard) | azuremonitor (Phase 1, needs AllowAzure
+    /// and the APPLICATIONINSIGHTS_CONNECTION_STRING environment variable; never stored in files).</summary>
+    public string Exporter { get; set; } = "none";
+    public string OtlpEndpoint { get; set; } = "http://localhost:4317";
+    public string ServiceName { get; set; } = "golf-assist";
+    /// <summary>Trace sampling ratio (parent-based). 1.0 locally; lower in Azure to cap ingestion cost.</summary>
+    public double SampleRatio { get; set; } = 1.0;
+}
+
+/// <summary>Feature flags, re-read live (reloadable flags file). Used for rollback without a redeploy.</summary>
+public sealed class FeatureOptions
+{
+    /// <summary>When false, "llm" requests are answered in grounded mode (the model is never called).</summary>
+    public bool LlmAnswers { get; set; } = true;
+}
+
+public sealed class OpsOptions
+{
+    /// <summary>In-process SLO monitor, /ops/slo and /ops/alerts (aggregate numbers only, no question text, no IPs).</summary>
+    public bool Enabled { get; set; } = true;
+    /// <summary>Requests kept in the rolling SLO window.</summary>
+    public int WindowRequests { get; set; } = 50_000;
+    public int AlertEvaluationSeconds { get; set; } = 10;
+    /// <summary>p95 latency objective for /api/ask in grounded mode (ms).</summary>
+    public double AskP95TargetMs { get; set; } = 500;
+    /// <summary>p95 latency objective for /api/ask in llm mode (ms). CPU-only local models are slow; Azure target is lower.</summary>
+    public double LlmAskP95TargetMs { get; set; } = 15_000;
+    public double AvailabilityTarget { get; set; } = 0.995;
 }
 
 public sealed class RateLimitOptions

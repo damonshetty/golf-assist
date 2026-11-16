@@ -67,8 +67,7 @@ public sealed class AnswerService(
         foreach (var v in r.Guard.Violations)
             Telemetry.GuardViolations.Add(1, new TagList { { "kind", v.StartsWith("fee") ? "fee" : v.StartsWith("url") ? "url" : "citation" } });
         // Last line of defence, measured independently of the guard: any £ in the served text must be a re-checked source fee.
-        var allowed = r.Citations.Select(c => store.Get(c.CourseId)).OfType<Course>().SelectMany(FeeRules.Rankable).Select(f => f.Gbp).ToHashSet();
-        var invented = GroundednessGuard.Pounds(r.Answer).Count(v => !allowed.Contains(v));
+        var invented = InventedFeesIn(r);
         if (invented > 0) Telemetry.InventedFeesServed.Add(invented);
         act?.SetTag("golfassist.mode", r.Mode);
         act?.SetTag("golfassist.model_id", r.ModelId);
@@ -78,6 +77,13 @@ public sealed class AnswerService(
         act?.SetTag("gen_ai.usage.input_tokens", usage.InputTokens);
         act?.SetTag("gen_ai.usage.output_tokens", usage.OutputTokens);
         return r;
+    }
+
+    /// <summary>£ figures in the served answer that are not hand re-checked fees of the cited records. Should always be 0.</summary>
+    public int InventedFeesIn(AskResponse r)
+    {
+        var allowed = r.Citations.Select(c => store.Get(c.CourseId)).OfType<Course>().SelectMany(FeeRules.Rankable).Select(f => f.Gbp).ToHashSet();
+        return GroundednessGuard.Pounds(r.Answer).Count(v => !allowed.Contains(v));
     }
 
     private async Task<AskResponse> AskCoreAsync(string question, AnswerMode mode, UsageBox box, CancellationToken ct)

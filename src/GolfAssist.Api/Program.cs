@@ -18,7 +18,12 @@ using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
+// Live flags file (kill switch, feature flags) for rollback without a redeploy. Optional; re-read on change.
+// GOLFASSIST_FLAGS_FILE comes from the environment (or any config source) and points at the file.
+builder.Configuration.AddJsonFile(builder.Configuration["GOLFASSIST_FLAGS_FILE"] is { Length: > 0 } ff ? Path.GetFullPath(ff) : "ops-flags.json",
+    optional: true, reloadOnChange: true);
 builder.Services.AddGolfAssist(builder.Configuration);
+builder.AddGolfAssistTelemetry();
 builder.Services.ConfigureHttpJsonOptions(o =>
 {
     o.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower;
@@ -65,6 +70,8 @@ app.Use(async (ctx, next) =>
     ctx.Response.Headers["X-GolfAssist-Version"] = ApiInfo.ServiceVersion;
     await next();
 });
+var opsEnabled = app.Services.GetRequiredService<IOptionsMonitor<GolfAssistOptions>>().CurrentValue.Ops.Enabled;
+if (opsEnabled) app.UseSloRecording();
 
 // Kill switch: read live from configuration on every request.
 app.Use(async (ctx, next) =>
@@ -75,6 +82,7 @@ app.Use(async (ctx, next) =>
     {
         ctx.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
         ctx.Response.Headers.RetryAfter = "300";
+        ctx.Items["slo.mode"] = "kill_switch";
         await ctx.Response.WriteAsJsonAsync(new ApiError("kill_switch", "The assistant is paused. Please use the directory search."));
         return;
     }
@@ -109,14 +117,20 @@ api.MapGet("/search", async (CourseSearchService search, IEventStream events,
 });
 api.MapGet("/courses/{id:int}", (int id, CourseStore s) => s.Get(id) is { } c ? Results.Ok(CourseTools.ToDetail(c)) : Results.NotFound());
 api.MapGet("/counties", (CourseSearchService s) => Results.Ok(s.Counties()));
-api.MapPost("/ask", async (AskRequest req, AnswerService answers, IEventStream events, IServiceProvider sp, HttpContext http, CancellationToken ct) =>
+api.MapPost("/ask", async (AskRequest req, AnswerService answers, IEventStream events, IServiceProvider sp, HttpContext http,
+    IOptionsMonitor<GolfAssistOptions> flags, CancellationToken ct) =>
 {
     if (string.IsNullOrWhiteSpace(req.Question)) return Results.BadRequest(new ApiError("bad_request", "question is required"));
     if (req.Mode is not (null or "" or "no-llm" or "grounded" or "llm")) return Results.BadRequest(new ApiError("bad_request", "mode must be no-llm, grounded or llm"));
-    var mode = string.Equals(req.Mode, "llm", StringComparison.OrdinalIgnoreCase) && sp.GetService<IChatClient>() != null ? AnswerMode.Llm : AnswerMode.NoLlm;
+    var mode = string.Equals(req.Mode, "llm", StringComparison.OrdinalIgnoreCase) && sp.GetService<IChatClient>() != null
+        && flags.CurrentValue.Features.LlmAnswers ? AnswerMode.Llm : AnswerMode.NoLlm;
     var sw = Stopwatch.StartNew();
     var r = await answers.AskAsync(req.Question, mode, ct);
     var id = Guid.NewGuid().ToString("n");
+    http.Items["slo.mode"] = r.Mode;
+    http.Items["slo.verdict"] = r.GuardVerdict;
+    http.Items["slo.abstained"] = r.Abstained;
+    http.Items["slo.invented"] = answers.InventedFeesIn(r);
     await Publish(events, EventKinds.Ask, req.Question, sw.Elapsed.TotalMilliseconds, r.Citations.Count, r.Mode, null, id);
     return Results.Ok(new AskApiResponse(id, r) { TraceId = http.Items["trace_id"] as string ?? "" });
 });
@@ -174,6 +188,17 @@ admin.MapGet("/dead-letters", async (IMessageQueue q, [FromQuery] string queue) 
     QueueNames.All.Contains(queue) ? Results.Ok(await q.PeekDeadLettersAsync(queue)) : Results.BadRequest(new { error = "unknown queue" }));
 admin.MapPost("/dead-letters/replay", async (IMessageQueue q, [FromQuery] string queue, [FromQuery] string? id) =>
     QueueNames.All.Contains(queue) ? Results.Ok(new { replayed = await q.ReplayDeadLettersAsync(queue, id) }) : Results.BadRequest(new { error = "unknown queue" }));
+// Ops (aggregate numbers only: no question text, no IPs). Not rate limited and not paused, so it works during incidents.
+if (opsEnabled)
+{
+    app.MapGet("/ops/slo", (SloMonitor m, [FromQuery] int? minutes) => Results.Ok(m.Report(TimeSpan.FromMinutes(Math.Clamp(minutes ?? 60, 1, 60 * 24 * 28)))));
+    app.MapGet("/ops/alerts", (AlertEvaluator a) => { a.EvaluateNow(); return Results.Ok(a.Current); });
+    app.MapGet("/ops/flags", (IOptionsMonitor<GolfAssistOptions> o) => Results.Ok(new
+    {
+        kill_switch = o.CurrentValue.KillSwitch, llm_answers = o.CurrentValue.Features.LlmAnswers, service_version = ApiInfo.ServiceVersion,
+        model_timeout_seconds = o.CurrentValue.Ai.ModelTimeoutSeconds,
+    }));
+}
 admin.MapGet("/suggestions", async (ISuggestionStore s) => Results.Ok(await s.ListAsync()));
 
 app.MapMcp("/mcp");

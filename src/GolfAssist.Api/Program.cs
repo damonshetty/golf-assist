@@ -24,9 +24,10 @@ builder.Services.ConfigureHttpJsonOptions(o =>
     o.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower;
     o.SerializerOptions.PropertyNameCaseInsensitive = true;
 });
-builder.Services.AddMcpServer(o => o.ServerInfo = new() { Name = "golf-assist", Version = "0.1.0" })
+builder.Services.AddMcpServer(o => o.ServerInfo = new() { Name = "golf-assist", Version = GolfAssist.Core.Observability.Telemetry.Version })
     .WithHttpTransport(o => o.Stateless = true)
-    .WithTools<CourseTools>(GolfAssist.Core.Data.Json.Options);
+    .WithTools<CourseTools>(GolfAssist.Core.Data.Json.Options)
+    .WithTools<AskTools>(GolfAssist.Core.Data.Json.Options);
 builder.Services.AddHostedService<QueueWorker>();
 
 // Per-IP daily limit plus a global daily cap (cost guard). /healthz is never limited.
@@ -47,13 +48,23 @@ builder.Services.AddRateLimiter(o =>
     o.OnRejected = async (ctx, ct) =>
     {
         ctx.HttpContext.Response.Headers.RetryAfter = ((int)window.TotalSeconds).ToString();
-        await ctx.HttpContext.Response.WriteAsJsonAsync(new { error = "Daily limit reached. Please try again tomorrow." }, ct);
+        await ctx.HttpContext.Response.WriteAsJsonAsync(new ApiError("rate_limited", "Daily limit reached. Please try again tomorrow."), ct);
     };
 });
 static bool Limited(HttpContext ctx) => ctx.Request.Path.StartsWithSegments("/api") || ctx.Request.Path.StartsWithSegments("/mcp");
 
 var app = builder.Build();
 await app.Services.WarmUpGolfAssistAsync();
+
+// Every response carries the W3C trace id so an evaluator can join a result to its trace and logs.
+app.Use(async (ctx, next) =>
+{
+    var traceId = GolfAssist.Core.Observability.Telemetry.TraceId();
+    ctx.Items["trace_id"] = traceId;
+    ctx.Response.Headers["X-Trace-Id"] = traceId;
+    ctx.Response.Headers["X-GolfAssist-Version"] = ApiInfo.ServiceVersion;
+    await next();
+});
 
 // Kill switch: read live from configuration on every request.
 app.Use(async (ctx, next) =>
@@ -63,14 +74,20 @@ app.Use(async (ctx, next) =>
     if (opts.KillSwitch && (p.StartsWithSegments("/api") || p.StartsWithSegments("/mcp") || p.StartsWithSegments("/hooks")))
     {
         ctx.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
-        await ctx.Response.WriteAsJsonAsync(new { error = "The assistant is paused. Please use the directory search." });
+        ctx.Response.Headers.RetryAfter = "300";
+        await ctx.Response.WriteAsJsonAsync(new ApiError("kill_switch", "The assistant is paused. Please use the directory search."));
         return;
     }
     await next();
 });
 app.UseRateLimiter();
 
-app.MapGet("/healthz", (CourseStore s, CourseIndex i) => Results.Ok(new { status = "ok", courses = s.Courses.Count, indexed = i.Count, data_generated_on = s.Meta.GeneratedOn }));
+app.MapGet("/healthz", (CourseStore s, CourseIndex i, AnswerService a, IOptionsMonitor<GolfAssistOptions> o) => Results.Ok(new
+{
+    status = o.CurrentValue.KillSwitch ? "paused" : "ok", courses = s.Courses.Count, indexed = i.Count, data_generated_on = s.Meta.GeneratedOn,
+    interface_version = ApiInfo.InterfaceVersion, service_version = ApiInfo.ServiceVersion, kill_switch = o.CurrentValue.KillSwitch,
+    chat_model = a.ChatModelId, modes = a.ChatModelId == null ? new[] { "no-llm" } : new[] { "no-llm", "llm" },
+}));
 
 var api = app.MapGroup("/api");
 api.MapGet("/search", async (CourseSearchService search, IEventStream events,
@@ -92,15 +109,16 @@ api.MapGet("/search", async (CourseSearchService search, IEventStream events,
 });
 api.MapGet("/courses/{id:int}", (int id, CourseStore s) => s.Get(id) is { } c ? Results.Ok(CourseTools.ToDetail(c)) : Results.NotFound());
 api.MapGet("/counties", (CourseSearchService s) => Results.Ok(s.Counties()));
-api.MapPost("/ask", async (AskRequest req, AnswerService answers, IEventStream events, IServiceProvider sp, CancellationToken ct) =>
+api.MapPost("/ask", async (AskRequest req, AnswerService answers, IEventStream events, IServiceProvider sp, HttpContext http, CancellationToken ct) =>
 {
-    if (string.IsNullOrWhiteSpace(req.Question)) return Results.BadRequest(new { error = "question is required" });
+    if (string.IsNullOrWhiteSpace(req.Question)) return Results.BadRequest(new ApiError("bad_request", "question is required"));
+    if (req.Mode is not (null or "" or "no-llm" or "grounded" or "llm")) return Results.BadRequest(new ApiError("bad_request", "mode must be no-llm, grounded or llm"));
     var mode = string.Equals(req.Mode, "llm", StringComparison.OrdinalIgnoreCase) && sp.GetService<IChatClient>() != null ? AnswerMode.Llm : AnswerMode.NoLlm;
     var sw = Stopwatch.StartNew();
     var r = await answers.AskAsync(req.Question, mode, ct);
     var id = Guid.NewGuid().ToString("n");
     await Publish(events, EventKinds.Ask, req.Question, sw.Elapsed.TotalMilliseconds, r.Citations.Count, r.Mode, null, id);
-    return Results.Ok(new AskApiResponse(id, r));
+    return Results.Ok(new AskApiResponse(id, r) { TraceId = http.Items["trace_id"] as string ?? "" });
 });
 api.MapPost("/feedback", async (FeedbackRequest req, IEventStream events) =>
 {

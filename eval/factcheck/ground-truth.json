@@ -1,0 +1,3300 @@
+{
+ "generated_from": "2026-11-16",
+ "note": "Hand re-checked visitor green fees (checked by a person on the club's own site, 2-8 Nov 2026). Answer key for the fact-check eval.",
+ "courses": 167,
+ "fees": 168,
+ "items": [
+  {
+   "course_id": 18874,
+   "name": "Launceston Golf Club",
+   "official_url": "https://www.launcestongolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/launceston-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 28,
+     "kind": "eighteen_hole",
+     "covers": "18 holes",
+     "season": "Low Season (1 Nov 2026 - 31 Mar 2027): £28",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.launcestongolfclub.co.uk/visitors/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 18920,
+   "name": "Kirkbymoorside Golf Club",
+   "official_url": "https://www.kirkbymoorsidegolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/kirkbymoorside-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 30,
+     "kind": "eighteen_hole",
+     "covers": "18 holes weekday",
+     "season": "Winter (1 Nov - 31 Mar): £30",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.kirkbymoorsidegolf.co.uk/visitor-booking"
+    }
+   ]
+  },
+  {
+   "course_id": 18933,
+   "name": "Wolds Way Golf",
+   "official_url": "https://www.woldswaygolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/wolds-way-golf/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 10,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "2026 to 2027, non-members",
+     "checked_on": "2026-11-03",
+     "source_url": "https://www.woldswaygolf.co.uk/the-course"
+    }
+   ]
+  },
+  {
+   "course_id": 18934,
+   "name": "Thirsk & Northallerton Golf Club",
+   "official_url": "https://www.tngc.co.uk/",
+   "listing_url": "http://localhost:8083/places/thirsk-northallerton-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 25,
+     "kind": "unspecified",
+     "covers": "per day weekdays",
+     "season": "Winter (1 Nov 2026 - 27 Mar 2027): £25",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.tngc.co.uk/greens-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 18938,
+   "name": "Anstruther Golf Club",
+   "official_url": "https://www.anstruthergolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/anstruther-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 30,
+     "kind": "eighteen_hole",
+     "covers": "9 or 18 holes",
+     "season": "1 November - 31 December 2026: £30",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.anstruthergolf.co.uk/green-fees?ComeFromCat=1031"
+    },
+    {
+     "gbp": 30,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "1 Nov to 31 Dec 2026, 9 or 18 holes",
+     "checked_on": "2026-11-03",
+     "source_url": "https://www.anstruthergolf.co.uk/green-fees?ComeFromCat=1031"
+    }
+   ]
+  },
+  {
+   "course_id": 18939,
+   "name": "Auchterderran Golf Course",
+   "official_url": "https://fifegolftrust.co.uk/auchterderran-golf-course/",
+   "listing_url": "http://localhost:8083/places/auchterderran-golf-course/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 13,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "2026/27 pay and play prices, adult",
+     "checked_on": "2026-11-03",
+     "source_url": "https://fifegolftrust.co.uk/visitors/"
+    }
+   ]
+  },
+  {
+   "course_id": 18951,
+   "name": "The Golf House Club, Elie",
+   "official_url": "https://www.golfhouseclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/the-golf-house-club-elie/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 90,
+     "kind": "unspecified",
+     "covers": "adult",
+     "season": "Low Season 2026/27 (November - March): £90",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.golfhouseclub.co.uk/green_fees"
+    }
+   ]
+  },
+  {
+   "course_id": 18953,
+   "name": "Falkland Golf Club",
+   "official_url": "https://falklandgolfclub.com/",
+   "listing_url": "http://localhost:8083/places/falkland-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 15,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "2026 season",
+     "checked_on": "2026-11-03",
+     "source_url": "https://falklandgolfclub.com/memberships.html"
+    }
+   ]
+  },
+  {
+   "course_id": 18960,
+   "name": "Lochore Meadows Golf Course",
+   "official_url": "https://fifegolftrust.co.uk/visitors/",
+   "listing_url": "http://localhost:8083/places/lochore-meadows-golf-course/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 16,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "2026/27 pay and play prices, adult",
+     "checked_on": "2026-11-03",
+     "source_url": "https://fifegolftrust.co.uk/visitors/"
+    }
+   ]
+  },
+  {
+   "course_id": 18973,
+   "name": "Carmarthen Golf Club",
+   "official_url": "https://www.carmarthengolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/carmarthen-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 25,
+     "kind": "unspecified",
+     "covers": "Weekday",
+     "season": "Winter rates (1st November - 31st March): £25",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.carmarthengolfclub.co.uk/golf/book-a-tee-time/"
+    }
+   ]
+  },
+  {
+   "course_id": 19000,
+   "name": "Hayling Golf Club",
+   "official_url": "https://www.haylinggolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/hayling-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 110,
+     "kind": "eighteen_hole",
+     "covers": "18 holes Mon-Thu",
+     "season": "Winter 2026-27 (Nov - Mar): £110",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.haylinggolf.co.uk/golf/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19013,
+   "name": "Bearsted Golf Club",
+   "official_url": "https://www.bearstedgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/bearsted-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 40,
+     "kind": "unspecified",
+     "covers": null,
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.bearstedgolfclub.co.uk/green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19016,
+   "name": "Chart Hills Golf Club",
+   "official_url": "https://charthills.co.uk/",
+   "listing_url": "http://localhost:8083/places/chart-hills-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 90,
+     "kind": "unspecified",
+     "covers": null,
+     "season": "current (undated) Winter Green Fees",
+     "checked_on": "2026-11-02",
+     "source_url": "https://charthills.co.uk/golf/"
+    }
+   ]
+  },
+  {
+   "course_id": 19018,
+   "name": "Lydd Golf Club",
+   "official_url": "https://www.lyddgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/lydd-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 38,
+     "kind": "unspecified",
+     "covers": null,
+     "season": "current (undated list)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.lyddgolfclub.co.uk/visitor-rates/"
+    }
+   ]
+  },
+  {
+   "course_id": 19020,
+   "name": "Mid Kent Golf Club",
+   "official_url": "https://mkgc.co.uk/",
+   "listing_url": "http://localhost:8083/places/mid-kent-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 65,
+     "kind": "unspecified",
+     "covers": null,
+     "season": "current (undated list)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://mkgc.co.uk/greenfees"
+    }
+   ]
+  },
+  {
+   "course_id": 19044,
+   "name": "Effingham Golf Club",
+   "official_url": "https://www.effinghamgolfclub.com/",
+   "listing_url": "http://localhost:8083/places/effingham-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 95,
+     "kind": "unspecified",
+     "covers": "Green fee",
+     "season": "Off peak months (January - April, August, November, December): £95",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.effinghamgolfclub.com/green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19058,
+   "name": "West Hill Golf Club",
+   "official_url": "https://www.westhillgc.co.uk/",
+   "listing_url": "http://localhost:8083/places/west-hill-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 120,
+     "kind": "eighteen_hole",
+     "covers": "18 holes, Monday - Friday",
+     "season": "Autumn 2026, 26th October - 13th November: £120",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.westhillgc.co.uk/green_fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19071,
+   "name": "Kingsknowe Golf Club",
+   "official_url": "https://www.kingsknowe.com/",
+   "listing_url": "http://localhost:8083/places/kingsknowe-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 25,
+     "kind": "unspecified",
+     "covers": "weekday",
+     "season": "November - March: £25",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.kingsknowe.com/visitors_and_societies"
+    }
+   ]
+  },
+  {
+   "course_id": 19075,
+   "name": "Murrayfield Golf Club",
+   "official_url": "https://www.murrayfieldgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/murrayfield-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 65,
+     "kind": "unspecified",
+     "covers": "per person",
+     "season": "January-March and November-December 2026: £65",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.murrayfieldgolfclub.co.uk/visitors_and_green_fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19082,
+   "name": "Swanston Golf Club",
+   "official_url": "https://swanstongolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/swanston-golf-club/",
+   "holes": [
+    18,
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 15,
+     "kind": "unspecified",
+     "covers": "Adult, round",
+     "season": "Adult - Winter (November - March): £15",
+     "checked_on": "2026-11-02",
+     "source_url": "https://swanstongolf.co.uk/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19086,
+   "name": "Craigielaw Golf Club",
+   "official_url": "https://www.craigielawgolfclub.com/",
+   "listing_url": "http://localhost:8083/places/craigielaw-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 60,
+     "kind": "unspecified",
+     "covers": "Weekday round",
+     "season": "1st November 2026 to 31st March 2027: £60",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.craigielawgolfclub.com/golf/play-at-craigielaw/"
+    }
+   ]
+  },
+  {
+   "course_id": 19091,
+   "name": "Longniddry Golf Club",
+   "official_url": "https://www.longniddrygolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/longniddry-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 70,
+     "kind": "unspecified",
+     "covers": "midweek, tee times after 10am",
+     "season": "Nov 2026 - mid March 2027: £70",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.longniddrygolfclub.co.uk/green_fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19103,
+   "name": "Abergele Golf Club",
+   "official_url": "https://www.abergelegolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/abergele-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 30,
+     "kind": "unspecified",
+     "covers": "Monday - Friday",
+     "season": "Winter (November - February): £30",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.abergelegolfclub.co.uk/play/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19106,
+   "name": "Llandrindod Wells Golf Club",
+   "official_url": "https://www.lwgc.co.uk/",
+   "listing_url": "http://localhost:8083/places/llandrindod-wells-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 40,
+     "kind": "unspecified",
+     "covers": "adult",
+     "season": "Winter 2026/27 (1 Nov - 28 Feb): £40",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.lwgc.co.uk/come-and-play/green-fees.html"
+    }
+   ]
+  },
+  {
+   "course_id": 19110,
+   "name": "The Rolls of Monmouth Golf Club",
+   "official_url": "https://www.therollsgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/the-rolls-of-monmouth-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 55,
+     "kind": "eighteen_hole",
+     "covers": "18 holes weekday",
+     "season": "Winter (to 31 Mar 2027): £55",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.therollsgolfclub.co.uk/visitors/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19143,
+   "name": "City of Newcastle Golf Club",
+   "official_url": "https://www.cityofnewcastlegolfclub.com/",
+   "listing_url": "http://localhost:8083/places/city-of-newcastle-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 30,
+     "kind": "unspecified",
+     "covers": "standard green fee",
+     "season": "Nov 2026 - Feb 2027: £30",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.cityofnewcastlegolfclub.com/green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19157,
+   "name": "Dunstanburgh Castle Golf Course",
+   "official_url": "https://www.dunstanburgh.com/",
+   "listing_url": "http://localhost:8083/places/dunstanburgh-castle-golf-course/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 35,
+     "kind": "unspecified",
+     "covers": "weekday",
+     "season": "Winter (1 Nov 2026 - 31 Mar 2027): £35",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.dunstanburgh.com/visitors"
+    }
+   ]
+  },
+  {
+   "course_id": 19165,
+   "name": "Morpeth Golf Club",
+   "official_url": "https://www.morpethgolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/morpeth-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 25,
+     "kind": "unspecified",
+     "covers": "adult, Monday - Sunday",
+     "season": "Winter (1 Nov - 31 Mar): £25",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.morpethgolf.co.uk/greenfees"
+    }
+   ]
+  },
+  {
+   "course_id": 19169,
+   "name": "Seahouses Golf Club",
+   "official_url": "https://seahousesgolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/seahouses-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 22.5,
+     "kind": "unspecified",
+     "covers": "Monday - Friday",
+     "season": "Winter (1 Nov 2026 - 31 Mar 2027): £22.5",
+     "checked_on": "2026-11-02",
+     "source_url": "https://seahousesgolf.co.uk/fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19195,
+   "name": "Moffat Golf Club",
+   "official_url": "https://www.moffatgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/moffat-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 20,
+     "kind": "unspecified",
+     "covers": "Monday - Sunday",
+     "season": "Nov - March (2026 fees): £20",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.moffatgolfclub.co.uk/green-fees?ComeFromCat=557"
+    }
+   ]
+  },
+  {
+   "course_id": 19203,
+   "name": "Wigtownshire County Golf Club",
+   "official_url": "https://wigtownshirecountygolfclub.com/",
+   "listing_url": "http://localhost:8083/places/wigtownshire-county-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 35,
+     "kind": "eighteen_hole",
+     "covers": "18 holes",
+     "season": "Winter Green Fees 1st November 2026 to 31st March 2027: £35",
+     "checked_on": "2026-11-02",
+     "source_url": "https://wigtownshirecountygolfclub.com/green-fees?ComeFromCat=671"
+    }
+   ]
+  },
+  {
+   "course_id": 19209,
+   "name": "Jedburgh Golf Club",
+   "official_url": "https://www.jedburghgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/jedburgh-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 20,
+     "kind": "unspecified",
+     "covers": "Adult, per round, Mon - Sun",
+     "season": "November 2026 - March 2027: £20",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.jedburghgolfclub.co.uk/green-fees?ComeFromCat=1794"
+    }
+   ]
+  },
+  {
+   "course_id": 19230,
+   "name": "Bradford Moor Golf Club",
+   "official_url": "https://www.bradfordmoorgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/bradford-moor-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 28,
+     "kind": "eighteen_hole",
+     "covers": "Visitors, 18 holes (9-hole course)",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.bradfordmoorgolfclub.co.uk/visitors"
+    }
+   ]
+  },
+  {
+   "course_id": 19237,
+   "name": "Queensbury Golf Club",
+   "official_url": "https://queensburygc.co.uk/",
+   "listing_url": "http://localhost:8083/places/queensbury-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 15,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "1 Apr 2026 to 31 Mar 2027, Monday to Friday",
+     "checked_on": "2026-11-03",
+     "source_url": "https://queensburygc.co.uk/fees-%26-opens"
+    }
+   ]
+  },
+  {
+   "course_id": 19243,
+   "name": "Hebden Bridge Golf Club",
+   "official_url": "https://hebdenbridgegolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/hebden-bridge-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 20,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "2026 green fees",
+     "checked_on": "2026-11-03",
+     "source_url": "https://hebdenbridgegolfclub.co.uk/green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19244,
+   "name": "Todmorden Golf Club",
+   "official_url": "https://todmordengolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/todmorden-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 25,
+     "kind": "unspecified",
+     "covers": null,
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://todmordengolfclub.co.uk/visitor-booking/"
+    }
+   ]
+  },
+  {
+   "course_id": 19256,
+   "name": "East Bierley Golf Club",
+   "official_url": "https://www.eastbierleygolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/east-bierley-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 20,
+     "kind": "eighteen_hole",
+     "covers": "18 holes, 1 player",
+     "season": "Winter (1 Nov - 31 Mar): £20",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.eastbierleygolfclub.co.uk/green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19265,
+   "name": "Leeds Golf Centre",
+   "official_url": "https://www.leedsgolfcentre.com/",
+   "listing_url": "http://localhost:8083/places/leeds-golf-centre/",
+   "holes": [
+    18,
+    12
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 35,
+     "kind": "unspecified",
+     "covers": null,
+     "season": "current (undated), Wike Ridge, Monday to Friday morning (before 1pm)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.leedsgolfcentre.com/play/fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19272,
+   "name": "Wetherby Golf Club",
+   "official_url": "https://www.wetherbygolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/wetherby-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 35,
+     "kind": "unspecified",
+     "covers": "Sunday to Friday",
+     "season": "November & December: £35",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.wetherbygolfclub.co.uk/wp-content/uploads/2025/10/Visitors-Pricelist-2026.pdf"
+    }
+   ]
+  },
+  {
+   "course_id": 19273,
+   "name": "Woodhall Hills Golf Club",
+   "official_url": "https://www.woodhallhillsgolfclub.com/",
+   "listing_url": "http://localhost:8083/places/woodhall-hills-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 30,
+     "kind": "unspecified",
+     "covers": "Visitor, mid-week",
+     "season": "current (undated), Mid-week standard green fee",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.woodhallhillsgolfclub.com/visitors/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19280,
+   "name": "Seacroft Golf Club",
+   "official_url": "https://www.seacroft-golfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/seacroft-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 75,
+     "kind": "unspecified",
+     "covers": "midweek",
+     "season": "November - December (2026 rates): £75",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.seacroft-golfclub.co.uk/green_fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19301,
+   "name": "Grange Fell Golf Club",
+   "official_url": "https://www.grangefellgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/grange-fell-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 20,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "2026, weekdays and weekends",
+     "checked_on": "2026-11-03",
+     "source_url": "https://www.grangefellgolfclub.co.uk/visitors/"
+    }
+   ]
+  },
+  {
+   "course_id": 19302,
+   "name": "Grange Over Sands Golf Club",
+   "official_url": "https://www.grangegolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/grange-over-sands-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 25,
+     "kind": "eighteen_hole",
+     "covers": "Standard, 18 holes",
+     "season": "Winter (Nov - Mar) 2026 rates: £25",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.grangegolfclub.co.uk/visitorsgreen-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19309,
+   "name": "Windermere Golf Club",
+   "official_url": "https://www.windermeregolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/windermere-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 50,
+     "kind": "eighteen_hole",
+     "covers": "Adult, 18 holes, before 12noon",
+     "season": "Winter 26/27, 26 October 2026 - 28 March 2027: £50",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.windermeregolfclub.co.uk/visitors/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19315,
+   "name": "York Golf Club",
+   "official_url": "https://www.yorkgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/york-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 35,
+     "kind": "unspecified",
+     "covers": "Visitor",
+     "season": "Winter Rates November-March: £35",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.yorkgolfclub.co.uk/visitors/green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19367,
+   "name": "Clitheroe Golf Club",
+   "official_url": "https://www.clitheroegolfclub.com/",
+   "listing_url": "http://localhost:8083/places/clitheroe-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 40,
+     "kind": "unspecified",
+     "covers": "visitor, from",
+     "season": "Winter 2026 (30 Oct - 1 Apr): £40",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.clitheroegolfclub.com/green_fees1"
+    }
+   ]
+  },
+  {
+   "course_id": 19368,
+   "name": "Colne Golf Club",
+   "official_url": "https://colnegolfclub.com/",
+   "listing_url": "http://localhost:8083/places/colne-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 25,
+     "kind": "unspecified",
+     "covers": "Visitor",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://colnegolfclub.com/"
+    }
+   ]
+  },
+  {
+   "course_id": 19370,
+   "name": "Duxbury Park Golf Course",
+   "official_url": "https://www.loyalteegolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/duxbury-park-golf-course/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 20,
+     "kind": "unspecified",
+     "covers": "Green fee per person",
+     "season": "current (undated), 'Prices from £20 per person', book online for best price",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.loyalteegolf.co.uk/duxbury-park-golf-course/pay-play/"
+    }
+   ]
+  },
+  {
+   "course_id": 19373,
+   "name": "Ghyll Golf Club",
+   "official_url": "https://www.ghyllgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/ghyll-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 15,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "2026 green fees",
+     "checked_on": "2026-11-03",
+     "source_url": "https://www.ghyllgolfclub.co.uk/green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19374,
+   "name": "Great Harwood Golf Club",
+   "official_url": "https://greatharwoodgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/great-harwood-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 15,
+     "kind": "unspecified",
+     "covers": "All categories, Monday to Saturday",
+     "season": "Winter 1st November - 31st March: £15",
+     "checked_on": "2026-11-02",
+     "source_url": "https://greatharwoodgolfclub.co.uk/visitor-booking-green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19378,
+   "name": "Highfield Golf Course",
+   "official_url": "https://highfieldgolfcourse.co.uk/",
+   "listing_url": "http://localhost:8083/places/highfield-golf-course/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 16,
+     "kind": "eighteen_hole",
+     "covers": "18 holes",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://highfieldgolfcourse.co.uk/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19383,
+   "name": "Morecambe Golf Club",
+   "official_url": "https://www.morecambegolfclub.com/",
+   "listing_url": "http://localhost:8083/places/morecambe-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 30,
+     "kind": "eighteen_hole",
+     "covers": "Visitors, 18 holes, weekday",
+     "season": "Winter 2026 & 2027 (1st November 2026 - 31st March 2027): £30",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.morecambegolfclub.com/green_fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19389,
+   "name": "Poulton le Fylde Golf Club",
+   "official_url": "https://poultonlefyldegolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/poulton-le-fylde-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 24,
+     "kind": "eighteen_hole",
+     "covers": "18 holes",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://poultonlefyldegolfclub.co.uk/book-a-round/"
+    }
+   ]
+  },
+  {
+   "course_id": 19399,
+   "name": "Whalley Golf Club",
+   "official_url": "https://www.whalleygolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/whalley-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 25,
+     "kind": "eighteen_hole",
+     "covers": "Visitors 18 holes per round",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.whalleygolfclub.co.uk/visitors/"
+    }
+   ]
+  },
+  {
+   "course_id": 19419,
+   "name": "West Lancashire Golf Club",
+   "official_url": "https://www.westlancashiregolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/west-lancashire-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 120,
+     "kind": "unspecified",
+     "covers": "weekday per person",
+     "season": "November 2026 - February 2027: £120",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.westlancashiregolf.co.uk/visitors/visitors-green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19422,
+   "name": "Grange Park Golf Club",
+   "official_url": "https://www.grangeparkgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/grange-park-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 45,
+     "kind": "eighteen_hole",
+     "covers": "18 holes, weekdays",
+     "season": "Winter 1 November -: £45",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.grangeparkgolfclub.co.uk/green_fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19424,
+   "name": "Cheadle Golf Club",
+   "official_url": "https://cheadlegolf.com/",
+   "listing_url": "http://localhost:8083/places/cheadle-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 14,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "Winter 1 Nov 2026 to 31 Mar 2027",
+     "checked_on": "2026-11-03",
+     "source_url": "https://cheadlegolf.com/play/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19446,
+   "name": "Clober Golf Club",
+   "official_url": "https://www.clobergolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/clober-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 20,
+     "kind": "unspecified",
+     "covers": "Monday - Friday",
+     "season": "Winter (November - March), 2026 fees: £20",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.clobergolfclub.co.uk/"
+    }
+   ]
+  },
+  {
+   "course_id": 19448,
+   "name": "Douglas Park Golf Club",
+   "official_url": "https://www.douglasparkgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/douglas-park-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 30,
+     "kind": "unspecified",
+     "covers": "weekday round",
+     "season": "Winter (November - March): £30",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.douglasparkgolfclub.co.uk/visitors/information-green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19476,
+   "name": "Helsby Golf Club",
+   "official_url": "https://www.helsbygolfclub.org/",
+   "listing_url": "http://localhost:8083/places/helsby-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 30,
+     "kind": "unspecified",
+     "covers": "Monday to Thursday",
+     "season": "Winter Rates 26/27: £30",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.helsbygolfclub.org/green-fee-rates-20262027"
+    }
+   ]
+  },
+  {
+   "course_id": 19534,
+   "name": "Whittington Heath Golf Club",
+   "official_url": "https://www.whittingtonheathgc.co.uk/",
+   "listing_url": "http://localhost:8083/places/whittington-heath-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 75,
+     "kind": "unspecified",
+     "covers": "midweek",
+     "season": "April & November: £75",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.whittingtonheathgc.co.uk/visitors/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19536,
+   "name": "Birchwood Golf Club",
+   "official_url": "https://www.birchwoodgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/birchwood-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 20,
+     "kind": "eighteen_hole",
+     "covers": "Weekday casual visitor, 18 holes",
+     "season": "1st Nov 2026 - 28 Feb 2027: £20",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.birchwoodgolfclub.co.uk/greenfees"
+    }
+   ]
+  },
+  {
+   "course_id": 19559,
+   "name": "Gleddoch Golf & Spa Resort",
+   "official_url": "https://www.gleddoch.com/",
+   "listing_url": "http://localhost:8083/places/gleddoch-golf-spa-resort/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 39,
+     "kind": "unspecified",
+     "covers": "Any day, single",
+     "season": "Winter Rate (November to March): £39",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.gleddoch.com/golf/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19601,
+   "name": "Fakenham Golf Club",
+   "official_url": "https://www.fakenhamgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/fakenham-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 28,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "1 Apr 2026 to 31 Mar 2027",
+     "checked_on": "2026-11-03",
+     "source_url": "https://www.fakenhamgolfclub.co.uk/visitors--green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19626,
+   "name": "Ipswich Golf Club",
+   "official_url": "https://ipswichgolfclub.com/",
+   "listing_url": "http://localhost:8083/places/ipswich-golf-club/",
+   "holes": [
+    18,
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 20,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "2026, Bixley Course, weekday",
+     "checked_on": "2026-11-03",
+     "source_url": "https://ipswichgolfclub.com/visitors/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19641,
+   "name": "Druids Heath Golf Club",
+   "official_url": "https://www.druidsheathgc.co.uk/",
+   "listing_url": "http://localhost:8083/places/druids-heath-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 55,
+     "kind": "unspecified",
+     "covers": "weekday visitor",
+     "season": "Winter (1 Nov - 31 Mar): £55",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.druidsheathgc.co.uk/green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19666,
+   "name": "Brodick Golf Club",
+   "official_url": "https://www.brodickgolf.com/",
+   "listing_url": "http://localhost:8083/places/brodick-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 20,
+     "kind": "unspecified",
+     "covers": "weekday",
+     "season": "November - March (2026 fees): £20",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.brodickgolf.com/visitor-information"
+    }
+   ]
+  },
+  {
+   "course_id": 19668,
+   "name": "Glasgow Golf Club (Gailes Links)",
+   "official_url": "https://gaileslinks.co.uk/",
+   "listing_url": "http://localhost:8083/places/glasgow-golf-club-gailes-links/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 95,
+     "kind": "unspecified",
+     "covers": "individual round",
+     "season": "Winter (Nov 2026 - Mar 2027): £95",
+     "checked_on": "2026-11-02",
+     "source_url": "https://gaileslinks.co.uk/visitors/"
+    }
+   ]
+  },
+  {
+   "course_id": 19676,
+   "name": "Skelmorlie Golf Club",
+   "official_url": "https://skelmorlievmsweb.skelmorliegolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/skelmorlie-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 20,
+     "kind": "eighteen_hole",
+     "covers": "Monday to Friday, round, 18 holes",
+     "season": "Winter Rates November to March: £20",
+     "checked_on": "2026-11-02",
+     "source_url": "https://skelmorlievmsweb.skelmorliegolf.co.uk/green-fees?ComeFromCat=350"
+    }
+   ]
+  },
+  {
+   "course_id": 19678,
+   "name": "Western Gailes Golf Club",
+   "official_url": "https://westerngailes.com/",
+   "listing_url": "http://localhost:8083/places/western-gailes-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 190,
+     "kind": "unspecified",
+     "covers": "Per round, including soup & sandwiches",
+     "season": "13 October - 6 November 2026: £190",
+     "checked_on": "2026-11-02",
+     "source_url": "https://westerngailes.com/visitors/"
+    }
+   ]
+  },
+  {
+   "course_id": 19681,
+   "name": "Kilmarnock (Barassie) Golf Club",
+   "official_url": "https://www.kbgc.co.uk/",
+   "listing_url": "http://localhost:8083/places/kilmarnock-barassie-golf-club/",
+   "holes": [
+    27
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 65,
+     "kind": "unspecified",
+     "covers": "Individual (incl roll & coffee)",
+     "season": "Winter Months (1st November - 31st December): £65",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.kbgc.co.uk/visitor-info/2026-green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19684,
+   "name": "Prestwick Golf Club",
+   "official_url": "https://www.prestwickgc.co.uk/",
+   "listing_url": "http://localhost:8083/places/prestwick-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 175,
+     "kind": "eighteen_hole",
+     "covers": "18 holes Mon-Thu, winter rules",
+     "season": "November 2026 - March 2027: £175",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.prestwickgc.co.uk/visitors/"
+    }
+   ]
+  },
+  {
+   "course_id": 19691,
+   "name": "Mill Hill Golf Club",
+   "official_url": "https://www.millhillgc.co.uk/",
+   "listing_url": "http://localhost:8083/places/mill-hill-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 49,
+     "kind": "unspecified",
+     "covers": "Monday - Thursday",
+     "season": "Standard Green Fees, current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.millhillgc.co.uk/about-1"
+    }
+   ]
+  },
+  {
+   "course_id": 19693,
+   "name": "Oak Hill Golf",
+   "official_url": "https://www.oakhillgolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/oak-hill-golf/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 10,
+     "kind": "unspecified",
+     "covers": "Adult round (9-hole par 3)",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.oakhillgolf.co.uk/"
+    }
+   ]
+  },
+  {
+   "course_id": 19701,
+   "name": "Chislehurst Golf Club",
+   "official_url": "https://www.chislehurstgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/chislehurst-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 95,
+     "kind": "unspecified",
+     "covers": null,
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.chislehurstgolfclub.co.uk/green_fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19719,
+   "name": "The Addington Golf Club",
+   "official_url": "https://addingtongolf.com/",
+   "listing_url": "http://localhost:8083/places/the-addington-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 175,
+     "kind": "unspecified",
+     "covers": "Monday - Thursday",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://addingtongolf.com/visitors/?2"
+    }
+   ]
+  },
+  {
+   "course_id": 19722,
+   "name": "Bentley Golf Club",
+   "official_url": "https://bentleygolfclub.com/",
+   "listing_url": "http://localhost:8083/places/bentley-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 70,
+     "kind": "unspecified",
+     "covers": "Weekday standard rate, 1 round (Mon-Fri until 2pm)",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://bentleygolfclub.com/visitors/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19725,
+   "name": "Burnham-on-Crouch Golf Club",
+   "official_url": "https://www.burnhamgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/burnham-on-crouch-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 45,
+     "kind": "unspecified",
+     "covers": "Weekdays before 2pm",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.burnhamgolfclub.co.uk/green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19727,
+   "name": "Castle Point Golf Course",
+   "official_url": "https://www.loyalteegolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/castle-point-golf-course/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 15,
+     "kind": "unspecified",
+     "covers": null,
+     "season": "Green fees 'from £15 per person' (online), current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.loyalteegolf.co.uk/castle-point-golf-course/pay-play/"
+    }
+   ]
+  },
+  {
+   "course_id": 19728,
+   "name": "Chelmsford Golf Club",
+   "official_url": "https://www.chelmsfordgc.co.uk/",
+   "listing_url": "http://localhost:8083/places/chelmsford-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 105,
+     "kind": "unspecified",
+     "covers": "Guest playing without a member",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.chelmsfordgc.co.uk/visitors/"
+    }
+   ]
+  },
+  {
+   "course_id": 19729,
+   "name": "Chigwell Golf Club",
+   "official_url": "https://www.chigwellgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/chigwell-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 70,
+     "kind": "unspecified",
+     "covers": null,
+     "season": "Standard rates, current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.chigwellgolfclub.co.uk/green-fees---visitors"
+    }
+   ]
+  },
+  {
+   "course_id": 19732,
+   "name": "Hobbs Cross Golf Centre",
+   "official_url": "https://www.hobbscrossgolfcentre.com/",
+   "listing_url": "http://localhost:8083/places/hobbs-cross-golf-centre/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 25.7,
+     "kind": "unspecified",
+     "covers": null,
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.hobbscrossgolfcentre.com/prices"
+    }
+   ]
+  },
+  {
+   "course_id": 19733,
+   "name": "Nazeing Golf Club",
+   "official_url": "https://www.nazeinggolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/nazeing-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 40,
+     "kind": "unspecified",
+     "covers": "Visitors, Monday to Thursday",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.nazeinggolfclub.co.uk/aboutus/rates/"
+    }
+   ]
+  },
+  {
+   "course_id": 19739,
+   "name": "Three Rivers Golf & Country Club",
+   "official_url": "https://threeriversclub.com/",
+   "listing_url": "http://localhost:8083/places/three-rivers-golf-country-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 25,
+     "kind": "unspecified",
+     "covers": "Jubilee Course visitor, Monday to Thursday",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://threeriversclub.com/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19751,
+   "name": "Gillingham Golf Club",
+   "official_url": "https://www.gillinghamgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/gillingham-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 45,
+     "kind": "eighteen_hole",
+     "covers": "Visitors, 18 holes, weekday",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.gillinghamgolfclub.co.uk/members/green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19770,
+   "name": "Fulwell Golf Club",
+   "official_url": "https://www.fulwellgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/fulwell-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 100,
+     "kind": "unspecified",
+     "covers": "Adult weekday round",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.fulwellgolfclub.co.uk/green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19773,
+   "name": "Woodcote Park Golf Club",
+   "official_url": "https://www.woodcotepgc.com/",
+   "listing_url": "http://localhost:8083/places/woodcote-park-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 80,
+     "kind": "eighteen_hole",
+     "covers": "Monday to Friday, 18 holes",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.woodcotepgc.com/golf/visitor-information/"
+    }
+   ]
+  },
+  {
+   "course_id": 19774,
+   "name": "Mardyke Valley Golf Club",
+   "official_url": "https://www.mardykevalley.co.uk/",
+   "listing_url": "http://localhost:8083/places/mardyke-valley-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 30,
+     "kind": "eighteen_hole",
+     "covers": "Pay and play 18 holes, weekdays",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.mardykevalley.co.uk/golf-course-in-south-ockendon-essex/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19775,
+   "name": "Orsett Golf Club",
+   "official_url": "https://www.orsettgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/orsett-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 85,
+     "kind": "eighteen_hole",
+     "covers": "18 holes",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.orsettgolfclub.co.uk/visitors/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19776,
+   "name": "St Cleres Hall Golf Club",
+   "official_url": "https://stclereshallgolfclub.weebly.com/",
+   "listing_url": "http://localhost:8083/places/st-cleres-hall-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 20,
+     "kind": "unspecified",
+     "covers": "Non-members, weekdays",
+     "season": "Daily green fees, current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://stclereshallgolfclub.weebly.com/"
+    }
+   ]
+  },
+  {
+   "course_id": 19829,
+   "name": "Cooden Beach Golf Club",
+   "official_url": "https://www.coodenbeachgc.com/",
+   "listing_url": "http://localhost:8083/places/cooden-beach-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 50,
+     "kind": "unspecified",
+     "covers": "midweek before midday",
+     "season": "Winter (26 Oct 2026 - 31 Mar 2027): £50",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.coodenbeachgc.com/visitors/visitors-and-green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19834,
+   "name": "Piltdown Golf Club",
+   "official_url": "https://www.piltdowngolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/piltdown-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 75,
+     "kind": "unspecified",
+     "covers": "Mon, Wed, Thu from 11am",
+     "season": "November 2026: £75",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.piltdowngolfclub.co.uk/green_fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19835,
+   "name": "Seaford Golf Club",
+   "official_url": "https://www.seafordgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/seaford-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 65,
+     "kind": "eighteen_hole",
+     "covers": "visitor 18 holes weekdays",
+     "season": "Winter (27 Oct 2026 - 29 Mar 2027): £65",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.seafordgolfclub.co.uk/visitors/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19849,
+   "name": "Brighton & Hove Golf Club",
+   "official_url": "https://www.brightongolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/brighton-hove-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 27.5,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "From 1 Apr 2026, weekday",
+     "checked_on": "2026-11-03",
+     "source_url": "https://www.brightongolf.co.uk/green_fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19890,
+   "name": "Craibstone Golf Course",
+   "official_url": "https://www.marshall-leisure.co.uk/",
+   "listing_url": "http://localhost:8083/places/craibstone-golf-course/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 24,
+     "kind": "unspecified",
+     "covers": null,
+     "season": "November - December 2026: £24",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.marshall-leisure.co.uk/golf/visitors"
+    }
+   ]
+  },
+  {
+   "course_id": 19898,
+   "name": "Cruden Bay Golf Club",
+   "official_url": "https://crudenbaygolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/cruden-bay-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 120,
+     "kind": "unspecified",
+     "covers": "Championship Course",
+     "season": "Winter (2 Nov 2026 - 28 Mar 2027): £120",
+     "checked_on": "2026-11-02",
+     "source_url": "https://crudenbaygolfclub.co.uk/visitors/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19904,
+   "name": "Inchmarlo Golf Centre",
+   "official_url": "https://www.inchmarlogolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/inchmarlo-golf-centre/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 20,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "From 31 Mar 2026, adult",
+     "checked_on": "2026-11-03",
+     "source_url": "https://www.inchmarlogolf.co.uk/visitor-booking/"
+    }
+   ]
+  },
+  {
+   "course_id": 19918,
+   "name": "Torphins Golf Club",
+   "official_url": "https://www.torphinsgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/torphins-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 15,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "2026, any time",
+     "checked_on": "2026-11-03",
+     "source_url": "https://www.torphinsgolfclub.co.uk/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 19925,
+   "name": "Maverston Golf Course",
+   "official_url": "https://www.maverstongolf.com/",
+   "listing_url": "http://localhost:8083/places/maverston-golf-course/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 22,
+     "kind": "unspecified",
+     "covers": "adult round",
+     "season": "November - February (winter Oct 2026 - Mar 2027): £22",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.maverstongolf.com/visitor-green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 19986,
+   "name": "Dunaverty Golf Club",
+   "official_url": "https://www.dunavertygolfclub.com/",
+   "listing_url": "http://localhost:8083/places/dunaverty-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 30,
+     "kind": "unspecified",
+     "covers": "Round",
+     "season": "October 25th - March 28th: £30",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.dunavertygolfclub.com/visitors"
+    }
+   ]
+  },
+  {
+   "course_id": 19988,
+   "name": "Helensburgh Golf Club",
+   "official_url": "https://www.helensburghgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/helensburgh-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 32.5,
+     "kind": "unspecified",
+     "covers": "per round",
+     "season": "1 November - 31 December 2026: £32.5",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.helensburghgolfclub.co.uk/visitors-and-green-fees?ComeFromCat=1728"
+    }
+   ]
+  },
+  {
+   "course_id": 19989,
+   "name": "Kyles of Bute Golf Club",
+   "official_url": "https://www.kylesofbutegolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/kyles-of-bute-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 10,
+     "kind": "unspecified",
+     "covers": "adult, unlimited daily golf",
+     "season": "November - March (2026-2027): £10",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.kylesofbutegolfclub.co.uk/visitors/"
+    }
+   ]
+  },
+  {
+   "course_id": 20001,
+   "name": "Brora Golf Club",
+   "official_url": "https://www.broragolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/brora-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 90,
+     "kind": "unspecified",
+     "covers": "7 days",
+     "season": "1 - 15 November 2026: £90",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.broragolfclub.co.uk/green_fees_and_booking"
+    }
+   ]
+  },
+  {
+   "course_id": 20008,
+   "name": "Gairloch Golf Club",
+   "official_url": "https://gairlochgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/gairloch-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 25,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "From 1 Mar 2026, adult",
+     "checked_on": "2026-11-03",
+     "source_url": "https://gairlochgolfclub.co.uk/index.html"
+    }
+   ]
+  },
+  {
+   "course_id": 20011,
+   "name": "Inverness Golf Club",
+   "official_url": "https://www.invernessgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/inverness-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 40,
+     "kind": "unspecified",
+     "covers": "round",
+     "season": "1 November - 31 December: £40",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.invernessgolfclub.co.uk/visitors/"
+    }
+   ]
+  },
+  {
+   "course_id": 20060,
+   "name": "Belvoir Park Golf Club",
+   "official_url": "https://www.belvoirparkgolfclub.com/",
+   "listing_url": "http://localhost:8083/places/belvoir-park-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 65,
+     "kind": "unspecified",
+     "covers": "Weekday",
+     "season": "Winter Rate (1st Nov - 30th April): £65",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.belvoirparkgolfclub.com/greenfees"
+    }
+   ]
+  },
+  {
+   "course_id": 20065,
+   "name": "Donaghadee Golf Club",
+   "official_url": "https://www.donaghadeegolfclub.com/",
+   "listing_url": "http://localhost:8083/places/donaghadee-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 29,
+     "kind": "unspecified",
+     "covers": "visitor weekday",
+     "season": "Winter (1 Nov - 31 Mar): £29",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.donaghadeegolfclub.com/green-fees-buggy-hire/"
+    }
+   ]
+  },
+  {
+   "course_id": 20092,
+   "name": "Omagh Golf Club",
+   "official_url": "https://omaghgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/omagh-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 25,
+     "kind": "unspecified",
+     "covers": "adult weekday, per day",
+     "season": "Winter: £25",
+     "checked_on": "2026-11-02",
+     "source_url": "https://omaghgolfclub.co.uk/greenfees"
+    }
+   ]
+  },
+  {
+   "course_id": 20093,
+   "name": "South Herts Golf Club",
+   "official_url": "https://www.southhertsgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/south-herts-golf-club/",
+   "holes": [
+    18,
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 80,
+     "kind": "unspecified",
+     "covers": "Vardon Course (18-hole) Weekday Visitors: £80.00 per round",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.southhertsgolfclub.co.uk/green_fees"
+    }
+   ]
+  },
+  {
+   "course_id": 20108,
+   "name": "Knighton Heath Golf Club",
+   "official_url": "https://www.knightonheathgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/knighton-heath-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 50,
+     "kind": "unspecified",
+     "covers": "Weekdays, per round",
+     "season": "Winter from 28/10/2026: £50",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.knightonheathgolfclub.co.uk/green-fees.html"
+    }
+   ]
+  },
+  {
+   "course_id": 20113,
+   "name": "Langley Park Golf Club",
+   "official_url": "https://www.langleyparkgolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/langley-park-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 100,
+     "kind": "unspecified",
+     "covers": "Standard Green Fees £100 per round (Monday to Sunday)",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.langleyparkgolf.co.uk/green_fees"
+    }
+   ]
+  },
+  {
+   "course_id": 20118,
+   "name": "Chesham and Ley Hill Golf Club",
+   "official_url": "https://www.cheshamgolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/chesham-and-ley-hill-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 28,
+     "kind": "eighteen_hole",
+     "covers": "18 holes weekdays",
+     "season": "Winter (1 Nov 2026 - 31 Mar 2027): £28",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.cheshamgolf.co.uk/visitors/"
+    }
+   ]
+  },
+  {
+   "course_id": 20120,
+   "name": "Gerrards Cross Golf Club",
+   "official_url": "https://www.gxgolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/gerrards-cross-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 75,
+     "kind": "eighteen_hole",
+     "covers": "18 holes",
+     "season": "Winter (1 Nov - 31 Mar): £75",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.gxgolf.co.uk/green_fees"
+    }
+   ]
+  },
+  {
+   "course_id": 20131,
+   "name": "Halifax West End Golf Club",
+   "official_url": "https://www.halifaxwestend.golf/",
+   "listing_url": "http://localhost:8083/places/halifax-west-end-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 25,
+     "kind": "unspecified",
+     "covers": "Monday - Friday",
+     "season": "November - March (2026/27 season): £25",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.halifaxwestend.golf/visitor-information"
+    }
+   ]
+  },
+  {
+   "course_id": 20137,
+   "name": "Astbury Golf Club",
+   "official_url": "https://www.astburygolfclub.com/",
+   "listing_url": "http://localhost:8083/places/astbury-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 50,
+     "kind": "unspecified",
+     "covers": "casual and small groups, standard rate",
+     "season": "Winter (1 Oct 2026 - end March 2027): £50",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.astburygolfclub.com/green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 20160,
+   "name": "Stoneham Golf Club",
+   "official_url": "https://www.stonehamgolfclub.org.uk/",
+   "listing_url": "http://localhost:8083/places/stoneham-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 90,
+     "kind": "unspecified",
+     "covers": "Mon, Tue & Thu",
+     "season": "November 2026 - March 2027: £90",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.stonehamgolfclub.org.uk/green_fees"
+    }
+   ]
+  },
+  {
+   "course_id": 20173,
+   "name": "St Enodoc Golf Club",
+   "official_url": "https://www.st-enodoc.co.uk/",
+   "listing_url": "http://localhost:8083/places/st-enodoc-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 135,
+     "kind": "unspecified",
+     "covers": "Church Course, adult",
+     "season": "Shoulder (Mar, Apr, Nov) 2026: £135",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.st-enodoc.co.uk/visitors/green-fees-visitor-information/"
+    }
+   ]
+  },
+  {
+   "course_id": 20208,
+   "name": "Croham Hurst Golf Club",
+   "official_url": "https://www.chgc.co.uk/",
+   "listing_url": "http://localhost:8083/places/croham-hurst-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 65,
+     "kind": "unspecified",
+     "covers": "Standard green fee rates are: £65 midweek £75 weekend",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.chgc.co.uk/green_fees"
+    }
+   ]
+  },
+  {
+   "course_id": 20209,
+   "name": "Purley Downs Golf Club",
+   "official_url": "https://www.purleydowns.co.uk/",
+   "listing_url": "http://localhost:8083/places/purley-downs-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 55,
+     "kind": "unspecified",
+     "covers": "Visitor Green Fee Per round £80.00 Monday - Friday After 1.30pm £55.00 Monday - Thursday",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.purleydowns.co.uk/green_fees"
+    }
+   ]
+  },
+  {
+   "course_id": 20230,
+   "name": "Saunton Golf Club",
+   "official_url": "https://www.sauntongolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/saunton-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 125,
+     "kind": "unspecified",
+     "covers": "visitor day 1",
+     "season": "November - March (2026 rates): £125",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.sauntongolf.co.uk/green_fees_and_information"
+    }
+   ]
+  },
+  {
+   "course_id": 20244,
+   "name": "Sudbury Golf Club",
+   "official_url": "https://www.sudburygc.co.uk/",
+   "listing_url": "http://localhost:8083/places/sudbury-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 30,
+     "kind": "unspecified",
+     "covers": "Monday; Tuesday-Friday from £40",
+     "season": "1 November - 31 March: £30",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.sudburygc.co.uk/visitors/visitors-green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 20245,
+   "name": "Burstwick Country Golf",
+   "official_url": "https://www.burstwick.golf/",
+   "listing_url": "http://localhost:8083/places/burstwick-country-golf/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 20,
+     "kind": "eighteen_hole",
+     "covers": "18 holes weekdays",
+     "season": "Winter (November - March): £20",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.burstwick.golf/visitors"
+    }
+   ]
+  },
+  {
+   "course_id": 20249,
+   "name": "Crowborough Beacon Golf Club",
+   "official_url": "https://www.cbgc.co.uk/",
+   "listing_url": "http://localhost:8083/places/crowborough-beacon-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 75,
+     "kind": "unspecified",
+     "covers": "midweek round",
+     "season": "Winter (1 Nov 2026 - 31 Mar 2027): £75",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.cbgc.co.uk/green_fees"
+    }
+   ]
+  },
+  {
+   "course_id": 20250,
+   "name": "East Sussex National Golf Club",
+   "official_url": "https://eastsussexnational.co.uk/",
+   "listing_url": "http://localhost:8083/places/east-sussex-national-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 50,
+     "kind": "unspecified",
+     "covers": "Midweek",
+     "season": "Winter Season: 26th October to 28th March: £50",
+     "checked_on": "2026-11-02",
+     "source_url": "https://eastsussexnational.co.uk/golf/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 20275,
+   "name": "Maldon Golf Club",
+   "official_url": "https://www.maldongolfclub.org/",
+   "listing_url": "http://localhost:8083/places/maldon-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 20,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "From 29 Oct 2026, Monday to Friday (not Wed am)",
+     "checked_on": "2026-11-03",
+     "source_url": "https://www.maldongolfclub.org/visitors.html"
+    }
+   ]
+  },
+  {
+   "course_id": 20324,
+   "name": "Ashridge Golf Club",
+   "official_url": "https://www.ashridgegolfclub.ltd.uk/",
+   "listing_url": "http://localhost:8083/places/ashridge-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 95,
+     "kind": "eighteen_hole",
+     "covers": "18 holes Mon-Fri",
+     "season": "Nov 2026 - February 2027: £95",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.ashridgegolfclub.ltd.uk/visitors"
+    }
+   ]
+  },
+  {
+   "course_id": 20350,
+   "name": "Prince's Golf Club",
+   "official_url": "https://www.princesgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/princes-golf-club/",
+   "holes": [
+    27
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 100,
+     "kind": "eighteen_hole",
+     "covers": "Midweek, Mon to Thur, 18 holes",
+     "season": "Low season 28 October 2026 - 28 February 2027: £100",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.princesgolfclub.co.uk/play/green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 20367,
+   "name": "Moortown Golf Club",
+   "official_url": "https://www.moortown-golf-club.co.uk/",
+   "listing_url": "http://localhost:8083/places/moortown-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 100,
+     "kind": "unspecified",
+     "covers": "UK&I member rate per person",
+     "season": "November 2026 - February 2027: £100",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.moortown-golf-club.co.uk/visitors/visitors-green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 20371,
+   "name": "Rothley Park Golf Club",
+   "official_url": "https://rothleypark.co.uk/",
+   "listing_url": "http://localhost:8083/places/rothley-park-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 80,
+     "kind": "unspecified",
+     "covers": "weekdays",
+     "season": "Winter (1 Nov - 31 Mar): £80",
+     "checked_on": "2026-11-02",
+     "source_url": "https://rothleypark.co.uk/visitors/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 20376,
+   "name": "Kenwick Park Golf Club",
+   "official_url": "https://www.kenwickparkgolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/kenwick-park-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 30,
+     "kind": "unspecified",
+     "covers": "Sunday to Friday",
+     "season": "Winter (Nov - Mar), 2026 fees: £30",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.kenwickparkgolf.co.uk/visitors/visitors-and-green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 20381,
+   "name": "Spalding Golf Club",
+   "official_url": "https://www.spaldinggolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/spalding-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 32.5,
+     "kind": "unspecified",
+     "covers": "Monday - Friday",
+     "season": "Winter (1 Nov - 31 Mar): £32.5",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.spaldinggolfclub.co.uk/green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 20389,
+   "name": "Royal Cromer Golf Club",
+   "official_url": null,
+   "listing_url": "http://localhost:8083/places/royal-cromer-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 80,
+     "kind": "eighteen_hole",
+     "covers": "visitor 18 holes Mon-Fri",
+     "season": "Low season November 2026 - March: £80",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.royalcromergolfclub.com/golf/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 20405,
+   "name": "North Cliff Golf Club",
+   "official_url": "https://www.northcliffgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/north-cliff-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 35,
+     "kind": "unspecified",
+     "covers": "per day weekdays",
+     "season": "Winter (1 Nov - 31 Mar): £35",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.northcliffgolfclub.co.uk/green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 20430,
+   "name": "Sitwell Park Golf Club",
+   "official_url": "https://sitwellgolfclub.com/",
+   "listing_url": "http://localhost:8083/places/sitwell-park-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 25,
+     "kind": "unspecified",
+     "covers": "Monday - Friday",
+     "season": "Winter (1 Nov - 31 Mar): £25",
+     "checked_on": "2026-11-02",
+     "source_url": "https://sitwellgolfclub.com/visitors/"
+    }
+   ]
+  },
+  {
+   "course_id": 20461,
+   "name": "Wheathill Golf Club",
+   "official_url": "https://wheathillgolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/wheathill-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 25,
+     "kind": "eighteen_hole",
+     "covers": "18 holes Mon-Sun, winter tees",
+     "season": "Winter: £25",
+     "checked_on": "2026-11-02",
+     "source_url": "https://wheathillgolf.co.uk/about-us-new/green-fees.html"
+    }
+   ]
+  },
+  {
+   "course_id": 20472,
+   "name": "Drayton Park Golf Club",
+   "official_url": "https://www.draytonparkgc.co.uk/",
+   "listing_url": "http://localhost:8083/places/drayton-park-golf-club-2/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 55,
+     "kind": "unspecified",
+     "covers": "Adult, off peak (Mon - Thurs)",
+     "season": "Winter Green Fees (November to March): £55",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.draytonparkgc.co.uk/green_fees"
+    }
+   ]
+  },
+  {
+   "course_id": 20488,
+   "name": "Reddish Vale Golf Club",
+   "official_url": "https://www.rvgc.co.uk/",
+   "listing_url": "http://localhost:8083/places/reddish-vale-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 35,
+     "kind": "eighteen_hole",
+     "covers": "18 holes, weekday",
+     "season": "1st November 2026 to 31st March 2027: £35",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.rvgc.co.uk/visitors/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 20506,
+   "name": "Hurtmore Golf Club",
+   "official_url": "https://www.hurtmore-golf.co.uk/",
+   "listing_url": "http://localhost:8083/places/hurtmore-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 35,
+     "kind": "unspecified",
+     "covers": "Visitors, Mon to Thurs, before 12pm",
+     "season": "25th Oct to 31st Dec: £35",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.hurtmore-golf.co.uk/golf"
+    }
+   ]
+  },
+  {
+   "course_id": 20513,
+   "name": "Reigate Hill Golf Club",
+   "official_url": "https://www.reigatehillgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/reigate-hill-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 34,
+     "kind": "unspecified",
+     "covers": "Visitor, Mon - Thu, 7am - 10am",
+     "season": "Winter Green Fees (November - March): £34",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.reigatehillgolfclub.co.uk/golf/visitors.html"
+    }
+   ]
+  },
+  {
+   "course_id": 20517,
+   "name": "Tyrrells Wood Golf Club",
+   "official_url": "https://www.tyrrellswoodgolfclub.com/",
+   "listing_url": "http://localhost:8083/places/tyrrells-wood-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 85,
+     "kind": "unspecified",
+     "covers": "Weekday",
+     "season": "Winter: 25th October 2026 - 27th March 2027: £85",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.tyrrellswoodgolfclub.com/green_fees"
+    }
+   ]
+  },
+  {
+   "course_id": 20520,
+   "name": "Worplesdon Golf Club",
+   "official_url": "https://worplesdongc.co.uk/",
+   "listing_url": "http://localhost:8083/places/worplesdon-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 130,
+     "kind": "eighteen_hole",
+     "covers": "18 holes Mon-Thu",
+     "season": "Winter (Nov - Mar): £130",
+     "checked_on": "2026-11-02",
+     "source_url": "https://worplesdongc.co.uk/visitors/"
+    }
+   ]
+  },
+  {
+   "course_id": 20533,
+   "name": "Ferrybridge Golf Club",
+   "official_url": "https://www.ferrybridgegolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/ferrybridge-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 27,
+     "kind": "eighteen_hole",
+     "covers": "Green Fees 18 Holes Monday - Sunday £27 Visitor",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.ferrybridgegolf.co.uk/"
+    }
+   ]
+  },
+  {
+   "course_id": 20539,
+   "name": "Woolley Park Golf Club",
+   "official_url": "https://woolleyparkgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/woolley-park-golf-club/",
+   "holes": [
+    18,
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 26,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "Prices valid from 1 Apr 2026, Main Course midweek",
+     "checked_on": "2026-11-03",
+     "source_url": "https://woolleyparkgolfclub.co.uk/prices"
+    }
+   ]
+  },
+  {
+   "course_id": 20542,
+   "name": "Woodford Golf Club",
+   "official_url": "https://woodfordgolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/woodford-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 18,
+     "kind": "unspecified",
+     "covers": "Regular prices (Non Premium times) £18.00 £13.00 £20.00",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://woodfordgolf.co.uk/visitor-information"
+    }
+   ]
+  },
+  {
+   "course_id": 20544,
+   "name": "Poulton Park Golf Club",
+   "official_url": "https://www.poultonparkgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/poulton-park-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 15,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "24 Oct 2026 to 31 Mar 2027, Monday to Friday",
+     "checked_on": "2026-11-03",
+     "source_url": "https://www.poultonparkgolfclub.co.uk/green-fees-and-booking"
+    }
+   ]
+  },
+  {
+   "course_id": 20574,
+   "name": "West Sussex Golf Club",
+   "official_url": "https://westsussexgolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/west-sussex-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 145,
+     "kind": "unspecified",
+     "covers": "two-ball Mon-Thu per person",
+     "season": "Winter (1 Nov - 20 Dec 2026, 5 Jan - 31 Mar 2027): £145",
+     "checked_on": "2026-11-02",
+     "source_url": "https://westsussexgolf.co.uk/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 20590,
+   "name": "Wallasey Golf Club",
+   "official_url": "https://wallaseygolfclub.com/",
+   "listing_url": "http://localhost:8083/places/wallasey-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 130,
+     "kind": "unspecified",
+     "covers": "Mon, Tue & Thu",
+     "season": "Winter 2026/27 (November and February): £130",
+     "checked_on": "2026-11-02",
+     "source_url": "https://wallaseygolfclub.com/visitors/"
+    }
+   ]
+  },
+  {
+   "course_id": 20600,
+   "name": "The Vale Golf & Country Club",
+   "official_url": "https://www.thevalegolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/the-vale-golf-country-club/",
+   "holes": [
+    18,
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 35,
+     "kind": "unspecified",
+     "covers": "visitor Mon-Fri",
+     "season": "Winter 2026/27 (1 Nov - 31 Mar): £35",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.thevalegolf.co.uk/green_fees"
+    }
+   ]
+  },
+  {
+   "course_id": 20612,
+   "name": "Muthill Golf Club",
+   "official_url": "https://muthillgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/muthill-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 20,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "2026, Tuesday to Sunday",
+     "checked_on": "2026-11-03",
+     "source_url": "https://muthillgolfclub.co.uk/visitors-section?ComeFromCat=370"
+    }
+   ]
+  },
+  {
+   "course_id": 20639,
+   "name": "Porthmadog Golf Club",
+   "official_url": "https://porthmadog-golf-club.co.uk/",
+   "listing_url": "http://localhost:8083/places/porthmadog-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 35,
+     "kind": "unspecified",
+     "covers": "weekdays",
+     "season": "Winter (1 Nov 2026 - 31 Mar 2027): £35",
+     "checked_on": "2026-11-02",
+     "source_url": "https://porthmadog-golf-club.co.uk/green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 20653,
+   "name": "Trefloyne Golf Club",
+   "official_url": "https://trefloynegolf.com/",
+   "listing_url": "http://localhost:8083/places/trefloyne-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 22,
+     "kind": "eighteen_hole",
+     "covers": "18 holes weekday",
+     "season": "Winter (November - March): £22",
+     "checked_on": "2026-11-02",
+     "source_url": "https://trefloynegolf.com/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 20761,
+   "name": "Formby Golf Club",
+   "official_url": "https://www.formbygolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/formby-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 155,
+     "kind": "unspecified",
+     "covers": "adult Monday - Friday",
+     "season": "November 2026 - February 2027: £155",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.formbygolfclub.co.uk/play/play-formby/"
+    }
+   ]
+  },
+  {
+   "course_id": 20762,
+   "name": "Aldeburgh Golf Club",
+   "official_url": "https://www.aldeburghgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/aldeburgh-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 19,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "Nov 2026 to Feb 2027, River Course",
+     "checked_on": "2026-11-03",
+     "source_url": "https://www.aldeburghgolfclub.co.uk/the-experience/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 20785,
+   "name": "Ben Rhydding Golf Club",
+   "official_url": "https://www.benrhyddinggolfclub.com/",
+   "listing_url": "http://localhost:8083/places/ben-rhydding-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 27.5,
+     "kind": "eighteen_hole",
+     "covers": "Green Fees -Pay and Play 18 Holes £27.50",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.benrhyddinggolfclub.com/visitors/"
+    }
+   ]
+  },
+  {
+   "course_id": 20786,
+   "name": "Lansil Golf Club",
+   "official_url": "https://www.lansilgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/lansil-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 20,
+     "kind": "eighteen_hole",
+     "covers": "£20.00 FOR 18 HOLES",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.lansilgolfclub.co.uk/visitors/"
+    }
+   ]
+  },
+  {
+   "course_id": 20790,
+   "name": "March Golf Club",
+   "official_url": "https://marchgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/march-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 26,
+     "kind": "eighteen_hole",
+     "covers": "Visitor weekday, 18 holes",
+     "season": "Greenfees 1st November - 31st March: £26",
+     "checked_on": "2026-11-02",
+     "source_url": "https://marchgolfclub.co.uk/visitor-green-feesoffers"
+    }
+   ]
+  },
+  {
+   "course_id": 20791,
+   "name": "Cuddington Golf Club",
+   "official_url": "https://www.cuddingtongc.co.uk/",
+   "listing_url": "http://localhost:8083/places/cuddington-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 100,
+     "kind": "unspecified",
+     "covers": "Green Fee - £100 pp",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.cuddingtongc.co.uk/societies_and_visitors"
+    }
+   ]
+  },
+  {
+   "course_id": 20796,
+   "name": "The Halifax Golf Club",
+   "official_url": "https://www.halifaxgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/the-halifax-golf-club/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 30,
+     "kind": "unspecified",
+     "covers": "Winter Green Fees October 1st to March 31st Monday to Friday £30.00",
+     "season": "Winter, 1 October - 31 March",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.halifaxgolfclub.co.uk/green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 20802,
+   "name": "Hazlehead Park",
+   "official_url": "https://www.sportaberdeen.co.uk/",
+   "listing_url": "http://localhost:8083/places/hazlehead-park/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 22,
+     "kind": "unspecified",
+     "covers": "Adult, 18-hole course",
+     "season": "Winter Green Fees 1st November - 31st March: £22",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.sportaberdeen.co.uk/golf-aberdeen-bookings/visitor-green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 20856,
+   "name": "Lundin Ladies Golf Club",
+   "official_url": "https://lundinladiesgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/lundin-ladies-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 25,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "2026 green fees, adult",
+     "checked_on": "2026-11-03",
+     "source_url": "https://lundinladiesgolfclub.co.uk/green-fees"
+    }
+   ]
+  },
+  {
+   "course_id": 21645,
+   "name": "Oak Royal",
+   "official_url": "https://www.oakroyalgolf.co.uk/",
+   "listing_url": "http://localhost:8083/places/oak-royal/",
+   "holes": [],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 16,
+     "kind": "nine_hole",
+     "covers": "Visitor mid-week 9 holes",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.oakroyalgolf.co.uk/green-fees/"
+    }
+   ]
+  },
+  {
+   "course_id": 21655,
+   "name": "Elland Golf Club",
+   "official_url": "https://www.ellandgolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/elland-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 15,
+     "kind": "nine_hole",
+     "covers": "9 holes",
+     "season": "Winter rates 4 Oct 2026 to 31 Mar 2027, midweek or weekend",
+     "checked_on": "2026-11-03",
+     "source_url": "https://www.ellandgolfclub.co.uk/greenfees"
+    }
+   ]
+  },
+  {
+   "course_id": 21656,
+   "name": "Whitsand Bay Golf Club",
+   "official_url": "https://www.whitsandbaygolf.com/",
+   "listing_url": "http://localhost:8083/places/whitsand-bay-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 35,
+     "kind": "unspecified",
+     "covers": "Weekday",
+     "season": "Winter (1st Nov - 31st March): £35",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.whitsandbaygolf.com/visitors/"
+    }
+   ]
+  },
+  {
+   "course_id": 21658,
+   "name": "West London Golf Centre",
+   "official_url": "https://westlondongolfcentre.co.uk/",
+   "listing_url": "http://localhost:8083/places/west-london-golf-centre/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 21,
+     "kind": "nine_hole",
+     "covers": "Visitor midweek 9 holes (online only)",
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://westlondongolfcentre.co.uk/book-now/"
+    }
+   ]
+  },
+  {
+   "course_id": 21754,
+   "name": "Rishton Golf Club",
+   "official_url": "https://www.rishtongolfclub.co.uk/",
+   "listing_url": "http://localhost:8083/places/rishton-golf-club/",
+   "holes": [
+    18
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 25,
+     "kind": "unspecified",
+     "covers": null,
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://www.rishtongolfclub.co.uk/visitors"
+    }
+   ]
+  },
+  {
+   "course_id": 21757,
+   "name": "The Village Golf Course",
+   "official_url": "https://brandonandthevillagegolfcourses.co.uk/",
+   "listing_url": "http://localhost:8083/places/the-village-golf-course/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 15,
+     "kind": "unspecified",
+     "covers": null,
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://brandonandthevillagegolfcourses.co.uk/village-prices-and-times/"
+    }
+   ]
+  },
+  {
+   "course_id": 21809,
+   "name": "Birch Grove Golf Club",
+   "official_url": "https://birchgrovegolfclub.com/",
+   "listing_url": "http://localhost:8083/places/birch-grove-golf-club/",
+   "holes": [
+    9
+   ],
+   "status": "open",
+   "fees": [
+    {
+     "gbp": 18,
+     "kind": "unspecified",
+     "covers": null,
+     "season": "current (undated)",
+     "checked_on": "2026-11-02",
+     "source_url": "https://birchgrovegolfclub.com/visitors/"
+    }
+   ]
+  }
+ ]
+}

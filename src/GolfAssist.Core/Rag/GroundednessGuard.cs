@@ -45,6 +45,10 @@ public static partial class GroundednessGuard
         return new GuardReport(bad.Count == 0, bad, false);
     }
 
+    /// <summary>All £ figures in a text (same pattern the guard uses).</summary>
+    public static IEnumerable<decimal> Pounds(string text) =>
+        Pound().Matches(text).Select(m => decimal.Parse(m.Groups["n"].Value.Replace(",", ""), CultureInfo.InvariantCulture));
+
     private static void Add(HashSet<string> set, string? url)
     {
         if (!string.IsNullOrWhiteSpace(url)) set.Add(Norm(url));

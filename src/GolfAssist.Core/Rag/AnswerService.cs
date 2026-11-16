@@ -1,6 +1,8 @@
 using System.Text;
 using System.Text.Json;
+using System.Diagnostics;
 using GolfAssist.Core.Data;
+using GolfAssist.Core.Observability;
 using GolfAssist.Core.Search;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
@@ -12,7 +14,17 @@ public sealed record Citation(int CourseId, string Name, string ListingUrl, stri
 
 public sealed record AskResponse(
     string Question, string Answer, string Mode, IReadOnlyList<Citation> Citations, IReadOnlyList<CourseHit> Results,
-    IReadOnlyList<string> Unknowns, GuardReport Guard, ParsedQuery Parsed);
+    IReadOnlyList<string> Unknowns, GuardReport Guard, ParsedQuery Parsed)
+{
+    /// <summary>"grounded-composer" when no model wrote any text, else "provider:model" (e.g. "ollama:qwen2.5:3b").</summary>
+    public string ModelId { get; init; } = AnswerService.GroundedModelId;
+    public AnswerUsage Usage { get; init; } = AnswerUsage.None;
+    /// <summary>passed | fell_back (a model answer failed the guard and the grounded answer was served instead).</summary>
+    public string GuardVerdict => Guard.FellBack ? "fell_back" : Guard.Passed ? "passed" : "failed";
+    /// <summary>True when the answer says "Unknown" (the service abstained on all or part of the question).</summary>
+    public bool Abstained => Answer.StartsWith("Unknown", StringComparison.OrdinalIgnoreCase) || Unknowns.Count > 0;
+    public double LatencyMs { get; init; }
+}
 
 public enum AnswerMode { NoLlm, Llm }
 
@@ -24,26 +36,77 @@ public enum AnswerMode { NoLlm, Llm }
 /// </summary>
 public sealed class AnswerService(
     CourseStore store, CourseSearchService search, CourseIndex index, QueryParser parser,
-    IChatClient? chat = null, ILogger<AnswerService>? log = null)
+    IChatClient? chat = null, ILogger<AnswerService>? log = null, ModelPrice? price = null)
 {
     private readonly ILogger _log = (ILogger?)log ?? NullLogger.Instance;
+    private readonly ModelPrice _price = price ?? ModelPrice.Free;
     public const int MaxQuestionLength = 300;
+    public const string GroundedModelId = "grounded-composer";
+    /// <summary>Per-call model timeout. 60 s by default; the failure drill and the runbook lower it.</summary>
+    public int ModelTimeoutSeconds { get; init; } = 60;
+
+    /// <summary>"provider:model" for the configured chat client, or null when there is none.</summary>
+    public string? ChatModelId { get; } = chat?.GetService<ChatClientMetadata>() is { } m
+        ? $"{(m.ProviderName ?? "chat").ToLowerInvariant()}:{m.DefaultModelId ?? "default"}" : chat == null ? null : "chat:unknown";
+
+    private sealed class UsageBox { public AnswerUsage? Value; }
 
     public async Task<AskResponse> AskAsync(string question, AnswerMode mode = AnswerMode.NoLlm, CancellationToken ct = default)
+    {
+        using var act = Telemetry.Source.StartActivity("answer.ask");
+        var sw = Stopwatch.StartNew();
+        var box = new UsageBox();
+        var r = await AskCoreAsync(question, mode, box, ct);
+        var usage = box.Value ?? AnswerUsage.None;
+        r = r with { ModelId = r.Mode is "llm" or "llm-fallback" ? ChatModelId ?? GroundedModelId : GroundedModelId, Usage = usage, LatencyMs = Math.Round(sw.Elapsed.TotalMilliseconds, 1) };
+        var tags = new TagList { { "mode", r.Mode }, { "verdict", r.GuardVerdict } };
+        Telemetry.Answers.Add(1, tags);
+        Telemetry.AnswerDuration.Record(sw.Elapsed.TotalMilliseconds, tags);
+        if (r.Abstained) Telemetry.Unknowns.Add(1, new TagList { { "mode", r.Mode } });
+        Telemetry.AnswerCostGbp.Record((double)usage.EstimatedCostGbp, new TagList { { "model", r.ModelId } });
+        foreach (var v in r.Guard.Violations)
+            Telemetry.GuardViolations.Add(1, new TagList { { "kind", v.StartsWith("fee") ? "fee" : v.StartsWith("url") ? "url" : "citation" } });
+        // Last line of defence, measured independently of the guard: any £ in the served text must be a re-checked source fee.
+        var allowed = r.Citations.Select(c => store.Get(c.CourseId)).OfType<Course>().SelectMany(FeeRules.Rankable).Select(f => f.Gbp).ToHashSet();
+        var invented = GroundednessGuard.Pounds(r.Answer).Count(v => !allowed.Contains(v));
+        if (invented > 0) Telemetry.InventedFeesServed.Add(invented);
+        act?.SetTag("golfassist.mode", r.Mode);
+        act?.SetTag("golfassist.model_id", r.ModelId);
+        act?.SetTag("golfassist.guard.verdict", r.GuardVerdict);
+        act?.SetTag("golfassist.citations", r.Citations.Count);
+        act?.SetTag("golfassist.abstained", r.Abstained);
+        act?.SetTag("gen_ai.usage.input_tokens", usage.InputTokens);
+        act?.SetTag("gen_ai.usage.output_tokens", usage.OutputTokens);
+        return r;
+    }
+
+    private async Task<AskResponse> AskCoreAsync(string question, AnswerMode mode, UsageBox box, CancellationToken ct)
     {
         question = (question ?? "").Trim();
         if (question.Length > MaxQuestionLength) question = question[..MaxQuestionLength];
         var p = parser.Parse(question);
-        var (text, sources, hits, unknowns) = await ComposeAsync(question, p, ct);
+        var rsw = Stopwatch.StartNew();
+        List<Course> sources; string text; IReadOnlyList<CourseHit> hits; List<string> unknowns;
+        using (var ra = Telemetry.Source.StartActivity("answer.retrieve"))
+        {
+            (text, sources, hits, unknowns) = await ComposeAsync(question, p, ct);
+            ra?.SetTag("golfassist.sources", sources.Count);
+        }
+        Telemetry.RetrievalDuration.Record(rsw.Elapsed.TotalMilliseconds);
 
         var modeName = "no-llm";
         if (mode == AnswerMode.Llm && chat != null && sources.Count > 0)
         {
             modeName = "llm";
-            var llm = await TryLlmAsync(question, sources, ct);
+            var llm = await TryLlmAsync(question, sources, box, ct);
             if (llm != null)
             {
-                var g = GroundednessGuard.Check(llm.Value.Text, sources);
+                GuardReport g;
+                using (var ga = Telemetry.Source.StartActivity("answer.guard"))
+                {
+                    g = GroundednessGuard.Check(llm.Value.Text, sources);
+                    ga?.SetTag("golfassist.guard.passed", g.Passed);
+                }
                 var cited = llm.Value.Ids.Where(id => sources.Any(s => s.Id == id)).ToList();
                 // The model writes a short summary; the deterministic, cited result list always follows it,
                 // so the model can never drop or reorder results.
@@ -56,7 +119,12 @@ public sealed class AnswerService(
             modeName = "llm-unavailable";
         }
 
-        var guard = GroundednessGuard.Check(text, sources);
+        GuardReport guard;
+        using (var ga = Telemetry.Source.StartActivity("answer.guard"))
+        {
+            guard = GroundednessGuard.Check(text, sources);
+            ga?.SetTag("golfassist.guard.passed", guard.Passed);
+        }
         if (!guard.Passed) // defensive: the composer should never fail its own guard
             return Build(question, GroundednessGuard.UnknownAnswer, modeName, sources, hits, unknowns, guard with { FellBack = true }, p);
         return Build(question, text, modeName, sources, hits, unknowns, guard, p);
@@ -194,7 +262,7 @@ public sealed class AnswerService(
         return string.Join(" | ", bits);
     }
 
-    private async Task<(string Text, List<int> Ids)?> TryLlmAsync(string question, List<Course> sources, CancellationToken ct)
+    private async Task<(string Text, List<int> Ids)?> TryLlmAsync(string question, List<Course> sources, UsageBox box, CancellationToken ct)
     {
         var records = sources.Take(8).Select(c => new
         {
@@ -210,13 +278,24 @@ public sealed class AnswerService(
             Reply with JSON only: {"answer": "<2-5 short sentences>", "citations": [<record ids you used>]}
             """;
         var user = $"Question: {question}\nRecords: {JsonSerializer.Serialize(records)}";
+        using var ma = Telemetry.Source.StartActivity("model.chat", ActivityKind.Client);
+        ma?.SetTag("gen_ai.operation.name", "chat");
+        ma?.SetTag("gen_ai.request.model", ChatModelId);
+        var msw = Stopwatch.StartNew();
         try
         {
             using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-            cts.CancelAfter(TimeSpan.FromSeconds(60));
+            cts.CancelAfter(TimeSpan.FromSeconds(ModelTimeoutSeconds));
             var resp = await chat!.GetResponseAsync(
                 [new ChatMessage(ChatRole.System, system), new ChatMessage(ChatRole.User, user)],
                 new ChatOptions { Temperature = 0, ResponseFormat = ChatResponseFormat.Json, MaxOutputTokens = 400 }, cts.Token);
+            Telemetry.ModelDuration.Record(msw.Elapsed.TotalMilliseconds, new TagList { { "outcome", "ok" } });
+            long inTok = resp.Usage?.InputTokenCount ?? 0, outTok = resp.Usage?.OutputTokenCount ?? 0;
+            box.Value = new AnswerUsage(inTok, outTok, _price.Cost(inTok, outTok));
+            Telemetry.InputTokens.Add(inTok, new TagList { { "model", ChatModelId } });
+            Telemetry.OutputTokens.Add(outTok, new TagList { { "model", ChatModelId } });
+            ma?.SetTag("gen_ai.usage.input_tokens", inTok);
+            ma?.SetTag("gen_ai.usage.output_tokens", outTok);
             var raw = resp.Text.Trim();
             var start = raw.IndexOf('{');
             var end = raw.LastIndexOf('}');
@@ -229,6 +308,9 @@ public sealed class AnswerService(
         }
         catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
         {
+            Telemetry.ModelDuration.Record(msw.Elapsed.TotalMilliseconds, new TagList { { "outcome", "error" } });
+            Telemetry.ModelErrors.Add(1, new TagList { { "error", ex.GetType().Name } });
+            ma?.SetStatus(ActivityStatusCode.Error, ex.GetType().Name);
             _log.LogWarning(ex, "Chat model unavailable; using the grounded no-LLM answer");
             return null;
         }

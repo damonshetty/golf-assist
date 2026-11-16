@@ -42,6 +42,11 @@ public sealed class AiOptions
     public string AzureEmbeddingDeployment { get; set; } = "text-embedding-3-small";
     public string? AzureSearchEndpoint { get; set; }
     public string AzureSearchIndex { get; set; } = "courses";
+    /// <summary>Per-call chat model timeout in seconds.</summary>
+    public int ModelTimeoutSeconds { get; set; } = 60;
+    /// <summary>Price used for the per-answer cost metric, GBP per 1M tokens. 0 for local models; set from the Azure price sheet in Phase 1.</summary>
+    public decimal PriceGbpPer1MInput { get; set; }
+    public decimal PriceGbpPer1MOutput { get; set; }
 }
 
 public sealed class MessagingOptions

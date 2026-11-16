@@ -30,3 +30,4 @@ infra/.terraform/
 *.tfvars
 !infra/example.tfvars
 crash.log
+eval/factcheck/snapshots/

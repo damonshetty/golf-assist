@@ -6,7 +6,31 @@ using Microsoft.Extensions.Options;
 namespace GolfAssist.Api;
 
 public sealed record AskRequest(string? Question, string? Mode);
-public sealed record AskApiResponse(string AnswerId, AskResponse Response);
+/// <summary>
+/// /api/ask response. Interface v1 (docs/eval-interface.md): fields are only ever added, never renamed or removed.
+/// The top-level fields are what evaluators need without digging into <see cref="Response"/>.
+/// </summary>
+public sealed record AskApiResponse(string AnswerId, AskResponse Response)
+{
+    public string InterfaceVersion => ApiInfo.InterfaceVersion;
+    public string ServiceVersion => ApiInfo.ServiceVersion;
+    public string TraceId { get; init; } = "";
+    public string Mode => Response.Mode;
+    public string ModelId => Response.ModelId;
+    public string GuardVerdict => Response.GuardVerdict;
+    public bool Abstained => Response.Abstained;
+    public double LatencyMs => Response.LatencyMs;
+    public GolfAssist.Core.Observability.AnswerUsage Usage => Response.Usage;
+}
+
+public static class ApiInfo
+{
+    public const string InterfaceVersion = "1";
+    public static readonly string ServiceVersion = GolfAssist.Core.Observability.Telemetry.Version;
+}
+
+/// <summary>Every error body: a stable machine code plus a human message.</summary>
+public sealed record ApiError(string Code, string Error);
 public sealed record FeedbackRequest(string? AnswerId, int Rating);
 
 /// <summary>Background worker for the re-index and report-change queues (in-process in Phase 0).</summary>

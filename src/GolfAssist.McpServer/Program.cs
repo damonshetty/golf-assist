@@ -10,7 +10,8 @@ var builder = Host.CreateApplicationBuilder(args);
 builder.Logging.AddConsole(o => o.LogToStandardErrorThreshold = LogLevel.Trace);
 builder.Services.AddGolfAssist(builder.Configuration);
 builder.Services
-    .AddMcpServer(o => o.ServerInfo = new() { Name = "golf-assist", Version = "0.1.0" })
+    .AddMcpServer(o => o.ServerInfo = new() { Name = "golf-assist", Version = GolfAssist.Core.Observability.Telemetry.Version })
     .WithStdioServerTransport()
-    .WithTools<CourseTools>(GolfAssist.Core.Data.Json.Options);
+    .WithTools<CourseTools>(GolfAssist.Core.Data.Json.Options)
+    .WithTools<AskTools>(GolfAssist.Core.Data.Json.Options);
 await builder.Build().RunAsync();

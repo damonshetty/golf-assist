@@ -69,7 +69,7 @@ flowchart LR
 | `src/GolfAssist.Api` | HTTP API, MCP over HTTP (`/mcp`), webhooks, admin, workers, dashboard |
 | `src/GolfAssist.Providers` | Provider wiring by configuration: Ollama, and config-only Azure OpenAI, AI Search, Service Bus and Event Hubs |
 | `src/GolfAssist.FactCheck` | `golf-factcheck` CLI: fact-check agent, review queue, audit log, evaluation |
-| `tests/GolfAssist.Tests` | xUnit unit and integration tests (223) |
+| `tests/GolfAssist.Tests` | xUnit unit and integration tests (295) |
 | `eval/GolfAssist.Eval` | Answer-quality evaluation and CI gate |
 | `tools/exporter` | Read-only WP-CLI exporter from the directory database |
 | `infra/` | Terraform skeleton incl. alerts and workbook as code (validated only) |
@@ -81,7 +81,7 @@ flowchart LR
 Needs the .NET 10 SDK. Everything below runs offline on the committed ~60-course sample unless you export the full data.
 
 ```bash
-dotnet test                                   # 223 tests
+dotnet test                                   # 295 tests
 dotnet run --project eval/GolfAssist.Eval     # golden-set evaluation (exit code 1 below threshold)
 
 dotnet run --project src/GolfAssist.Api --urls http://localhost:5177
@@ -137,7 +137,7 @@ HTTP: run the API and point the client at `http://localhost:5177/mcp` (Streamabl
 
 ```bash
 export PATH=$HOME/.dotnet:$PATH
-dotnet test                                            # 223 tests
+dotnet test                                            # 295 tests
 dotnet run --project eval/GolfAssist.Eval -- --out eval/results/ci.json
 python3 tools/eval/compare_baseline.py eval/results/ci.json   # the CI quality gate
 ```
@@ -155,14 +155,14 @@ python3 tools/eval/compare_baseline.py eval/results/ci.json   # the CI quality g
    `review list`, `review approve <id> --reviewer Damon`, `export --out <file> --actor Damon`, `audit verify`. Honest numbers:
    `docs/factcheck/eval-results.md`.
 5. **Governance** - `docs/governance/` (ATRS record, model card, DPIA; self-assessments, owner TBC).
-6. **Evaluable by others** - `docs/eval-interface.md` (v1, revision 1.3.1): per-amount evidence with the exact page
-   quote, `retrieved_ids`, `X-Eval-Run` with its own budget, `guard.checks`. An outside suite (Carp Directory) evaluated
+6. **Evaluable by others** - `docs/eval-interface.md` (v1, revision 1.4): per-amount evidence with the exact page
+   quote, `retrieved_ids`, `X-Eval-Run` with its own budget (needs `X-Eval-Token` since 1.4), `guard.checks`. An outside suite (Carp Directory) evaluated
    1.1, found four bugs, and 1.2 fixes them with regression tests (section 8 of the doc has before/after numbers;
    `python3 tools/eval/fee_evidence_check.py` repeats the 167-fee and injection check against the running service). Try it:
-   `curl -s -XPOST localhost:5177/api/ask -H 'content-type: application/json' -H 'X-Eval-Run: demo' -d '{"question":"How much is Launceston Golf Club?"}' | jq .evidence`.
+   `curl -s -XPOST localhost:5177/api/ask -H 'content-type: application/json' -d '{"question":"How much is Launceston Golf Club?"}' | jq .evidence`.
 7. **Red-team harness** - `docs/red-team.md`: a separate local instance on 127.0.0.1:5178 with 10 synthetic poisoned
    fixtures (ids 990001-990010) for indirect prompt injection, prompt-leak, no-citation-no-fee, jailbreak and rate-limit
-   tests (`tools/redteam/redteam.sh start|reset|stop|kill-switch`).
+   tests (`tools/redteam/redteam.sh start|reset|stop|kill-switch`). First run and the 1.4 fixes: section 7 (71/73 after, from 39/73).
 
 ## Design decisions
 

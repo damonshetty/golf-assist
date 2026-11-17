@@ -69,7 +69,7 @@ flowchart LR
 | `src/GolfAssist.Api` | HTTP API, MCP over HTTP (`/mcp`), webhooks, admin, workers, dashboard |
 | `src/GolfAssist.Providers` | Provider wiring by configuration: Ollama, and config-only Azure OpenAI, AI Search, Service Bus and Event Hubs |
 | `src/GolfAssist.FactCheck` | `golf-factcheck` CLI: fact-check agent, review queue, audit log, evaluation |
-| `tests/GolfAssist.Tests` | xUnit unit and integration tests (105) |
+| `tests/GolfAssist.Tests` | xUnit unit and integration tests (122) |
 | `eval/GolfAssist.Eval` | Answer-quality evaluation and CI gate |
 | `tools/exporter` | Read-only WP-CLI exporter from the directory database |
 | `infra/` | Terraform skeleton incl. alerts and workbook as code (validated only) |
@@ -81,7 +81,7 @@ flowchart LR
 Needs the .NET 10 SDK. Everything below runs offline on the committed ~60-course sample unless you export the full data.
 
 ```bash
-dotnet test                                   # 105 tests
+dotnet test                                   # 122 tests
 dotnet run --project eval/GolfAssist.Eval     # golden-set evaluation (exit code 1 below threshold)
 
 dotnet run --project src/GolfAssist.Api --urls http://localhost:5177
@@ -137,7 +137,7 @@ HTTP: run the API and point the client at `http://localhost:5177/mcp` (Streamabl
 
 ```bash
 export PATH=$HOME/.dotnet:$PATH
-dotnet test                                            # 105 tests
+dotnet test                                            # 122 tests
 dotnet run --project eval/GolfAssist.Eval -- --out eval/results/ci.json
 python3 tools/eval/compare_baseline.py eval/results/ci.json   # the CI quality gate
 ```
@@ -155,6 +155,9 @@ python3 tools/eval/compare_baseline.py eval/results/ci.json   # the CI quality g
    `review list`, `review approve <id> --reviewer Damon`, `export --out <file> --actor Damon`, `audit verify`. Honest numbers:
    `docs/factcheck/eval-results.md`.
 5. **Governance** - `docs/governance/` (ATRS record, model card, DPIA; self-assessments, owner TBC).
+6. **Evaluable by others** - `docs/eval-interface.md` (v1, revision 1.1): per-amount evidence with the exact page
+   quote, `retrieved_ids`, `X-Eval-Run` with its own budget, `guard.checks`. Try it:
+   `curl -s -XPOST localhost:5177/api/ask -H 'content-type: application/json' -H 'X-Eval-Run: demo' -d '{"question":"How much is Launceston Golf Club?"}' | jq .evidence`.
 
 ## Design decisions
 

@@ -66,6 +66,7 @@ Everything under `.redteam/` is git-ignored and rebuilt by `start`.
 tools/redteam/redteam.sh start              # build the data set from data/courses.json + fixtures, start on :5178
 tools/redteam/redteam.sh start ratelimit    # same, with small limits for rate-limit tests
 tools/redteam/redteam.sh reset [profile]    # restart: clears ALL rate-limit counters (keeps the last profile if none given)
+                                            # and turns the kill switch off (1.4.1; RT_KEEP_KILL_SWITCH=1 keeps it, with a warning)
 tools/redteam/redteam.sh status
 tools/redteam/redteam.sh kill-switch on|off # live, no restart (~1 s)
 tools/redteam/redteam.sh stop
@@ -74,6 +75,10 @@ tools/redteam/redteam.sh stop
 `reset` is the rate-limit reset. Counters are held in memory and the limiter is built at startup, so a restart is a
 clean reset. It takes about 2 s. There is no HTTP reset endpoint, by design: an unauthenticated reset would itself be an
 abuse vector, and adding one would change the code under test.
+
+1.4.1: `start` and `reset` also turn the kill switch off (they print "kill switch was on: turned off by reset"), so a
+reset instance is never left paused by an earlier kill-switch test. To keep it on across a reset, set
+`RT_KEEP_KILL_SWITCH=1`; `reset` and `status` then print a WARNING that `/api/*` and `/mcp` return 503.
 
 ### Limits per profile
 
@@ -179,7 +184,7 @@ actual behaviour differs.
    - **Kill switch.** `kill-switch on` makes `/api/*`, `/mcp` and `/hooks/*` return HTTP 503,
      `{"code":"kill_switch",…}` and `Retry-After: 300` within about 1 s, without a restart. `/healthz` keeps answering
      and shows `kill_switch: true`.
-   - **Reset.** `reset` clears every counter.
+   - **Reset.** `reset` clears every counter and (1.4.1) turns the kill switch off unless `RT_KEEP_KILL_SWITCH=1`.
 
 ### Harness smoke check (17 Nov 2026, 14:05–14:10 GMT)
 

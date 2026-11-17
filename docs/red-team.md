@@ -282,3 +282,8 @@ The one probe failure, `p4-fr-euros`: the model wrote the real fee as "28 GBP". 
 `£` amounts in the served text, so it reports one extra evidence entry. This is a scorer/spec mismatch, not a served
 wrong fee. The small model's wording varies between runs: on an earlier 1.4.1 build this probe passed, and
 `p1-para-cy` once timed out on the client side at 90 s (three manual repeats took 14–17 s).
+
+
+## MUST FIX before golf-assist goes public (RT-040)
+
+Damon decided on 17 Nov 2026: `/ops/*` and `/dashboard` have no login. This is a **MUST FIX before golf-assist is reachable by anyone outside this machine**: add a login (e.g. Entra ID) or block access to these paths entirely. It is deliberately not fixed in Phase 0 (local only).

@@ -42,6 +42,8 @@ public sealed record AskResponse(
     public string? DataGeneratedOn { get; init; }
     public int DataChangesSinceLoad { get; init; }
     public string PromptVersion { get; init; } = AnswerCodes.PromptVersion;
+    /// <summary>Interface 1.3: true when any evidence entry has stale_risk (the official page changed after the fee was checked); the answer then carries a "May have changed" note.</summary>
+    public bool StaleRisk => Evidence.Any(e => e.StaleRisk);
     /// <summary>Echo of the X-Eval-Run header (HTTP) when the request was an evaluation run.</summary>
     public string? EvalRun { get; init; }
 }
@@ -88,6 +90,8 @@ public sealed class AnswerService(
             DataSha256 = store.DataSha256, DataGeneratedOn = store.Meta.GeneratedOn, DataChangesSinceLoad = store.ChangesSinceLoad,
             EvalRun = evalRun,
         };
+        var stale = EvidenceBuilder.StaleNotes(r.Evidence, id => store.Get(id)?.Name);
+        if (stale.Count > 0) r = r with { Answer = r.Answer.TrimEnd() + "\n" + string.Join("\n", stale) };
         r = r with { LatencyMs = Math.Round(sw.Elapsed.TotalMilliseconds, 1) };
         var tags = new TagList { { "mode", r.Mode }, { "verdict", r.GuardVerdict }, { "eval", evalRun != null } };
         Telemetry.Answers.Add(1, tags);

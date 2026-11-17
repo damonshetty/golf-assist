@@ -28,6 +28,8 @@ public sealed record AskApiResponse(string AnswerId, AskResponse Response)
     public IReadOnlyList<string> UnknownCodes => Response.UnknownCodes;
     // v1.2 (additive)
     public IReadOnlyList<UnknownDetail> UnknownDetails => Response.UnknownDetails;
+    // v1.3 (additive)
+    public bool StaleRisk => Response.StaleRisk;
     public string? RefusalReason => Response.RefusalReason;
     public string? DataSha256 => Response.DataSha256;
     public string? DataGeneratedOn => Response.DataGeneratedOn;
@@ -60,7 +62,7 @@ public static class ApiInfo
 {
     public const string InterfaceVersion = "1";
     /// <summary>Additive revision within v1 (docs/eval-interface.md). interface_version stays "1" so v1 clients keep matching.</summary>
-    public const string InterfaceRevision = "1.2";
+    public const string InterfaceRevision = "1.3";
     public static readonly string ServiceVersion = GolfAssist.Core.Observability.Telemetry.Version;
 }
 

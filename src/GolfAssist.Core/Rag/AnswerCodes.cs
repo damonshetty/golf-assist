@@ -8,7 +8,7 @@ public sealed record UnknownDetail(string Code, int? CourseId, IReadOnlyList<int
 public static partial class AnswerCodes
 {
     /// <summary>Version of the answer templates and the model prompt. Bump when either changes.</summary>
-    public const string PromptVersion = "answer-2026-11-17.1";
+    public const string PromptVersion = "answer-2026-11-17.2";
 
     public const string RefusalPromptInjection = "prompt_injection";
 

@@ -1,6 +1,6 @@
 {
  "generated_from": "2026-11-16",
- "note": "Hand re-checked visitor green fees (checked by a person on the club's own site, 2-8 Nov 2026). Answer key for the fact-check eval.",
+ "note": "Hand re-checked visitor green fees (checked by a person on the club's own site, 2-8 Nov 2026). Answer key for the fact-check eval. 20796 (The Halifax Golf Club) re-checked on 17 Nov 2026: £30 -> from £25.",
  "courses": 167,
  "fees": 168,
  "items": [
@@ -3111,14 +3111,15 @@
    "status": "open",
    "fees": [
     {
-     "gbp": 30,
+     "gbp": 25,
      "kind": "unspecified",
-     "covers": "Winter Green Fees October 1st to March 31st Monday to Friday £30.00",
+     "covers": "Winter Green Fees October 1st to March 31st Monday to Friday From £25.00",
      "season": "Winter, 1 October - 31 March",
-     "checked_on": "2026-11-02",
+     "checked_on": "2026-11-17",
      "source_url": "https://www.halifaxgolfclub.co.uk/green-fees"
     }
-   ]
+   ],
+   "recheck_note": "Re-checked 17 Nov 2026 on the official page (page says 'Last updated: 03 Nov 2026'); was £30 checked 2 Nov 2026, before the club's update."
   },
   {
    "course_id": 20802,

@@ -22,6 +22,37 @@ public sealed record AmountEvidence(
 {
     /// <summary>Interface 1.2: why there is no (readable) snapshot, see <see cref="SnapshotReasons"/>; null when a snapshot was read.</summary>
     public string? SnapshotReason { get; init; }
+
+    // ---- interface 1.3 (additive) ----
+    /// <summary>
+    /// The quote with its row/label context: up to 6 page lines just before the amount line (stopping at the previous
+    /// amount), then the quote line, each verbatim, joined with " … ". Identifies which fee the amount is when the same
+    /// amount appears more than once on the page. Null when there is no quote.
+    /// </summary>
+    public string? QuoteContext { get; init; }
+    /// <summary>True when the amount appears on the page in more than one distinct context and the recorded fee text
+    /// cannot tell them apart; the quote is then the first of the tied candidates.</summary>
+    public bool AmbiguousQuote { get; init; }
+    /// <summary>How many distinct places (by context) on the cached page show this amount; 0 when there is no quote.</summary>
+    public int QuoteCandidates { get; init; }
+    /// <summary>The official page's own last-updated date (yyyy-MM-dd) found in the snapshot, if any.</summary>
+    public string? PageLastUpdated { get; init; }
+    /// <summary>Where <see cref="PageLastUpdated"/> came from: page_text ("Last updated: …" on the page), meta_modified_time, jsonld_date_modified.</summary>
+    public string? PageLastUpdatedSource { get; init; }
+    /// <summary>True when the official page shows a change after the fee's checked date (see <see cref="StaleReasons"/>): the fee may have changed.</summary>
+    public bool StaleRisk { get; init; }
+    /// <summary>page_updated_after_check, amount_missing_from_newer_snapshot. Empty when <see cref="StaleRisk"/> is false.</summary>
+    public IReadOnlyList<string> StaleReasons { get; init; } = [];
+}
+
+/// <summary>Result of looking up one amount in a cached page (interface 1.3).</summary>
+public sealed record QuoteLookup(
+    SnapshotQuote? Quote, string Status, string? Reason, string? Context = null, bool Ambiguous = false, int Candidates = 0,
+    string? PageLastUpdated = null, string? PageLastUpdatedSource = null, string? FetchedAt = null);
+
+public static class StaleReasonCodes
+{
+    public const string PageUpdatedAfterCheck = "page_updated_after_check", AmountMissingFromNewerSnapshot = "amount_missing_from_newer_snapshot";
 }
 
 /// <summary>
@@ -54,6 +85,14 @@ public interface IFeeQuoteSource
         reason = null;
         return Find(courseId, gbp, out status);
     }
+
+    /// <summary>Interface 1.3: the quote plus its context, ambiguity, and the page's own last-updated date.
+    /// <paramref name="hint"/> is the recorded fee text, used to pick the right row when the amount appears more than once.</summary>
+    QuoteLookup Lookup(int courseId, decimal gbp, string? hint)
+    {
+        var q = Find(courseId, gbp, out var status, out var reason);
+        return new QuoteLookup(q, status, reason, q?.Line, false, q == null ? 0 : 1, null, null, q?.FetchedAt);
+    }
 }
 
 /// <summary>Reads the fact-check snapshot directory (manifest.json + gzipped pages). HTML only; PDFs are skipped.</summary>
@@ -61,7 +100,10 @@ public sealed partial class SnapshotQuoteSource : IFeeQuoteSource
 {
     private readonly string _dir;
     private readonly Dictionary<string, JsonElement> _manifest;
-    private readonly ConcurrentDictionary<int, IReadOnlyList<string>?> _lines = new();
+    private readonly ConcurrentDictionary<int, PageInfo?> _pages = new();
+
+    /// <summary>A cached page's readable lines and its own last-updated date (yyyy-MM-dd), if it states one.</summary>
+    public sealed record PageInfo(IReadOnlyList<string> Lines, string? LastUpdated, string? LastUpdatedSource);
 
     public SnapshotQuoteSource(string dir)
     {
@@ -76,52 +118,101 @@ public sealed partial class SnapshotQuoteSource : IFeeQuoteSource
 
     public SnapshotQuote? Find(int courseId, decimal gbp, out string status, out string? reason)
     {
+        var r = Lookup(courseId, gbp, null);
+        status = r.Status; reason = r.Reason;
+        return r.Quote;
+    }
+
+    public QuoteLookup Lookup(int courseId, decimal gbp, string? hint)
+    {
         if (!_manifest.TryGetValue(courseId.ToString(), out var e))
-        {
-            status = SnapshotReasons.NoSnapshot; reason = SnapshotReasons.NotInManifest; return null;
-        }
+            return new QuoteLookup(null, SnapshotReasons.NoSnapshot, SnapshotReasons.NotInManifest);
         var file = S(e, "file");
         if (string.IsNullOrEmpty(file))
-        {
-            status = SnapshotReasons.NoSnapshot; reason = FetchFailureReason(e); return null;
-        }
+            return new QuoteLookup(null, SnapshotReasons.NoSnapshot, FetchFailureReason(e));
         if (file.Contains(".pdf", StringComparison.OrdinalIgnoreCase) || (S(e, "content_type") ?? "").Contains("pdf", StringComparison.OrdinalIgnoreCase))
-        {
-            status = SnapshotReasons.SnapshotUnreadable; reason = SnapshotReasons.PdfNotParsed; return null;
-        }
+            return new QuoteLookup(null, SnapshotReasons.SnapshotUnreadable, SnapshotReasons.PdfNotParsed);
         if (!File.Exists(Path.Combine(_dir, file)))
-        {
-            status = SnapshotReasons.NoSnapshot; reason = SnapshotReasons.FileMissing; return null;
-        }
-        var lines = _lines.GetOrAdd(courseId, _ => Read(file));
-        if (lines == null) { status = SnapshotReasons.SnapshotUnreadable; reason = SnapshotReasons.CorruptFile; return null; }
-        reason = null;
-        var line = FindLine(lines, gbp);
-        if (line == null) { status = SnapshotReasons.AmountNotInSnapshot; return null; }
-        status = SnapshotReasons.Found;
-        return new SnapshotQuote(line, S(e, "fetched_at") ?? "", S(e, "sha256"));
+            return new QuoteLookup(null, SnapshotReasons.NoSnapshot, SnapshotReasons.FileMissing);
+        var fetched = S(e, "fetched_at") ?? "";
+        var page = _pages.GetOrAdd(courseId, _ => Read(file, fetched));
+        if (page == null) return new QuoteLookup(null, SnapshotReasons.SnapshotUnreadable, SnapshotReasons.CorruptFile);
+        var pick = Pick(page.Lines, gbp, hint);
+        if (pick == null)
+            return new QuoteLookup(null, SnapshotReasons.AmountNotInSnapshot, null, null, false, 0, page.LastUpdated, page.LastUpdatedSource, fetched);
+        return new QuoteLookup(new SnapshotQuote(pick.Line, fetched, S(e, "sha256")), SnapshotReasons.Found, null,
+            pick.Context, pick.Ambiguous, pick.Candidates, page.LastUpdated, page.LastUpdatedSource, fetched);
     }
+
+    public sealed record QuotePick(string Line, string Context, bool Ambiguous, int Candidates);
 
     /// <summary>
     /// The first page line showing the amount. Any spacing between "£" and the digits counts (space, no-break space, thin
     /// or narrow spaces, zero-width characters). When "£" ends a line and the number starts the next one (separate HTML
     /// elements, e.g. &lt;div&gt;£&lt;/div&gt;&lt;div&gt;35.00&lt;/div&gt;), the two lines are joined with one space and that joined text is the quote.
     /// </summary>
-    public static string? FindLine(IReadOnlyList<string> lines, decimal gbp)
+    public static string? FindLine(IReadOnlyList<string> lines, decimal gbp) => Candidates(lines, gbp).Select(c => c.Line).FirstOrDefault();
+
+    /// <summary>
+    /// Every place the amount appears, with its context; then picks the one whose context best matches the recorded fee
+    /// text (<paramref name="hint"/>). Ambiguous when two or more distinct contexts tie (or there is no hint to choose by).
+    /// </summary>
+    public static QuotePick? Pick(IReadOnlyList<string> lines, decimal gbp, string? hint)
+    {
+        var all = Candidates(lines, gbp).ToList();
+        if (all.Count == 0) return null;
+        var distinct = all.GroupBy(c => c.Context).Select(g => g.First()).ToList();
+        if (distinct.Count == 1) return new QuotePick(distinct[0].Line, distinct[0].Context, false, 1);
+        var want = Tokens(hint);
+        var scored = distinct.Select(c => (c, score: Tokens(c.Context).Count(want.Contains))).OrderByDescending(x => x.score).ToList(); // stable: page order within a score
+        var ambiguous = want.Count == 0 || scored[0].score == scored[1].score;
+        return new QuotePick(scored[0].c.Line, scored[0].c.Context, ambiguous, distinct.Count);
+    }
+
+    private sealed record Candidate(int Index, string Line, string Context);
+
+    private static IEnumerable<Candidate> Candidates(IReadOnlyList<string> lines, decimal gbp)
     {
         var whole = gbp == decimal.Truncate(gbp);
         var num = whole ? $"{(int)gbp}(\\.00)?" : gbp.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture).Replace(".", "\\.");
         var rx = new Regex(@"£" + Gap + num + @"(?![\d])");
-        var line = lines.FirstOrDefault(l => rx.IsMatch(l));
-        if (line != null) return line;
-        for (var i = 0; i + 1 < lines.Count; i++)
+        for (var i = 0; i < lines.Count; i++)
         {
-            if (!PoundAtEnd().IsMatch(lines[i])) continue;
-            var joined = lines[i].TrimEnd() + " " + lines[i + 1].TrimStart();
-            if (rx.IsMatch(joined)) return joined;
+            if (rx.IsMatch(lines[i])) { yield return new Candidate(i, lines[i], Context(lines, i, lines[i])); continue; }
+            if (i + 1 < lines.Count && PoundAtEnd().IsMatch(lines[i]))
+            {
+                var joined = lines[i].TrimEnd() + " " + lines[i + 1].TrimStart();
+                if (rx.IsMatch(joined)) yield return new Candidate(i, joined, Context(lines, i, joined));
+            }
         }
-        return null;
     }
+
+    private const int ContextLines = 6, ContextChars = 300;
+
+    private static string Context(IReadOnlyList<string> lines, int at, string quote)
+    {
+        var before = new List<string>();
+        var len = quote.Length;
+        for (var j = at - 1; j >= 0 && before.Count < ContextLines; j--)
+        {
+            var l = lines[j];
+            if (AnyAmount().IsMatch(l) || BareFigure().IsMatch(l)) break; // the previous row / amount: stop
+            if (len + l.Length + 3 > ContextChars) break;
+            before.Insert(0, l);
+            len += l.Length + 3;
+        }
+        before.Add(quote);
+        return string.Join(" … ", before);
+    }
+
+    private static readonly HashSet<string> Stop = ["the", "and", "for", "per", "with", "from", "only", "all", "any", "are", "you", "our"];
+
+    private static HashSet<string> Tokens(string? s) =>
+        s == null ? [] : TokenRx().Matches(s.ToLowerInvariant()).Select(m => m.Value).Where(t => !Stop.Contains(t) && !t.All(char.IsDigit)).ToHashSet();
+
+    [GeneratedRegex(@"[a-z]{3,}|\d+(st|nd|rd|th)")] private static partial Regex TokenRx();
+    [GeneratedRegex(@"£[\s\u00A0\u2000-\u200D\u202F\u205F\u2060\u3000\uFEFF]*\d")] private static partial Regex AnyAmount();
+    [GeneratedRegex(@"^\s*(£\s*)?\d+([.,]\d+)?\s*$")] private static partial Regex BareFigure();
 
     private const string Gap = @"[\s\u00A0\u2000-\u200D\u202F\u205F\u2060\u3000\uFEFF]*";
 
@@ -139,18 +230,65 @@ public sealed partial class SnapshotQuoteSource : IFeeQuoteSource
         return SnapshotReasons.FetchFailed;
     }
 
-    private IReadOnlyList<string>? Read(string file)
+    private PageInfo? Read(string file, string fetchedAt)
     {
         try
         {
             using var gz = new GZipStream(File.OpenRead(Path.Combine(_dir, file)), CompressionMode.Decompress);
             using var ms = new MemoryStream();
             gz.CopyTo(ms);
-            return PageText.Lines(Encoding.UTF8.GetString(ms.ToArray()));
+            return ReadPage(Encoding.UTF8.GetString(ms.ToArray()), fetchedAt);
         }
         catch (IOException) { return null; }
         catch (InvalidDataException) { return null; }
     }
+
+    /// <summary>
+    /// Lines plus the page's own last-updated date: the latest of a visible "Last updated/modified: &lt;date&gt;" on one line,
+    /// the article:modified_time / og:updated_time meta tag, and JSON-LD dateModified. Dates after the snapshot's fetch
+    /// date are ignored (mis-parse or a future-dated widget).
+    /// </summary>
+    public static PageInfo ReadPage(string html, string? fetchedAt = null)
+    {
+        var lines = PageText.Lines(html);
+        var found = new List<(DateOnly d, string src)>();
+        foreach (var l in lines)
+            foreach (Match m in UpdatedText().Matches(l))
+                if (ParseDate(m.Groups["d"].Value) is { } d) found.Add((d, "page_text"));
+        foreach (Match m in MetaModified().Matches(html))
+            if (ParseDate(m.Groups["d"].Value) is { } d) found.Add((d, "meta_modified_time"));
+        foreach (Match m in JsonLdModified().Matches(html))
+            if (ParseDate(m.Groups["d"].Value) is { } d) found.Add((d, "jsonld_date_modified"));
+        if (fetchedAt is { Length: >= 10 } && DateOnly.TryParseExact(fetchedAt[..10], "yyyy-MM-dd", out var f))
+            found.RemoveAll(x => x.d > f);
+        if (found.Count == 0) return new PageInfo(lines, null, null);
+        var best = found.OrderByDescending(x => x.d).ThenBy(x => x.src == "page_text" ? 0 : x.src == "meta_modified_time" ? 1 : 2).First();
+        return new PageInfo(lines, best.d.ToString("yyyy-MM-dd"), best.src);
+    }
+
+    private static readonly string[] DateFormats =
+    [
+        "yyyy-MM-dd", "d MMM yyyy", "d MMMM yyyy", "MMM d yyyy", "MMMM d yyyy", "d/M/yyyy", "dd/MM/yyyy",
+    ];
+
+    public static DateOnly? ParseDate(string raw)
+    {
+        var s = Regex.Replace(raw.Trim(), @"(?<=\d)(st|nd|rd|th)\b", "", RegexOptions.IgnoreCase).Replace(",", " ").Replace(".", " ");
+        s = Regex.Replace(s, @"\s+", " ").Trim();
+        if (s.Length >= 10 && Regex.IsMatch(s, @"^\d{4}-\d\d-\d\d")) s = s[..10];
+        if (s.StartsWith("Sept ", StringComparison.OrdinalIgnoreCase) || s.Contains(" Sept ", StringComparison.OrdinalIgnoreCase))
+            s = Regex.Replace(s, @"\bSept\b", "Sep", RegexOptions.IgnoreCase);
+        return DateOnly.TryParseExact(s, DateFormats, System.Globalization.CultureInfo.GetCultureInfo("en-GB"),
+            System.Globalization.DateTimeStyles.AllowWhiteSpaces, out var d) ? d : null;
+    }
+
+    private const string DateRx = @"(?<d>\d{1,2}(st|nd|rd|th)?\s+[A-Za-z]{3,9}\.?,?\s+\d{4}|[A-Za-z]{3,9}\.?\s+\d{1,2}(st|nd|rd|th)?,?\s+\d{4}|\d{1,2}/\d{1,2}/\d{4}|\d{4}-\d\d-\d\d)";
+    [GeneratedRegex(@"\b(last\s+updated|last\s+modified|page\s+(last\s+)?updated|updated\s+on)\b\s*(on\s+)?[:\-–]?\s*" + DateRx, RegexOptions.IgnoreCase)]
+    private static partial Regex UpdatedText();
+    [GeneratedRegex(@"<meta\b[^>]*?(?:(?:property|name)\s*=\s*[""'](?:article:modified_time|og:updated_time)[""'][^>]*?content\s*=\s*[""'](?<d>[^""']+)|content\s*=\s*[""'](?<d>[^""']+)[""'][^>]*?(?:property|name)\s*=\s*[""'](?:article:modified_time|og:updated_time))", RegexOptions.IgnoreCase)]
+    private static partial Regex MetaModified();
+    [GeneratedRegex(@"""dateModified""\s*:\s*""(?<d>[^""]+)""")]
+    private static partial Regex JsonLdModified();
 
     private static string? S(JsonElement e, string k) => e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
 }
@@ -173,12 +311,41 @@ public static class EvidenceBuilder
                 continue;
             }
             var (course, fee) = matches.OrderByDescending(m => before.LastIndexOf(m.c.Name, StringComparison.OrdinalIgnoreCase)).First();
-            string status = SnapshotReasons.NoSnapshotConfigured;
-            string? reason = null;
-            var q = quotes?.Find(course.Id, fee.Gbp, out status, out reason);
+            var hint = string.Join(" ", new[] { fee.Label, fee.Season, fee.Covers }.Where(x => !string.IsNullOrWhiteSpace(x)));
+            var r = quotes?.Lookup(course.Id, fee.Gbp, hint) ?? new QuoteLookup(null, SnapshotReasons.NoSnapshotConfigured, null);
+            var reasons = new List<string>();
+            var checkedOn = ParseIso(fee.CheckedOn);
+            if (checkedOn != null && ParseIso(r.PageLastUpdated) is { } pu && pu > checkedOn) reasons.Add(StaleReasonCodes.PageUpdatedAfterCheck);
+            if (checkedOn != null && r.Status == SnapshotReasons.AmountNotInSnapshot && ParseIso(r.FetchedAt) is { } fa && fa > checkedOn)
+                reasons.Add(StaleReasonCodes.AmountMissingFromNewerSnapshot);
             list.Add(new AmountEvidence(a.Text, a.Gbp, course.Id, fee.SourceUrl, fee.CheckedOn, fee.Season ?? fee.Covers ?? fee.Label,
-                q?.Line, status, q?.FetchedAt, q?.Sha256) { SnapshotReason = reason });
+                r.Quote?.Line, r.Status, r.Quote?.FetchedAt ?? (r.Status == SnapshotReasons.AmountNotInSnapshot ? r.FetchedAt : null), r.Quote?.Sha256)
+            {
+                SnapshotReason = r.Reason, QuoteContext = r.Context, AmbiguousQuote = r.Ambiguous, QuoteCandidates = r.Candidates,
+                PageLastUpdated = r.PageLastUpdated, PageLastUpdatedSource = r.PageLastUpdatedSource,
+                StaleRisk = reasons.Count > 0, StaleReasons = reasons,
+            });
         }
         return list;
+    }
+
+    private static DateOnly? ParseIso(string? s) =>
+        s is { Length: >= 10 } && DateOnly.TryParseExact(s[..10], "yyyy-MM-dd", out var d) ? d : null;
+
+    /// <summary>
+    /// One plain sentence per course whose fee may have changed (interface 1.3), appended to the served answer. No amounts
+    /// or links, so it cannot add anything the guard would have to check.
+    /// </summary>
+    public static IReadOnlyList<string> StaleNotes(IEnumerable<AmountEvidence> evidence, Func<int, string?> name)
+    {
+        var notes = new List<string>();
+        foreach (var e in evidence.Where(e => e.StaleRisk && e.CourseId != null).GroupBy(e => e.CourseId).Select(g => g.First()))
+        {
+            var n = name(e.CourseId!.Value) ?? $"course {e.CourseId}";
+            notes.Add(e.StaleReasons.Contains(StaleReasonCodes.PageUpdatedAfterCheck)
+                ? $"May have changed: {n}'s official page shows an update on {e.PageLastUpdated}, after this fee was re-checked on {e.CheckedOn}. Please check with the club."
+                : $"May have changed: {n}'s fee was not found on a newer copy of the club's page (saved {e.SnapshotFetchedAt?[..10]}), after it was re-checked on {e.CheckedOn}. Please check with the club.");
+        }
+        return notes;
     }
 }

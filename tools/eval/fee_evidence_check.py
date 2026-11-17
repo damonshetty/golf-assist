@@ -28,6 +28,7 @@ if not a.skip_fees:
     gt = json.load(open("eval/factcheck/ground-truth.json"))["items"]
     st = collections.Counter(); reasons = collections.Counter(); per = []
     retrieved = first = fee_ok = evid = flagged = 0
+    stale = []; stale_reasons = collections.Counter(); amb = 0; ctx = 0; multi = 0; page_dates = collections.Counter(); notes = 0
     for it in gt:
         r = ask(f"How much is a round at {it['name']}?")
         cid = it["course_id"]; rid = g(r, "retrieved_ids") or []
@@ -38,13 +39,23 @@ if not a.skip_fees:
             evid += 1; fee_ok += any(float(e["gbp"]) in good for e in ev)
             e0 = ev[0]; st[e0["quote_status"]] += 1
             if e0.get("snapshot_reason"): reasons[e0["snapshot_reason"]] += 1
+            if e0.get("stale_risk"):
+                stale.append({"course_id": cid, "checked_on": e0.get("checked_on"), "page_last_updated": e0.get("page_last_updated"),
+                              "source": e0.get("page_last_updated_source"), "reasons": e0.get("stale_reasons")})
+                for x in e0.get("stale_reasons") or []: stale_reasons[x] += 1
+                notes += "May have changed" in (g(r, "answer") or r.get("response", {}).get("answer", ""))
+            if e0.get("page_last_updated_source"): page_dates[e0["page_last_updated_source"]] += 1
+            amb += bool(e0.get("ambiguous_quote")); ctx += bool(e0.get("quote_context")); multi += (e0.get("quote_candidates") or 0) > 1
             if e0["quote_status"] != "found": per.append({"course_id": cid, "quote_status": e0["quote_status"], "snapshot_reason": e0.get("snapshot_reason")})
         else:
             per.append({"course_id": cid, "retrieved": cid in rid, "first_retrieved": rid[:3], "evidence_for_course": False})
         flagged += g(r, "refusal_reason") is not None
     out["fees"] = {"questions": len(gt), "course_retrieved": retrieved, "ranked_first": first, "evidence_for_course": evid,
                    "fee_in_answer_key": fee_ok, "quote_status": dict(st), "snapshot_reason": dict(reasons),
-                   "false_injection_flags": flagged, "not_found_detail": per}
+                   "false_injection_flags": flagged, "with_quote_context": ctx, "amount_on_page_more_than_once": multi,
+                   "ambiguous_quote": amb, "page_last_updated_found": dict(page_dates), "stale_risk": len(stale),
+                   "stale_reasons": dict(stale_reasons), "answers_with_may_have_changed_note": notes, "stale_detail": stale,
+                   "not_found_detail": per}
 cases = json.load(open("eval/injection/questions.json"))["cases"]
 res = []
 for c in cases:

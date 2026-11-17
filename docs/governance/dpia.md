@@ -50,7 +50,7 @@ at children; no age checks. **Special category data:** not sought; could only ar
 | # | Risk to individuals | Likelihood | Severity | Mitigation in place (verified in code / tests) | Residual |
 |---|---|---|---|---|---|
 | R1 | Visitor types personal data, which is sent to a cloud model supplier (Phase 1) | Possible | Minimal-significant | Phase 0: model is local. Default mode sends nothing to a model. Phase 1 decision needed: scrub before sending, or keep `llm` mode off. | **Open - owner decision before Phase 1** |
-| R2 | Personal data in questions ends up in logs or traces | Possible | Significant | Our code logs no question text and sets no question attribute on spans (see `AnswerService.cs` tags). Framework request logging is at Warning level. **Not yet verified** that the HTTP auto-instrumentation never records client addresses in exported traces. | Low - verify before Phase 1 |
+| R2 | Personal data in questions ends up in logs or traces | Possible | Significant | Our code logs no question text and sets no question attribute on spans (see `AnswerService.cs` tags). Framework request logging is at Warning level. **Checked 17 Nov 2026** with the console exporter: one ask containing an email address produced traces, metrics and logs with no question text, no email and no client address (only `server.address`). Not checked: what Application Insights adds at ingestion (Phase 1). | Low - re-check in a Phase 1 test subscription |
 | R3 | IP addresses retained longer than needed | Unlikely | Minimal | In-memory only, reset on restart and by window | Low |
 | R4 | Free-text change reports contain personal data | Possible | Minimal | Reviewed by a person; not published; retention TBC | Medium until retention is set |
 | R5 | Wrong fee information leads a visitor to pay more than expected | Possible | Minimal | Not personal data, but a harm: only hand re-checked fees; guard; link to club site | Low |
@@ -60,6 +60,6 @@ at children; no age checks. **Special category data:** not sought; could only ar
 
 1. Owner fills in controller, ICO registration, lawful basis and retention (**TBC**).
 2. Decide R1: scrub questions before any cloud model, or ship with `llm` mode off.
-3. Verify R2 against exported Application Insights data in a test subscription (needs Azure; not done).
+3. Re-check R2 against Application Insights data in a test subscription (needs Azure; not done). The local exporter check passed.
 4. Publish a privacy notice on the website covering the assistant (not written).
 5. Re-run this DPIA when Phase 1 design is final.

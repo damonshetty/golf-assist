@@ -51,3 +51,13 @@ backend at all. They are the same rules as `infra/monitoring.tf`; see `docs/ops/
 `/ops/*` is on by default (`GolfAssist:Ops:Enabled`, default true) and **unauthenticated**: it shows aggregate numbers
 and flag values only (no question text, no IPs). Before Phase 1 it must be restricted (admin token or internal ingress) -
 not done yet.
+
+## Checks done
+
+- **17 Nov 2026, console exporter:** one `/api/ask` whose question contained an email address. Exported spans, metrics
+  and logs contained no question text, no email and no client address (`server.address` only). See
+  `docs/governance/dpia.md` R2.
+- `/ops/dashboard` screenshot (17 Nov 2026 00:44 UTC, 61 grounded asks while the LLM fact-check eval was loading the
+  CPU, hence grounded p95 42.5 ms): `docs/ops/img/ops-dashboard.png`.
+- Aspire dashboard: traces received during all drills and load tests (it reported its 10,000-trace limit). A headless
+  screenshot of its trace list came out blank, so none is committed; open `http://127.0.0.1:18888` to see it.

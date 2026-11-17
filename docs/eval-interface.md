@@ -269,7 +269,7 @@ The 33-question golden set on the 59-course sample still passes every gate (reca
 |---|---|---|
 | 1 | 16 Nov 2026 | First version (`d07a6a3`): `trace_id`, `model_id`, `guard_verdict`, `abstained`, `usage`, error codes, MCP `ask`. |
 | 1.1 | 17 Nov 2026 | Additive (`dba13bb`, docs `f13d1d7`): `evidence`, `retrieved_ids`, `trace_id` in the MCP body, data hash / `prompt_version`, `unknown_codes`, `refusal_reason`, `X-Eval-Run`, `guard.checks` incl. amounts without £. |
-| 1.3.1 | 17 Nov 2026 | `quote_context` redacts phone numbers and email addresses, new `evidence[].quote_context_redacted` (`15acf9b`). Data: the 9 `stale_risk` fees re-checked on the official pages; all unchanged, checked dates now 17 Nov, season dates changed for 20060 and 20639 (`data_sha256 17a382af…`). |
+| 1.3.1 | 17 Nov 2026 | `quote_context` redacts phone numbers and email addresses, new `evidence[].quote_context_redacted` (`15acf9b`); HTML scraps removed from `quote_context`; `quote_candidates` now counts every occurrence, new `quote_distinct_candidates` (`dc271d5`). Data: the 9 `stale_risk` fees re-checked on the official pages; all unchanged, checked dates now 17 Nov, season dates changed for 20060 and 20639 (`data_sha256 17a382af…`). |
 | 1.3 | 17 Nov 2026 | Additive (`e04cb52`): `evidence[].stale_risk`, `stale_reasons`, `page_last_updated(_source)`, top-level `stale_risk` and a "May have changed" answer line; `evidence[].quote_context`, `ambiguous_quote`, `quote_candidates` (and the best-matching row is now chosen as `quote`); `snapshot_fetched_at` also set for `amount_not_in_snapshot`; `prompt_version` `answer-2026-11-17.2`. Data: Halifax (20796) re-checked, £30 → from £25, checked 17 Nov (`data_sha256 ddbbd871…`). |
 | 1.2 | 17 Nov 2026 | Additive + fixes (`c7fd4bd`): `evidence[].snapshot_reason`; `no_snapshot` vs `snapshot_unreadable` now as documented; quote finder spacing and split `£`/number; named course outranks a town in its name; injection normalisation and new patterns; course ids in shared-name unknowns and `unknown_details`; `prompt_version` `answer-2026-11-17.1`. |
 
@@ -280,7 +280,7 @@ Code: commit `e04cb52`. `prompt_version` `answer-2026-11-17.2` (the answer may e
 | Field | Type | Meaning |
 |---|---|---|
 | `evidence[].quote_context` | string or null | The quote with its row/label context: up to 6 page lines just before the amount line, stopping at the previous line that shows an amount (the previous table row), capped at 300 characters, then the quote line. Each part is verbatim page text; parts are joined with ` … `. Example (Hurtmore 20506): `Mon to Thurs … Fri to Sun … 1st Jan to 28th Mar … 25th Oct to 31st Dec … Before 12pm … From 12pm … £ 35.00`. |
-| `evidence[].quote_candidates` | int | How many distinct places on the cached page show the amount (identical blocks repeated for mobile/desktop or tabs count once). 0 without a quote. |
+| `evidence[].quote_candidates` | int | 1.3: how many distinct places on the cached page show the amount (identical blocks counted once). **Changed in 1.3.1: every occurrence counts; see section 11 and `quote_distinct_candidates`.** 0 without a quote. |
 | `evidence[].ambiguous_quote` | bool | True when the amount is in two or more distinct places and the recorded fee text (label, season, covers) cannot pick one: the best-matching candidates tie on shared words, or nothing to match on. `quote`/`quote_context` are then the first of the tied candidates in page order. When it is false and `quote_candidates > 1`, the chosen `quote` is the candidate whose context shares the most words with the recorded fee text (1.2 always took the first). |
 | `evidence[].page_last_updated`, `page_last_updated_source` | string (yyyy-MM-dd) or null | The official page's own last-updated date found in the snapshot: the latest of a visible `Last updated / Last modified / Page updated / Updated on <date>` **on one line** (`page_text`), the `article:modified_time` / `og:updated_time` meta tag (`meta_modified_time`), and JSON-LD `dateModified` (`jsonld_date_modified`). Dates after the snapshot's fetch date are ignored. A label and date on separate lines (e.g. a course-conditions widget) are not used. |
 | `evidence[].stale_risk`, `stale_reasons` | bool, string array | `page_updated_after_check`: `page_last_updated` is a later day than the fee's `checked_on` (same day does not count; `checked_on` has no time). `amount_missing_from_newer_snapshot`: `quote_status` is `amount_not_in_snapshot` and the snapshot was fetched on a later day than `checked_on`. A risk flag, not a finding: CMS modified dates change for edits that have nothing to do with prices. |
@@ -302,7 +302,7 @@ The 9 stale flags are leads for a manual re-check, not known errors: only Halifa
 
 ## 11. Revision 1.3.1 (17 Nov 2026)
 
-Code: commit `15acf9b`. `prompt_version` unchanged (`answer-2026-11-17.2`).
+Code: commits `15acf9b` and `dc271d5` (served build). `prompt_version` unchanged (`answer-2026-11-17.2`).
 
 - **`quote_context` never contains phone numbers or email addresses.** Before the context is returned, email addresses
   (also `name [at] club.co.uk` / `(at) … (dot)` spellings) become `[email removed]`, and phone numbers become
@@ -312,9 +312,24 @@ Code: commit `15acf9b`. `prompt_version` unchanged (`answer-2026-11-17.2`).
   context is no longer a word-for-word copy at the redacted spots. New `evidence[].quote_context_redacted` (bool) says
   when this happened. **`quote` itself is unchanged** (verbatim page line, still checkable against the page); in the
   167 fee questions no `quote` line contains a phone number or email address.
-- Measured (full data, 167 fee questions): 1.3 returned contact details in `quote_context` for **16** courses
-  (business phone numbers and emails printed near the price tables); 1.3.1: **0** (16 contexts redacted; an independent
-  loose scan for `@`, `[at]` and any run of 9+ digits found nothing).
+- Measured (full data, 167 fee questions, 1.3 and 1.3.1 asked the same questions side by side): 1.3 returned contact
+  details in `quote_context` for **16** courses, **15 phone numbers (14 courses) and 8 email addresses** (19020, 19058,
+  19071, 19075, 19103, 19143, 19684, 19725, 19776, 19849, 19925, 20113, 20275, 20350, 20517, 21809; all clubs' business
+  contacts printed near the price tables). 1.3.1: all 16 contexts are redacted and **0** contact details remain (an
+  independent loose scan for `@`, `[at]` and any run of 9+ digits found nothing). No `quote` line contains one.
+- **HTML scraps.** Broken markup such as `target="</em>blank">Local Rules` (19725) left `blank">` in the text. The page
+  reader now reads quoted attribute values whole when stripping tags (falling back to the old rule if a quote is
+  unbalanced), and each `quote_context` part is scrubbed of tag fragments (`<a href=…`), attribute tails ending in a quote
+  and `>` (`blank">`), and stray `href/src/target/class/style/rel/id/data-*="…"` pairs. In the 162 contexts no `"`, `<`,
+  `>` or `attr=` remains. Because tags are now stripped correctly, such a part matches the page's visible text.
+- **`quote_candidates` counts every occurrence.** Rule chosen: `quote_candidates` = how many times the amount appears on
+  the cached page, identical repeated tables/rows (e.g. desktop and mobile copies) counted separately; new
+  `quote_distinct_candidates` = how many of those have different contexts. `ambiguous_quote` is judged on the distinct
+  ones, so identical repeats never make a quote ambiguous. 19641 (£55 in two identical tables): 1.3 said 1; 1.3.1 says
+  `quote_candidates: 2`, `quote_distinct_candidates: 1`, `ambiguous_quote: false`. Across the 167: amount on the page
+  more than once 80 (was 79 counted by distinct contexts), `ambiguous_quote` 15 (unchanged), no `quote` line changed.
+- For evaluators that check `quote_context` parts word for word against the page: a part containing `[phone removed]`
+  or `[email removed]` is not verbatim at that spot; skip or mask it when `quote_context_redacted` is true.
 
 **Data change in this release:** the 9 courses flagged `stale_risk` in 1.3 (18920, 19244, 19256, 19476, 19668, 19835,
 20060, 20430, 20639) were re-checked on the clubs' official pages on 17 Nov 2026. **All 9 fees are unchanged**; their

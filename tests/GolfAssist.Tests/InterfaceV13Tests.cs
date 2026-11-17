@@ -71,7 +71,8 @@ public class InterfaceV13Tests
         const string block = "<table><tr><td>Weekday</td><td>£30</td></tr></table>";
         var p = SnapshotQuoteSource.Pick(SnapshotQuoteSource.ReadPage("<html><body>" + block + "<p>x £5</p>" + block + "</body></html>").Lines, 30m, null)!;
         Assert.False(p.Ambiguous);
-        Assert.Equal(1, p.Candidates);
+        Assert.Equal(2, p.Candidates);          // 1.3.1: every occurrence counts
+        Assert.Equal(1, p.DistinctCandidates);  // ...but both have the same context, so not ambiguous
     }
 
     // ---------- the page's own last-updated date ----------

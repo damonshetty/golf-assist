@@ -43,4 +43,43 @@ public class InterfaceV131Tests
         var e = new AmountEvidence("£30", 30m, 1, null, null, null, p.Line, "found", null, null) { QuoteContext = p.Context };
         Assert.True(e.QuoteContextRedacted);
     }
+
+    // ---------- HTML scraps in quote_context ----------
+
+    [Fact]
+    public void Broken_markup_inside_an_attribute_leaves_no_scraps()
+    {
+        // 19725: target="<em>blank" inside the <a> tag (an editor turned "_blank" into emphasis).
+        const string html = "<html><body><p><strong>Things To Know Before You Visit</strong><br />" +
+                            "<a href=\"https://docs.example/1\" target=\"<em>blank\">Dress Code</a><br />" +
+                            "<a href=\"https://docs.example/2\" target=\"</em>blank\">Local Rules</a></p>" +
+                            "<table><tr><td>Weekday visitor</td><td>£40</td></tr></table></body></html>";
+        var p = SnapshotQuoteSource.Pick(SnapshotQuoteSource.ReadPage(html).Lines, 40m, null)!;
+        Assert.Equal("Things To Know Before You Visit … Dress Code … Local Rules … Weekday visitor | £40", p.Context);
+        Assert.DoesNotContain("\"", p.Context);
+        Assert.DoesNotContain(">", p.Context);
+    }
+
+    [Theory]
+    [InlineData("blank\">Local Rules", "Local Rules")]
+    [InlineData("Dress Code <a href=\"https://x.test/a\" target=\"_blank", "Dress Code")]
+    [InlineData("See target=\"_blank\" Local Rules", "See Local Rules")]
+    [InlineData("Winter Weekday 18 holes £30", "Winter Weekday 18 holes £30")]
+    [InlineData("Juniors (Under 18) | £17.50 | £20", "Juniors (Under 18) | £17.50 | £20")]
+    [InlineData("Pay & Play – 9 holes £10", "Pay & Play – 9 holes £10")]
+    public void Markup_scraps_are_removed_and_text_kept(string input, string expected) =>
+        Assert.Equal(expected, SnapshotQuoteSource.ScrubMarkup(input));
+
+    // ---------- quote_candidates counts identical repeats ----------
+
+    [Fact]
+    public void Identical_tables_count_as_two_occurrences_and_one_distinct_context()
+    {
+        // 19641: the same green-fee table appears twice (desktop and mobile copies).
+        const string table = "<table><tr><td>Weekday Visitor</td><td>£55.00</td></tr></table>";
+        var p = SnapshotQuoteSource.Pick(SnapshotQuoteSource.ReadPage("<html><body>" + table + "<p>Book now £1 deposit</p>" + table + "</body></html>").Lines, 55m, null)!;
+        Assert.Equal(2, p.Candidates);
+        Assert.Equal(1, p.DistinctCandidates);
+        Assert.False(p.Ambiguous);
+    }
 }

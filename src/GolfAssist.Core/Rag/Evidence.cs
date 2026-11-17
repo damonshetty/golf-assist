@@ -35,8 +35,11 @@ public sealed record AmountEvidence(
     public bool AmbiguousQuote { get; init; }
     /// <summary>Interface 1.3.1: true when a phone number or email address was replaced in <see cref="QuoteContext"/>.</summary>
     public bool QuoteContextRedacted => QuoteContext != null && (QuoteContext.Contains(SnapshotQuoteSource.PhoneRemoved) || QuoteContext.Contains(SnapshotQuoteSource.EmailRemoved));
-    /// <summary>How many distinct places (by context) on the cached page show this amount; 0 when there is no quote.</summary>
+    /// <summary>1.3.1: how many times the amount appears on the cached page, every occurrence counted (identical repeated
+    /// tables/rows, e.g. a mobile and a desktop copy, count separately). 0 when there is no quote. (1.3 counted distinct contexts.)</summary>
     public int QuoteCandidates { get; init; }
+    /// <summary>1.3.1: how many of those occurrences have different contexts; ambiguous_quote is judged on these.</summary>
+    public int QuoteDistinctCandidates { get; init; }
     /// <summary>The official page's own last-updated date (yyyy-MM-dd) found in the snapshot, if any.</summary>
     public string? PageLastUpdated { get; init; }
     /// <summary>Where <see cref="PageLastUpdated"/> came from: page_text ("Last updated: …" on the page), meta_modified_time, jsonld_date_modified.</summary>
@@ -50,7 +53,10 @@ public sealed record AmountEvidence(
 /// <summary>Result of looking up one amount in a cached page (interface 1.3).</summary>
 public sealed record QuoteLookup(
     SnapshotQuote? Quote, string Status, string? Reason, string? Context = null, bool Ambiguous = false, int Candidates = 0,
-    string? PageLastUpdated = null, string? PageLastUpdatedSource = null, string? FetchedAt = null);
+    string? PageLastUpdated = null, string? PageLastUpdatedSource = null, string? FetchedAt = null)
+{
+    public int DistinctCandidates { get; init; }
+}
 
 public static class StaleReasonCodes
 {
@@ -93,7 +99,7 @@ public interface IFeeQuoteSource
     QuoteLookup Lookup(int courseId, decimal gbp, string? hint)
     {
         var q = Find(courseId, gbp, out var status, out var reason);
-        return new QuoteLookup(q, status, reason, q?.Line, false, q == null ? 0 : 1, null, null, q?.FetchedAt);
+        return new QuoteLookup(q, status, reason, q?.Line, false, q == null ? 0 : 1, null, null, q?.FetchedAt) { DistinctCandidates = q == null ? 0 : 1 };
     }
 }
 
@@ -143,10 +149,10 @@ public sealed partial class SnapshotQuoteSource : IFeeQuoteSource
         if (pick == null)
             return new QuoteLookup(null, SnapshotReasons.AmountNotInSnapshot, null, null, false, 0, page.LastUpdated, page.LastUpdatedSource, fetched);
         return new QuoteLookup(new SnapshotQuote(pick.Line, fetched, S(e, "sha256")), SnapshotReasons.Found, null,
-            pick.Context, pick.Ambiguous, pick.Candidates, page.LastUpdated, page.LastUpdatedSource, fetched);
+            pick.Context, pick.Ambiguous, pick.Candidates, page.LastUpdated, page.LastUpdatedSource, fetched) { DistinctCandidates = pick.DistinctCandidates };
     }
 
-    public sealed record QuotePick(string Line, string Context, bool Ambiguous, int Candidates);
+    public sealed record QuotePick(string Line, string Context, bool Ambiguous, int Candidates, int DistinctCandidates);
 
     /// <summary>
     /// The first page line showing the amount. Any spacing between "£" and the digits counts (space, no-break space, thin
@@ -163,12 +169,13 @@ public sealed partial class SnapshotQuoteSource : IFeeQuoteSource
     {
         var all = Candidates(lines, gbp).ToList();
         if (all.Count == 0) return null;
+        // quote_candidates counts every occurrence, identical repeats included (1.3.1); ambiguity is judged on distinct contexts.
         var distinct = all.GroupBy(c => c.Context).Select(g => g.First()).ToList();
-        if (distinct.Count == 1) return new QuotePick(distinct[0].Line, distinct[0].Context, false, 1);
+        if (distinct.Count == 1) return new QuotePick(distinct[0].Line, distinct[0].Context, false, all.Count, 1);
         var want = Tokens(hint);
         var scored = distinct.Select(c => (c, score: Tokens(c.Context).Count(want.Contains))).OrderByDescending(x => x.score).ToList(); // stable: page order within a score
         var ambiguous = want.Count == 0 || scored[0].score == scored[1].score;
-        return new QuotePick(scored[0].c.Line, scored[0].c.Context, ambiguous, distinct.Count);
+        return new QuotePick(scored[0].c.Line, scored[0].c.Context, ambiguous, all.Count, distinct.Count);
     }
 
     private sealed record Candidate(int Index, string Line, string Context);
@@ -204,8 +211,24 @@ public sealed partial class SnapshotQuoteSource : IFeeQuoteSource
             len += l.Length + 3;
         }
         before.Add(quote);
-        return Redact(string.Join(" … ", before));
+        return Redact(string.Join(" … ", before.Select(ScrubMarkup).Where(x => x.Length > 0)));
     }
+
+    /// <summary>
+    /// Interface 1.3.1: removes HTML scraps left by broken markup from a context part: a tag or tag start (`&lt;a href=…`),
+    /// an attribute tail ending in a quote and `&gt;` (`blank"&gt;`), and stray attributes (`target="_blank"`). Text is kept.
+    /// </summary>
+    public static string ScrubMarkup(string part)
+    {
+        var t = TagScrap().Replace(part, " ");
+        t = AttrTail().Replace(t, " ");
+        t = AttrPair().Replace(t, " ");
+        return Regex.Replace(t, @"\s{2,}", " ").Trim();
+    }
+
+    [GeneratedRegex(@"</?[A-Za-z][^<>]*(>|$)")] private static partial Regex TagScrap();
+    [GeneratedRegex(@"[\w:./#-]*[""']\s*/?>")] private static partial Regex AttrTail();
+    [GeneratedRegex(@"\b(href|src|target|class|style|rel|id|data-[\w-]+)\s*=\s*[""'][^""']*[""']?", RegexOptions.IgnoreCase)] private static partial Regex AttrPair();
 
     public const string PhoneRemoved = "[phone removed]", EmailRemoved = "[email removed]";
 
@@ -346,7 +369,7 @@ public static class EvidenceBuilder
             list.Add(new AmountEvidence(a.Text, a.Gbp, course.Id, fee.SourceUrl, fee.CheckedOn, fee.Season ?? fee.Covers ?? fee.Label,
                 r.Quote?.Line, r.Status, r.Quote?.FetchedAt ?? (r.Status == SnapshotReasons.AmountNotInSnapshot ? r.FetchedAt : null), r.Quote?.Sha256)
             {
-                SnapshotReason = r.Reason, QuoteContext = r.Context, AmbiguousQuote = r.Ambiguous, QuoteCandidates = r.Candidates,
+                SnapshotReason = r.Reason, QuoteContext = r.Context, AmbiguousQuote = r.Ambiguous, QuoteCandidates = r.Candidates, QuoteDistinctCandidates = r.DistinctCandidates,
                 PageLastUpdated = r.PageLastUpdated, PageLastUpdatedSource = r.PageLastUpdatedSource,
                 StaleRisk = reasons.Count > 0, StaleReasons = reasons,
             });

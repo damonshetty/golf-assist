@@ -26,7 +26,9 @@ public static partial class PageText
     [GeneratedRegex(@"<\s*(br|/p|/div|/li|/tr|/h[1-6]|/section|/article|/table|/ul|/ol|/dt|/dd|p|li|tr|h[1-6]|table)\b[^>]*>", RegexOptions.IgnoreCase)] private static partial Regex Breaks();
     [GeneratedRegex(@"<\s*/(td|th)\s*>", RegexOptions.IgnoreCase)] private static partial Regex Cells();
     [GeneratedRegex(@"(\s*\|\s*)+")] private static partial Regex Pipes();
-    [GeneratedRegex(@"<[^>]+>")] private static partial Regex Tags();
+    // A tag, reading quoted attribute values whole (so target="<em>blank" does not end the tag early); falls back to the
+    // plain form when a quote is unbalanced. Interface 1.3.1.
+    [GeneratedRegex(@"<(?:[^>""']|""[^""]{0,500}""|'[^']{0,500}')+>|<[^>]+>")] private static partial Regex Tags();
     [GeneratedRegex(@"[ \t\r\f\v]+")] private static partial Regex Space();
     [GeneratedRegex(@"\s+")] private static partial Regex AnyWs();
 }

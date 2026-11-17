@@ -12,6 +12,8 @@ tuning the rules, test (odd, 82) held out and run after tuning. Command:
 > 2 Nov → "From £25.00" winter Mon-Fri; the page was updated on 3 Nov). Re-run of the rules method with the new key:
 > recall, precision, wrong-fee rate and abstention unchanged on every split (the rules still miss Halifax); page
 > ceiling all 96.4 % → 97.0 %, dev 94.1 % → 95.3 %. The model run was not repeated.
+> The same day the 9 courses flagged `stale_risk` were re-checked: all fees unchanged (checked dates and two season
+> descriptions updated). Rules re-run: identical scores on every split.
 
 ## Definitions
 

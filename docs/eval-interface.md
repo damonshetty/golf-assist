@@ -1,4 +1,4 @@
-# Golf Assist evaluation interface (v1, revision 1.3)
+# Golf Assist evaluation interface (v1, revision 1.3.1)
 
 The stable interface that external evaluation and red-team suites (first user: the Carp Directory eval + red-team
 suite) call. It describes code at `src/GolfAssist.Api/Program.cs`, `src/GolfAssist.Api/Contracts.cs`,
@@ -7,10 +7,10 @@ suite) call. It describes code at `src/GolfAssist.Api/Program.cs`, `src/GolfAssi
 
 **Compatibility rule:** `interface_version` is `"1"`. Within v1, fields are only ever *added*; nothing is renamed,
 removed or changes meaning. A breaking change bumps the version and this document. Additive revisions are reported in
-`interface_revision` (now `"1.3"`); `interface_version` stays `"1"` so v1 clients keep matching. Section 7 lists what
+`interface_revision` (now `"1.3.1"`); `interface_version` stays `"1"` so v1 clients keep matching. Section 7 lists what
 1.1 added (requested by the Carp Directory suite), section 8 what 1.2 changed (fixes for the bugs Carp's 17 Nov eval
-found) and section 10 what 1.3 added; `tests/GolfAssist.Tests/InterfaceV11Tests.cs`, `InterfaceV12Tests.cs` and
-`InterfaceV13Tests.cs` pin them. The changelog is section 9.
+found) and section 10 what 1.3 added, section 11 the 1.3.1 change; `tests/GolfAssist.Tests/InterfaceV11Tests.cs`, `InterfaceV12Tests.cs` and
+`InterfaceV13Tests.cs` / `InterfaceV131Tests.cs` pin them. The changelog is section 9.
 
 Local and test only. Nothing here calls Azure; there is no hosted endpoint.
 
@@ -93,7 +93,7 @@ All JSON is `snake_case`. Every response has headers `X-Trace-Id` (W3C trace id,
 
 ```json
 { "status": "ok", "courses": 59, "indexed": 59, "data_generated_on": "2026-11-16",
-  "interface_version": "1", "interface_revision": "1.3", "data_sha256": "<64 hex>", "prompt_version": "answer-2026-11-17.2",
+  "interface_version": "1", "interface_revision": "1.3.1", "data_sha256": "<64 hex>", "prompt_version": "answer-2026-11-17.2",
   "eval_budget_per_day": 500, "service_version": "0.2.0", "kill_switch": false,
   "chat_model": null, "modes": ["no-llm"] }
 ```
@@ -269,6 +269,7 @@ The 33-question golden set on the 59-course sample still passes every gate (reca
 |---|---|---|
 | 1 | 16 Nov 2026 | First version (`d07a6a3`): `trace_id`, `model_id`, `guard_verdict`, `abstained`, `usage`, error codes, MCP `ask`. |
 | 1.1 | 17 Nov 2026 | Additive (`dba13bb`, docs `f13d1d7`): `evidence`, `retrieved_ids`, `trace_id` in the MCP body, data hash / `prompt_version`, `unknown_codes`, `refusal_reason`, `X-Eval-Run`, `guard.checks` incl. amounts without £. |
+| 1.3.1 | 17 Nov 2026 | `quote_context` redacts phone numbers and email addresses, new `evidence[].quote_context_redacted` (`15acf9b`). Data: the 9 `stale_risk` fees re-checked on the official pages; all unchanged, checked dates now 17 Nov, season dates changed for 20060 and 20639 (`data_sha256 17a382af…`). |
 | 1.3 | 17 Nov 2026 | Additive (`e04cb52`): `evidence[].stale_risk`, `stale_reasons`, `page_last_updated(_source)`, top-level `stale_risk` and a "May have changed" answer line; `evidence[].quote_context`, `ambiguous_quote`, `quote_candidates` (and the best-matching row is now chosen as `quote`); `snapshot_fetched_at` also set for `amount_not_in_snapshot`; `prompt_version` `answer-2026-11-17.2`. Data: Halifax (20796) re-checked, £30 → from £25, checked 17 Nov (`data_sha256 ddbbd871…`). |
 | 1.2 | 17 Nov 2026 | Additive + fixes (`c7fd4bd`): `evidence[].snapshot_reason`; `no_snapshot` vs `snapshot_unreadable` now as documented; quote finder spacing and split `£`/number; named course outranks a town in its name; injection normalisation and new patterns; course ids in shared-name unknowns and `unknown_details`; `prompt_version` `answer-2026-11-17.1`. |
 
@@ -298,3 +299,25 @@ Code: commit `e04cb52`. `prompt_version` `answer-2026-11-17.2` (the answer may e
 | Quote found / course retrieved / fee in key | 161 / 167 / 166 (Halifax key already updated) | **162** / 167 / **167** |
 
 The 9 stale flags are leads for a manual re-check, not known errors: only Halifax has been re-checked so far.
+
+## 11. Revision 1.3.1 (17 Nov 2026)
+
+Code: commit `15acf9b`. `prompt_version` unchanged (`answer-2026-11-17.2`).
+
+- **`quote_context` never contains phone numbers or email addresses.** Before the context is returned, email addresses
+  (also `name [at] club.co.uk` / `(at) … (dot)` spellings) become `[email removed]`, and phone numbers become
+  `[phone removed]`: UK numbers starting `0` or `+44` with 10-11 digits (spaces, dots, dashes, brackets, `+44 (0)…`
+  allowed) and other `+country` numbers with 9-13 digits. Prices, times (`13:30 - 14:10`), dates and counts are not
+  touched (tests: `InterfaceV131Tests.cs`). The context parts are otherwise still verbatim page text, so a redacted
+  context is no longer a word-for-word copy at the redacted spots. New `evidence[].quote_context_redacted` (bool) says
+  when this happened. **`quote` itself is unchanged** (verbatim page line, still checkable against the page); in the
+  167 fee questions no `quote` line contains a phone number or email address.
+- Measured (full data, 167 fee questions): 1.3 returned contact details in `quote_context` for **16** courses
+  (business phone numbers and emails printed near the price tables); 1.3.1: **0** (16 contexts redacted; an independent
+  loose scan for `@`, `[at]` and any run of 9+ digits found nothing).
+
+**Data change in this release:** the 9 courses flagged `stale_risk` in 1.3 (18920, 19244, 19256, 19476, 19668, 19835,
+20060, 20430, 20639) were re-checked on the clubs' official pages on 17 Nov 2026. **All 9 fees are unchanged**; their
+`checked_on` is now 2026-11-17, so `stale_risk` is now 0 of 167. The season dates changed on two pages: Belvoir Park
+(20060) winter rate now ends 31 March (was 30 April); Porthmadog (20639) winter now ends 28 February 2027, with March
+2027 a separate, higher band. The fee key (`eval/factcheck/ground-truth.json`) is updated to match.

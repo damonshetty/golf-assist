@@ -49,7 +49,7 @@ only; test was run after tuning.
 
 | Mode | Recall | Citation correctness | Invented fees served | Unknown accuracy | Guard adversarial | p95 latency | Model answers that fell back on the guard |
 |---|---|---|---|---|---|---|---|
-| Rule-based (`no-llm`), 17 Nov | 100% | 100% (114) | 0 | 100% | 100% | 4.8-5.8 ms | - |
+| Rule-based (`no-llm`), 17 Nov | 100% | 100% (114) | 0 | 100% | 100% | 3.9 ms (5.8 ms on 16 Nov) | - |
 | `llm`, `qwen2.5:1.5b`, 17 Nov 01:02 UTC | 100% | 100% (114) | 0 | 100% | 100% | 6,381 ms | **8 of 32** (25%); 1 question had no records so no model call |
 
 Both pass every gate, because in `llm` mode the deterministic cited list is always appended and the guard replaces

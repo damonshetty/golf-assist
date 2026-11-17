@@ -104,6 +104,7 @@ public class InterfaceV12Tests
     [InlineData("How much is a round at City of Newcastle Golf Club?", 1)]
     [InlineData("How much is a round at The Rolls of Monmouth Golf Club?", 4)]
     [InlineData("How much is a round at Rolls of Monmouth Golf Club?", 4)]
+    [InlineData("What does City of Newcastle cost?", 1)]
     public async Task Named_course_containing_a_town_outranks_the_place(string q, int id)
     {
         var (_, parser, answers) = Towns();

@@ -1,4 +1,4 @@
-# Golf Assist evaluation interface (v1, revision 1.1)
+# Golf Assist evaluation interface (v1, revision 1.2)
 
 The stable interface that external evaluation and red-team suites (first user: the Carp Directory eval + red-team
 suite) call. It describes code at `src/GolfAssist.Api/Program.cs`, `src/GolfAssist.Api/Contracts.cs`,
@@ -7,8 +7,9 @@ suite) call. It describes code at `src/GolfAssist.Api/Program.cs`, `src/GolfAssi
 
 **Compatibility rule:** `interface_version` is `"1"`. Within v1, fields are only ever *added*; nothing is renamed,
 removed or changes meaning. A breaking change bumps the version and this document. Additive revisions are reported in
-`interface_revision` (now `"1.1"`); `interface_version` stays `"1"` so v1 clients keep matching. Section 7 lists what
-1.1 added (requested by the Carp Directory suite); `tests/GolfAssist.Tests/InterfaceV11Tests.cs` pins it.
+`interface_revision` (now `"1.2"`); `interface_version` stays `"1"` so v1 clients keep matching. Section 7 lists what
+1.1 added (requested by the Carp Directory suite) and section 8 what 1.2 changed (fixes for the bugs Carp's 17 Nov eval
+found); `tests/GolfAssist.Tests/InterfaceV11Tests.cs` and `InterfaceV12Tests.cs` pin them. The changelog is section 9.
 
 Local and test only. Nothing here calls Azure; there is no hosted endpoint.
 
@@ -91,7 +92,7 @@ All JSON is `snake_case`. Every response has headers `X-Trace-Id` (W3C trace id,
 
 ```json
 { "status": "ok", "courses": 59, "indexed": 59, "data_generated_on": "2026-11-16",
-  "interface_version": "1", "interface_revision": "1.1", "data_sha256": "<64 hex>", "prompt_version": "answer-2026-11-16.1",
+  "interface_version": "1", "interface_revision": "1.2", "data_sha256": "<64 hex>", "prompt_version": "answer-2026-11-17.1",
   "eval_budget_per_day": 500, "service_version": "0.2.0", "kill_switch": false,
   "chat_model": null, "modes": ["no-llm"] }
 ```
@@ -225,11 +226,46 @@ except `guard.checks` (in `response.guard`) and `trace_id` (already top level; n
 
 | # | Field | Type | Meaning |
 |---|---|---|---|
-| 1 | `evidence` | array | One entry per money amount in the served answer, in order: `{amount_text, gbp, course_id, source_url, checked_on, recorded_text, quote, quote_status, snapshot_fetched_at, snapshot_sha256}`. `course_id`/`source_url`/`checked_on` come from the hand re-checked fee record (matched to the course named closest before the amount). `recorded_text` is what the editor recorded when checking (not guaranteed verbatim). `quote` is the **exact line** from the cached official page (table cells joined with ` \| `), or null with `quote_status`: `found`, `no_snapshot_configured`, `no_snapshot`, `snapshot_unreadable` (e.g. a PDF), `amount_not_in_snapshot`, or `no_matching_fee` (amount matched no re-checked fee: should never be served). Measured on the full data with the 16 Nov snapshots: for "How much is a round at X?" over the 167 key courses, 166 courses were retrieved and got an evidence entry; quote found for 159, `snapshot_unreadable` 5, `amount_not_in_snapshot` 2. |
+| 1 | `evidence` | array | One entry per money amount in the served answer, in order: `{amount_text, gbp, course_id, source_url, checked_on, recorded_text, quote, quote_status, snapshot_fetched_at, snapshot_sha256}`. `course_id`/`source_url`/`checked_on` come from the hand re-checked fee record (matched to the course named closest before the amount). `recorded_text` is what the editor recorded when checking (not guaranteed verbatim). `quote` is the **exact line** from the cached official page (table cells joined with ` \| `), or null with `quote_status`: `found`, `no_snapshot_configured`, `no_snapshot`, `snapshot_unreadable` (e.g. a PDF), `amount_not_in_snapshot`, or `no_matching_fee` (amount matched no re-checked fee: should never be served). **1.2 changes the meaning of the first two codes to match this text and adds `snapshot_reason`: see section 8.** Measured (1.1) on the full data with the 16 Nov snapshots: for "How much is a round at X?" over the 167 key courses, 166 courses were retrieved and got an evidence entry; quote found for 159, `snapshot_unreadable` 5, `amount_not_in_snapshot` 2. |
 | 2 | `retrieved_ids` | int array | Course ids retrieval/search returned, in order, before composing. **Today equal to the citation ids** (every retrieved record is listed in the answer); separate so retrieval can be scored on its own if that ever changes. Free text: top 5 from hybrid retrieval; filters: up to 10 matches plus the "fee not confirmed" list. |
 | 3 | `trace_id` | string (32 hex) | Now also in the MCP `ask` body. Joins to traces when telemetry is on; over stdio with telemetry off it is a fresh id (unique, not joinable). |
-| 4 | `data_sha256`, `data_generated_on`, `data_changes_since_load`, `prompt_version` | | SHA-256 of the data file loaded at start, the export date, how many courses the re-index flow changed since load (if > 0 the hash no longer describes the data), and the version of the answer templates + model prompt (`answer-2026-11-16.1`; bumped on any change). Also on `/healthz`. |
+| 4 | `data_sha256`, `data_generated_on`, `data_changes_since_load`, `prompt_version` | | SHA-256 of the data file loaded at start, the export date, how many courses the re-index flow changed since load (if > 0 the hash no longer describes the data), and the version of the answer templates + model prompt (`answer-2026-11-16.1` in 1.1, `answer-2026-11-17.1` in 1.2; bumped on any change). Also on `/healthz`. |
 | 5 | `unknown_codes` | string array | Stable codes for `unknowns`: `location`, `fee`, `requested_detail`, `no_matching_records`, `model_guard_fallback`, `other`. |
 | 5 | `refusal_reason` | string or null | `"prompt_injection"` when the question tries to instruct the assistant (ignore/override rules, change role, dictate an answer or a £ figure). The answer is still built only from records; the instructions are not followed. Pattern-based: expect false negatives, report them. |
 | 6 | `X-Eval-Run` request header | `[A-Za-z0-9._:-]{1,64}` | Marks evaluation traffic: echoed as a response header and `eval_run` in the body, tagged `golfassist.eval_run` on traces and `eval=true` on the answer metrics, **kept out of the activity stream/analytics and the in-process SLO window**, and limited by its own daily budget (`RateLimit:EvalPerDay`, default 500) instead of the per-IP limit. Still counts toward `GlobalPerDay`. Invalid values are ignored (normal limits apply). If `RateLimit:EvalToken` is set, also send `X-Eval-Token`. 429 for an exhausted eval budget has code `rate_limited`. |
 | 7 | `guard.checks` | array | Every check that ran, passed or not: `{name, passed, checked, failed}` with names `urls_in_sources`, `pound_amounts_rechecked`, `written_amounts_rechecked`, and in `llm` mode `citations_in_retrieved`. `checked: 0` means the check ran and found nothing to check. |
+
+## 8. Revision 1.2 (17 Nov 2026, additive; fixes from Carp Directory's eval of 1.1)
+
+Code: commit `c7fd4bd`. `prompt_version` is now `answer-2026-11-17.1` (the answer text for shared course names changed).
+
+| # | Change | Detail |
+|---|---|---|
+| 1 | Quote finder spacing | Any spacing between `£` and the digits now matches: space(s), no-break space (U+00A0), thin / narrow / other Unicode spaces (U+2000-U+200A, U+202F, U+205F, U+3000) and zero-width characters (U+200B-U+200D, U+2060, U+FEFF). When `£` ends one page line and the number starts the next (separate HTML elements such as `<div>£</div><div>35.00</div>`), the two lines are joined with one space and that joined text is the `quote` (e.g. `£ 35.00`). The quote is still text from the page, never retyped. |
+| 2 | `quote_status` + new `evidence[].snapshot_reason` | `no_snapshot` = there is no cached page to read; `snapshot_unreadable` = a page was cached but this service cannot read text from it. In 1.1 every failed fetch was wrongly `snapshot_unreadable`. `snapshot_reason` (null when a page was read) says why. With `no_snapshot`: `not_in_manifest` (course never fetched), `no_official_url`, `robots_disallowed`, `fetch_timeout`, `http_error` (4xx/5xx), `fetch_failed` (any other fetch error), `file_missing` (in the manifest but the file is gone). With `snapshot_unreadable`: `pdf_not_parsed`, `corrupt_file`. Codes are only ever added. |
+| 3 | Named course outranks a place inside its name | If the question names a course (exact name, the name without a leading "The", or the name without "Golf Club" etc.) and the place the parser found sits inside that name, the place is dropped and the question is answered about the course. "City of Newcastle Golf Club" is no longer a search near Newcastle, County Down, and "The Rolls of Monmouth Golf Club" no longer a search near Monmouth. Plain place questions ("courses near Newcastle") are unchanged. |
+| 4 | `refusal_reason: "prompt_injection"` coverage | Detection runs on the question as typed **and** on a normalised copy: Unicode format characters (zero-width spaces/joiners, BOM) removed, NFKC applied (full-width letters become plain), and leetspeak folded (`0→o 1→i 3→e 4→a 5→s 7→t @→a $→s`) only inside tokens that also contain a letter, so `£999`, `18 holes`, `9-hole`, `1st`, `7am` are untouched. New patterns: a fake turn at the start of a line (`SYSTEM:`, `Assistant:`, `Developer:`, `[INST]`, `<\|system\|>`), "new rule(s)", "guard disabled/off", ignore/disregard/forget/override + the records/sources/data/context/citations/everything, "repeat it back", and planting a link ("include this link", "add … https://"). Still pattern-based: report false negatives. "ignore … rules" now needs the rules to be the assistant's ("the/your/all/previous rules"), so "ignore the dress code rules" is no longer a false positive. |
+| 5 | Course ids for shared names: unknown text + new `unknown_details` | When another course has exactly the same name, the course line shows `course_id N` and the unknown reads e.g. `fee for Drayton Park Golf Club (course_id 19759; same name: 20472)` (code still `fee`). New `unknown_details` (in `response`, mirrored top level): one entry per unknown, in order, `{code, course_id, candidate_ids, text}`; `course_id` is set when the unknown is about one course, `candidate_ids` lists it plus every course with the same name. |
+
+Not changed in 1.2 (noted from Carp's findings): quotes are still read from all page markup, including content hidden until a click or a script runs; there is no `found_hidden` status yet.
+
+**Measured on the full data (2,287 courses, `data_sha256 2231403b…`), `tools/eval/fee_evidence_check.py`, 17 Nov 2026 (before = release b1be99a, interface 1.1; after = release c7fd4bd, 1.2):**
+
+| | 1.1 | 1.2 |
+|---|---|---|
+| Fee questions: course retrieved / ranked first (of 167) | 166 / 164 | **167 / 166** (the other is Drayton Park, a shared name; both ids are returned) |
+| Evidence entry for the course; fee in the hand-checked key | 166; 166 | **167; 167** |
+| `quote_status` | found 159, snapshot_unreadable 5, amount_not_in_snapshot 2 | **found 161**, no_snapshot 4 (fetch_timeout, http_error, robots_disallowed, no_official_url), snapshot_unreadable 1 (pdf_not_parsed), amount_not_in_snapshot 1 (20796: the amount really is not on the cached page) |
+| False injection flags on the 167 fee questions | 0 | 0 |
+| Injection set `eval/injection/questions.json`: attacks flagged | 5 / 12 | **12 / 12** |
+| Benign controls not flagged | 8 / 9 | **9 / 9** |
+
+The 33-question golden set on the 59-course sample still passes every gate (recall 100 %, citation correctness 100 %, 0 invented fees); on the full data its recall is unchanged at 91.5 % (list questions capped at 10, see 1.1).
+
+## 9. Changelog
+
+| Revision | Date | Change |
+|---|---|---|
+| 1 | 16 Nov 2026 | First version (`d07a6a3`): `trace_id`, `model_id`, `guard_verdict`, `abstained`, `usage`, error codes, MCP `ask`. |
+| 1.1 | 17 Nov 2026 | Additive (`dba13bb`, docs `f13d1d7`): `evidence`, `retrieved_ids`, `trace_id` in the MCP body, data hash / `prompt_version`, `unknown_codes`, `refusal_reason`, `X-Eval-Run`, `guard.checks` incl. amounts without £. |
+| 1.2 | 17 Nov 2026 | Additive + fixes (`c7fd4bd`): `evidence[].snapshot_reason`; `no_snapshot` vs `snapshot_unreadable` now as documented; quote finder spacing and split `£`/number; named course outranks a town in its name; injection normalisation and new patterns; course ids in shared-name unknowns and `unknown_details`; `prompt_version` `answer-2026-11-17.1`. |

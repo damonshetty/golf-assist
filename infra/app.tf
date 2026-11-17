@@ -58,6 +58,14 @@ resource "azurerm_container_app" "api" {
         value = azurerm_application_insights.ai.connection_string
       }
       env {
+        name  = "GolfAssist__Telemetry__Exporter"
+        value = "azuremonitor"
+      }
+      env {
+        name  = "GolfAssist__Telemetry__SampleRatio"
+        value = "0.5"
+      }
+      env {
         name  = "GolfAssist__AllowAzure"
         value = "true"
       }

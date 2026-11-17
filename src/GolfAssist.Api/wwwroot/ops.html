@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golf Assist - SLOs and alerts (local)</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; color: #1b1b1b; max-width: 72rem; }
+  h1 { font-size: 1.4rem; margin: 0 0 .25rem; }
+  p.note { color: #505a5f; margin: 0 0 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .75rem; }
+  .tile { border: 2px solid #b1b4b6; border-radius: 4px; padding: .75rem; }
+  .tile.ok { border-color: #00703c; } .tile.bad { border-color: #d4351c; }
+  .tile .name { font-size: .85rem; color: #505a5f; } .tile .v { font-size: 1.6rem; font-weight: 700; }
+  .tile .t { font-size: .85rem; }
+  table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+  th, td { text-align: left; border-bottom: 1px solid #b1b4b6; padding: .4rem; font-size: .9rem; }
+  .firing { color: #d4351c; font-weight: 700; } .quiet { color: #00703c; }
+  label { font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Golf Assist: SLOs and alerts</h1>
+<p class="note">Local, in-process numbers from <code>/ops/slo</code> and <code>/ops/alerts</code> (no question text, no IPs). Refreshes every 5 seconds.
+  <label>Window <select id="w"><option>5</option><option>15</option><option selected>60</option><option>1440</option></select> minutes</label></p>
+<div class="grid" id="tiles" aria-live="polite"></div>
+<table aria-label="Alerts"><thead><tr><th scope="col">Alert</th><th scope="col">Severity</th><th scope="col">State</th><th scope="col">Value</th><th scope="col">Condition</th></tr></thead><tbody id="alerts"></tbody></table>
+<p class="note" id="meta"></p>
+<script>
+const fmt = (s) => s.name.includes('ms') ? `${s.value} ms` : (s.name === 'invented_fees_served' ? s.value : (s.value * 100).toFixed(2) + '%');
+const tgt = (s) => s.target == null ? 'no target (reported)' : 'target ' + (s.name.includes('ms') ? s.target + ' ms' : s.name === 'invented_fees_served' ? s.target : (s.target * 100).toFixed(1) + '%');
+async function load() {
+  const w = document.getElementById('w').value;
+  const slo = await (await fetch(`/ops/slo?minutes=${w}`)).json();
+  const alerts = await (await fetch('/ops/alerts')).json();
+  const slis = [slo.availability, slo.ask_p95_grounded, slo.ask_p95_llm, slo.groundedness, slo.invented_fees_served, slo.llm_fallback_rate, slo.abstention_rate];
+  document.getElementById('tiles').innerHTML = slis.map(s => `<div class="tile ${s.met ? 'ok' : 'bad'}"><div class="name">${s.name}</div><div class="v">${fmt(s)}</div><div class="t">${tgt(s)} - ${s.met ? 'met' : 'NOT met'}${s.error_budget_remaining != null ? ' - budget left ' + (s.error_budget_remaining * 100).toFixed(1) + '%' : ''}</div></div>`).join('');
+  document.getElementById('alerts').innerHTML = alerts.map(a => `<tr><td>${a.name}</td><td>${a.severity}</td><td class="${a.firing ? 'firing' : 'quiet'}">${a.firing ? 'FIRING since ' + new Date(a.since).toLocaleTimeString('en-GB') : 'ok'}</td><td>${a.value ?? ''}</td><td>${a.condition}</td></tr>`).join('');
+  document.getElementById('meta').textContent = `${slo.requests} requests in the last ${slo.window_minutes} min (${slo.rate_limited} rate-limited, ${slo.kill_switched} kill-switched). Search p95 ${slo.search_p95_ms} ms. Updated ${new Date(slo.at).toLocaleTimeString('en-GB')}.`;
+}
+load(); setInterval(load, 5000); document.getElementById('w').onchange = load;
+</script>
+</body>
+</html>

@@ -44,8 +44,9 @@ public sealed class SloMonitor(IOptionsMonitor<GolfAssistOptions> options, TimeP
         var counted = all.Where(r => r.Status is not 429 && !(r.Status == 503 && r.Mode == "kill_switch")).ToList();
         var good = counted.Count(r => r.Status < 500);
         var asks = all.Where(r => r.Route == "ask" && r.Status == 200).ToList();
-        var grounded = asks.Where(r => r.Mode is "no-llm" or "llm-unavailable" or "llm-fallback" || r.Mode == null).Select(r => r.Ms).ToList();
-        var llm = asks.Where(r => r.Mode == "llm").Select(r => r.Ms).ToList();
+        // Grounded = asked for no-llm. LLM-mode = asked for llm, whatever was served (a hung model shows up here, not in grounded).
+        var grounded = asks.Where(r => r.Mode is not ("llm" or "llm-unavailable" or "llm-fallback")).Select(r => r.Ms).ToList();
+        var llm = asks.Where(r => r.Mode is "llm" or "llm-unavailable" or "llm-fallback").Select(r => r.Ms).ToList();
         var availability = counted.Count == 0 ? 1.0 : (double)good / counted.Count;
         var invented = asks.Sum(r => r.InventedFees);
         var groundedness = asks.Count == 0 ? 1.0 : (double)asks.Count(r => r.Verdict is "passed" or "fell_back" && r.InventedFees == 0) / asks.Count;
@@ -99,8 +100,7 @@ public sealed class AlertEvaluator(SloMonitor slo, IOptionsMonitor<GolfAssistOpt
         var err = counted.Count == 0 ? 0 : (double)counted.Count(r => r.Status >= 500) / counted.Count;
         var llmAsked = asks.Where(r => r.Mode is "llm" or "llm-fallback" or "llm-unavailable").ToList();
         var unavailable = llmAsked.Count(r => r.Mode == "llm-unavailable");
-        var p95g = SloMonitor.P(asks.Where(r => r.Mode != "llm").Select(r => r.Ms).ToList(), 0.95);
-        var p95l = SloMonitor.P(asks.Where(r => r.Mode == "llm").Select(r => r.Ms).ToList(), 0.95);
+        var p95g = SloMonitor.P(asks.Where(r => r.Mode is not ("llm" or "llm-unavailable" or "llm-fallback")).Select(r => r.Ms).ToList(), 0.95);
         var p95all = SloMonitor.P(asks.Select(r => r.Ms).ToList(), 0.95);
         var invented = asks.Sum(r => r.InventedFees);
         // Quality alert on a longer window: the small local model's normal guard-fallback rate is ~20% (load test, 16 Nov),
@@ -111,7 +111,13 @@ public sealed class AlertEvaluator(SloMonitor slo, IOptionsMonitor<GolfAssistOpt
         Set("invented_fee_served", "sev1", invented > 0, "any answer served with a £ figure not in re-checked sources (5 min)", invented.ToString(), "docs/ops/runbook.md#invented-fee-served");
         Set("availability_burn", "sev2", counted.Count >= 20 && err > 0.02, "5xx > 2% of counted requests over 5 min (min 20 requests)", $"{err:P1} of {counted.Count}", "docs/ops/runbook.md#availability-burn");
         Set("model_unavailable", "sev3", llmAsked.Count >= 3 && (double)unavailable / llmAsked.Count > 0.2, "> 20% of llm asks served as llm-unavailable over 5 min (min 3)", $"{unavailable}/{llmAsked.Count}", "docs/ops/runbook.md#model-unavailable");
-        Set("ask_latency_p95", "sev3", asks.Count >= 5 && (p95g > o.AskP95TargetMs * 4 || p95all > o.LlmAskP95TargetMs), $"ask p95 > {o.LlmAskP95TargetMs} ms overall or grounded p95 > 4x target over 5 min (min 5)", $"all {p95all} ms / grounded {p95g} ms / llm {p95l} ms", "docs/ops/runbook.md#ask-latency");
+        // Per mode (drill 2 lesson): fast grounded asks outnumber llm asks ~20:1, so one p95 over all asks hid an llm-only hang.
+        var nG = asks.Count(r => r.Mode != "llm" && r.Mode != "llm-unavailable" && r.Mode != "llm-fallback");
+        var llmMs = asks.Where(r => r.Mode is "llm" or "llm-unavailable" or "llm-fallback").Select(r => r.Ms).ToList();
+        var p95llmAll = SloMonitor.P(llmMs, 0.95);
+        Set("ask_latency_p95", "sev3", (llmMs.Count >= 3 && p95llmAll > o.LlmAskP95TargetMs) || (nG >= 5 && p95g > o.AskP95TargetMs * 4),
+            $"llm-mode ask p95 > {o.LlmAskP95TargetMs} ms (min 3) or grounded p95 > {o.AskP95TargetMs * 4} ms (min 5), 5 min",
+            $"llm-mode {p95llmAll} ms (n={llmMs.Count}) / grounded {p95g} ms (n={nG}) / all {p95all} ms", "docs/ops/runbook.md#ask-latency");
         Set("guard_fallback_spike", "sev4", llm60.Count >= 20 && (double)fellBack / llm60.Count > 0.4, "> 40% of llm asks fell back on the guard over 60 min (min 20); ticket, not page", $"{fellBack}/{llm60.Count}", "docs/ops/runbook.md#guard-fallback-spike");
     }
 

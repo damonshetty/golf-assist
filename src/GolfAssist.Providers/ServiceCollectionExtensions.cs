@@ -63,7 +63,9 @@ public static class ServiceCollectionExtensions
         switch (o.Ai.ChatProvider)
         {
             case "Ollama":
-                services.AddSingleton<IChatClient>(_ => new OllamaApiClient(new Uri(o.Ai.OllamaEndpoint), o.Ai.OllamaChatModel));
+                services.AddSingleton<IChatClient>(_ => o.Ai.ModelBreakerFailures > 0
+                    ? new CircuitBreakerChatClient(new OllamaApiClient(new Uri(o.Ai.OllamaEndpoint), o.Ai.OllamaChatModel), o.Ai.ModelBreakerFailures, TimeSpan.FromSeconds(o.Ai.ModelBreakerOpenSeconds))
+                    : new OllamaApiClient(new Uri(o.Ai.OllamaEndpoint), o.Ai.OllamaChatModel));
                 break;
             case "AzureOpenAI":
                 RequireAzure("Azure OpenAI chat");

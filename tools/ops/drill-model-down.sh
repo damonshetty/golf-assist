@@ -5,7 +5,7 @@
 # The operator response is the scripted runbook step (flip Features:LlmAnswers=false in the flags file) applied as
 # soon as the alert fires, so "time to mitigate" here excludes human reaction time. Everything is timestamped (UTC).
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+ROOT="${GA_ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}"
 ID="${1:?drill id}"; INJECT="${2:-60}"; FAULT_MIN="${3:-4}"
 OUT="$ROOT/ops/drills/$ID"; mkdir -p "$OUT"
 BASE=http://127.0.0.1:5177; FLAGS="$ROOT/ops-flags.json"; MODE=/tmp/chaos-mode

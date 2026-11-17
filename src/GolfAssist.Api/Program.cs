@@ -193,6 +193,8 @@ if (opsEnabled)
 {
     app.MapGet("/ops/slo", (SloMonitor m, [FromQuery] int? minutes) => Results.Ok(m.Report(TimeSpan.FromMinutes(Math.Clamp(minutes ?? 60, 1, 60 * 24 * 28)))));
     app.MapGet("/ops/alerts", (AlertEvaluator a) => { a.EvaluateNow(); return Results.Ok(a.Current); });
+    app.MapGet("/ops/dashboard", (IWebHostEnvironment env) =>
+        Results.File(Path.Combine(env.WebRootPath ?? Path.Combine(AppContext.BaseDirectory, "wwwroot"), "ops.html"), "text/html"));
     app.MapGet("/ops/flags", (IOptionsMonitor<GolfAssistOptions> o) => Results.Ok(new
     {
         kill_switch = o.CurrentValue.KillSwitch, llm_answers = o.CurrentValue.Features.LlmAnswers, service_version = ApiInfo.ServiceVersion,

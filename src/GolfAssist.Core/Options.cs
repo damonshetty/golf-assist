@@ -77,8 +77,11 @@ public sealed class AiOptions
     public string AzureEmbeddingDeployment { get; set; } = "text-embedding-3-small";
     public string? AzureSearchEndpoint { get; set; }
     public string AzureSearchIndex { get; set; } = "courses";
-    /// <summary>Per-call chat model timeout in seconds.</summary>
-    public int ModelTimeoutSeconds { get; set; } = 60;
+    /// <summary>Per-call chat model timeout in seconds. 20 s (drill 2 action item; was 60): local CPU p95 was 12.9 s in the load test.</summary>
+    public int ModelTimeoutSeconds { get; set; } = 20;
+    /// <summary>Circuit breaker on the chat model: open after this many consecutive failures (0 = off).</summary>
+    public int ModelBreakerFailures { get; set; } = 3;
+    public int ModelBreakerOpenSeconds { get; set; } = 30;
     /// <summary>Price used for the per-answer cost metric, GBP per 1M tokens. 0 for local models; set from the Azure price sheet in Phase 1.</summary>
     public decimal PriceGbpPer1MInput { get; set; }
     public decimal PriceGbpPer1MOutput { get; set; }

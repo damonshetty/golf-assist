@@ -1,3 +1,4 @@
+using Microsoft.Extensions.AI;
 using System.Net.Http.Json;
 using System.Text.Json;
 using GolfAssist.Api;
@@ -78,6 +79,18 @@ public class OpsTests
         Assert.All(a.Current, x => Assert.False(x.Firing));
     }
 
+    [Fact]
+    public void Slow_llm_asks_are_not_diluted_by_fast_grounded_asks()
+    {
+        // Regression for drill 2: 3 slow llm asks among 600 fast grounded asks went unnoticed
+        // when p95 was computed over all asks together.
+        var (m, a, _) = Make();
+        for (var i = 0; i < 600; i++) m.Record(Ask(3, "grounded"));
+        for (var i = 0; i < 3; i++) m.Record(Ask(18_000, "llm"));
+        a.EvaluateNow();
+        Assert.True(a.Current.Single(x => x.Name == "ask_latency_p95").Firing);
+    }
+
     private static WebApplicationFactory<Program> App(Dictionary<string, string?> extra)
     {
         var settings = new Dictionary<string, string?>
@@ -134,5 +147,38 @@ public class OpsTests
             Assert.True(paused);
         }
         finally { File.Delete(file); }
+    }
+}
+
+public class CircuitBreakerTests
+{
+    private sealed class Flaky : Microsoft.Extensions.AI.IChatClient
+    {
+        public bool Down = true;
+        public int Calls;
+        public Task<Microsoft.Extensions.AI.ChatResponse> GetResponseAsync(IEnumerable<Microsoft.Extensions.AI.ChatMessage> messages, Microsoft.Extensions.AI.ChatOptions? options = null, CancellationToken cancellationToken = default)
+        {
+            Calls++;
+            return Down ? throw new HttpRequestException("down") : Task.FromResult(new Microsoft.Extensions.AI.ChatResponse(new Microsoft.Extensions.AI.ChatMessage(Microsoft.Extensions.AI.ChatRole.Assistant, "ok")));
+        }
+        public IAsyncEnumerable<Microsoft.Extensions.AI.ChatResponseUpdate> GetStreamingResponseAsync(IEnumerable<Microsoft.Extensions.AI.ChatMessage> messages, Microsoft.Extensions.AI.ChatOptions? options = null, CancellationToken cancellationToken = default) => throw new NotSupportedException();
+        public object? GetService(Type serviceType, object? serviceKey = null) => null;
+        public void Dispose() { }
+    }
+
+    [Fact]
+    public async Task Opens_after_three_failures_fails_fast_then_recovers()
+    {
+        var t = new FakeTimeProvider(DateTimeOffset.Parse("2026-11-17T00:00:00Z"));
+        var inner = new Flaky();
+        var b = new GolfAssist.Providers.CircuitBreakerChatClient(inner, 3, TimeSpan.FromSeconds(30), t);
+        for (var i = 0; i < 3; i++) await Assert.ThrowsAsync<HttpRequestException>(() => b.GetResponseAsync("hi"));
+        Assert.Equal("open", b.State);
+        await Assert.ThrowsAsync<GolfAssist.Providers.ModelCircuitOpenException>(() => b.GetResponseAsync("hi"));
+        Assert.Equal(3, inner.Calls); // fail fast: the backend was not called
+        t.Advance(TimeSpan.FromSeconds(31));
+        inner.Down = false;
+        Assert.Equal("ok", (await b.GetResponseAsync("hi")).Text); // half-open trial succeeds
+        Assert.Equal("closed", b.State);
     }
 }

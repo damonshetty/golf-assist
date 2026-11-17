@@ -1,0 +1,7 @@
+2026-11-17T00:06:14.764Z drill start; k6 for 450s; inject at +60s; fault lasts 4 min
+2026-11-17T00:07:14.804Z pre-fault alerts firing: none
+2026-11-17T00:07:14.806Z FAULT INJECTED: model backend blackhole
+2026-11-17T00:11:14.934Z FAULT REMOVED: model backend reachable again
+2026-11-17T00:11:34.953Z RESTORED: Features:LlmAnswers=true
+2026-11-17T00:13:45.365Z traffic stopped
+2026-11-17T00:13:45.382Z drill end

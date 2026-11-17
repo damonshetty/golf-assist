@@ -1,0 +1,64 @@
+{
+ "detected_at": null,
+ "mitigated_at": null,
+ "injected_at": "2026-11-17T00:07:14.806000+00:00",
+ "removed_at": "2026-11-17T00:11:14.934000+00:00",
+ "time_to_detect_s": null,
+ "time_to_mitigate_s": null,
+ "phases": {
+  "grounded/1-before": {
+   "requests": 121,
+   "p50_ms": 3.6,
+   "p95_ms": 12.0,
+   "max_ms": 46.4,
+   "over_15s": 0,
+   "non_200": 0
+  },
+  "grounded/2a-during-unmitigated": {
+   "requests": 480,
+   "p50_ms": 3.0,
+   "p95_ms": 5.8,
+   "max_ms": 22.1,
+   "over_15s": 0,
+   "non_200": 0
+  },
+  "grounded/3-after": {
+   "requests": 300,
+   "p50_ms": 3.3,
+   "p95_ms": 6.7,
+   "max_ms": 36.7,
+   "over_15s": 0,
+   "non_200": 0
+  },
+  "llm/1-before": {
+   "requests": 7,
+   "p50_ms": 1346.0,
+   "p95_ms": 3421.5,
+   "max_ms": 3421.5,
+   "over_15s": 0,
+   "non_200": 0
+  },
+  "llm/2a-during-unmitigated": {
+   "requests": 24,
+   "p50_ms": 1771.3,
+   "p95_ms": 18139.6,
+   "max_ms": 60026.2,
+   "over_15s": 2,
+   "non_200": 0
+  },
+  "llm/3-after": {
+   "requests": 14,
+   "p50_ms": 1705.2,
+   "p95_ms": 11804.6,
+   "max_ms": 11804.6,
+   "over_15s": 0,
+   "non_200": 0
+  }
+ },
+ "llm_checks": {
+  "mode_llm": 29,
+  "not_llm": 16
+ },
+ "total_requests": 946,
+ "non_200": 0
+}

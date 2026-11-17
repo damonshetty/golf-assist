@@ -7,7 +7,8 @@ touching the shared Ollama service. Mode is read from a file on every new connec
   refuse    - close the connection at once (backend down / connection reset)
   blackhole - accept and never answer (backend hung; the worst case for latency)
 Usage: python3 tools/ops/chaos_proxy.py --listen 127.0.0.1:11500 --target 127.0.0.1:11434 --mode-file /tmp/chaos-mode
-Every mode change seen and every connection is logged with a UTC timestamp (used for the drill timeline).
+The mode applies to new AND already-open connections (pooled keep-alive connections included).
+Every mode change seen is logged with a UTC timestamp (used for the drill timeline).
 """
 import argparse, asyncio, datetime
 
@@ -29,8 +30,14 @@ def mode():
     return m
 
 async def pipe(r, w):
+    # The mode applies to connections that are already open too (drill 2 lesson: pooled keep-alive
+    # connections kept working through the "fault", so the first drill-2 injection broke nothing).
     try:
-        while (b := await r.read(65536)): w.write(b); await w.drain()
+        while (b := await r.read(65536)):
+            m = last_mode[0]
+            if m == "refuse": break
+            if m == "blackhole": continue   # swallow: the peer waits for an answer that never comes
+            w.write(b); await w.drain()
     except Exception: pass
     finally:
         try: w.close()

@@ -1,0 +1,174 @@
+{
+ "version": "Notebook/1.0",
+ "items": [
+  {
+   "type": 1,
+   "content": {
+    "json": "## Golf Assist: SLOs and answer quality\nSLOs: availability 99.5% (28 days), grounded ask p95 < 500 ms, llm ask p95 < 4 s (Azure), groundedness 100%, invented fees served = 0. See docs/ops/slo.md."
+   },
+   "name": "intro"
+  },
+  {
+   "type": 3,
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "requests | where url has \"/api/\" or url has \"/mcp\" | where resultCode !in (\"429\",\"503\") | summarize availability = 1.0 - todouble(countif(toint(resultCode) >= 500)) / count() by bin(timestamp, 1h) | render timechart",
+    "size": 1,
+    "title": "Availability (excl. 429 and kill-switch 503)",
+    "timeContext": {
+     "durationMs": 86400000
+    },
+    "queryType": 0,
+    "resourceType": "microsoft.insights/components",
+    "visualization": "timechart"
+   },
+   "name": "availability-(excl.-429-and-kill-switch-503)"
+  },
+  {
+   "type": 3,
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "requests | where timestamp > ago(28d) | where url has \"/api/\" or url has \"/mcp\" | where resultCode !in (\"429\",\"503\") | summarize total = count(), bad = countif(toint(resultCode) >= 500) | extend availability = 1.0 - todouble(bad)/total, budget_remaining = 1.0 - (todouble(bad)/total) / 0.005",
+    "size": 1,
+    "title": "Error budget remaining (28 days, 99.5%)",
+    "timeContext": {
+     "durationMs": 86400000
+    },
+    "queryType": 0,
+    "resourceType": "microsoft.insights/components",
+    "visualization": "tiles"
+   },
+   "name": "error-budget-remaining-(28-days,-99.5%)"
+  },
+  {
+   "type": 3,
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "customMetrics | where name == \"golfassist.answer.duration\" | extend mode = tostring(customDimensions[\"mode\"]) | summarize p95 = percentile(valueMax, 95), avg = sum(valueSum)/sum(valueCount) by bin(timestamp, 15m), mode | render timechart",
+    "size": 1,
+    "title": "Ask latency p50/p95 by mode (ms)",
+    "timeContext": {
+     "durationMs": 86400000
+    },
+    "queryType": 0,
+    "resourceType": "microsoft.insights/components",
+    "visualization": "timechart"
+   },
+   "name": "ask-latency-p50/p95-by-mode-(ms)"
+  },
+  {
+   "type": 3,
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "customMetrics | where name == \"golfassist.answers\" | summarize answers = sum(valueSum) by mode = tostring(customDimensions[\"mode\"]), verdict = tostring(customDimensions[\"verdict\"])",
+    "size": 1,
+    "title": "Answers by mode and guard verdict",
+    "timeContext": {
+     "durationMs": 86400000
+    },
+    "queryType": 0,
+    "resourceType": "microsoft.insights/components",
+    "visualization": "table"
+   },
+   "name": "answers-by-mode-and-guard-verdict"
+  },
+  {
+   "type": 3,
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "customMetrics | where name in (\"golfassist.invented_fees.served\", \"golfassist.guard.violations\") | summarize total = sum(valueSum) by name, kind = tostring(customDimensions[\"kind\"])",
+    "size": 1,
+    "title": "Invented fees served (SLO = 0) vs blocked by the guard",
+    "timeContext": {
+     "durationMs": 86400000
+    },
+    "queryType": 0,
+    "resourceType": "microsoft.insights/components",
+    "visualization": "table"
+   },
+   "name": "invented-fees-served-(slo-=-0)-vs-blocked-by-the-guard"
+  },
+  {
+   "type": 3,
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "customMetrics | where name in (\"golfassist.model.tokens.input\",\"golfassist.model.tokens.output\",\"golfassist.answer.cost\") | summarize total = sum(valueSum) by name, bin(timestamp, 1d)",
+    "size": 1,
+    "title": "Model tokens and estimated cost (GBP)",
+    "timeContext": {
+     "durationMs": 86400000
+    },
+    "queryType": 0,
+    "resourceType": "microsoft.insights/components",
+    "visualization": "table"
+   },
+   "name": "model-tokens-and-estimated-cost-(gbp)"
+  },
+  {
+   "type": 3,
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "customMetrics | where name == \"golfassist.answer.cost\" | summarize avg_gbp = sum(valueSum)/sum(valueCount), max_gbp = max(valueMax), answers = sum(valueCount) by bin(timestamp, 1d)",
+    "size": 1,
+    "title": "Cost per answer (GBP, avg and p95)",
+    "timeContext": {
+     "durationMs": 86400000
+    },
+    "queryType": 0,
+    "resourceType": "microsoft.insights/components",
+    "visualization": "table"
+   },
+   "name": "cost-per-answer-(gbp,-avg-and-p95)"
+  },
+  {
+   "type": 3,
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "customMetrics | where name == \"golfassist.model.errors\" | summarize errors = sum(valueSum) by error = tostring(customDimensions[\"error\"]), bin(timestamp, 15m) | render columnchart",
+    "size": 1,
+    "title": "Model errors and circuit-breaker fail-fasts",
+    "timeContext": {
+     "durationMs": 86400000
+    },
+    "queryType": 0,
+    "resourceType": "microsoft.insights/components",
+    "visualization": "columnchart"
+   },
+   "name": "model-errors-and-circuit-breaker-fail-fasts"
+  },
+  {
+   "type": 3,
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "customMetrics | where name in (\"golfassist.answers.unknown\",\"golfassist.answers\") | summarize v = sum(valueSum) by name, bin(timestamp, 1h) | evaluate pivot(name, sum(v)) | extend abstention_rate = todouble(['golfassist.answers.unknown']) / ['golfassist.answers']",
+    "size": 1,
+    "title": "Abstention rate (said 'unknown')",
+    "timeContext": {
+     "durationMs": 86400000
+    },
+    "queryType": 0,
+    "resourceType": "microsoft.insights/components",
+    "visualization": "table"
+   },
+   "name": "abstention-rate-(said-'unknown')"
+  },
+  {
+   "type": 3,
+   "content": {
+    "version": "KqlItem/1.0",
+    "query": "requests | where name has \"/api/ask\" | top 20 by duration desc | project timestamp, duration, resultCode, operation_Id",
+    "size": 1,
+    "title": "Slowest traces (ask)",
+    "timeContext": {
+     "durationMs": 86400000
+    },
+    "queryType": 0,
+    "resourceType": "microsoft.insights/components",
+    "visualization": "table"
+   },
+   "name": "slowest-traces-(ask)"
+  }
+ ],
+ "fallbackResourceIds": [],
+ "$schema": "https://github.com/Microsoft/Application-Insights-Workbooks/blob/master/schema/workbook.json"
+}

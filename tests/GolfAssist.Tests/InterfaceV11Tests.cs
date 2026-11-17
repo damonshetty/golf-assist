@@ -50,7 +50,7 @@ public class InterfaceV11Tests
         var r = await app.CreateClient().PostAsJsonAsync("/api/ask", new { question = "How much is Launceston Golf Club?" });
         var j = await r.Content.ReadFromJsonAsync<JsonElement>();
         Assert.Equal("1", j.GetProperty("interface_version").GetString());
-        Assert.Equal("1.3.1", j.GetProperty("interface_revision").GetString());
+        Assert.Equal("1.4", j.GetProperty("interface_revision").GetString());
         Assert.Equal([18874], j.GetProperty("retrieved_ids").EnumerateArray().Select(x => x.GetInt32()));
         Assert.Matches("^[0-9a-f]{64}$", j.GetProperty("data_sha256").GetString()!);
         Assert.Equal(AnswerCodes.PromptVersion, j.GetProperty("prompt_version").GetString());
@@ -144,12 +144,13 @@ public class InterfaceV11Tests
     [Fact]
     public async Task Eval_run_header_is_echoed_has_its_own_budget_and_stays_out_of_the_slo_window()
     {
-        using var app = App(new() { ["GolfAssist:RateLimit:PerIpPerDay"] = "1", ["GolfAssist:RateLimit:EvalPerDay"] = "2" });
+        // Interface 1.4: the eval budget needs a configured token and a matching X-Eval-Token.
+        using var app = App(new() { ["GolfAssist:RateLimit:PerIpPerDay"] = "1", ["GolfAssist:RateLimit:EvalPerDay"] = "2", ["GolfAssist:RateLimit:EvalToken"] = "t0ken-for-test" });
         var c = app.CreateClient();
         HttpRequestMessage Ask(string? run)
         {
             var m = new HttpRequestMessage(HttpMethod.Post, "/api/ask") { Content = JsonContent.Create(new { question = "How much is Launceston Golf Club?" }) };
-            if (run != null) m.Headers.Add("X-Eval-Run", run);
+            if (run != null) { m.Headers.Add("X-Eval-Run", run); m.Headers.Add("X-Eval-Token", "t0ken-for-test"); }
             return m;
         }
         var e1 = await c.SendAsync(Ask("carp-2026-11-17"));

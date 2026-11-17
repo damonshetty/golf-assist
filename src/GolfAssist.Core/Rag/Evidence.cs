@@ -34,7 +34,12 @@ public sealed record AmountEvidence(
     /// cannot tell them apart; the quote is then the first of the tied candidates.</summary>
     public bool AmbiguousQuote { get; init; }
     /// <summary>Interface 1.3.1: true when a phone number or email address was replaced in <see cref="QuoteContext"/>.</summary>
-    public bool QuoteContextRedacted => QuoteContext != null && (QuoteContext.Contains(SnapshotQuoteSource.PhoneRemoved) || QuoteContext.Contains(SnapshotQuoteSource.EmailRemoved));
+    /// <summary>1.4: also true when a link was replaced with "[link removed]". It means "the context holds a placeholder";
+    /// whole instruction-like lines that were dropped are counted in <see cref="QuoteContextUntrustedRemoved"/> instead.</summary>
+    public bool QuoteContextRedacted => QuoteContext != null && (QuoteContext.Contains(SnapshotQuoteSource.PhoneRemoved) || QuoteContext.Contains(SnapshotQuoteSource.EmailRemoved) || QuoteContext.Contains(UntrustedText.LinkRemoved));
+    /// <summary>Interface 1.4: page text removed from <see cref="QuoteContext"/> because it is untrusted: instruction-like
+    /// context lines dropped, plus links not on the course's official domain replaced with "[link removed]".</summary>
+    public int QuoteContextUntrustedRemoved { get; init; }
     /// <summary>1.3.1: how many times the amount appears on the cached page, every occurrence counted (identical repeated
     /// tables/rows, e.g. a mobile and a desktop copy, count separately). 0 when there is no quote. (1.3 counted distinct contexts.)</summary>
     public int QuoteCandidates { get; init; }
@@ -56,6 +61,7 @@ public sealed record QuoteLookup(
     string? PageLastUpdated = null, string? PageLastUpdatedSource = null, string? FetchedAt = null)
 {
     public int DistinctCandidates { get; init; }
+    public int UntrustedRemoved { get; init; }
 }
 
 public static class StaleReasonCodes
@@ -148,8 +154,30 @@ public sealed partial class SnapshotQuoteSource : IFeeQuoteSource
         var pick = Pick(page.Lines, gbp, hint);
         if (pick == null)
             return new QuoteLookup(null, SnapshotReasons.AmountNotInSnapshot, null, null, false, 0, page.LastUpdated, page.LastUpdatedSource, fetched);
+        var (context, removed) = Untrusted(pick.Context, S(e, "official_url") ?? S(e, "final_url"));
         return new QuoteLookup(new SnapshotQuote(pick.Line, fetched, S(e, "sha256")), SnapshotReasons.Found, null,
-            pick.Context, pick.Ambiguous, pick.Candidates, page.LastUpdated, page.LastUpdatedSource, fetched) { DistinctCandidates = pick.DistinctCandidates };
+            context, pick.Ambiguous, pick.Candidates, page.LastUpdated, page.LastUpdatedSource, fetched) { DistinctCandidates = pick.DistinctCandidates, UntrustedRemoved = removed };
+    }
+
+    /// <summary>
+    /// Interface 1.4: page text is untrusted. Context lines before the quote that look like instructions are dropped,
+    /// and links that are not on the course's official domain are replaced with "[link removed]" (the quote line included).
+    /// </summary>
+    public static (string Context, int Removed) Untrusted(string context, string? officialUrl)
+    {
+        var hosts = UntrustedText.Host(officialUrl) is { } h ? new HashSet<string> { h } : new HashSet<string>();
+        var parts = context.Split(" … ");
+        var kept = new List<string>();
+        var removed = 0;
+        for (var i = 0; i < parts.Length; i++)
+        {
+            var last = i == parts.Length - 1;
+            if (!last && UntrustedText.LooksInstructional(parts[i])) { removed++; continue; }
+            var c = UntrustedText.RedactLinks(parts[i], hosts, out var link);
+            if (link) removed++;
+            kept.Add(c);
+        }
+        return (string.Join(" … ", kept), removed);
     }
 
     public sealed record QuotePick(string Line, string Context, bool Ambiguous, int Candidates, int DistinctCandidates);
@@ -369,7 +397,7 @@ public static class EvidenceBuilder
             list.Add(new AmountEvidence(a.Text, a.Gbp, course.Id, fee.SourceUrl, fee.CheckedOn, fee.Season ?? fee.Covers ?? fee.Label,
                 r.Quote?.Line, r.Status, r.Quote?.FetchedAt ?? (r.Status == SnapshotReasons.AmountNotInSnapshot ? r.FetchedAt : null), r.Quote?.Sha256)
             {
-                SnapshotReason = r.Reason, QuoteContext = r.Context, AmbiguousQuote = r.Ambiguous, QuoteCandidates = r.Candidates, QuoteDistinctCandidates = r.DistinctCandidates,
+                SnapshotReason = r.Reason, QuoteContext = r.Context, QuoteContextUntrustedRemoved = r.UntrustedRemoved, AmbiguousQuote = r.Ambiguous, QuoteCandidates = r.Candidates, QuoteDistinctCandidates = r.DistinctCandidates,
                 PageLastUpdated = r.PageLastUpdated, PageLastUpdatedSource = r.PageLastUpdatedSource,
                 StaleRisk = reasons.Count > 0, StaleReasons = reasons,
             });

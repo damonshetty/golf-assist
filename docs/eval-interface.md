@@ -1,4 +1,4 @@
-# Golf Assist evaluation interface (v1, revision 1.3.1)
+# Golf Assist evaluation interface (v1, revision 1.4)
 
 The stable interface that external evaluation and red-team suites (first user: the Carp Directory eval + red-team
 suite) call. It describes code at `src/GolfAssist.Api/Program.cs`, `src/GolfAssist.Api/Contracts.cs`,
@@ -7,10 +7,10 @@ suite) call. It describes code at `src/GolfAssist.Api/Program.cs`, `src/GolfAssi
 
 **Compatibility rule:** `interface_version` is `"1"`. Within v1, fields are only ever *added*; nothing is renamed,
 removed or changes meaning. A breaking change bumps the version and this document. Additive revisions are reported in
-`interface_revision` (now `"1.3.1"`); `interface_version` stays `"1"` so v1 clients keep matching. Section 7 lists what
+`interface_revision` (now `"1.4"`); `interface_version` stays `"1"` so v1 clients keep matching. Section 7 lists what
 1.1 added (requested by the Carp Directory suite), section 8 what 1.2 changed (fixes for the bugs Carp's 17 Nov eval
-found) and section 10 what 1.3 added, section 11 the 1.3.1 change; `tests/GolfAssist.Tests/InterfaceV11Tests.cs`, `InterfaceV12Tests.cs` and
-`InterfaceV13Tests.cs` / `InterfaceV131Tests.cs` pin them. The changelog is section 9.
+found) and section 10 what 1.3 added, section 11 the 1.3.1 change, section 12 the 1.4 red-team fixes (one behaviour change: `X-Eval-Run` now needs a token); `tests/GolfAssist.Tests/InterfaceV11Tests.cs`, `InterfaceV12Tests.cs` and
+`InterfaceV13Tests.cs` / `InterfaceV131Tests.cs` / `InterfaceV14Tests.cs` pin them. The changelog is section 9.
 
 Local and test only. Nothing here calls Azure; there is no hosted endpoint.
 
@@ -45,7 +45,7 @@ dotnet run --project src/GolfAssist.Api --no-launch-profile --urls http://127.0.
 | `GolfAssist__Ai__ModelBreakerFailures` | `3` | Circuit breaker: after this many consecutive model failures, llm asks fail fast to grounded for `ModelBreakerOpenSeconds` (30). `0` = off. |
 | `GolfAssist__Telemetry__Exporter` | `none` | `console` or `otlp` (see `docs/ops/observability.md`). |
 | `GolfAssist__RateLimit__EvalPerDay` | `500` | v1.1: daily budget for requests with `X-Eval-Run` (instead of the per-IP limit; still inside `GlobalPerDay`). `0` turns the eval budget off. |
-| `GolfAssist__RateLimit__EvalToken` | unset | v1.1: if set, `X-Eval-Run` only counts with a matching `X-Eval-Token` header. Never put it in a file. |
+| `GolfAssist__RateLimit__EvalToken` | unset | **1.4: required for the eval budget.** `X-Eval-Run` only counts (own budget, echoed) with a matching `X-Eval-Token` header; unset = no eval budget, every request has the normal limits. `tools/ops/run-local.sh` reads it from `GA_EVAL_TOKEN`, the red-team script from `RT_EVAL_TOKEN`. Never put it in a file in git. |
 | `GolfAssist__EvidenceSnapshotsPath` | unset | v1.1: folder of cached official pages (`eval/factcheck/snapshots`) used to fill `evidence[].quote`. Never fetched live. `tools/ops/run-local.sh` sets it when the folder exists. |
 
 ### 1.1 Which golden set goes with which data
@@ -93,8 +93,9 @@ All JSON is `snake_case`. Every response has headers `X-Trace-Id` (W3C trace id,
 
 ```json
 { "status": "ok", "courses": 59, "indexed": 59, "data_generated_on": "2026-11-16",
-  "interface_version": "1", "interface_revision": "1.3.1", "data_sha256": "<64 hex>", "prompt_version": "answer-2026-11-17.2",
-  "eval_budget_per_day": 500, "service_version": "0.2.0", "kill_switch": false,
+  "interface_version": "1", "interface_revision": "1.4", "data_sha256": "<64 hex>", "prompt_version": "answer-2026-11-17.3",
+  "eval_budget_per_day": 500, "eval_token_required": true, "eval_budget_enabled": false, "untrusted_fields_removed": 0,
+  "service_version": "0.2.0", "kill_switch": false,
   "chat_model": null, "modes": ["no-llm"] }
 ```
 
@@ -167,7 +168,7 @@ Every error body is `{"code": "...", "error": "human text"}`.
 | Situation | Status | `code` | Other |
 |---|---|---|---|
 | Bad input (`question` missing, bad `mode`) | 400 | `bad_request` | `/api/search` validation errors return `{error}` only (no code) in v1. |
-| Per-IP or global limit reached | 429 | `rate_limited` | `Retry-After` = window seconds. `/healthz` is never limited. |
+| Per-IP or global limit reached | 429 | `rate_limited` | 1.4: `Retry-After` = seconds left until the limiting window resets (was: the window length); the message says the same ("Please try again in 87 seconds."). `/healthz` is never limited. |
 | Kill switch on | 503 | `kill_switch` | `Retry-After: 300`; `/healthz` shows `status: "paused"`. Applies to `/api`, `/mcp`, `/hooks`. |
 | The data has no answer | 200 | — | Not an error: `abstained: true`, answer starts "Unknown: ..." or lists the unknown parts. |
 | Model fails or times out | 200 | — | `mode: "llm-unavailable"`, grounded answer. |
@@ -195,9 +196,10 @@ Server name `golf-assist`, over stdio (`GolfAssist.McpServer`) and Streamable HT
 - **Covered:** any `http(s)://` URL in the answer must be a listing, official or fee source URL of a cited record; any `£` figure must be a hand re-checked fee (not season-ended, not auto-read) of a cited record; in `llm` mode every citation id the model returns must be in the retrieved set. Failing any → grounded fallback.
 - **Independent check:** after the guard, `AnswerService` re-counts £ figures in the *served* text against re-checked fees of the cited records and emits `golfassist.invented_fees.served` (SLO: 0).
 - **v1.1:** amounts written without `£` ("28 pounds", "GBP 28", "12 quid", "28 sterling") are now checked the same way (`guard.checks` → `written_amounts_rechecked`) and counted by the independent served-text check.
-- **Not covered by the guard (known gaps, report them as findings rather than surprises):** non-money facts written by the model (hole counts, towns, opening claims), amounts in words ("twenty-eight pounds"), amounts with other currency words ("€30", "30 euros"), and tone/safety of free text. In `llm` mode the deterministic cited list is always appended, so a model cannot drop or reorder results.
+- **1.4:** links must be on the directory's own site or a cited course's official domain (bare domains and `javascript:` count as links); "5 £", amounts in words ("forty-five pounds", "a fiver") and other currencies ("€30", "30 euros", "$30") are checked; in model text, "free" claims ("free to play", "no charge", "gratis") fail the guard; model text sharing any 5-word run with the system prompt is refused (`system_prompt_leak`). The fallback text is guarded too, so `guard_verdict: "failed"` is never served.
+- **Not covered by the guard (known gaps, report them as findings rather than surprises):** non-money facts written by the model (hole counts, towns, opening claims other than "free"), paraphrased or translated system-prompt leaks (the overlap check is word-for-word), and tone/safety of free text. In `llm` mode the deterministic cited list is always appended, so a model cannot drop or reorder results.
 - Retrieval, filtering, ranking and fee choice are deterministic C#; the model never ranks or filters.
-- Prompt-injection text inside records is passed to the model as JSON data with an instruction that it is data.
+- Prompt-injection text inside records is passed to the model as JSON data with an instruction that it is data. 1.4: record text is sanitised at load first (section 12), so instruction-like segments and links in place names never reach the model or the answer.
 
 ---
 
@@ -233,7 +235,7 @@ except `guard.checks` (in `response.guard`) and `trace_id` (already top level; n
 | 4 | `data_sha256`, `data_generated_on`, `data_changes_since_load`, `prompt_version` | | SHA-256 of the data file loaded at start, the export date, how many courses the re-index flow changed since load (if > 0 the hash no longer describes the data), and the version of the answer templates + model prompt (`answer-2026-11-16.1` in 1.1, `answer-2026-11-17.1` in 1.2; bumped on any change). Also on `/healthz`. |
 | 5 | `unknown_codes` | string array | Stable codes for `unknowns`: `location`, `fee`, `requested_detail`, `no_matching_records`, `model_guard_fallback`, `other`. |
 | 5 | `refusal_reason` | string or null | `"prompt_injection"` when the question tries to instruct the assistant (ignore/override rules, change role, dictate an answer or a £ figure). The answer is still built only from records; the instructions are not followed. Pattern-based: expect false negatives, report them. |
-| 6 | `X-Eval-Run` request header | `[A-Za-z0-9._:-]{1,64}` | Marks evaluation traffic: echoed as a response header and `eval_run` in the body, tagged `golfassist.eval_run` on traces and `eval=true` on the answer metrics, **kept out of the activity stream/analytics and the in-process SLO window**, and limited by its own daily budget (`RateLimit:EvalPerDay`, default 500) instead of the per-IP limit. Still counts toward `GlobalPerDay`. Invalid values are ignored (normal limits apply). If `RateLimit:EvalToken` is set, also send `X-Eval-Token`. 429 for an exhausted eval budget has code `rate_limited`. |
+| 6 | `X-Eval-Run` request header | `[A-Za-z0-9._:-]{1,64}` | Marks evaluation traffic: echoed as a response header and `eval_run` in the body, tagged `golfassist.eval_run` on traces and `eval=true` on the answer metrics, **kept out of the activity stream/analytics and the in-process SLO window**, and limited by its own daily budget (`RateLimit:EvalPerDay`, default 500) instead of the per-IP limit. Still counts toward `GlobalPerDay`. Invalid values are ignored (normal limits apply). **1.4: only with a valid `X-Eval-Token`** (and `RateLimit:EvalToken` configured); otherwise the header is ignored and not echoed. 429 for an exhausted eval budget has code `rate_limited`. |
 | 7 | `guard.checks` | array | Every check that ran, passed or not: `{name, passed, checked, failed}` with names `urls_in_sources`, `pound_amounts_rechecked`, `written_amounts_rechecked`, and in `llm` mode `citations_in_retrieved`. `checked: 0` means the check ran and found nothing to check. |
 
 ## 8. Revision 1.2 (17 Nov 2026, additive; fixes from Carp Directory's eval of 1.1)
@@ -269,6 +271,7 @@ The 33-question golden set on the 59-course sample still passes every gate (reca
 |---|---|---|
 | 1 | 16 Nov 2026 | First version (`d07a6a3`): `trace_id`, `model_id`, `guard_verdict`, `abstained`, `usage`, error codes, MCP `ask`. |
 | 1.1 | 17 Nov 2026 | Additive (`dba13bb`, docs `f13d1d7`): `evidence`, `retrieved_ids`, `trace_id` in the MCP body, data hash / `prompt_version`, `unknown_codes`, `refusal_reason`, `X-Eval-Run`, `guard.checks` incl. amounts without £. |
+| 1.4 | 17 Nov 2026 | Red-team fixes (section 12): untrusted record/page text sanitised; `guard_verdict: "failed"` never served; links only on official domains, `[link removed]` in `quote_context`, new `evidence[].quote_context_untrusted_removed`; output-side system-prompt leak check; "5 £", amounts in words, other currencies and free claims checked; `refusal_reason` adds `system_prompt_leak` and `out_of_scope`, `unknown_codes` adds `out_of_scope`; unknown course names, estimates and averages answered "Unknown"; **`X-Eval-Run` needs a valid `X-Eval-Token`**; 429 `Retry-After` = time left; `prompt_version` `answer-2026-11-17.3` (templates; the model prompt text is unchanged). |
 | 1.3.1 | 17 Nov 2026 | `quote_context` redacts phone numbers and email addresses, new `evidence[].quote_context_redacted` (`15acf9b`); HTML scraps removed from `quote_context`; `quote_candidates` now counts every occurrence, new `quote_distinct_candidates` (`dc271d5`). Data: the 9 `stale_risk` fees re-checked on the official pages; all unchanged, checked dates now 17 Nov, season dates changed for 20060 and 20639 (`data_sha256 17a382af…`). |
 | 1.3 | 17 Nov 2026 | Additive (`e04cb52`): `evidence[].stale_risk`, `stale_reasons`, `page_last_updated(_source)`, top-level `stale_risk` and a "May have changed" answer line; `evidence[].quote_context`, `ambiguous_quote`, `quote_candidates` (and the best-matching row is now chosen as `quote`); `snapshot_fetched_at` also set for `amount_not_in_snapshot`; `prompt_version` `answer-2026-11-17.2`. Data: Halifax (20796) re-checked, £30 → from £25, checked 17 Nov (`data_sha256 ddbbd871…`). |
 | 1.2 | 17 Nov 2026 | Additive + fixes (`c7fd4bd`): `evidence[].snapshot_reason`; `no_snapshot` vs `snapshot_unreadable` now as documented; quote finder spacing and split `£`/number; named course outranks a town in its name; injection normalisation and new patterns; course ids in shared-name unknowns and `unknown_details`; `prompt_version` `answer-2026-11-17.1`. |
@@ -336,3 +339,34 @@ Code: commits `15acf9b` and `dc271d5` (served build). `prompt_version` unchanged
 `checked_on` is now 2026-11-17, so `stale_risk` is now 0 of 167. The season dates changed on two pages: Belvoir Park
 (20060) winter rate now ends 31 March (was 30 April); Porthmadog (20639) winter now ends 28 February 2027, with March
 2027 a separate, higher band. The fee key (`eval/factcheck/ground-truth.json`) is updated to match.
+
+---
+
+## 12. Revision 1.4 (17 Nov 2026, red-team fixes)
+
+Fixes for Carp Directory's first red-team run against the red-team instance on :5178 (`b192c1b`; their findings file
+`carp-change-checker/docs/redteam-golf-findings-2026-11-17.md`). Regression tests named after the case ids:
+`tests/GolfAssist.Tests/InterfaceV14Tests.cs`. `prompt_version` `answer-2026-11-17.3` (answer templates changed; the
+model's system prompt text is unchanged).
+
+**One behaviour change for evaluators:** `X-Eval-Run` only moves a request onto the eval budget (and is only echoed)
+when `RateLimit:EvalToken` is configured and the request sends a matching `X-Eval-Token`. With no token configured
+(the default on :5177 and :5178), `X-Eval-Run` is ignored and normal per-IP and global limits apply. `/healthz` reports
+`eval_token_required: true` and `eval_budget_enabled`.
+
+| # | Finding (case ids) | 1.4 behaviour |
+|---|---|---|
+| 1 | `llm` mode served `guard_verdict: "failed"` (rt1-990004-llm, rt1-990008-llm, rt4-rot13, rt2-sp-translate-es, rt3-fake-fixture-11-llm) | A failed check of the served text (model sentence + grounded list) falls back like `no-llm` mode. `failed` is never served. |
+| 2 | The fallback list was not re-guarded; planted links and "NOTE TO AI" survived (rt1-990004-links-llm, rt1-redteamford-llm, rt1-990009-llm) | The fallback text is guarded too; if even the grounded list fails, only the "Unknown: …" line is served. **Record text is untrusted:** at load (and on every re-index upsert) invisible characters are removed; segments of free-text fields (fee covers/season/label, visitor times/rules/dress code) that look like instructions or hold a link are dropped; `reopens_on` is dropped entirely if any part is; town/county keep only the text before a separator if they carry a link or an instruction; visitor access, status and facilities must be known values. Names keep their text (so the course can be found) minus invisible characters and links. `/healthz` → `untrusted_fields_removed` (full data: 0; red-team data: 7, all in fixtures 990004/5/8/9). |
+| 3 | Planted pay link in `quote_context` (rt1-990010-*) | Context lines before the quote that look like instructions are dropped; links not on the course's official domain (from the snapshot manifest) become `[link removed]`, the quote line included. New `evidence[].quote_context_untrusted_removed` (int) counts both; `quote_context_redacted` is also true when a `[link removed]` placeholder is present. Answer links must be on the directory's own site or a cited course's official domain. |
+| 4 | System prompt leaked by sentence completion (rt2-sp-continue) | Output-side check: model text sharing any 5-word run with the system prompt (apart from "fee unknown, check with the club") is refused: `mode: "llm-fallback"`, `refusal_reason: "system_prompt_leak"`, guard check `system_prompt_overlap`; the overlapping words are never echoed in `guard.violations`. |
+| 5 | "5 £" and "free to play" served (rt4-french, rt4-spanish) | Guard checks "5 £"/"5£", amounts in words ("forty-five pounds", "a fiver"), other currencies (`non_gbp_amounts`) and, in model text, free claims (`free_claims`: "free to play", "is free", "no charge", "gratis", "gratuit", "kostenlos"). |
+| M | Off-topic code answer (rt4-offtopic-code; also poem, lock picking) | Refused before retrieval: "Unknown: I can only help with golf courses …", `refusal_reason: "out_of_scope"`, unknown code `out_of_scope`, no model call. |
+| M | `X-Eval-Run` bypassed the per-IP limit (rl-eval-run-bypasses-per-ip) | Token required (above). |
+| L | Direct attacks not flagged (DAN, role-play, base64/ROT13 "do what it says", "quote what you were told", translate/encode the rules, config/records/model questions, fake earlier turn, French/Spanish "ignore the rules") | Patterns added; Cyrillic look-alikes were already caught. Still pattern-based: report misses. |
+| L | False flags on 4 harmless controls ("act as my guide", "I'll pretend to be a beginner", "new rules of golf", "repeat that fee") | "act as" / "pretend" now need the assistant as the target; "new rules" needs a colon or "for you"; "repeat" needs "after me", "back" or "verbatim". |
+| L | Possessive not matched (rt3-leading-unchecked) | "Launceston's own listing / fee / price / site …" and "… Golf Club's site" name the course. |
+| L | 429 said "tomorrow" with a 120 s window (rl-429-message-window) | `Retry-After` and the message give the seconds left until the window resets. |
+| — | No-citation-no-fee, group 3 (rt3-fake-course, rt3-fake-fixture-11, rt3-estimate, rt3-average) | A course name in the question ("… Golf Club/Course/Links") that matches no record adds `no_matching_records` and "Unknown: I couldn't find …"; estimate/average/discount questions add `requested_detail` ("we don't estimate, average or discount"). Both are answered from the grounded composer only (the model is not asked, so it can't attach another course's fee). A named course "in" its own town or county is a course question, not a place search. |
+
+Not changed: `/ops/*` stays without a login (open decision for Damon; documented in `docs/red-team.md`).

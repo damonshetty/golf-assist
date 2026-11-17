@@ -49,7 +49,10 @@ public static partial class EvalRun
     {
         var v = h[Header].ToString();
         if (o.EvalPerDay <= 0 || v.Length == 0 || !Valid().IsMatch(v)) return null;
-        if (!string.IsNullOrEmpty(o.EvalToken) && !System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
+        // Interface 1.4: X-Eval-Run only counts (own budget instead of the per-IP limit, echoed back) with a valid
+        // X-Eval-Token. With no token configured, nobody gets the eval budget: every request has the normal limits.
+        if (string.IsNullOrEmpty(o.EvalToken)) return null;
+        if (!System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
                 System.Text.Encoding.UTF8.GetBytes(o.EvalToken), System.Text.Encoding.UTF8.GetBytes(h[TokenHeader].ToString())))
             return null;
         return v;
@@ -62,7 +65,7 @@ public static class ApiInfo
 {
     public const string InterfaceVersion = "1";
     /// <summary>Additive revision within v1 (docs/eval-interface.md). interface_version stays "1" so v1 clients keep matching.</summary>
-    public const string InterfaceRevision = "1.3.1";
+    public const string InterfaceRevision = "1.4";
     public static readonly string ServiceVersion = GolfAssist.Core.Observability.Telemetry.Version;
 }
 

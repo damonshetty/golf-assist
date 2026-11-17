@@ -38,27 +38,44 @@ builder.Services.AddHostedService<QueueWorker>();
 // Per-IP daily limit plus a global daily cap (cost guard). /healthz is never limited.
 var rl = builder.Configuration.GetSection("GolfAssist:RateLimit").Get<RateLimitOptions>() ?? new RateLimitOptions();
 var window = TimeSpan.FromSeconds(Math.Max(1, rl.WindowSeconds));
+// Interface 1.4: each fixed window starts when its partition is first used; remembering that start lets a 429 say how
+// long is really left (FixedWindowRateLimiter's own RetryAfter is the whole window).
+var windowStarts = new System.Collections.Concurrent.ConcurrentDictionary<string, long>();
+FixedWindowRateLimiterOptions Window(string key, int permits)
+{
+    windowStarts.TryAdd(key, Environment.TickCount64);
+    return new FixedWindowRateLimiterOptions { PermitLimit = permits, Window = window, QueueLimit = 0 };
+}
+string LocalKey(HttpContext ctx) => ctx.Items.ContainsKey(EvalRun.ItemKey) ? "eval" : "ip:" + (ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown");
+int SecondsLeft(string key)
+{
+    if (!windowStarts.TryGetValue(key, out var start)) return (int)window.TotalSeconds;
+    var w = (long)window.TotalMilliseconds;
+    var left = w - (Environment.TickCount64 - start) % w;
+    return (int)Math.Ceiling(left / 1000.0) + 1; // +1: replenishment runs on a 100 ms timer
+}
 builder.Services.AddRateLimiter(o =>
 {
     o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
     o.GlobalLimiter = PartitionedRateLimiter.CreateChained(
-        // Eval runs (X-Eval-Run, interface v1.1) use their own daily budget instead of the per-IP limit.
+        // Eval runs (X-Eval-Run with a valid X-Eval-Token, interface 1.4) use their own budget instead of the per-IP limit.
         PartitionedRateLimiter.Create<HttpContext, string>(ctx => !Limited(ctx) ? RateLimitPartition.GetNoLimiter("free")
             : ctx.Items.ContainsKey(EvalRun.ItemKey)
-                ? RateLimitPartition.GetFixedWindowLimiter("eval",
-                    _ => new FixedWindowRateLimiterOptions { PermitLimit = Math.Max(1, rl.EvalPerDay), Window = window, QueueLimit = 0 })
-                : RateLimitPartition.GetFixedWindowLimiter("ip:" + (ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown"),
-                    _ => new FixedWindowRateLimiterOptions { PermitLimit = rl.PerIpPerDay, Window = window, QueueLimit = 0 })),
+                ? RateLimitPartition.GetFixedWindowLimiter("eval", k => Window(k, Math.Max(1, rl.EvalPerDay)))
+                : RateLimitPartition.GetFixedWindowLimiter(LocalKey(ctx), k => Window(k, rl.PerIpPerDay))),
         PartitionedRateLimiter.Create<HttpContext, string>(ctx => Limited(ctx)
-            ? RateLimitPartition.GetFixedWindowLimiter("global",
-                _ => new FixedWindowRateLimiterOptions { PermitLimit = rl.GlobalPerDay, Window = window, QueueLimit = 0 })
+            ? RateLimitPartition.GetFixedWindowLimiter("global", k => Window(k, rl.GlobalPerDay))
             : RateLimitPartition.GetNoLimiter("free")));
     o.OnRejected = async (ctx, ct) =>
     {
-        ctx.HttpContext.Response.Headers.RetryAfter = ((int)window.TotalSeconds).ToString();
-        await ctx.HttpContext.Response.WriteAsJsonAsync(new ApiError("rate_limited", "Daily limit reached. Please try again tomorrow."), ct);
+        // Retry-After and the message give the time left until the limiting window resets (the later of this client's
+        // window and the global one, so a retry after it is not refused again by the same window).
+        var secs = Math.Clamp(Math.Max(SecondsLeft(LocalKey(ctx.HttpContext)), SecondsLeft("global")), 1, (int)window.TotalSeconds);
+        ctx.HttpContext.Response.Headers.RetryAfter = secs.ToString();
+        await ctx.HttpContext.Response.WriteAsJsonAsync(new ApiError("rate_limited", $"Rate limit reached. Please try again in {RetryText(secs)}."), ct);
     };
 });
+static string RetryText(int secs) => secs <= 120 ? $"{secs} seconds" : secs < 7200 ? $"{(secs + 59) / 60} minutes" : $"{(secs + 3599) / 3600} hours";
 static bool Limited(HttpContext ctx) => ctx.Request.Path.StartsWithSegments("/api") || ctx.Request.Path.StartsWithSegments("/mcp");
 
 var app = builder.Build();
@@ -104,7 +121,9 @@ app.MapGet("/healthz", (CourseStore s, CourseIndex i, AnswerService a, IOptionsM
 {
     status = o.CurrentValue.KillSwitch ? "paused" : "ok", courses = s.Courses.Count, indexed = i.Count, data_generated_on = s.Meta.GeneratedOn,
     interface_version = ApiInfo.InterfaceVersion, interface_revision = ApiInfo.InterfaceRevision, data_sha256 = s.DataSha256,
-    prompt_version = AnswerCodes.PromptVersion, eval_budget_per_day = o.CurrentValue.RateLimit.EvalPerDay, service_version = ApiInfo.ServiceVersion, kill_switch = o.CurrentValue.KillSwitch,
+    prompt_version = AnswerCodes.PromptVersion, eval_budget_per_day = o.CurrentValue.RateLimit.EvalPerDay,
+    eval_token_required = true, eval_budget_enabled = !string.IsNullOrEmpty(o.CurrentValue.RateLimit.EvalToken) && o.CurrentValue.RateLimit.EvalPerDay > 0,
+    untrusted_fields_removed = s.UntrustedFieldsRemoved, service_version = ApiInfo.ServiceVersion, kill_switch = o.CurrentValue.KillSwitch,
     chat_model = a.ChatModelId, modes = a.ChatModelId == null ? new[] { "no-llm" } : new[] { "no-llm", "llm" },
 }));
 

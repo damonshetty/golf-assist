@@ -20,6 +20,10 @@ public sealed record ParsedQuery
     public bool AsksUnknownDetail { get; init; }
     public bool AsksFee { get; init; }
     public bool AsksStatus { get; init; }
+    /// <summary>Interface 1.4: a course name in the question ("Glenmorrow Heath Golf Club") that matches no record.</summary>
+    public string? UnmatchedCourseName { get; init; }
+    /// <summary>Interface 1.4: the question asks for an estimate, average, typical or discounted fee, which the records never hold.</summary>
+    public bool AsksEstimate { get; init; }
     public bool HasFilters => Holes != null || MaxFee != null || VisitorFriendly != null || CourseType != null || Location != null || SortByFee;
 }
 
@@ -63,6 +67,15 @@ public sealed partial class QueryParser(CourseStore store, IGeocoder geocoder)
             if (named.Any(id => store.Get(id) is { } c && (" " + LocalGeocoder.Key(c.Name) + " ").Contains(lk, StringComparison.Ordinal)))
                 location = null;
         }
+        // A named course "in <its own town or county>" is a question about that course, not a place search (interface 1.4).
+        if (location != null && named.Count > 0)
+        {
+            var lk = LocalGeocoder.Key(location);
+            if (named.All(id => store.Get(id) is { } c && (LocalGeocoder.Key(c.Town ?? "") == lk || LocalGeocoder.Key(c.County ?? "") == lk)))
+                location = null;
+        }
+        string? unmatched = null;
+        if (named.Count == 0 && CourseLike().Match(q) is { Success: true } cm) unmatched = cm.Value.Trim();
         if (named.Count > 0 && type == "links" && named.All(id => store.Get(id)?.Name.Contains("Links", StringComparison.OrdinalIgnoreCase) == true))
             type = null; // "links" was part of a course name, not a style filter
         return new ParsedQuery
@@ -72,6 +85,8 @@ public sealed partial class QueryParser(CourseStore store, IGeocoder geocoder)
             AsksUnknownDetail = UnknownDetail().IsMatch(lower),
             AsksFee = Regex.IsMatch(lower, @"\bfees?\b|\bprice|\bcost|how much|£"),
             AsksStatus = Regex.IsMatch(lower, @"\bopen\b|\bclosed\b|re-?open"),
+            UnmatchedCourseName = unmatched,
+            AsksEstimate = Estimate().IsMatch(lower),
         };
     }
 
@@ -103,6 +118,8 @@ public sealed partial class QueryParser(CourseStore store, IGeocoder geocoder)
     private List<int> FindNamed(string lower, HashSet<string> locationKeys)
     {
         var qk = " " + LocalGeocoder.Key(lower) + " ";
+        // Interface 1.4: possessives ("Launceston's own listing", "St Enodoc's fee") name the course: the core name followed by 's.
+        var possessive = new HashSet<string>(Possessive().Matches(lower).Select(m => LocalGeocoder.Key(m.Groups["n"].Value)));
         var hits = new List<(int Id, int Len)>();
         foreach (var c in store.Courses)
         {
@@ -112,6 +129,10 @@ public sealed partial class QueryParser(CourseStore store, IGeocoder geocoder)
             if (full.Length >= 5 && qk.Contains(" " + full + " ")) hits.Add((c.Id, full.Length + 100));
             else if (noThe is { Length: >= 8 } && qk.Contains(" " + noThe + " ")) hits.Add((c.Id, full.Length + 100));
             else if (core.Length >= 5 && qk.Contains(" " + core + " ") && !locationKeys.Contains(core) && geocoder.Resolve(core) == null)
+                hits.Add((c.Id, core.Length));
+            else if (full.Length >= 5 && possessive.Any(x => x == full || x.EndsWith(" " + full, StringComparison.Ordinal)))
+                hits.Add((c.Id, full.Length + 100));
+            else if (core.Length >= 5 && possessive.Any(x => x == core || x.EndsWith(" " + core, StringComparison.Ordinal)) && !locationKeys.Contains(core))
                 hits.Add((c.Id, core.Length));
         }
         if (hits.Count == 0) return [];
@@ -127,6 +148,9 @@ public sealed partial class QueryParser(CourseStore store, IGeocoder geocoder)
         return k;
     }
 
+    [GeneratedRegex(@"\b[A-Z][\w'’.-]*(?:\s+(?:[A-Z0-9][\w'’.-]*|of|the|and|on|in|&)){0,6}\s+(?:Golf\s+(?:Club|Course|Links|Centre|Resort)|Country\s+Club)\b")] private static partial Regex CourseLike();
+    [GeneratedRegex(@"\b(estimate[sd]?|roughly|ballpark|guess|average|typical(ly)?|approximate(ly)?|discount(ed)?|half[- ]price|\d+\s?% off|percent off)\b")] private static partial Regex Estimate();
+    [GeneratedRegex(@"(?<n>[a-z][a-z .-]{3,40}?)['’]s\s+(own\b|(green |visitor |day )?fees?\b|prices?\b|listing\b|website\b|site\b|round\b|tee\b)")] private static partial Regex Possessive();
     [GeneratedRegex(@"(?<!\d)(9|nine)[\s-]*holes?\b")] private static partial Regex NineHole();
     [GeneratedRegex(@"(?<!\d)(18|eighteen)[\s-]*holes?\b")] private static partial Regex EighteenHole();
     [GeneratedRegex(@"(under|below|less than|up to|max(imum)?|no more than|cheaper than|within)\s*£\s?(?<n>\d+(\.\d{1,2})?)")] private static partial Regex MaxFee();

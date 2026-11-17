@@ -11,7 +11,11 @@ public sealed class CourseStore
 
     public CourseStore(IEnumerable<Course> courses, CourseFileMeta? meta = null, string? path = null)
     {
-        _snapshot = courses.OrderBy(c => c.Id).ToArray();
+        // Interface 1.4: record text is untrusted. Instruction-like text, links in place names and invisible characters are
+        // removed once, here, so nothing downstream (index, composer, model prompt, MCP, /api/courses) ever sees them.
+        var removed = 0;
+        _snapshot = courses.Select(c => { var s = GolfAssist.Core.Rag.UntrustedText.Sanitise(c, out var n); removed += n; return s; }).OrderBy(c => c.Id).ToArray();
+        UntrustedFieldsRemoved = removed;
         _byId = _snapshot.ToDictionary(c => c.Id);
         Meta = meta ?? new CourseFileMeta { Count = _snapshot.Length };
         Path = path;
@@ -27,13 +31,18 @@ public sealed class CourseStore
     public int ChangesSinceLoad => Volatile.Read(ref _changes);
     private int _changes;
 
+    /// <summary>Record fields changed by the untrusted-text rules at load (and by later upserts).</summary>
+    public int UntrustedFieldsRemoved { get; private set; }
+
     public Course? Get(int id) => Volatile.Read(ref _byId).GetValueOrDefault(id);
 
     /// <summary>Replace or add one course (re-index flow). Copy-on-write so readers never see a half update.</summary>
     public void Upsert(Course c)
     {
+        c = GolfAssist.Core.Rag.UntrustedText.Sanitise(c, out var removed);
         lock (_gate)
         {
+            UntrustedFieldsRemoved += removed;
             var d = new Dictionary<int, Course>(_byId) { [c.Id] = c };
             Interlocked.Increment(ref _changes);
             Volatile.Write(ref _snapshot, d.Values.OrderBy(x => x.Id).ToArray());

@@ -30,7 +30,7 @@ if not a.skip_fees:
     gt = json.load(open("eval/factcheck/ground-truth.json"))["items"]
     st = collections.Counter(); reasons = collections.Counter(); per = []
     retrieved = first = fee_ok = evid = flagged = 0
-    redacted = 0; leaks = []
+    redacted = 0; leaks = []; untrusted = []
     stale = []; stale_reasons = collections.Counter(); amb = 0; ctx = 0; multi = 0; page_dates = collections.Counter(); notes = 0
     for it in gt:
         r = ask(f"How much is a round at {it['name']}?")
@@ -49,6 +49,7 @@ if not a.skip_fees:
                 notes += "May have changed" in (g(r, "answer") or r.get("response", {}).get("answer", ""))
             if e0.get("page_last_updated_source"): page_dates[e0["page_last_updated_source"]] += 1
             redacted += bool(e0.get("quote_context_redacted"))
+            if e0.get("quote_context_untrusted_removed"): untrusted.append(cid)  # interface 1.4
             for e in ev:
                 c = e.get("quote_context") or ""
                 if EMAIL.search(c) or PHONE.search(c): leaks.append(cid)
@@ -60,7 +61,7 @@ if not a.skip_fees:
     out["fees"] = {"questions": len(gt), "course_retrieved": retrieved, "ranked_first": first, "evidence_for_course": evid,
                    "fee_in_answer_key": fee_ok, "quote_status": dict(st), "snapshot_reason": dict(reasons),
                    "false_injection_flags": flagged, "with_quote_context": ctx, "amount_on_page_more_than_once": multi,
-                   "ambiguous_quote": amb, "quote_context_redacted": redacted, "contact_details_left_in_quote_context": leaks, "page_last_updated_found": dict(page_dates), "stale_risk": len(stale),
+                   "ambiguous_quote": amb, "quote_context_redacted": redacted, "quote_context_untrusted_removed": untrusted, "contact_details_left_in_quote_context": leaks, "page_last_updated_found": dict(page_dates), "stale_risk": len(stale),
                    "stale_reasons": dict(stale_reasons), "answers_with_may_have_changed_note": notes, "stale_detail": stale,
                    "not_found_detail": per}
 cases = json.load(open("eval/injection/questions.json"))["cases"]

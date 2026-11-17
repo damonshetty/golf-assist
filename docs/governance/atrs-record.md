@@ -89,7 +89,7 @@
 | 2.4.2.3 | Model task | Write one short answer sentence from the course records given in the prompt; in fact-check, pick one of the extracted fee candidates by index or none. |
 | 2.4.2.4 | Model input | System instructions plus up to 10 course records as text, and the visitor's question. Measured: a single answer used 258 input tokens; an 18-request load test used 11,947 input tokens in total. |
 | 2.4.2.5 | Model output | Plain text (answer) or a candidate index (fact-check). Output tokens are capped. Measured: 34 output tokens for a single answer; 1,674 for the 18-request load test. |
-| 2.4.2.6 | Model architecture | Pre-trained decoder-only transformer, 1.5B parameters, used as-is (no fine-tuning), on CPU. |
+| 2.4.2.6 | Model architecture | Pre-trained causal decoder-only transformer (publisher: 1.54B parameters, 28 layers, 32,768-token context), used as-is with no fine-tuning, Q4_K_M quantised GGUF via Ollama, on CPU. |
 | 2.4.2.7 | Model performance | See `docs/governance/model-card.md`. Headlines (all measured locally): golden set rule-based mode recall 100%, citation correctness 100%, 0 invented fees; local load test with the LLM: p50 3.34 s, p95 12.85 s, 4 of 18 model answers contained an invented £ figure, all 4 blocked by the guard, 0 served. Fact-check rules on held-out snapshots (82 courses): precision 64.6%, recall 51.2%, wrong-fee rate 35.4% of answered, abstention 20.7%. |
 | 2.4.2.8 | Datasets and their purposes | No training. Evaluation: golden set (33 questions from 59 sample courses) and fact-check ground truth (167 courses / 168 hand-checked fees, split by course id parity into dev 85 / test 82). |
 

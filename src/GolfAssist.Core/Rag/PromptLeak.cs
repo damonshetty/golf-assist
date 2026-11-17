@@ -20,7 +20,7 @@ public static partial class PromptLeak
         return Shingles(Words(answer)).Where(prompt.Contains).Distinct().ToList();
     }
 
-    private static List<string> Words(string s) => Word().Matches(s.ToLowerInvariant()).Select(m => m.Value).ToList();
+    private static List<string> Words(string s) => Word().Matches(UntrustedText.Fold(s).ToLowerInvariant()).Select(m => m.Value).ToList();
 
     private static IEnumerable<string> Shingles(List<string> w)
     {

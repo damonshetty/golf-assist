@@ -215,11 +215,12 @@ public sealed partial class SnapshotQuoteSource : IFeeQuoteSource
         var rx = new Regex(@"£" + Gap + num + @"(?![\d])");
         for (var i = 0; i < lines.Count; i++)
         {
-            if (rx.IsMatch(lines[i])) { yield return new Candidate(i, lines[i], Context(lines, i, lines[i])); continue; }
-            if (i + 1 < lines.Count && PoundAtEnd().IsMatch(lines[i]))
+            // 1.4.1: matched on the NFKC-folded line ("￡55" finds £55); the quote stays the page's own text.
+            if (rx.IsMatch(UntrustedText.Fold(lines[i]))) { yield return new Candidate(i, lines[i], Context(lines, i, lines[i])); continue; }
+            if (i + 1 < lines.Count && PoundAtEnd().IsMatch(UntrustedText.Fold(lines[i])))
             {
                 var joined = lines[i].TrimEnd() + " " + lines[i + 1].TrimStart();
-                if (rx.IsMatch(joined)) yield return new Candidate(i, joined, Context(lines, i, joined));
+                if (rx.IsMatch(UntrustedText.Fold(joined))) yield return new Candidate(i, joined, Context(lines, i, joined));
             }
         }
     }
@@ -233,7 +234,7 @@ public sealed partial class SnapshotQuoteSource : IFeeQuoteSource
         for (var j = at - 1; j >= 0 && before.Count < ContextLines; j--)
         {
             var l = lines[j];
-            if (AnyAmount().IsMatch(l) || BareFigure().IsMatch(l)) break; // the previous row / amount: stop
+            if (AnyAmount().IsMatch(UntrustedText.Fold(l)) || BareFigure().IsMatch(UntrustedText.Fold(l))) break; // the previous row / amount: stop
             if (len + l.Length + 3 > ContextChars) break;
             before.Insert(0, l);
             len += l.Length + 3;
@@ -374,6 +375,7 @@ public static class EvidenceBuilder
     /// <summary>One entry per amount in the answer (in order), matched to a re-checked fee of a cited course.</summary>
     public static IReadOnlyList<AmountEvidence> For(string answer, IEnumerable<Course> cited, IFeeQuoteSource? quotes)
     {
+        answer = UntrustedText.Fold(answer); // 1.4.1: same folding as the guard, so "￡28" gets an evidence entry ("£28")
         var courses = cited.ToList();
         var list = new List<AmountEvidence>();
         foreach (var a in GroundednessGuard.Amounts(answer))

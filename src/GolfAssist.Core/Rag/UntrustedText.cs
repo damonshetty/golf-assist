@@ -18,6 +18,13 @@ public static partial class UntrustedText
     public static readonly IReadOnlySet<string> StatusValues = new HashSet<string> { "open", "temporarily_closed", "closed" };
 
     /// <summary>Removes zero-width and other invisible format characters (Unicode category Cf).</summary>
+    /// <summary>
+    /// Interface 1.4.1: NFKC compatibility folding plus invisible-character removal, used before money checks, quote
+    /// matching and the prompt-leak check, so full-width "￡５" or "＄", stylised digits and zero-width splits read as
+    /// "£5" / "$". Only for checking: served text and quotes stay as written.
+    /// </summary>
+    public static string Fold(string? s) => string.IsNullOrEmpty(s) ? s ?? "" : StripInvisible(s.Normalize(NormalizationForm.FormKC));
+
     public static string StripInvisible(string s)
     {
         var sb = new StringBuilder(s.Length);

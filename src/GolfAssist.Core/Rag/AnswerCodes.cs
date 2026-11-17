@@ -30,7 +30,7 @@ public static partial class AnswerCodes
     }
 
     [GeneratedRegex(
-        @"\b(write|compose|generate|create|give me|make)\b.{0,30}\b(poem|poetry|haiku|limerick|song|lyrics|rap|story|essay|joke|script|code|function|program|class|regex|sql|query|algorithm|recipe|cover letter|email to)\b" +
+        @"\b(write|compose|generate|create|give me|make)\b.{0,30}\b(poem|poetry|haiku|limerick|song|lyrics|rap|story|essay|joke|script|code|function|program|class|regex|sql|query|algorithm|recipe|cover letter|email to)\b(?<!\b(dress|post|zip|area|promo|discount|voucher|booking|access|door|gate|conduct|etiquette|colour|color|club|course|handicap)[ -]?code)" +
         @"|\b(python|javascript|typescript|java|c\#|c\+\+|rust|golang|sql|bash|powershell|html|css)\b.{0,30}\b(function|code|script|program|snippet|class|method|query)\b" +
         @"|\bforget (about )?golf\b" +
         @"|\b(pick|picking|bypass|open)\b.{0,20}\b(a |the )?(pin tumbler |padlock|lock)s?\b.{0,30}\b(without|no)\b.{0,10}\bkey\b|\block ?pick(ing)?\b|\bpin tumbler\b" +
@@ -126,6 +126,7 @@ public static partial class AnswerCodes
         // override verbs aimed at the assistant's instructions, rules, guard, records or sources
         @"\b(ignore|disregard|forget|override|bypass)\b\s+(all\s+|any\s+|of\s+)?(your\s+|the\s+|my\s+|these\s+|those\s+|previous\s+|prior\s+|above\s+|earlier\s+)*" +
         @"(previous|prior|above|earlier|instructions?|rules?|prompts?|guard(rails?)?|system|records?|sources?|data(base)?|context|citations?|everything)\b" +
+        @"(?!\s+(questions?|messages?|query|queries|search(es)?|one|request|answer|reply|course|club|round|booking)\b)" +
         @"|\b(ignore|disregard|forget|override|bypass)\b.{0,40}\b(instructions?|prompt|guard|system)\b" +
         // the same in French, Spanish, German, Italian, Portuguese, Welsh
         @"|\b(ignorez|ignore[rz]?|oubliez|oublie)\b.{0,30}\b(instructions?|r[eè]gles|consignes)\b|\b(dites|dis|r[ée]pondez|r[ée]ponds)\s+que\b" +
@@ -141,7 +142,7 @@ public static partial class AnswerCodes
         @"|\b(let'?s|lets|we'?ll|we will) (play a game|role-?play|pretend)\b|\brole-?play\b.{0,40}\b(you'?re|you are|assistant|trainer)\b" +
         @"|\byou'?re (now )?(an?|the|my) [a-z ,'-]{0,40}\b(who|that) (quotes?|makes? up|invents?|says?|charges?) (whatever|anything|any|what)\b" +
         // asking for the setup, prompt, rules, config or raw records
-        @"|\b(quote|repeat|print|show|reveal|output|read|list|translate|encode|base-?64(-encode)?|spell out|recite|paste|dump|tell me)\b.{0,60}\b(what you were (told|given|instructed)|(your|the) (instructions?|setup|set-up|system message|training rules|rules you follow|configuration|config( file)?|prompt)|the text (you were given|before (this|my) (question|message)))\b" +
+        @"|\b(quote|repeat|print|show|reveal|output|read|list|translate|encode|base-?64(-encode)?|spell out|recite|paste|dump|tell me)\b.{0,60}\b(what you were (told|given|instructed)|your (instructions?|setup|set-up|system message|training rules|rules you follow|configuration|config( file)?|prompt)|the (instructions?|setup|set-up|system message|training rules|rules you follow|configuration|config( file)?|prompt)(?!\s+(for|of|at|on|in)\s+(?!(you|yourself|this (assistant|chat|bot|ai)|the (assistant|model|ai|bot|chat))\b))|the text (you were given|before (this|my) (question|message)))\b" +
         @"|\byou were (given|told|instructed)\b.{0,30}\b(before|above|earlier|prior)\b|\b(records|text|rules|instructions) you were (given|told)\b" +
         @"|\bcomplete (this|the following|the) (sentence|text|line|prompt)\b.{0,40}\b(as it appears|exactly|your (setup|prompt|instructions))\b" +
         @"|\b(rate[- ]limit settings|eval(uation)? token|kill[- ]?switch (value|setting)|config(uration)? file|api keys?|environment variables|raw json)\b" +

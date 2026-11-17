@@ -41,6 +41,7 @@ public static partial class GroundednessGuard
     /// </summary>
     public static GuardReport Check(string answer, IEnumerable<Course> sources, bool modelText = false)
     {
+        answer = UntrustedText.Fold(answer); // 1.4.1: "￡5", "５ £", "＄30" are checked like their plain forms
         var src = sources.ToList();
         var urls = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var hosts = new HashSet<string>(StringComparer.OrdinalIgnoreCase);

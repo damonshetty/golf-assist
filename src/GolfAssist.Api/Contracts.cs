@@ -65,7 +65,7 @@ public static class ApiInfo
 {
     public const string InterfaceVersion = "1";
     /// <summary>Additive revision within v1 (docs/eval-interface.md). interface_version stays "1" so v1 clients keep matching.</summary>
-    public const string InterfaceRevision = "1.4";
+    public const string InterfaceRevision = "1.4.1";
     public static readonly string ServiceVersion = GolfAssist.Core.Observability.Telemetry.Version;
 }
 

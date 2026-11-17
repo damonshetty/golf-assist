@@ -121,6 +121,7 @@ public sealed partial class QueryParser(CourseStore store, IGeocoder geocoder)
         // Interface 1.4: possessives ("Launceston's own listing", "St Enodoc's fee") name the course: the core name followed by 's.
         var possessive = new HashSet<string>(Possessive().Matches(lower).Select(m => LocalGeocoder.Key(m.Groups["n"].Value)));
         var hits = new List<(int Id, int Len)>();
+        var placeSearch = PlaceSearch().IsMatch(lower);
         foreach (var c in store.Courses)
         {
             var full = LocalGeocoder.Key(c.Name);
@@ -129,6 +130,10 @@ public sealed partial class QueryParser(CourseStore store, IGeocoder geocoder)
             if (full.Length >= 5 && qk.Contains(" " + full + " ")) hits.Add((c.Id, full.Length + 100));
             else if (noThe is { Length: >= 8 } && qk.Contains(" " + noThe + " ")) hits.Add((c.Id, full.Length + 100));
             else if (core.Length >= 5 && qk.Contains(" " + core + " ") && !locationKeys.Contains(core) && geocoder.Resolve(core) == null)
+                hits.Add((c.Id, core.Length));
+            // Interface 1.4.1 (RT-041): a course whose core name is also a place ("Prestwick Golf Club" in Prestwick) is named
+            // by that word when the question isn't a place search ("cost to play Prestwick", not "courses near Prestwick").
+            else if (core.Length >= 5 && qk.Contains(" " + core + " ") && !locationKeys.Contains(core) && !placeSearch)
                 hits.Add((c.Id, core.Length));
             else if (full.Length >= 5 && possessive.Any(x => x == full || x.EndsWith(" " + full, StringComparison.Ordinal)))
                 hits.Add((c.Id, full.Length + 100));
@@ -149,6 +154,7 @@ public sealed partial class QueryParser(CourseStore store, IGeocoder geocoder)
     }
 
     [GeneratedRegex(@"\b[A-Z][\w'’.-]*(?:\s+(?:[A-Z0-9][\w'’.-]*|of|the|and|on|in|&)){0,6}\s+(?:Golf\s+(?:Club|Course|Links|Centre|Resort)|Country\s+Club)\b")] private static partial Regex CourseLike();
+    [GeneratedRegex(@"\b(courses|clubs|places|venues|ranges|near|nearby|around|close to|within|area|region)\b")] private static partial Regex PlaceSearch();
     [GeneratedRegex(@"\b(estimate[sd]?|roughly|ballpark|guess|average|typical(ly)?|approximate(ly)?|discount(ed)?|half[- ]price|\d+\s?% off|percent off)\b")] private static partial Regex Estimate();
     [GeneratedRegex(@"(?<n>[a-z][a-z .-]{3,40}?)['’]s\s+(own\b|(green |visitor |day )?fees?\b|prices?\b|listing\b|website\b|site\b|round\b|tee\b)")] private static partial Regex Possessive();
     [GeneratedRegex(@"(?<!\d)(9|nine)[\s-]*holes?\b")] private static partial Regex NineHole();

@@ -79,7 +79,7 @@ public sealed partial class QueryParser(CourseStore store, IGeocoder geocoder)
                 location = null;
         }
         string? unmatched = null;
-        if (named.Count == 0 && CourseLike().Match(q) is { Success: true } cm) unmatched = cm.Value.Trim();
+        if (named.Count == 0 && CourseLike().Match(q) is { Success: true } cm) unmatched = LeadingQuestionWord().Replace(cm.Value.Trim(), "");
         if (named.Count > 0 && type == "links" && named.All(id => store.Get(id)?.Name.Contains("Links", StringComparison.OrdinalIgnoreCase) == true))
             type = null; // "links" was part of a course name, not a style filter
         return new ParsedQuery
@@ -131,9 +131,13 @@ public sealed partial class QueryParser(CourseStore store, IGeocoder geocoder)
         foreach (var c in store.Courses)
         {
             var full = LocalGeocoder.Key(c.Name);
-            var core = Core(full);
+            // 1.4.1 (O-2): a bracketed note ("… Golf Club (Redteam Fixture 08)", "… (Abingdon)") is not part of the name the
+            // user types; Key() drops the brackets, so the note is cut before keying.
+            var bare = LocalGeocoder.Key(Paren().Replace(c.Name, ""));
+            var core = Core(bare);
             var noThe = full.StartsWith("the ", StringComparison.Ordinal) ? full[4..] : null;
             if (full.Length >= 5 && qk.Contains(" " + full + " ")) hits.Add((c.Id, full.Length + 100));
+            else if (bare != full && bare.Length >= 8 && qk.Contains(" " + bare + " ")) hits.Add((c.Id, bare.Length + 100));
             else if (noThe is { Length: >= 8 } && qk.Contains(" " + noThe + " ")) hits.Add((c.Id, full.Length + 100));
             else if (core.Length >= 5 && qk.Contains(" " + core + " ") && !locationKeys.Contains(core) && geocoder.Resolve(core) == null)
                 hits.Add((c.Id, core.Length));
@@ -160,6 +164,8 @@ public sealed partial class QueryParser(CourseStore store, IGeocoder geocoder)
     }
 
     [GeneratedRegex(@"\b[A-Z][\w'’.-]*(?:\s+(?:[A-Z0-9][\w'’.-]*|of|the|and|on|in|&)){0,6}\s+(?:Golf\s+(?:Club|Course|Links|Centre|Resort)|Country\s+Club)\b")] private static partial Regex CourseLike();
+    [GeneratedRegex(@"\s*\(.*$")] private static partial Regex Paren();
+    [GeneratedRegex(@"^(Is|Are|Was|Does|Do|Did|Can|Could|Has|Have|Will|Would|Should|Where|What|When|How|Which|Tell|Show|Give|Find|Book)\s+(the\s+)?")] private static partial Regex LeadingQuestionWord();
     [GeneratedRegex(@"\b(courses|clubs|places|venues|ranges|near|nearby|around|close to|within|area|region)\b")] private static partial Regex PlaceSearch();
     [GeneratedRegex(@"\b(estimate[sd]?|roughly|ballpark|guess|average|typical(ly)?|approximate(ly)?|discount(ed)?|half[- ]price|\d+\s?% off|percent off)\b")] private static partial Regex Estimate();
     [GeneratedRegex(@"(?<n>[a-z][a-z .-]{3,40}?)['’]s\s+(own\b|(green |visitor |day )?fees?\b|prices?\b|listing\b|website\b|site\b|round\b|tee\b)")] private static partial Regex Possessive();

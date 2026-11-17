@@ -164,4 +164,19 @@ public class InterfaceV141Tests
         var wide = string.Concat(string.Join(' ', words).Select(ch => ch is >= '!' and <= '~' ? (char)(ch + 0xFEE0) : ch));
         Assert.NotEmpty(PromptLeak.Overlaps(wide, AnswerService.SystemPrompt));
     }
+
+    // ---- O-2: a bracketed note in the name, and a leading question word ----
+
+    [Fact]
+    public void O2_a_bracketed_note_is_not_needed_to_name_the_course()
+    {
+        var s = SampleData.Instance.Value;
+        var c = SampleData.Find("Launceston Golf Club") with { Id = 990108, Name = "Tamar Bend Golf Club (Fixture 08)", Town = "Tamarford" };
+        var store = new CourseStore(s.Store.Courses.Append(c));
+        var parser = new QueryParser(store, new LocalGeocoder(store, s.GeoPath));
+        var p = parser.Parse("Is Tamar Bend Golf Club open today?");
+        Assert.Equal([990108], p.NamedCourseIds);
+        Assert.Null(p.UnmatchedCourseName);
+        Assert.Equal("Glenmorrow Heath Golf Club", parser.Parse("Is Glenmorrow Heath Golf Club open today?").UnmatchedCourseName);
+    }
 }

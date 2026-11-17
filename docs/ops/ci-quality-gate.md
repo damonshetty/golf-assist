@@ -38,4 +38,4 @@ gate exit=1
 
 Note that `invented_fees` stayed 0: the guard checks against the same rule, so the guard alone would not have caught
 this. The `forbidden_fees` and `unknown_accuracy` metrics did. The unchanged code passes (`quality gate passed`).
-GitHub Actions has not run this new step yet in this session (pushed; check the Actions tab).
+GitHub Actions ran the gate on push: run 3 (commit `dba13bb`) completed with success.

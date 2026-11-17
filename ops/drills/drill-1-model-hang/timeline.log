@@ -1,0 +1,6 @@
+2026-11-16T23:54:57.505Z drill start; k6 for 450s; inject at +60s; fault lasts 4 min
+2026-11-16T23:55:57.508Z FAULT INJECTED: model backend blackholed (accepts, never answers)
+2026-11-16T23:55:57.560Z DETECTED: guard_fallback_spike (sev3) value=2/5
+2026-11-16T23:55:57.928Z MITIGATED: runbook step applied, Features:LlmAnswers=false (flags file, no restart): {"kill_switch":false,"llm_answers":false,"service_version":"0.2.0","model_timeout_seconds":60}
+2026-11-17T00:01:27.803Z FAULT REMOVED (manually by the operator: the drill script was edited while running and lost its place, so its own removal step never ran)
+2026-11-17T00:01:47.828Z RESTORED: Features:LlmAnswers=true (manual)

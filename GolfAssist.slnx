@@ -5,6 +5,7 @@
   <Folder Name="/src/">
     <Project Path="src/GolfAssist.Api/GolfAssist.Api.csproj" />
     <Project Path="src/GolfAssist.Core/GolfAssist.Core.csproj" />
+    <Project Path="src/GolfAssist.FactCheck/GolfAssist.FactCheck.csproj" />
     <Project Path="src/GolfAssist.Mcp/GolfAssist.Mcp.csproj" />
     <Project Path="src/GolfAssist.McpServer/GolfAssist.McpServer.csproj" />
     <Project Path="src/GolfAssist.Providers/GolfAssist.Providers.csproj" />

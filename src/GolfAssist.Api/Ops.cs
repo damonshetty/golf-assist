@@ -103,13 +103,16 @@ public sealed class AlertEvaluator(SloMonitor slo, IOptionsMonitor<GolfAssistOpt
         var p95l = SloMonitor.P(asks.Where(r => r.Mode == "llm").Select(r => r.Ms).ToList(), 0.95);
         var p95all = SloMonitor.P(asks.Select(r => r.Ms).ToList(), 0.95);
         var invented = asks.Sum(r => r.InventedFees);
-        var fellBack = asks.Count(r => r.Verdict == "fell_back");
+        // Quality alert on a longer window: the small local model's normal guard-fallback rate is ~20% (load test, 16 Nov),
+        // so a 5-minute window with a handful of asks is noise (drill 1 finding).
+        var llm60 = slo.Since(TimeSpan.FromMinutes(60)).Where(r => r.Route == "ask" && r.Status == 200 && r.Mode is "llm" or "llm-fallback" or "llm-unavailable").ToList();
+        var fellBack = llm60.Count(r => r.Verdict == "fell_back");
 
         Set("invented_fee_served", "sev1", invented > 0, "any answer served with a £ figure not in re-checked sources (5 min)", invented.ToString(), "docs/ops/runbook.md#invented-fee-served");
         Set("availability_burn", "sev2", counted.Count >= 20 && err > 0.02, "5xx > 2% of counted requests over 5 min (min 20 requests)", $"{err:P1} of {counted.Count}", "docs/ops/runbook.md#availability-burn");
         Set("model_unavailable", "sev3", llmAsked.Count >= 3 && (double)unavailable / llmAsked.Count > 0.2, "> 20% of llm asks served as llm-unavailable over 5 min (min 3)", $"{unavailable}/{llmAsked.Count}", "docs/ops/runbook.md#model-unavailable");
         Set("ask_latency_p95", "sev3", asks.Count >= 5 && (p95g > o.AskP95TargetMs * 4 || p95all > o.LlmAskP95TargetMs), $"ask p95 > {o.LlmAskP95TargetMs} ms overall or grounded p95 > 4x target over 5 min (min 5)", $"all {p95all} ms / grounded {p95g} ms / llm {p95l} ms", "docs/ops/runbook.md#ask-latency");
-        Set("guard_fallback_spike", "sev3", llmAsked.Count >= 5 && (double)fellBack / llmAsked.Count > 0.3, "> 30% of llm asks fell back on the guard over 5 min (min 5)", $"{fellBack}/{llmAsked.Count}", "docs/ops/runbook.md#guard-fallback-spike");
+        Set("guard_fallback_spike", "sev4", llm60.Count >= 20 && (double)fellBack / llm60.Count > 0.4, "> 40% of llm asks fell back on the guard over 60 min (min 20); ticket, not page", $"{fellBack}/{llm60.Count}", "docs/ops/runbook.md#guard-fallback-spike");
     }
 
     private void Set(string name, string sev, bool firing, string cond, string value, string runbook)

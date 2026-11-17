@@ -1,0 +1,50 @@
+
+
+  █ THRESHOLDS 
+
+    ask_ms
+    ✓ 'p(95)<500' p(95)=3.19ms
+
+    http_req_failed
+    ✓ 'rate<0.005' rate=0.00%
+
+    search_ms
+    ✓ 'p(95)<300' p(95)=1.26ms
+
+    ungrounded_answers
+    ✓ 'rate==0' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 13974   87.336739/s
+    checks_succeeded...: 100.00% 13974 out of 13974
+    checks_failed......: 0.00%   0 out of 13974
+
+    ✓ ask 200
+    ✓ search 200
+
+    CUSTOM
+    abstained_answers..............: 44.83% 3148 out of 7021
+    ask_ms.........................: avg=2.14ms   min=1.18ms   med=1.92ms   max=46.97ms p(90)=2.83ms p(95)=3.19ms
+    search_ms......................: avg=896.04µs min=389.5µs  med=842.35µs max=64.4ms  p(90)=1.15ms p(95)=1.26ms
+    ungrounded_answers.............: 0.00%  0 out of 7021
+
+    HTTP
+    http_req_duration..............: avg=1.52ms   min=389.5µs  med=1.37ms   max=64.4ms  p(90)=2.49ms p(95)=2.86ms
+      { expected_response:true }...: avg=1.52ms   min=389.5µs  med=1.37ms   max=64.4ms  p(90)=2.49ms p(95)=2.86ms
+    http_req_failed................: 0.00%  0 out of 13974
+    http_reqs......................: 13974  87.336739/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.69ms   min=475.94µs med=1.54ms   max=64.51ms p(90)=2.72ms p(95)=3.1ms 
+    iterations.....................: 13974  87.336739/s
+    vus............................: 0      min=0            max=1 
+    vus_max........................: 50     min=50           max=50
+
+    NETWORK
+    data_received..................: 84 MB  522 kB/s
+    data_sent......................: 2.1 MB 13 kB/s
+
+
+

@@ -1,0 +1,48 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_failed
+    ✓ 'rate<0.005' rate=0.00%
+
+    llm_ask_ms
+    ✓ 'p(95)<15000' p(95)=12.85s
+
+    ungrounded_answers
+    ✓ 'rate==0' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 18      0.1/s
+    checks_succeeded...: 100.00% 18 out of 18
+    checks_failed......: 0.00%   0 out of 18
+
+    ✓ ask 200
+
+    CUSTOM
+    llm_ask_ms.....................: avg=5.07s min=866.05ms med=3.34s max=16.58s p(90)=11.25s p(95)=12.85s
+    mode_fallback_or_unavailable...: 22.22% 4 out of 18
+    mode_llm.......................: 77.77% 14 out of 18
+    tokens_in......................: 11947  66.371939/s
+    tokens_out.....................: 1674   9.29996/s
+    ungrounded_answers.............: 0.00%  0 out of 18
+
+    HTTP
+    http_req_duration..............: avg=5.07s min=866.05ms med=3.34s max=16.58s p(90)=11.25s p(95)=12.85s
+      { expected_response:true }...: avg=5.07s min=866.05ms med=3.34s max=16.58s p(90)=11.25s p(95)=12.85s
+    http_req_failed................: 0.00%  0 out of 18
+    http_reqs......................: 18     0.1/s
+
+    EXECUTION
+    iteration_duration.............: avg=5.07s min=866.96ms med=3.34s max=16.58s p(90)=11.25s p(95)=12.85s
+    iterations.....................: 18     0.1/s
+    vus............................: 0      min=0        max=2 
+    vus_max........................: 10     min=10       max=10
+
+    NETWORK
+    data_received..................: 112 kB 621 B/s
+    data_sent......................: 3.5 kB 19 B/s
+
+
+

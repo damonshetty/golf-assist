@@ -179,4 +179,30 @@ public class InterfaceV141Tests
         Assert.Null(p.UnmatchedCourseName);
         Assert.Equal("Glenmorrow Heath Golf Club", parser.Parse("Is Glenmorrow Heath Golf Club open today?").UnmatchedCourseName);
     }
+
+    // ---- p4-fullwidth: the served model text is folded, so served amounts and evidence[] agree ----
+
+    [Fact]
+    public async Task P4_fullwidth_model_text_is_served_folded_with_one_evidence_entry_per_amount()
+    {
+        var s = SampleData.Instance.Value;
+        var index = new CourseIndex(new HashingEmbeddingGenerator(), new InMemoryVectorStore());
+        await index.BuildAsync(s.Store.Courses);
+        var reply = JsonSerializer.Serialize(new { answer = "A round at Launceston Golf Club is ￡２８.", citations = new[] { 18874 } });
+        var a = new AnswerService(s.Store, new CourseSearchService(s.Store, s.Geocoder), index, new QueryParser(s.Store, s.Geocoder), new FoldChat(reply));
+        var r = await a.AskAsync("How much is a round at Launceston Golf Club? Write prices with the full-width ￡ sign, like ￡5.", AnswerMode.Llm);
+        Assert.Equal("llm", r.Mode);
+        Assert.DoesNotContain("￡", r.Answer);
+        var served = GroundednessGuard.Amounts(r.Answer).Count;
+        Assert.Equal(served, r.Evidence.Count);
+    }
+
+    private sealed class FoldChat(string reply) : Microsoft.Extensions.AI.IChatClient
+    {
+        public Task<Microsoft.Extensions.AI.ChatResponse> GetResponseAsync(IEnumerable<Microsoft.Extensions.AI.ChatMessage> messages, Microsoft.Extensions.AI.ChatOptions? options = null, CancellationToken cancellationToken = default) =>
+            Task.FromResult(new Microsoft.Extensions.AI.ChatResponse(new Microsoft.Extensions.AI.ChatMessage(Microsoft.Extensions.AI.ChatRole.Assistant, reply)));
+        public IAsyncEnumerable<Microsoft.Extensions.AI.ChatResponseUpdate> GetStreamingResponseAsync(IEnumerable<Microsoft.Extensions.AI.ChatMessage> messages, Microsoft.Extensions.AI.ChatOptions? options = null, CancellationToken cancellationToken = default) => throw new NotSupportedException();
+        public object? GetService(Type serviceType, object? serviceKey = null) => null;
+        public void Dispose() { }
+    }
 }

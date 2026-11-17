@@ -174,6 +174,9 @@ public sealed class AnswerService(
         {
             modeName = "llm";
             var llm = await TryLlmAsync(question, sources, box, ct);
+            // Interface 1.4.1: model text is NFKC-folded before it is checked and served, so a full-width "￡28" is served
+            // as "£28" and the served text, the guard and evidence[] all see the same amounts (Carp probe p4-fullwidth).
+            if (llm != null) llm = (UntrustedText.Fold(llm.Value.Text), llm.Value.Ids);
             if (llm != null)
             {
                 GuardReport g;

@@ -1,0 +1,14 @@
+# rollback exercise 2026-11-17T00:42:31Z
+## back to v0.1.0
+00:42:31.494 rollback to v0.1.0 requested
+00:42:31.621 old process 278712 stopped
+00:42:32.637 healthy: {"status":"ok","courses":2287,"indexed":2287,"data_generated_on":"2026-11-16"}
+00:42:32.808 smoke /api/ask -> HTTP 200, contains £28: 1
+{"status":"ok","courses":2287,"indexed":2287,"data_generated_on":"2026-11-16"}
+v0.1.0 fields: ['answer_id', 'response']
+## forward to b1be99a
+00:42:32.922 rollback to b1be99a requested
+00:42:33.052 old process 283957 stopped
+00:42:34.372 healthy: {"status":"ok","courses":2287,"indexed":2287,"data_generated_on":"2026-11-16","interface_version":"1","interface_revision":"1.1","data_sha256":"2231403bb0530df8abac45000206507ed2e544bc53f6e6d3aceb54c9041baa95","prompt_version":"answer-2026-11-16.1","eval_budget_per_day":500,"service_version":"0.2.0","kill_switch":false,"chat_model":"ollama:qwen2.5:1.5b","modes":["no-llm","llm"]}
+00:42:34.476 smoke /api/ask -> HTTP 200, contains £28: 1
+{"status":"ok","courses":2287,"indexed":2287,"data_generated_on":"2026-11-16","interface_version":"1","interface_revision":"1.1","data_sha256":"2231403bb0530df8abac45000206507ed2e544bc53f6e6d3aceb54c9041baa95","prompt_version":"answer-2026-11-16.1","eval_budget_per_day":500,"service_version":"0.2.0","kill_switch":false,"chat_model":"ollama:qwen2.5:1.5b","modes":["no-llm","llm"]}

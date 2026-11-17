@@ -8,6 +8,11 @@ tuning the rules, test (odd, 82) held out and run after tuning. Command:
 `golf-factcheck eval [--llm] --split dev|test|all`. Per-course results without page text:
 `eval/factcheck/results-2026-11-17.json`.
 
+> **Answer key change, 17 Nov 2026:** The Halifax Golf Club (20796) was re-checked on its official page (£30 checked
+> 2 Nov → "From £25.00" winter Mon-Fri; the page was updated on 3 Nov). Re-run of the rules method with the new key:
+> recall, precision, wrong-fee rate and abstention unchanged on every split (the rules still miss Halifax); page
+> ceiling all 96.4 % → 97.0 %, dev 94.1 % → 95.3 %. The model run was not repeated.
+
 ## Definitions
 
 - **correct**: proposed £ equals one of the course's hand-checked fees.

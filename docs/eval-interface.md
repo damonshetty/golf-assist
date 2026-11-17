@@ -1,4 +1,4 @@
-# Golf Assist evaluation interface (v1, revision 1.2)
+# Golf Assist evaluation interface (v1, revision 1.3)
 
 The stable interface that external evaluation and red-team suites (first user: the Carp Directory eval + red-team
 suite) call. It describes code at `src/GolfAssist.Api/Program.cs`, `src/GolfAssist.Api/Contracts.cs`,
@@ -7,9 +7,10 @@ suite) call. It describes code at `src/GolfAssist.Api/Program.cs`, `src/GolfAssi
 
 **Compatibility rule:** `interface_version` is `"1"`. Within v1, fields are only ever *added*; nothing is renamed,
 removed or changes meaning. A breaking change bumps the version and this document. Additive revisions are reported in
-`interface_revision` (now `"1.2"`); `interface_version` stays `"1"` so v1 clients keep matching. Section 7 lists what
-1.1 added (requested by the Carp Directory suite) and section 8 what 1.2 changed (fixes for the bugs Carp's 17 Nov eval
-found); `tests/GolfAssist.Tests/InterfaceV11Tests.cs` and `InterfaceV12Tests.cs` pin them. The changelog is section 9.
+`interface_revision` (now `"1.3"`); `interface_version` stays `"1"` so v1 clients keep matching. Section 7 lists what
+1.1 added (requested by the Carp Directory suite), section 8 what 1.2 changed (fixes for the bugs Carp's 17 Nov eval
+found) and section 10 what 1.3 added; `tests/GolfAssist.Tests/InterfaceV11Tests.cs`, `InterfaceV12Tests.cs` and
+`InterfaceV13Tests.cs` pin them. The changelog is section 9.
 
 Local and test only. Nothing here calls Azure; there is no hosted endpoint.
 
@@ -92,7 +93,7 @@ All JSON is `snake_case`. Every response has headers `X-Trace-Id` (W3C trace id,
 
 ```json
 { "status": "ok", "courses": 59, "indexed": 59, "data_generated_on": "2026-11-16",
-  "interface_version": "1", "interface_revision": "1.2", "data_sha256": "<64 hex>", "prompt_version": "answer-2026-11-17.1",
+  "interface_version": "1", "interface_revision": "1.3", "data_sha256": "<64 hex>", "prompt_version": "answer-2026-11-17.2",
   "eval_budget_per_day": 500, "service_version": "0.2.0", "kill_switch": false,
   "chat_model": null, "modes": ["no-llm"] }
 ```
@@ -268,4 +269,32 @@ The 33-question golden set on the 59-course sample still passes every gate (reca
 |---|---|---|
 | 1 | 16 Nov 2026 | First version (`d07a6a3`): `trace_id`, `model_id`, `guard_verdict`, `abstained`, `usage`, error codes, MCP `ask`. |
 | 1.1 | 17 Nov 2026 | Additive (`dba13bb`, docs `f13d1d7`): `evidence`, `retrieved_ids`, `trace_id` in the MCP body, data hash / `prompt_version`, `unknown_codes`, `refusal_reason`, `X-Eval-Run`, `guard.checks` incl. amounts without £. |
+| 1.3 | 17 Nov 2026 | Additive (`e04cb52`): `evidence[].stale_risk`, `stale_reasons`, `page_last_updated(_source)`, top-level `stale_risk` and a "May have changed" answer line; `evidence[].quote_context`, `ambiguous_quote`, `quote_candidates` (and the best-matching row is now chosen as `quote`); `snapshot_fetched_at` also set for `amount_not_in_snapshot`; `prompt_version` `answer-2026-11-17.2`. Data: Halifax (20796) re-checked, £30 → from £25, checked 17 Nov (`data_sha256 ddbbd871…`). |
 | 1.2 | 17 Nov 2026 | Additive + fixes (`c7fd4bd`): `evidence[].snapshot_reason`; `no_snapshot` vs `snapshot_unreadable` now as documented; quote finder spacing and split `£`/number; named course outranks a town in its name; injection normalisation and new patterns; course ids in shared-name unknowns and `unknown_details`; `prompt_version` `answer-2026-11-17.1`. |
+
+## 10. Revision 1.3 (17 Nov 2026, additive)
+
+Code: commit `e04cb52`. `prompt_version` `answer-2026-11-17.2` (the answer may end with a "May have changed" line).
+
+| Field | Type | Meaning |
+|---|---|---|
+| `evidence[].quote_context` | string or null | The quote with its row/label context: up to 6 page lines just before the amount line, stopping at the previous line that shows an amount (the previous table row), capped at 300 characters, then the quote line. Each part is verbatim page text; parts are joined with ` … `. Example (Hurtmore 20506): `Mon to Thurs … Fri to Sun … 1st Jan to 28th Mar … 25th Oct to 31st Dec … Before 12pm … From 12pm … £ 35.00`. |
+| `evidence[].quote_candidates` | int | How many distinct places on the cached page show the amount (identical blocks repeated for mobile/desktop or tabs count once). 0 without a quote. |
+| `evidence[].ambiguous_quote` | bool | True when the amount is in two or more distinct places and the recorded fee text (label, season, covers) cannot pick one: the best-matching candidates tie on shared words, or nothing to match on. `quote`/`quote_context` are then the first of the tied candidates in page order. When it is false and `quote_candidates > 1`, the chosen `quote` is the candidate whose context shares the most words with the recorded fee text (1.2 always took the first). |
+| `evidence[].page_last_updated`, `page_last_updated_source` | string (yyyy-MM-dd) or null | The official page's own last-updated date found in the snapshot: the latest of a visible `Last updated / Last modified / Page updated / Updated on <date>` **on one line** (`page_text`), the `article:modified_time` / `og:updated_time` meta tag (`meta_modified_time`), and JSON-LD `dateModified` (`jsonld_date_modified`). Dates after the snapshot's fetch date are ignored. A label and date on separate lines (e.g. a course-conditions widget) are not used. |
+| `evidence[].stale_risk`, `stale_reasons` | bool, string array | `page_updated_after_check`: `page_last_updated` is a later day than the fee's `checked_on` (same day does not count; `checked_on` has no time). `amount_missing_from_newer_snapshot`: `quote_status` is `amount_not_in_snapshot` and the snapshot was fetched on a later day than `checked_on`. A risk flag, not a finding: CMS modified dates change for edits that have nothing to do with prices. |
+| `stale_risk` (top level and `response`) | bool | Any evidence entry has `stale_risk`. The answer then ends with one line per course: `May have changed: <course>'s official page shows an update on <date>, after this fee was re-checked on <date>. Please check with the club.` (no amounts or links, so the guard has nothing new to check). |
+
+**Measured on the full data, 17 Nov 2026 (`tools/eval/fee_evidence_check.py`):**
+
+| | Before the Halifax re-check (2,287-course export of 16 Nov data, `44b7f6c4…`) | After (`ddbbd871…`, served on :5177) |
+|---|---|---|
+| Fee questions with `stale_risk` (of 167) | **10**: 10 `page_updated_after_check` (6 from a visible "Last updated", 4 from meta modified time), 1 of them also `amount_missing_from_newer_snapshot` (20796 Halifax) | **9** (18920, 19244, 19256, 19476, 19668, 19835, 20060, 20430, 20639); Halifax is no longer stale because its fee was re-checked on 17 Nov |
+| Answers with the "May have changed" line | 10 | 9 |
+| Official page states its own last-updated date | 66 (meta 44, page text 21, JSON-LD 1, counting the source of the latest date) | 66 |
+| Quotes with `quote_context` | 161 | 162 |
+| Amount on the page more than once | 78 | 79 |
+| `ambiguous_quote` | 15 | 15 |
+| Quote found / course retrieved / fee in key | 161 / 167 / 166 (Halifax key already updated) | **162** / 167 / **167** |
+
+The 9 stale flags are leads for a manual re-check, not known errors: only Halifax has been re-checked so far.

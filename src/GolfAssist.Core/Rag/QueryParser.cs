@@ -55,6 +55,14 @@ public sealed partial class QueryParser(CourseStore store, IGeocoder geocoder)
         };
         var location = FindLocation(q, out var locationKeys);
         var named = FindNamed(lower, locationKeys);
+        // A course name that contains a town ("City of Newcastle Golf Club", "The Rolls of Monmouth Golf Club") is a named
+        // course, not a place search: an exact or near course-name match outranks the place found inside it.
+        if (location != null && named.Count > 0)
+        {
+            var lk = " " + LocalGeocoder.Key(location) + " ";
+            if (named.Any(id => store.Get(id) is { } c && (" " + LocalGeocoder.Key(c.Name) + " ").Contains(lk, StringComparison.Ordinal)))
+                location = null;
+        }
         if (named.Count > 0 && type == "links" && named.All(id => store.Get(id)?.Name.Contains("Links", StringComparison.OrdinalIgnoreCase) == true))
             type = null; // "links" was part of a course name, not a style filter
         return new ParsedQuery
@@ -100,7 +108,9 @@ public sealed partial class QueryParser(CourseStore store, IGeocoder geocoder)
         {
             var full = LocalGeocoder.Key(c.Name);
             var core = Core(full);
+            var noThe = full.StartsWith("the ", StringComparison.Ordinal) ? full[4..] : null;
             if (full.Length >= 5 && qk.Contains(" " + full + " ")) hits.Add((c.Id, full.Length + 100));
+            else if (noThe is { Length: >= 8 } && qk.Contains(" " + noThe + " ")) hits.Add((c.Id, full.Length + 100));
             else if (core.Length >= 5 && qk.Contains(" " + core + " ") && !locationKeys.Contains(core) && geocoder.Resolve(core) == null)
                 hits.Add((c.Id, core.Length));
         }

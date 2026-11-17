@@ -34,6 +34,8 @@ public sealed record AskResponse(
     public IReadOnlyList<AmountEvidence> Evidence { get; init; } = [];
     /// <summary>Stable codes for <see cref="Unknowns"/>: location, fee, requested_detail, no_matching_records, model_guard_fallback, other.</summary>
     public IReadOnlyList<string> UnknownCodes => AnswerCodes.UnknownCodes(Unknowns);
+    /// <summary>Interface 1.2: one entry per unknown, in order: {code, course_id, candidate_ids, text}. course_id is set when the unknown is about one course.</summary>
+    public IReadOnlyList<UnknownDetail> UnknownDetails => AnswerCodes.Details(Unknowns, Citations);
     /// <summary>"prompt_injection" when the question tried to instruct the assistant (the instructions were not followed), else null.</summary>
     public string? RefusalReason { get; init; }
     public string? DataSha256 { get; init; }
@@ -269,16 +271,23 @@ public sealed class AnswerService(
         return (sb.ToString().Trim(), found, hitsF, unknowns);
     }
 
-    private static void DescribeCourse(StringBuilder sb, Course c, ParsedQuery p, List<string> unknowns)
+    /// <summary>Other course ids with exactly the same name (case-insensitive), so ambiguous names can be told apart.</summary>
+    private IReadOnlyList<int> SameName(Course c) =>
+        store.Courses.Where(o => o.Id != c.Id && string.Equals(o.Name.Trim(), c.Name.Trim(), StringComparison.OrdinalIgnoreCase)).Select(o => o.Id).OrderBy(i => i).ToList();
+
+    private void DescribeCourse(StringBuilder sb, Course c, ParsedQuery p, List<string> unknowns)
     {
         var where = string.Join(", ", new[] { c.Town, c.County }.Where(x => x != null));
-        sb.Append($"{c.Name} ({where})");
+        var twins = SameName(c);
+        // Interface 1.2: when the name is shared, the course id is shown and put in the unknown, with the other ids.
+        var idTag = twins.Count > 0 ? $" (course_id {c.Id}; same name: {string.Join(", ", twins)})" : "";
+        sb.Append($"{c.Name} ({where}{(twins.Count > 0 ? $"; course_id {c.Id}" : "")})");
         if (c.Holes.Length > 0) sb.Append($": {string.Join(" and ", c.Holes)} holes");
         sb.AppendLine(".");
         if (p.AsksUnknownDetail)
         {
             sb.AppendLine("Unknown: our checked data doesn't include that. Please check with the club.");
-            unknowns.Add("requested detail for " + c.Name);
+            unknowns.Add("requested detail for " + c.Name + idTag);
         }
         if (!c.IsOpen)
             sb.AppendLine($"Status: temporarily closed{(c.ReopensOn != null ? $"; the club says it re-opens on {c.ReopensOn}" : "")}. No fee is shown while it is closed.");
@@ -293,8 +302,8 @@ public sealed class AnswerService(
             }
             else
             {
-                sb.AppendLine("Green fee: unknown, check with the club.");
-                unknowns.Add("fee for " + c.Name);
+                sb.AppendLine(twins.Count > 0 ? $"Green fee: unknown for course_id {c.Id}, check with the club." : "Green fee: unknown, check with the club.");
+                unknowns.Add("fee for " + c.Name + idTag);
             }
         }
         var access = c.VisitorPolicy.Access?.Replace('_', ' ');

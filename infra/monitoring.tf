@@ -28,7 +28,7 @@ locals {
         | where served > 0
       KQL
     }
-    # Multi-window burn rate for the 99.5% availability SLO (28-day budget = 0.5%): page at 14.4x over 1 h
+    # Multi-window burn rate for the 99.5% availability SLO (30-day budget = 0.5%): page at 14.4x over 1 h
     # (2% of the monthly budget in an hour) and ticket at 6x over 6 h. 429s and kill-switch 503s are excluded.
     availability_fast_burn = {
       severity    = 2
@@ -74,12 +74,14 @@ locals {
       severity    = 3
       window      = "PT5M"
       frequency   = "PT5M"
-      description = "/api/ask p95 above the objective (Azure target 4 s; local CPU model target 15 s). Runbook: docs/ops/runbook.md#ask-latency"
+      description = "Per-mode /api/ask p95 above the objective: llm asks (Azure target 4 s) or grounded asks (2 s). Per mode, because fast grounded asks hid slow llm asks in drill 2. Runbook: docs/ops/runbook.md#ask-latency"
       query       = <<-KQL
-        requests
-        | where name has "/api/ask"
-        | summarize n = count(), p95 = percentile(duration, 95)
-        | where n >= 5 and p95 > 4000
+        dependencies
+        | where name == "answer.ask"
+        | extend mode = tostring(customDimensions["golfassist.mode"])
+        | extend kind = iff(mode startswith "llm", "llm", "grounded")
+        | summarize n = count(), p95 = percentile(duration, 95) by kind
+        | where (kind == "llm" and n >= 3 and p95 > 4000) or (kind == "grounded" and n >= 5 and p95 > 2000)
       KQL
     }
     guard_fallback_spike = {

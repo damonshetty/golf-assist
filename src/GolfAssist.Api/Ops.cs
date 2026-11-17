@@ -82,8 +82,8 @@ public sealed record SloReport(DateTimeOffset At, int WindowMinutes, int Request
 public sealed record AlertState(string Name, string Severity, bool Firing, string Condition, string? Value, DateTimeOffset? Since, string Runbook);
 
 /// <summary>
-/// Local alert evaluator. Mirrors the rules in infra/monitoring.tf (Azure Monitor) and ops/alerts/prometheus-rules.yml
-/// (Grafana/Prometheus), evaluated every few seconds over the in-process window. Firing/resolved transitions are logged
+/// Local alert evaluator. Mirrors the rules in infra/monitoring.tf (Azure Monitor scheduled queries),
+/// evaluated every few seconds over the in-process window. Firing/resolved transitions are logged
 /// at Warning with "ALERT" so the drill can time detection.
 /// </summary>
 public sealed class AlertEvaluator(SloMonitor slo, IOptionsMonitor<GolfAssistOptions> options, TimeProvider time, ILogger<AlertEvaluator> log) : BackgroundService

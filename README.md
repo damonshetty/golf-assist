@@ -68,17 +68,20 @@ flowchart LR
 | `src/GolfAssist.McpServer` | MCP server over stdio |
 | `src/GolfAssist.Api` | HTTP API, MCP over HTTP (`/mcp`), webhooks, admin, workers, dashboard |
 | `src/GolfAssist.Providers` | Provider wiring by configuration: Ollama, and config-only Azure OpenAI, AI Search, Service Bus and Event Hubs |
-| `tests/GolfAssist.Tests` | xUnit unit and integration tests (77) |
+| `src/GolfAssist.FactCheck` | `golf-factcheck` CLI: fact-check agent, review queue, audit log, evaluation |
+| `tests/GolfAssist.Tests` | xUnit unit and integration tests (105) |
 | `eval/GolfAssist.Eval` | Answer-quality evaluation and CI gate |
 | `tools/exporter` | Read-only WP-CLI exporter from the directory database |
-| `infra/` | Terraform skeleton (validated only) |
+| `infra/` | Terraform skeleton incl. alerts and workbook as code (validated only) |
+| `ops/`, `tools/ops/` | k6 load tests, failure drills and their raw results, release / rollback scripts, chaos proxy |
+| `docs/` | Eval interface, ops pack (SLOs, runbook, incident reviews, rollback, observability), governance, fact-check |
 
 ## Run it
 
 Needs the .NET 10 SDK. Everything below runs offline on the committed ~60-course sample unless you export the full data.
 
 ```bash
-dotnet test                                   # 77 tests
+dotnet test                                   # 105 tests
 dotnet run --project eval/GolfAssist.Eval     # golden-set evaluation (exit code 1 below threshold)
 
 dotnet run --project src/GolfAssist.Api --urls http://localhost:5177
@@ -129,6 +132,29 @@ stdio (Claude Desktop `claude_desktop_config.json`, Cursor `.cursor/mcp.json`, V
 ```
 
 HTTP: run the API and point the client at `http://localhost:5177/mcp` (Streamable HTTP, stateless). The same per-IP limit and kill switch apply.
+
+## Interview demo (about 10 minutes, all local)
+
+```bash
+export PATH=$HOME/.dotnet:$PATH
+dotnet test                                            # 105 tests
+dotnet run --project eval/GolfAssist.Eval -- --out eval/results/ci.json
+python3 tools/eval/compare_baseline.py eval/results/ci.json   # the CI quality gate
+```
+
+1. **Grounded answers, never invented** - `tools/ops/run-local.sh` (needs `data/courses.json`; falls back to the sample),
+   then `curl -s -XPOST localhost:5177/api/ask -H 'content-type: application/json' -d '{"question":"How much is Launceston Golf Club?"}'`.
+   Point at `guard_verdict`, `citations`, `trace_id`, `usage`. Ask for a phone number: it abstains.
+2. **The model is optional and fenced** - same question with `"mode":"llm"`; show a `fell_back` answer and the
+   load-test finding (4 of 18 model answers invented a fee, 0 served): `docs/ops/slo.md`.
+3. **Production ownership** - `/ops/dashboard` (SLOs, error budget, alerts), Aspire traces at `http://127.0.0.1:18888`,
+   `infra/monitoring.tf`, then walk one drill: `docs/ops/incident-reviews/` (a real miss in drill 2, the fix, and the
+   re-run). Show the kill switch / model flag in `ops-flags.json` taking effect with no restart, and
+   `tools/ops/rollback.sh v0.1.0` (`docs/ops/rollback.md`).
+4. **Fact-check agent with sign-off** - `dotnet run --project src/GolfAssist.FactCheck -- check --course <id>`, then
+   `review list`, `review approve <id> --reviewer Damon`, `export --out <file> --actor Damon`, `audit verify`. Honest numbers:
+   `docs/factcheck/eval-results.md`.
+5. **Governance** - `docs/governance/` (ATRS record, model card, DPIA; self-assessments, owner TBC).
 
 ## Design decisions
 

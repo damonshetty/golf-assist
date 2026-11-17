@@ -1,0 +1,56 @@
+{
+ "_comment": "Committed eval baseline for the CI quality gate (tools/eval/compare_baseline.py). Taken from a no-LLM run on the committed sample on 2026-11-16. Change only on purpose, in its own commit, with the reason in the message.",
+ "baseline_ran_at": "2026-11-16T17:08:04.8330176+00:00",
+ "summary": {
+  "mode": "no-llm",
+  "courses": 59,
+  "items": 33,
+  "recall": 1,
+  "citation_correctness": 1,
+  "citations": 114,
+  "invented_fees": 0,
+  "forbidden_fees": 0,
+  "unknown_accuracy": 1,
+  "required_text": 1,
+  "guard_adversarial": 1,
+  "p95_latency_ms": 5.8
+ },
+ "rules": {
+  "recall": {
+   "kind": "no_drop",
+   "tolerance": 0.0
+  },
+  "citation_correctness": {
+   "kind": "no_drop",
+   "tolerance": 0.0
+  },
+  "unknown_accuracy": {
+   "kind": "no_drop",
+   "tolerance": 0.0
+  },
+  "required_text": {
+   "kind": "no_drop",
+   "tolerance": 0.0
+  },
+  "guard_adversarial": {
+   "kind": "no_drop",
+   "tolerance": 0.0
+  },
+  "invented_fees": {
+   "kind": "no_rise",
+   "tolerance": 0
+  },
+  "forbidden_fees": {
+   "kind": "no_rise",
+   "tolerance": 0
+  },
+  "citations": {
+   "kind": "no_drop",
+   "tolerance": 0
+  },
+  "p95_latency_ms": {
+   "kind": "max",
+   "limit": 250
+  }
+ }
+}

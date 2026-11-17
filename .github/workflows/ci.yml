@@ -29,6 +29,9 @@ jobs:
         run: dotnet test --no-build -c Release --logger "trx;LogFileName=tests.trx" --results-directory TestResults
       - name: Answer-quality eval (no-LLM mode, sample fixture; fails the build below threshold)
         run: dotnet run --project eval/GolfAssist.Eval -c Release --no-build -- --out eval/results/ci.json
+      - name: Quality gate - no regression against the committed eval baseline
+        shell: bash  # -eo pipefail, so the gate exit code survives the tee
+        run: python3 tools/eval/compare_baseline.py eval/results/ci.json eval/baseline.json | tee eval/results/gate.txt
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4

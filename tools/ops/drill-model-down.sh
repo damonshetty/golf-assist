@@ -2,6 +2,8 @@
 # Staged failure drill (local only): the model backend hangs ("blackhole") while traffic runs.
 # Injects the fault through tools/ops/chaos_proxy.py, so the shared Ollama service is never touched.
 #   tools/ops/drill-model-down.sh <drill-id> [inject_after_s=60] [fault_minutes=4]
+# NO_MITIGATE=1 records detection but leaves the flag alone, to measure what the automatic defences (timeout, circuit
+# breaker) do on their own.
 # The operator response is the scripted runbook step (flip Features:LlmAnswers=false in the flags file) applied as
 # soon as the alert fires, so "time to mitigate" here excludes human reaction time. Everything is timestamped (UTC).
 set -euo pipefail
@@ -31,6 +33,7 @@ while [ "$(date +%s)" -lt "$END" ]; do
   NEW=$(echo "$A" | BASELINE="$BASELINE" python3 -c 'import json,sys,os;b=set(filter(None,os.environ["BASELINE"].split(",")));print("; ".join(f"{a["name"]} ({a["severity"]}) value={a["value"]}" for a in json.load(sys.stdin) if a["firing"] and a["name"] not in b))')
   if [ -z "$FIRED" ] && [ -n "$NEW" ]; then
     FIRED=1; log "DETECTED (new alert): $NEW"
+    if [ -n "${NO_MITIGATE:-}" ]; then log "NO_MITIGATE set: runbook step not applied"; continue; fi
     echo '{"GolfAssist":{"KillSwitch":false,"Features":{"LlmAnswers":false}}}' > "$FLAGS"
     for i in $(seq 1 50); do curl -fs "$BASE/ops/flags" | grep -q '"llm_answers":false' && break; sleep 0.1; done
     MITIGATED=1; log "MITIGATED: runbook step applied, Features:LlmAnswers=false (flags file, no restart): $(curl -fs $BASE/ops/flags)"

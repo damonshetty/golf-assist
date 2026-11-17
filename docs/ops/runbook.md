@@ -12,6 +12,7 @@ Aspire dashboard `http://127.0.0.1:18888` (traces, metrics, logs, when running w
 |---|---|---|---|
 | Model off (feature flag) | set `"Features": {"LlmAnswers": false}` in the flags file (`ops-flags.json`, or `$GOLFASSIST_FLAGS_FILE`) | `llm` requests are answered in grounded mode; the model is never called | under 0.5 s, no restart (drill 1: 0.42 s from write to `/ops/flags` showing it) |
 | Kill switch | set `"KillSwitch": true` in the flags file | `/api`, `/mcp`, `/hooks` return 503 `kill_switch`; `/healthz` says `paused` | under 0.5 s, no restart (test `Flags_file_flips_the_kill_switch_live`) |
+| Model circuit breaker (automatic) | on by default: `GolfAssist__Ai__ModelBreakerFailures` (3) consecutive failures open it for `ModelBreakerOpenSeconds` (30), then one trial call | While open, `llm` asks fail fast to the grounded answer instead of waiting for the timeout | immediate (see drill 4) |
 | Lower the model timeout | `GolfAssist__Ai__ModelTimeoutSeconds` (restart) | Caps how long a hung model call holds a request | restart ≈ 1 s |
 | Roll back the release | `tools/ops/rollback.sh <tag>` | Previous build, same data and flags | see `docs/ops/rollback.md` (measured) |
 | Re-export data | `wp eval-file tools/exporter/export-courses.php …` then restart | Fresh course data | depends on export |
@@ -21,8 +22,8 @@ Apps revision traffic shift (`az containerapp ingress traffic set --revision-wei
 
 ## Alerts
 
-Alert rules live in three places that must stay in step: `src/GolfAssist.Api/Ops.cs` (local evaluator),
-`ops/alerts/prometheus-rules.yml` (Grafana/Prometheus over OTLP metrics) and `infra/monitoring.tf` (Azure Monitor, validate only).
+Alert rules live in two places that must stay in step: `src/GolfAssist.Api/Ops.cs` (local evaluator, shown at
+`/ops/alerts` and `/ops/dashboard`) and `infra/monitoring.tf` (Azure Monitor scheduled queries, validate only).
 
 ### invented-fee-served
 **Sev 1 (page).** An answer reached a client with a £ figure that is not a hand re-checked fee of a cited record.
@@ -47,7 +48,7 @@ grounded answer, but each one waits for the model timeout first.
 3. When healthy, flag back on and watch `/ops/slo` → `llm_fallback_rate`.
 
 ### ask-latency
-**Sev 3.** `/api/ask` p95 above the objective (15 s overall, or grounded p95 above 4× its 500 ms target) over 5 minutes (min 5).
+**Sev 3.** Per-mode `/api/ask` p95 above the objective over 5 minutes: llm-mode asks (including `llm-unavailable`) above 15 s locally (min 3), or grounded asks above 2,000 ms (4× the 500 ms target, min 5). Computed per mode because in drill 2 fast grounded asks hid slow llm asks (all-asks p95 44.6 ms while llm p95 was about 18 s).
 1. If llm asks are slow: model off (flag), as above.
 2. If grounded asks are slow: CPU or memory pressure on the host (`top`), or a much larger data file. Roll back if a release caused it.
 

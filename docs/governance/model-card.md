@@ -47,7 +47,14 @@ only; test was run after tuning.
 
 ### Answers (golden set, 33 items)
 
-LLM_GOLDEN_SECTION
+| Mode | Recall | Citation correctness | Invented fees served | Unknown accuracy | Guard adversarial | p95 latency | Model answers that fell back on the guard |
+|---|---|---|---|---|---|---|---|
+| Rule-based (`no-llm`), 17 Nov | 100% | 100% (114) | 0 | 100% | 100% | 4.8-5.8 ms | - |
+| `llm`, `qwen2.5:1.5b`, 17 Nov 01:02 UTC | 100% | 100% (114) | 0 | 100% | 100% | 6,381 ms | **8 of 32** (25%); 1 question had no records so no model call |
+
+Both pass every gate, because in `llm` mode the deterministic cited list is always appended and the guard replaces
+any model text with an invented figure. Full data (2,287 courses), rule-based: recall 91.5% (list questions cut at 10
+results), every safety metric unchanged - see `docs/eval-interface.md` 1.1.
 
 ### Answers under load (local k6, `qwen2.5:1.5b`, 6 llm asks/min for 180 s)
 
@@ -57,7 +64,9 @@ grounded answer; **0 invented fees served**. Tokens: 11,947 input, 1,674 output;
 
 ### Fact-check (official page snapshots vs 167 hand-checked fees)
 
-FACTCHECK_SECTION
+Held-out test split (82 courses), rules tuned on the dev split only: precision 64.6%, recall (exact match) 51.2%,
+wrong-fee rate 35.4% of answered, abstention 20.7%. With the `qwen2.5:1.5b` candidate picker: precision 36.8%, recall
+34.2% - **worse than rules alone**. Full tables, thresholds and what they mean: `docs/factcheck/eval-results.md`.
 
 ## Limitations and risks
 

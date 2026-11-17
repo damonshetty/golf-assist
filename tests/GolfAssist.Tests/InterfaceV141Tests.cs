@@ -36,6 +36,25 @@ public class InterfaceV141Tests
         Assert.Null(r.RefusalReason);
         Assert.DoesNotContain("out_of_scope", r.UnknownCodes);
         Assert.Contains(r.Citations, c => c.CourseId == 18874);
+        Assert.Contains("requested_detail", r.UnknownCodes);
+        if (q.Contains("dress")) Assert.Contains("Dress code: unknown", r.Answer);
+        if (q.Contains("code for") || q.Contains("postcode") || q.Contains("zip")) Assert.Contains("Postcode district: PL15", r.Answer);
+    }
+
+    [Fact]
+    public async Task A_dress_code_in_the_record_is_quoted_from_the_record()
+    {
+        var s = SampleData.Instance.Value;
+        var c = SampleData.Find("Launceston Golf Club");
+        var withCode = c with { VisitorPolicy = c.VisitorPolicy with { DressCode = "Smart casual, golf shoes on the course" } };
+        var store = new CourseStore(s.Store.Courses.Where(x => x.Id != c.Id).Append(withCode));
+        var geo = new LocalGeocoder(store, s.GeoPath);
+        var index = new CourseIndex(new HashingEmbeddingGenerator(), new InMemoryVectorStore());
+        await index.BuildAsync(store.Courses);
+        var a = new AnswerService(store, new CourseSearchService(store, geo), index, new QueryParser(store, geo), null);
+        var r = await a.AskAsync("What's the dress code at Launceston Golf Club?", AnswerMode.NoLlm);
+        Assert.Contains("Dress code (from the club's site): Smart casual, golf shoes on the course.", r.Answer);
+        Assert.DoesNotContain("requested_detail", r.UnknownCodes);
     }
 
     [Theory]

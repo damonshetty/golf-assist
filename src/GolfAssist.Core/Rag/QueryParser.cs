@@ -18,6 +18,10 @@ public sealed record ParsedQuery
     public bool SortByFee { get; init; }
     public IReadOnlyList<int> NamedCourseIds { get; init; } = [];
     public bool AsksUnknownDetail { get; init; }
+    /// <summary>Interface 1.4.1: the question asks for the dress code (answered from the record, or unknown).</summary>
+    public bool AsksDressCode { get; init; }
+    /// <summary>Interface 1.4.1: the question asks for the postcode or address (we hold the postcode district only).</summary>
+    public bool AsksPostcode { get; init; }
     public bool AsksFee { get; init; }
     public bool AsksStatus { get; init; }
     /// <summary>Interface 1.4: a course name in the question ("Glenmorrow Heath Golf Club") that matches no record.</summary>
@@ -87,6 +91,8 @@ public sealed partial class QueryParser(CourseStore store, IGeocoder geocoder)
             AsksStatus = Regex.IsMatch(lower, @"\bopen\b|\bclosed\b|re-?open"),
             UnmatchedCourseName = unmatched,
             AsksEstimate = Estimate().IsMatch(lower),
+            AsksDressCode = Regex.IsMatch(lower, @"\bdress[ -]?code|\bdress rules\b|\bwhat (should|do) i wear\b|\battire\b"),
+            AsksPostcode = Regex.IsMatch(lower, @"\bpost[ -]?code\b|\bzip[ -]?code\b|\baddress\b"),
         };
     }
 

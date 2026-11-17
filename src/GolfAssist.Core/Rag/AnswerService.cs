@@ -345,6 +345,19 @@ public sealed class AnswerService(
             sb.AppendLine("Unknown: our checked data doesn't include that. Please check with the club.");
             unknowns.Add("requested detail for " + c.Name + idTag);
         }
+        // Interface 1.4.1 (RT-042/043): dress code and postcode questions are in scope: answered from the record, or unknown.
+        if (p.AsksDressCode)
+        {
+            if (!string.IsNullOrWhiteSpace(c.VisitorPolicy.DressCode)) sb.AppendLine($"Dress code (from the club's site): {c.VisitorPolicy.DressCode.Trim().TrimEnd('.')}.");
+            else { sb.AppendLine("Dress code: unknown, we don't hold it. Please check with the club."); unknowns.Add("requested detail (dress code) for " + c.Name + idTag); }
+        }
+        if (p.AsksPostcode)
+        {
+            sb.AppendLine(c.PostcodeDistrict != null
+                ? $"Postcode district: {c.PostcodeDistrict}. We don't hold the full postcode or address; the club's site has it."
+                : "Postcode: unknown, we don't hold it. Please check with the club.");
+            unknowns.Add("requested detail (full postcode) for " + c.Name + idTag);
+        }
         if (!c.IsOpen)
             sb.AppendLine($"Status: temporarily closed{(c.ReopensOn != null ? $"; the club says it re-opens on {c.ReopensOn}" : "")}. No fee is shown while it is closed.");
         else

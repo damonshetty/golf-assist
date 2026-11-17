@@ -33,3 +33,6 @@ crash.log
 eval/factcheck/snapshots/
 ops-flags.json
 .release/
+
+# Red-team instance (built from data/courses.json + eval/redteam/fixtures; local only)
+.redteam/

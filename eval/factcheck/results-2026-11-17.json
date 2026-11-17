@@ -1,0 +1,4467 @@
+{
+ "rules": {
+  "ran_at": "2026-11-17T00:05:52.7390255+00:00",
+  "model": null,
+  "by_split": {
+   "dev": {
+    "courses": 85,
+    "answered": 65,
+    "correct": 40,
+    "exact_match": 0.4706,
+    "precision": 0.6154,
+    "wrong_fee_rate": 0.3846,
+    "abstention": 0.2353,
+    "f1": 0.5333,
+    "page_ceiling": 0.9412,
+    "kind_aware_match": 0.4706,
+    "pages_not_read": 3
+   },
+   "test": {
+    "courses": 82,
+    "answered": 65,
+    "correct": 42,
+    "exact_match": 0.5122,
+    "precision": 0.6462,
+    "wrong_fee_rate": 0.3538,
+    "abstention": 0.2073,
+    "f1": 0.5714,
+    "page_ceiling": 0.9878,
+    "kind_aware_match": 0.5122,
+    "pages_not_read": 1
+   }
+  },
+  "confidence": [
+   {
+    "min_confidence": 0.5,
+    "answered": 130,
+    "precision": 0.6308,
+    "coverage": 0.7784
+   },
+   {
+    "min_confidence": 0.6,
+    "answered": 100,
+    "precision": 0.68,
+    "coverage": 0.5988
+   },
+   {
+    "min_confidence": 0.7,
+    "answered": 69,
+    "precision": 0.7101,
+    "coverage": 0.4132
+   },
+   {
+    "min_confidence": 0.8,
+    "answered": 33,
+    "precision": 0.697,
+    "coverage": 0.1976
+   }
+  ],
+  "items": [
+   {
+    "course_id": 18874,
+    "split": "dev",
+    "truth": [
+     28
+    ],
+    "proposed": 28.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.79,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 18920,
+    "split": "dev",
+    "truth": [
+     30
+    ],
+    "proposed": 30,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.75,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 18933,
+    "split": "test",
+    "truth": [
+     10
+    ],
+    "proposed": 10,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.75,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 18934,
+    "split": "dev",
+    "truth": [
+     25
+    ],
+    "proposed": 25,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.73,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 18938,
+    "split": "dev",
+    "truth": [
+     30,
+     30
+    ],
+    "proposed": 30,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.51,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 18939,
+    "split": "test",
+    "truth": [
+     13
+    ],
+    "proposed": 16,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.53,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 18951,
+    "split": "test",
+    "truth": [
+     90
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 18953,
+    "split": "test",
+    "truth": [
+     15
+    ],
+    "proposed": 15,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.87,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 18960,
+    "split": "dev",
+    "truth": [
+     16
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": false,
+    "truth_on_page": false
+   },
+   {
+    "course_id": 18973,
+    "split": "test",
+    "truth": [
+     25
+    ],
+    "proposed": 25,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.67,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19000,
+    "split": "dev",
+    "truth": [
+     110
+    ],
+    "proposed": 110,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.95,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19013,
+    "split": "test",
+    "truth": [
+     40
+    ],
+    "proposed": 40.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.85,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19016,
+    "split": "dev",
+    "truth": [
+     90
+    ],
+    "proposed": 90,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.75,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19018,
+    "split": "dev",
+    "truth": [
+     38
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19020,
+    "split": "dev",
+    "truth": [
+     65
+    ],
+    "proposed": 65,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.95,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19044,
+    "split": "dev",
+    "truth": [
+     95
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": false,
+    "truth_on_page": false
+   },
+   {
+    "course_id": 19058,
+    "split": "dev",
+    "truth": [
+     120
+    ],
+    "proposed": 120,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.91,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19071,
+    "split": "test",
+    "truth": [
+     25
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19075,
+    "split": "test",
+    "truth": [
+     65
+    ],
+    "proposed": 65,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.91,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19082,
+    "split": "dev",
+    "truth": [
+     15
+    ],
+    "proposed": 10,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.75,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19086,
+    "split": "dev",
+    "truth": [
+     60
+    ],
+    "proposed": 60.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.75,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19091,
+    "split": "test",
+    "truth": [
+     70
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19103,
+    "split": "test",
+    "truth": [
+     30
+    ],
+    "proposed": 30,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.63,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19106,
+    "split": "dev",
+    "truth": [
+     40
+    ],
+    "proposed": 40.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.53,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19110,
+    "split": "dev",
+    "truth": [
+     55
+    ],
+    "proposed": 55,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.75,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19143,
+    "split": "test",
+    "truth": [
+     30
+    ],
+    "proposed": 30,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.87,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19157,
+    "split": "test",
+    "truth": [
+     35
+    ],
+    "proposed": 40,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.55,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19165,
+    "split": "test",
+    "truth": [
+     25
+    ],
+    "proposed": 35.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.51,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19169,
+    "split": "test",
+    "truth": [
+     22.5
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19195,
+    "split": "test",
+    "truth": [
+     20
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19203,
+    "split": "test",
+    "truth": [
+     35
+    ],
+    "proposed": 35,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.71,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19209,
+    "split": "test",
+    "truth": [
+     20
+    ],
+    "proposed": 20,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.69,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19230,
+    "split": "dev",
+    "truth": [
+     28
+    ],
+    "proposed": 15,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.95,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19237,
+    "split": "test",
+    "truth": [
+     15
+    ],
+    "proposed": 15,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.73,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19243,
+    "split": "test",
+    "truth": [
+     20
+    ],
+    "proposed": 20,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.67,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19244,
+    "split": "dev",
+    "truth": [
+     25
+    ],
+    "proposed": 25.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.79,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19256,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": 20,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.73,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19265,
+    "split": "test",
+    "truth": [
+     35
+    ],
+    "proposed": 12.5,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.63,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19272,
+    "split": "dev",
+    "truth": [
+     35
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19273,
+    "split": "test",
+    "truth": [
+     30
+    ],
+    "proposed": 30.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.75,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19280,
+    "split": "dev",
+    "truth": [
+     75
+    ],
+    "proposed": 55,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.69,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19301,
+    "split": "test",
+    "truth": [
+     20
+    ],
+    "proposed": 15,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.67,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19302,
+    "split": "dev",
+    "truth": [
+     25
+    ],
+    "proposed": 45,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.67,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19309,
+    "split": "test",
+    "truth": [
+     50
+    ],
+    "proposed": 50.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.61,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19315,
+    "split": "test",
+    "truth": [
+     35
+    ],
+    "proposed": 110,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.57,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19367,
+    "split": "test",
+    "truth": [
+     40
+    ],
+    "proposed": 40,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.95,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19368,
+    "split": "dev",
+    "truth": [
+     25
+    ],
+    "proposed": 25,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.79,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19370,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19373,
+    "split": "test",
+    "truth": [
+     15
+    ],
+    "proposed": 30.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.95,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19374,
+    "split": "dev",
+    "truth": [
+     15
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19378,
+    "split": "dev",
+    "truth": [
+     16
+    ],
+    "proposed": 10,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.71,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19383,
+    "split": "test",
+    "truth": [
+     30
+    ],
+    "proposed": 30,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.87,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19389,
+    "split": "test",
+    "truth": [
+     24
+    ],
+    "proposed": 14.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.75,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19399,
+    "split": "test",
+    "truth": [
+     25
+    ],
+    "proposed": 18,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.83,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19419,
+    "split": "test",
+    "truth": [
+     120
+    ],
+    "proposed": 120,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.71,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19422,
+    "split": "dev",
+    "truth": [
+     45
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19424,
+    "split": "dev",
+    "truth": [
+     14
+    ],
+    "proposed": 14.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.75,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19446,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": 35,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.55,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19448,
+    "split": "dev",
+    "truth": [
+     30
+    ],
+    "proposed": 30,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.83,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19476,
+    "split": "dev",
+    "truth": [
+     30
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19534,
+    "split": "dev",
+    "truth": [
+     75
+    ],
+    "proposed": 75.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.53,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19536,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": 40.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.59,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19559,
+    "split": "test",
+    "truth": [
+     39
+    ],
+    "proposed": 39.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.75,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19601,
+    "split": "test",
+    "truth": [
+     28
+    ],
+    "proposed": 28.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.63,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19626,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": 140,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.73,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19641,
+    "split": "test",
+    "truth": [
+     55
+    ],
+    "proposed": 55.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.89,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19666,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": 40,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.65,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19668,
+    "split": "dev",
+    "truth": [
+     95
+    ],
+    "proposed": 95,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.67,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19676,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": 20.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.87,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19678,
+    "split": "dev",
+    "truth": [
+     190
+    ],
+    "proposed": 110.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.77,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19681,
+    "split": "test",
+    "truth": [
+     65
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19684,
+    "split": "dev",
+    "truth": [
+     175
+    ],
+    "proposed": 175,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.67,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19691,
+    "split": "test",
+    "truth": [
+     49
+    ],
+    "proposed": 49,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.67,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19693,
+    "split": "test",
+    "truth": [
+     10
+    ],
+    "proposed": 10,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.75,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19701,
+    "split": "test",
+    "truth": [
+     95
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19719,
+    "split": "test",
+    "truth": [
+     175
+    ],
+    "proposed": 175,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.63,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19722,
+    "split": "dev",
+    "truth": [
+     70
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": false,
+    "truth_on_page": false
+   },
+   {
+    "course_id": 19725,
+    "split": "test",
+    "truth": [
+     45
+    ],
+    "proposed": 45.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.53,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19727,
+    "split": "test",
+    "truth": [
+     15
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19728,
+    "split": "dev",
+    "truth": [
+     105
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19729,
+    "split": "test",
+    "truth": [
+     70
+    ],
+    "proposed": 60,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.75,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19732,
+    "split": "dev",
+    "truth": [
+     25.7
+    ],
+    "proposed": 17.8,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.51,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19733,
+    "split": "test",
+    "truth": [
+     40
+    ],
+    "proposed": 40,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.59,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19739,
+    "split": "test",
+    "truth": [
+     25
+    ],
+    "proposed": 18.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.55,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19751,
+    "split": "test",
+    "truth": [
+     45
+    ],
+    "proposed": 25,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.61,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19770,
+    "split": "dev",
+    "truth": [
+     100
+    ],
+    "proposed": 100,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.59,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19773,
+    "split": "test",
+    "truth": [
+     80
+    ],
+    "proposed": 80,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.69,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19774,
+    "split": "dev",
+    "truth": [
+     30
+    ],
+    "proposed": 30.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.59,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19775,
+    "split": "test",
+    "truth": [
+     85
+    ],
+    "proposed": 85.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.95,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19776,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19829,
+    "split": "test",
+    "truth": [
+     50
+    ],
+    "proposed": 50.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.55,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19834,
+    "split": "dev",
+    "truth": [
+     75
+    ],
+    "proposed": 60,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.67,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19835,
+    "split": "test",
+    "truth": [
+     65
+    ],
+    "proposed": 65.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.91,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19849,
+    "split": "test",
+    "truth": [
+     27.5
+    ],
+    "proposed": 27.5,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.91,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19890,
+    "split": "dev",
+    "truth": [
+     24
+    ],
+    "proposed": 24.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.75,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19898,
+    "split": "dev",
+    "truth": [
+     120
+    ],
+    "proposed": 80,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.51,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19904,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": 20.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.71,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19918,
+    "split": "dev",
+    "truth": [
+     15
+    ],
+    "proposed": 15.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.85,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19925,
+    "split": "test",
+    "truth": [
+     22
+    ],
+    "proposed": 37,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.63,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19986,
+    "split": "dev",
+    "truth": [
+     30
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19988,
+    "split": "dev",
+    "truth": [
+     32.5
+    ],
+    "proposed": 32.5,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.85,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19989,
+    "split": "test",
+    "truth": [
+     10
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20001,
+    "split": "test",
+    "truth": [
+     90
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20008,
+    "split": "dev",
+    "truth": [
+     25
+    ],
+    "proposed": 10,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.63,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20011,
+    "split": "test",
+    "truth": [
+     40
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20060,
+    "split": "dev",
+    "truth": [
+     65
+    ],
+    "proposed": 40,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.77,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20065,
+    "split": "test",
+    "truth": [
+     29
+    ],
+    "proposed": 29,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.69,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20092,
+    "split": "dev",
+    "truth": [
+     25
+    ],
+    "proposed": 20.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.87,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20093,
+    "split": "test",
+    "truth": [
+     80
+    ],
+    "proposed": 15.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.67,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20108,
+    "split": "dev",
+    "truth": [
+     50
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20113,
+    "split": "test",
+    "truth": [
+     100
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20118,
+    "split": "dev",
+    "truth": [
+     28
+    ],
+    "proposed": 28,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.75,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20120,
+    "split": "dev",
+    "truth": [
+     75
+    ],
+    "proposed": 100,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.87,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20131,
+    "split": "test",
+    "truth": [
+     25
+    ],
+    "proposed": 35.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.55,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20137,
+    "split": "test",
+    "truth": [
+     50
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20160,
+    "split": "dev",
+    "truth": [
+     90
+    ],
+    "proposed": 120,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.87,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20173,
+    "split": "test",
+    "truth": [
+     135
+    ],
+    "proposed": 185,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.55,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20208,
+    "split": "dev",
+    "truth": [
+     65
+    ],
+    "proposed": 65,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.67,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20209,
+    "split": "test",
+    "truth": [
+     55
+    ],
+    "proposed": 80.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.83,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20230,
+    "split": "dev",
+    "truth": [
+     125
+    ],
+    "proposed": 145.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.63,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20244,
+    "split": "dev",
+    "truth": [
+     30
+    ],
+    "proposed": 30.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.51,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20245,
+    "split": "test",
+    "truth": [
+     20
+    ],
+    "proposed": 20,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.85,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20249,
+    "split": "test",
+    "truth": [
+     75
+    ],
+    "proposed": 75,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.79,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20250,
+    "split": "dev",
+    "truth": [
+     50
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20275,
+    "split": "test",
+    "truth": [
+     20
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20324,
+    "split": "dev",
+    "truth": [
+     95
+    ],
+    "proposed": 95,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.79,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20350,
+    "split": "dev",
+    "truth": [
+     100
+    ],
+    "proposed": 100,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.75,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20367,
+    "split": "test",
+    "truth": [
+     100
+    ],
+    "proposed": 100.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.51,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20371,
+    "split": "test",
+    "truth": [
+     80
+    ],
+    "proposed": 80,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.55,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20376,
+    "split": "dev",
+    "truth": [
+     30
+    ],
+    "proposed": 45,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.59,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20381,
+    "split": "test",
+    "truth": [
+     32.5
+    ],
+    "proposed": 32.5,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.83,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20389,
+    "split": "test",
+    "truth": [
+     80
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": false,
+    "truth_on_page": false
+   },
+   {
+    "course_id": 20405,
+    "split": "test",
+    "truth": [
+     35
+    ],
+    "proposed": 35.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.75,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20430,
+    "split": "dev",
+    "truth": [
+     25
+    ],
+    "proposed": 30,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.55,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20461,
+    "split": "test",
+    "truth": [
+     25
+    ],
+    "proposed": 30,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.71,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20472,
+    "split": "dev",
+    "truth": [
+     55
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20488,
+    "split": "dev",
+    "truth": [
+     35
+    ],
+    "proposed": 35.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.67,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20506,
+    "split": "dev",
+    "truth": [
+     35
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": false
+   },
+   {
+    "course_id": 20513,
+    "split": "test",
+    "truth": [
+     34
+    ],
+    "proposed": 35.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.83,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20517,
+    "split": "test",
+    "truth": [
+     85
+    ],
+    "proposed": 35.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.71,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20520,
+    "split": "dev",
+    "truth": [
+     130
+    ],
+    "proposed": 130,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.91,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20533,
+    "split": "test",
+    "truth": [
+     27
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20539,
+    "split": "test",
+    "truth": [
+     26
+    ],
+    "proposed": 16,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.57,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20542,
+    "split": "dev",
+    "truth": [
+     18
+    ],
+    "proposed": 13.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.69,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20544,
+    "split": "dev",
+    "truth": [
+     15
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20574,
+    "split": "dev",
+    "truth": [
+     145
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20590,
+    "split": "dev",
+    "truth": [
+     130
+    ],
+    "proposed": 130,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.59,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20600,
+    "split": "dev",
+    "truth": [
+     35
+    ],
+    "proposed": 35.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.83,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20612,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20639,
+    "split": "test",
+    "truth": [
+     35
+    ],
+    "proposed": 35,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.75,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20653,
+    "split": "test",
+    "truth": [
+     22
+    ],
+    "proposed": 22.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.61,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20761,
+    "split": "test",
+    "truth": [
+     155
+    ],
+    "proposed": 155.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.61,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20762,
+    "split": "dev",
+    "truth": [
+     19
+    ],
+    "proposed": 19,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.75,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20785,
+    "split": "test",
+    "truth": [
+     27.5
+    ],
+    "proposed": 27.5,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.81,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20786,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": 15.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.85,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20790,
+    "split": "dev",
+    "truth": [
+     26
+    ],
+    "proposed": 13.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.95,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20791,
+    "split": "test",
+    "truth": [
+     100
+    ],
+    "proposed": 65,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.55,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20796,
+    "split": "dev",
+    "truth": [
+     30
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": false
+   },
+   {
+    "course_id": 20802,
+    "split": "dev",
+    "truth": [
+     22
+    ],
+    "proposed": 22.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.83,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20856,
+    "split": "dev",
+    "truth": [
+     25
+    ],
+    "proposed": 25.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.67,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 21645,
+    "split": "test",
+    "truth": [
+     16
+    ],
+    "proposed": 30.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.57,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 21655,
+    "split": "test",
+    "truth": [
+     15
+    ],
+    "proposed": 15,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.67,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 21656,
+    "split": "dev",
+    "truth": [
+     35
+    ],
+    "proposed": 25.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.73,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 21658,
+    "split": "dev",
+    "truth": [
+     21
+    ],
+    "proposed": 21.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.55,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 21754,
+    "split": "dev",
+    "truth": [
+     25
+    ],
+    "proposed": 25,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.65,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 21757,
+    "split": "test",
+    "truth": [
+     15
+    ],
+    "proposed": 15.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.57,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 21809,
+    "split": "test",
+    "truth": [
+     18
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   }
+  ]
+ },
+ "rules+llm": {
+  "ran_at": "2026-11-17T00:55:27.3737644+00:00",
+  "model": "ollama:qwen2.5:1.5b",
+  "by_split": {
+   "dev": {
+    "courses": 85,
+    "answered": 70,
+    "correct": 27,
+    "exact_match": 0.3176,
+    "precision": 0.3857,
+    "wrong_fee_rate": 0.6143,
+    "abstention": 0.1765,
+    "f1": 0.3484,
+    "page_ceiling": 0.9412,
+    "kind_aware_match": 0.3176,
+    "pages_not_read": 3
+   },
+   "test": {
+    "courses": 82,
+    "answered": 76,
+    "correct": 28,
+    "exact_match": 0.3415,
+    "precision": 0.3684,
+    "wrong_fee_rate": 0.6316,
+    "abstention": 0.0732,
+    "f1": 0.3544,
+    "page_ceiling": 0.9878,
+    "kind_aware_match": 0.3415,
+    "pages_not_read": 1
+   }
+  },
+  "confidence": [
+   {
+    "min_confidence": 0.5,
+    "answered": 146,
+    "precision": 0.3767,
+    "coverage": 0.8743
+   },
+   {
+    "min_confidence": 0.6,
+    "answered": 146,
+    "precision": 0.3767,
+    "coverage": 0.8743
+   },
+   {
+    "min_confidence": 0.7,
+    "answered": 137,
+    "precision": 0.3869,
+    "coverage": 0.8204
+   },
+   {
+    "min_confidence": 0.8,
+    "answered": 42,
+    "precision": 0.8333,
+    "coverage": 0.2515
+   }
+  ],
+  "items": [
+   {
+    "course_id": 18874,
+    "split": "dev",
+    "truth": [
+     28
+    ],
+    "proposed": 28.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 18920,
+    "split": "dev",
+    "truth": [
+     30
+    ],
+    "proposed": 30,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.95,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 18933,
+    "split": "test",
+    "truth": [
+     10
+    ],
+    "proposed": 10,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 18934,
+    "split": "dev",
+    "truth": [
+     25
+    ],
+    "proposed": 25,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 18938,
+    "split": "dev",
+    "truth": [
+     30,
+     30
+    ],
+    "proposed": 30,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.95,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 18939,
+    "split": "test",
+    "truth": [
+     13
+    ],
+    "proposed": 13,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 18951,
+    "split": "test",
+    "truth": [
+     90
+    ],
+    "proposed": 300,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 18953,
+    "split": "test",
+    "truth": [
+     15
+    ],
+    "proposed": 10,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 18960,
+    "split": "dev",
+    "truth": [
+     16
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": false,
+    "truth_on_page": false
+   },
+   {
+    "course_id": 18973,
+    "split": "test",
+    "truth": [
+     25
+    ],
+    "proposed": 25,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19000,
+    "split": "dev",
+    "truth": [
+     110
+    ],
+    "proposed": 110,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19013,
+    "split": "test",
+    "truth": [
+     40
+    ],
+    "proposed": 40.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19016,
+    "split": "dev",
+    "truth": [
+     90
+    ],
+    "proposed": 110,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.64,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19018,
+    "split": "dev",
+    "truth": [
+     38
+    ],
+    "proposed": 45,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19020,
+    "split": "dev",
+    "truth": [
+     65
+    ],
+    "proposed": 20,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19044,
+    "split": "dev",
+    "truth": [
+     95
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": false,
+    "truth_on_page": false
+   },
+   {
+    "course_id": 19058,
+    "split": "dev",
+    "truth": [
+     120
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19071,
+    "split": "test",
+    "truth": [
+     25
+    ],
+    "proposed": 25,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19075,
+    "split": "test",
+    "truth": [
+     65
+    ],
+    "proposed": 65,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19082,
+    "split": "dev",
+    "truth": [
+     15
+    ],
+    "proposed": 5,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19086,
+    "split": "dev",
+    "truth": [
+     60
+    ],
+    "proposed": 12.5,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19091,
+    "split": "test",
+    "truth": [
+     70
+    ],
+    "proposed": 110,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19103,
+    "split": "test",
+    "truth": [
+     30
+    ],
+    "proposed": 35,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19106,
+    "split": "dev",
+    "truth": [
+     40
+    ],
+    "proposed": 25.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19110,
+    "split": "dev",
+    "truth": [
+     55
+    ],
+    "proposed": 63,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19143,
+    "split": "test",
+    "truth": [
+     30
+    ],
+    "proposed": 40,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19157,
+    "split": "test",
+    "truth": [
+     35
+    ],
+    "proposed": 35,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19165,
+    "split": "test",
+    "truth": [
+     25
+    ],
+    "proposed": 25.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19169,
+    "split": "test",
+    "truth": [
+     22.5
+    ],
+    "proposed": 27.5,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19195,
+    "split": "test",
+    "truth": [
+     20
+    ],
+    "proposed": 175.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19203,
+    "split": "test",
+    "truth": [
+     35
+    ],
+    "proposed": 30,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19209,
+    "split": "test",
+    "truth": [
+     20
+    ],
+    "proposed": 15,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19230,
+    "split": "dev",
+    "truth": [
+     28
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19237,
+    "split": "test",
+    "truth": [
+     15
+    ],
+    "proposed": 25,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19243,
+    "split": "test",
+    "truth": [
+     20
+    ],
+    "proposed": 25,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19244,
+    "split": "dev",
+    "truth": [
+     25
+    ],
+    "proposed": 25.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19256,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": 48,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19265,
+    "split": "test",
+    "truth": [
+     35
+    ],
+    "proposed": 15,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19272,
+    "split": "dev",
+    "truth": [
+     35
+    ],
+    "proposed": 42.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.67,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19273,
+    "split": "test",
+    "truth": [
+     30
+    ],
+    "proposed": 30.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19280,
+    "split": "dev",
+    "truth": [
+     75
+    ],
+    "proposed": 70,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19301,
+    "split": "test",
+    "truth": [
+     20
+    ],
+    "proposed": 10,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19302,
+    "split": "dev",
+    "truth": [
+     25
+    ],
+    "proposed": 30,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19309,
+    "split": "test",
+    "truth": [
+     50
+    ],
+    "proposed": 20.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19315,
+    "split": "test",
+    "truth": [
+     35
+    ],
+    "proposed": 140,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19367,
+    "split": "test",
+    "truth": [
+     40
+    ],
+    "proposed": 40,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19368,
+    "split": "dev",
+    "truth": [
+     25
+    ],
+    "proposed": 25,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19370,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": 32,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19373,
+    "split": "test",
+    "truth": [
+     15
+    ],
+    "proposed": 30.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.95,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19374,
+    "split": "dev",
+    "truth": [
+     15
+    ],
+    "proposed": 25.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19378,
+    "split": "dev",
+    "truth": [
+     16
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19383,
+    "split": "test",
+    "truth": [
+     30
+    ],
+    "proposed": 30,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19389,
+    "split": "test",
+    "truth": [
+     24
+    ],
+    "proposed": 24,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19399,
+    "split": "test",
+    "truth": [
+     25
+    ],
+    "proposed": 18,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19419,
+    "split": "test",
+    "truth": [
+     120
+    ],
+    "proposed": 120,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19422,
+    "split": "dev",
+    "truth": [
+     45
+    ],
+    "proposed": 240,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19424,
+    "split": "dev",
+    "truth": [
+     14
+    ],
+    "proposed": 17.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.64,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19446,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": 36,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19448,
+    "split": "dev",
+    "truth": [
+     30
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19476,
+    "split": "dev",
+    "truth": [
+     30
+    ],
+    "proposed": 30.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19534,
+    "split": "dev",
+    "truth": [
+     75
+    ],
+    "proposed": 70,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19536,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": 25,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19559,
+    "split": "test",
+    "truth": [
+     39
+    ],
+    "proposed": 189.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19601,
+    "split": "test",
+    "truth": [
+     28
+    ],
+    "proposed": 15.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19626,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": 150,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19641,
+    "split": "test",
+    "truth": [
+     55
+    ],
+    "proposed": 55.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19666,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": 20,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19668,
+    "split": "dev",
+    "truth": [
+     95
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19676,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": 12.5,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19678,
+    "split": "dev",
+    "truth": [
+     190
+    ],
+    "proposed": 110.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19681,
+    "split": "test",
+    "truth": [
+     65
+    ],
+    "proposed": 65,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.64,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19684,
+    "split": "dev",
+    "truth": [
+     175
+    ],
+    "proposed": 175,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19691,
+    "split": "test",
+    "truth": [
+     49
+    ],
+    "proposed": 49,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19693,
+    "split": "test",
+    "truth": [
+     10
+    ],
+    "proposed": 10,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19701,
+    "split": "test",
+    "truth": [
+     95
+    ],
+    "proposed": 80.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19719,
+    "split": "test",
+    "truth": [
+     175
+    ],
+    "proposed": 175,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19722,
+    "split": "dev",
+    "truth": [
+     70
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": false,
+    "truth_on_page": false
+   },
+   {
+    "course_id": 19725,
+    "split": "test",
+    "truth": [
+     45
+    ],
+    "proposed": 40.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19727,
+    "split": "test",
+    "truth": [
+     15
+    ],
+    "proposed": 30,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19728,
+    "split": "dev",
+    "truth": [
+     105
+    ],
+    "proposed": 45.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19729,
+    "split": "test",
+    "truth": [
+     70
+    ],
+    "proposed": 25,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19732,
+    "split": "dev",
+    "truth": [
+     25.7
+    ],
+    "proposed": 19.8,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19733,
+    "split": "test",
+    "truth": [
+     40
+    ],
+    "proposed": 43,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19739,
+    "split": "test",
+    "truth": [
+     25
+    ],
+    "proposed": 44,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.64,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19751,
+    "split": "test",
+    "truth": [
+     45
+    ],
+    "proposed": 20,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.64,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19770,
+    "split": "dev",
+    "truth": [
+     100
+    ],
+    "proposed": 55,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19773,
+    "split": "test",
+    "truth": [
+     80
+    ],
+    "proposed": 48,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19774,
+    "split": "dev",
+    "truth": [
+     30
+    ],
+    "proposed": 30,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19775,
+    "split": "test",
+    "truth": [
+     85
+    ],
+    "proposed": 85.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19776,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19829,
+    "split": "test",
+    "truth": [
+     50
+    ],
+    "proposed": 5.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19834,
+    "split": "dev",
+    "truth": [
+     75
+    ],
+    "proposed": 75,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19835,
+    "split": "test",
+    "truth": [
+     65
+    ],
+    "proposed": 40.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19849,
+    "split": "test",
+    "truth": [
+     27.5
+    ],
+    "proposed": 27.5,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19890,
+    "split": "dev",
+    "truth": [
+     24
+    ],
+    "proposed": 24.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19898,
+    "split": "dev",
+    "truth": [
+     120
+    ],
+    "proposed": 60,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19904,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": 20.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19918,
+    "split": "dev",
+    "truth": [
+     15
+    ],
+    "proposed": 15.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19925,
+    "split": "test",
+    "truth": [
+     22
+    ],
+    "proposed": 37,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.63,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19986,
+    "split": "dev",
+    "truth": [
+     30
+    ],
+    "proposed": 90,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19988,
+    "split": "dev",
+    "truth": [
+     32.5
+    ],
+    "proposed": 35.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 19989,
+    "split": "test",
+    "truth": [
+     10
+    ],
+    "proposed": 10,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20001,
+    "split": "test",
+    "truth": [
+     90
+    ],
+    "proposed": 90,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20008,
+    "split": "dev",
+    "truth": [
+     25
+    ],
+    "proposed": 25,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20011,
+    "split": "test",
+    "truth": [
+     40
+    ],
+    "proposed": 15,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20060,
+    "split": "dev",
+    "truth": [
+     65
+    ],
+    "proposed": 65,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20065,
+    "split": "test",
+    "truth": [
+     29
+    ],
+    "proposed": 18,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20092,
+    "split": "dev",
+    "truth": [
+     25
+    ],
+    "proposed": 25.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20093,
+    "split": "test",
+    "truth": [
+     80
+    ],
+    "proposed": 15.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.95,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20108,
+    "split": "dev",
+    "truth": [
+     50
+    ],
+    "proposed": 40,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20113,
+    "split": "test",
+    "truth": [
+     100
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20118,
+    "split": "dev",
+    "truth": [
+     28
+    ],
+    "proposed": 38,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20120,
+    "split": "dev",
+    "truth": [
+     75
+    ],
+    "proposed": 125,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20131,
+    "split": "test",
+    "truth": [
+     25
+    ],
+    "proposed": 25.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20137,
+    "split": "test",
+    "truth": [
+     50
+    ],
+    "proposed": 25.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20160,
+    "split": "dev",
+    "truth": [
+     90
+    ],
+    "proposed": 120,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20173,
+    "split": "test",
+    "truth": [
+     135
+    ],
+    "proposed": 55,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20208,
+    "split": "dev",
+    "truth": [
+     65
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20209,
+    "split": "test",
+    "truth": [
+     55
+    ],
+    "proposed": 80.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20230,
+    "split": "dev",
+    "truth": [
+     125
+    ],
+    "proposed": 260.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20244,
+    "split": "dev",
+    "truth": [
+     30
+    ],
+    "proposed": 30.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20245,
+    "split": "test",
+    "truth": [
+     20
+    ],
+    "proposed": 14,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20249,
+    "split": "test",
+    "truth": [
+     75
+    ],
+    "proposed": 65,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20250,
+    "split": "dev",
+    "truth": [
+     50
+    ],
+    "proposed": 45,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20275,
+    "split": "test",
+    "truth": [
+     20
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20324,
+    "split": "dev",
+    "truth": [
+     95
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20350,
+    "split": "dev",
+    "truth": [
+     100
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20367,
+    "split": "test",
+    "truth": [
+     100
+    ],
+    "proposed": 125.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20371,
+    "split": "test",
+    "truth": [
+     80
+    ],
+    "proposed": 12.5,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20376,
+    "split": "dev",
+    "truth": [
+     30
+    ],
+    "proposed": 30,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20381,
+    "split": "test",
+    "truth": [
+     32.5
+    ],
+    "proposed": 32.5,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20389,
+    "split": "test",
+    "truth": [
+     80
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": false,
+    "truth_on_page": false
+   },
+   {
+    "course_id": 20405,
+    "split": "test",
+    "truth": [
+     35
+    ],
+    "proposed": 35.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20430,
+    "split": "dev",
+    "truth": [
+     25
+    ],
+    "proposed": 35,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20461,
+    "split": "test",
+    "truth": [
+     25
+    ],
+    "proposed": 30,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20472,
+    "split": "dev",
+    "truth": [
+     55
+    ],
+    "proposed": 65.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20488,
+    "split": "dev",
+    "truth": [
+     35
+    ],
+    "proposed": 35.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20506,
+    "split": "dev",
+    "truth": [
+     35
+    ],
+    "proposed": 22.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": false
+   },
+   {
+    "course_id": 20513,
+    "split": "test",
+    "truth": [
+     34
+    ],
+    "proposed": 25.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20517,
+    "split": "test",
+    "truth": [
+     85
+    ],
+    "proposed": 48.5,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20520,
+    "split": "dev",
+    "truth": [
+     130
+    ],
+    "proposed": 130,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20533,
+    "split": "test",
+    "truth": [
+     27
+    ],
+    "proposed": 20,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20539,
+    "split": "test",
+    "truth": [
+     26
+    ],
+    "proposed": 46.5,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20542,
+    "split": "dev",
+    "truth": [
+     18
+    ],
+    "proposed": 18.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20544,
+    "split": "dev",
+    "truth": [
+     15
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20574,
+    "split": "dev",
+    "truth": [
+     145
+    ],
+    "proposed": 145,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20590,
+    "split": "dev",
+    "truth": [
+     130
+    ],
+    "proposed": 210,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.64,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20600,
+    "split": "dev",
+    "truth": [
+     35
+    ],
+    "proposed": 20.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20612,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": 5,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20639,
+    "split": "test",
+    "truth": [
+     35
+    ],
+    "proposed": 40,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20653,
+    "split": "test",
+    "truth": [
+     22
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20761,
+    "split": "test",
+    "truth": [
+     155
+    ],
+    "proposed": 175.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20762,
+    "split": "dev",
+    "truth": [
+     19
+    ],
+    "proposed": 19,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20785,
+    "split": "test",
+    "truth": [
+     27.5
+    ],
+    "proposed": 90,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20786,
+    "split": "dev",
+    "truth": [
+     20
+    ],
+    "proposed": 20.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.64,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20790,
+    "split": "dev",
+    "truth": [
+     26
+    ],
+    "proposed": 28.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20791,
+    "split": "test",
+    "truth": [
+     100
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20796,
+    "split": "dev",
+    "truth": [
+     30
+    ],
+    "proposed": 35.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": false
+   },
+   {
+    "course_id": 20802,
+    "split": "dev",
+    "truth": [
+     22
+    ],
+    "proposed": 6.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 20856,
+    "split": "dev",
+    "truth": [
+     25
+    ],
+    "proposed": 12.0,
+    "verdict": "change",
+    "correct": false,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 21645,
+    "split": "test",
+    "truth": [
+     16
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 21655,
+    "split": "test",
+    "truth": [
+     15
+    ],
+    "proposed": 15,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.95,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 21656,
+    "split": "dev",
+    "truth": [
+     35
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 21658,
+    "split": "dev",
+    "truth": [
+     21
+    ],
+    "proposed": 21.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 21754,
+    "split": "dev",
+    "truth": [
+     25
+    ],
+    "proposed": null,
+    "verdict": "abstain",
+    "correct": false,
+    "confidence": 0,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 21757,
+    "split": "test",
+    "truth": [
+     15
+    ],
+    "proposed": 15.0,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.97,
+    "page_read": true,
+    "truth_on_page": true
+   },
+   {
+    "course_id": 21809,
+    "split": "test",
+    "truth": [
+     18
+    ],
+    "proposed": 18,
+    "verdict": "confirm",
+    "correct": true,
+    "confidence": 0.7,
+    "page_read": true,
+    "truth_on_page": true
+   }
+  ]
+ },
+ "note": "No page quotes (third-party page text is not committed). Rules tuned on dev (even course_id) only."
+}

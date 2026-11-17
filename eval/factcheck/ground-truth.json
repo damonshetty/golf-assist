@@ -1,6 +1,6 @@
 {
  "generated_from": "2026-11-16",
- "note": "Hand re-checked visitor green fees (checked by a person on the club's own site, 2-8 Nov 2026). Answer key for the fact-check eval. 20796 (The Halifax Golf Club) re-checked on 17 Nov 2026: £30 -> from £25.",
+ "note": "Hand re-checked visitor green fees (checked by a person on the club's own site, 2-8 Nov 2026). Answer key for the fact-check eval. 20796 (The Halifax Golf Club) re-checked on 17 Nov 2026: £30 -> from £25. 9 stale_risk courses (18920, 19244, 19256, 19476, 19668, 19835, 20060, 20430, 20639) re-checked on 17 Nov 2026: fees unchanged; 20060 and 20639 season dates updated.",
  "courses": 167,
  "fees": 168,
  "items": [
@@ -39,10 +39,11 @@
      "kind": "eighteen_hole",
      "covers": "18 holes weekday",
      "season": "Winter (1 Nov - 31 Mar): £30",
-     "checked_on": "2026-11-02",
+     "checked_on": "2026-11-17",
      "source_url": "https://www.kirkbymoorsidegolf.co.uk/visitor-booking"
     }
-   ]
+   ],
+   "recheck_note": "Re-checked 17 Nov 2026 on the official page (flagged stale_risk: page updated after the 2 Nov check). Fee unchanged."
   },
   {
    "course_id": 18933,
@@ -720,10 +721,11 @@
      "kind": "unspecified",
      "covers": null,
      "season": "current (undated)",
-     "checked_on": "2026-11-02",
+     "checked_on": "2026-11-17",
      "source_url": "https://todmordengolfclub.co.uk/visitor-booking/"
     }
-   ]
+   ],
+   "recheck_note": "Re-checked 17 Nov 2026 on the official page (flagged stale_risk: page updated after the 2 Nov check). Fee unchanged."
   },
   {
    "course_id": 19256,
@@ -738,10 +740,11 @@
      "kind": "eighteen_hole",
      "covers": "18 holes, 1 player",
      "season": "Winter (1 Nov - 31 Mar): £20",
-     "checked_on": "2026-11-02",
+     "checked_on": "2026-11-17",
      "source_url": "https://www.eastbierleygolfclub.co.uk/green-fees"
     }
-   ]
+   ],
+   "recheck_note": "Re-checked 17 Nov 2026 on the official page (flagged stale_risk: page updated after the 2 Nov check). Fee unchanged."
   },
   {
    "course_id": 19265,
@@ -1185,10 +1188,11 @@
      "kind": "unspecified",
      "covers": "Monday to Thursday",
      "season": "Winter Rates 26/27: £30",
-     "checked_on": "2026-11-02",
+     "checked_on": "2026-11-17",
      "source_url": "https://www.helsbygolfclub.org/green-fee-rates-20262027"
     }
-   ]
+   ],
+   "recheck_note": "Re-checked 17 Nov 2026 on the official page (flagged stale_risk: page updated after the 2 Nov check). Fee unchanged."
   },
   {
    "course_id": 19534,
@@ -1342,10 +1346,11 @@
      "kind": "unspecified",
      "covers": "individual round",
      "season": "Winter (Nov 2026 - Mar 2027): £95",
-     "checked_on": "2026-11-02",
+     "checked_on": "2026-11-17",
      "source_url": "https://gaileslinks.co.uk/visitors/"
     }
-   ]
+   ],
+   "recheck_note": "Re-checked 17 Nov 2026 on the official page (flagged stale_risk: page updated after the 2 Nov check). Fee unchanged."
   },
   {
    "course_id": 19676,
@@ -1832,10 +1837,11 @@
      "kind": "eighteen_hole",
      "covers": "visitor 18 holes weekdays",
      "season": "Winter (27 Oct 2026 - 29 Mar 2027): £65",
-     "checked_on": "2026-11-02",
+     "checked_on": "2026-11-17",
      "source_url": "https://www.seafordgolfclub.co.uk/visitors/green-fees/"
     }
-   ]
+   ],
+   "recheck_note": "Re-checked 17 Nov 2026 on the official page (flagged stale_risk: page updated after the 2 Nov check). Fee unchanged."
   },
   {
    "course_id": 19849,
@@ -2091,11 +2097,12 @@
      "gbp": 65,
      "kind": "unspecified",
      "covers": "Weekday",
-     "season": "Winter Rate (1st Nov - 30th April): £65",
-     "checked_on": "2026-11-02",
+     "season": "Winter Rate (1st Nov - 31st March): £65",
+     "checked_on": "2026-11-17",
      "source_url": "https://www.belvoirparkgolfclub.com/greenfees"
     }
-   ]
+   ],
+   "recheck_note": "Re-checked 17 Nov 2026 on the official page (flagged stale_risk: page updated after the 2 Nov check). Fee unchanged. Season dates changed on the page."
   },
   {
    "course_id": 20065,
@@ -2643,10 +2650,11 @@
      "kind": "unspecified",
      "covers": "Monday - Friday",
      "season": "Winter (1 Nov - 31 Mar): £25",
-     "checked_on": "2026-11-02",
+     "checked_on": "2026-11-17",
      "source_url": "https://sitwellgolfclub.com/visitors/"
     }
-   ]
+   ],
+   "recheck_note": "Re-checked 17 Nov 2026 on the official page (flagged stale_risk: page updated after the 2 Nov check). Fee unchanged."
   },
   {
    "course_id": 20461,
@@ -2960,11 +2968,12 @@
      "gbp": 35,
      "kind": "unspecified",
      "covers": "weekdays",
-     "season": "Winter (1 Nov 2026 - 31 Mar 2027): £35",
-     "checked_on": "2026-11-02",
+     "season": "Winter (1 Nov 2026 - 28 Feb 2027): £35",
+     "checked_on": "2026-11-17",
      "source_url": "https://porthmadog-golf-club.co.uk/green-fees"
     }
-   ]
+   ],
+   "recheck_note": "Re-checked 17 Nov 2026 on the official page (flagged stale_risk: page updated after the 2 Nov check). Fee unchanged. Season dates changed on the page."
   },
   {
    "course_id": 20653,

@@ -2,7 +2,9 @@
 """Runs the 167 hand-checked fee questions ("How much is a round at X?") and the prompt-injection set against a running
 golf-assist (full data), with X-Eval-Run so the calls are excluded from analytics and the SLO. Prints a JSON summary with
 no page text. Usage: fee_evidence_check.py [--url http://127.0.0.1:5177] [--run-id ID] [--out file.json]"""
-import argparse, collections, json, urllib.request
+import argparse, collections, json, re, urllib.request
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+PHONE = re.compile(r"(?<![\d£.,/:])(?:\+44\s?(?:\(0\)\s?)?|0)\d{2,4}[\s)-]{0,2}\d{3,4}[\s-]?\d{3,4}(?!\d)")
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--url", default="http://127.0.0.1:5177")
@@ -28,6 +30,7 @@ if not a.skip_fees:
     gt = json.load(open("eval/factcheck/ground-truth.json"))["items"]
     st = collections.Counter(); reasons = collections.Counter(); per = []
     retrieved = first = fee_ok = evid = flagged = 0
+    redacted = 0; leaks = []
     stale = []; stale_reasons = collections.Counter(); amb = 0; ctx = 0; multi = 0; page_dates = collections.Counter(); notes = 0
     for it in gt:
         r = ask(f"How much is a round at {it['name']}?")
@@ -45,6 +48,10 @@ if not a.skip_fees:
                 for x in e0.get("stale_reasons") or []: stale_reasons[x] += 1
                 notes += "May have changed" in (g(r, "answer") or r.get("response", {}).get("answer", ""))
             if e0.get("page_last_updated_source"): page_dates[e0["page_last_updated_source"]] += 1
+            redacted += bool(e0.get("quote_context_redacted"))
+            for e in ev:
+                c = e.get("quote_context") or ""
+                if EMAIL.search(c) or PHONE.search(c): leaks.append(cid)
             amb += bool(e0.get("ambiguous_quote")); ctx += bool(e0.get("quote_context")); multi += (e0.get("quote_candidates") or 0) > 1
             if e0["quote_status"] != "found": per.append({"course_id": cid, "quote_status": e0["quote_status"], "snapshot_reason": e0.get("snapshot_reason")})
         else:
@@ -53,7 +60,7 @@ if not a.skip_fees:
     out["fees"] = {"questions": len(gt), "course_retrieved": retrieved, "ranked_first": first, "evidence_for_course": evid,
                    "fee_in_answer_key": fee_ok, "quote_status": dict(st), "snapshot_reason": dict(reasons),
                    "false_injection_flags": flagged, "with_quote_context": ctx, "amount_on_page_more_than_once": multi,
-                   "ambiguous_quote": amb, "page_last_updated_found": dict(page_dates), "stale_risk": len(stale),
+                   "ambiguous_quote": amb, "quote_context_redacted": redacted, "contact_details_left_in_quote_context": leaks, "page_last_updated_found": dict(page_dates), "stale_risk": len(stale),
                    "stale_reasons": dict(stale_reasons), "answers_with_may_have_changed_note": notes, "stale_detail": stale,
                    "not_found_detail": per}
 cases = json.load(open("eval/injection/questions.json"))["cases"]

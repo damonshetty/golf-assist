@@ -33,6 +33,8 @@ public sealed record AmountEvidence(
     /// <summary>True when the amount appears on the page in more than one distinct context and the recorded fee text
     /// cannot tell them apart; the quote is then the first of the tied candidates.</summary>
     public bool AmbiguousQuote { get; init; }
+    /// <summary>Interface 1.3.1: true when a phone number or email address was replaced in <see cref="QuoteContext"/>.</summary>
+    public bool QuoteContextRedacted => QuoteContext != null && (QuoteContext.Contains(SnapshotQuoteSource.PhoneRemoved) || QuoteContext.Contains(SnapshotQuoteSource.EmailRemoved));
     /// <summary>How many distinct places (by context) on the cached page show this amount; 0 when there is no quote.</summary>
     public int QuoteCandidates { get; init; }
     /// <summary>The official page's own last-updated date (yyyy-MM-dd) found in the snapshot, if any.</summary>
@@ -202,8 +204,31 @@ public sealed partial class SnapshotQuoteSource : IFeeQuoteSource
             len += l.Length + 3;
         }
         before.Add(quote);
-        return string.Join(" … ", before);
+        return Redact(string.Join(" … ", before));
     }
+
+    public const string PhoneRemoved = "[phone removed]", EmailRemoved = "[email removed]";
+
+    /// <summary>
+    /// Interface 1.3.1: quote_context never carries contact details. Email addresses (incl. "name [at] club.co.uk"
+    /// spellings) and phone numbers (UK 0… / +44 and other +country numbers with 9-13 digits, spaced, dotted, dashed or
+    /// bracketed) are replaced with "[email removed]" / "[phone removed]". Prices, times, dates and counts are not touched.
+    /// </summary>
+    public static string Redact(string text)
+    {
+        var t = Email().Replace(text, EmailRemoved);
+        t = ObfuscatedEmail().Replace(t, EmailRemoved);
+        return Phone().Replace(t, m =>
+        {
+            var digits = m.Value.Count(char.IsDigit);
+            var intl = m.Value.TrimStart().StartsWith('+');
+            return digits is >= 10 and <= 11 || intl && digits is >= 9 and <= 13 ? PhoneRemoved : m.Value;
+        });
+    }
+
+    [GeneratedRegex(@"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")] private static partial Regex Email();
+    [GeneratedRegex(@"[A-Za-z0-9._%+-]+\s*[\[(]\s*at\s*[\])]\s*[A-Za-z0-9-]+(\s*([.]|[\[(]\s*dot\s*[\])])\s*[A-Za-z0-9-]+)+", RegexOptions.IgnoreCase)] private static partial Regex ObfuscatedEmail();
+    [GeneratedRegex(@"(?<![\d£$€.,/:])(\+\d{1,3}[\s.-]?(\(0\)[\s.-]?)?\d|\(?0\d)[\d\s().-]{7,15}\d(?![\d])")] private static partial Regex Phone();
 
     private static readonly HashSet<string> Stop = ["the", "and", "for", "per", "with", "from", "only", "all", "any", "are", "you", "our"];
 

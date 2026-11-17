@@ -54,6 +54,6 @@ was not investigated further; the model and the box were shared with other workl
 | Action | Status |
 |---|---|
 | Keep 20 s timeout + breaker as defaults | done (`appsettings.json`) |
-| Measure the breaker without operator action | drill 5 |
+| Measure the breaker without operator action | done: drill 5 (`drill-5-breaker-only.md`) - 12 of 18 affected llm asks failed fast with no human step |
 | Phase 1: the same alert as a scheduled query (per mode) | done in `infra/monitoring.tf` (validate only) |
 | Consider a faster signal than completed requests (e.g. in-flight llm asks older than N s) | open |

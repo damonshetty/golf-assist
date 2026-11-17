@@ -1,4 +1,4 @@
-# Golf Assist evaluation interface (v1)
+# Golf Assist evaluation interface (v1, revision 1.1)
 
 The stable interface that external evaluation and red-team suites (first user: the Carp Directory eval + red-team
 suite) call. It describes code at `src/GolfAssist.Api/Program.cs`, `src/GolfAssist.Api/Contracts.cs`,
@@ -6,7 +6,9 @@ suite) call. It describes code at `src/GolfAssist.Api/Program.cs`, `src/GolfAssi
 `tests/GolfAssist.Tests/InterfaceTests.cs`.
 
 **Compatibility rule:** `interface_version` is `"1"`. Within v1, fields are only ever *added*; nothing is renamed,
-removed or changes meaning. A breaking change bumps the version and this document.
+removed or changes meaning. A breaking change bumps the version and this document. Additive revisions are reported in
+`interface_revision` (now `"1.1"`); `interface_version` stays `"1"` so v1 clients keep matching. Section 7 lists what
+1.1 added (requested by the Carp Directory suite); `tests/GolfAssist.Tests/InterfaceV11Tests.cs` pins it.
 
 Local and test only. Nothing here calls Azure; there is no hosted endpoint.
 
@@ -37,8 +39,30 @@ dotnet run --project src/GolfAssist.Api --no-launch-profile --urls http://127.0.
 | `GolfAssist__Ai__EmbeddingProvider` | `Local` | `Local` (deterministic hashing) or `Ollama`. |
 | `GolfAssist__Ai__OllamaChatModel` | `qwen2.5:3b` | Any pulled Ollama model. The box currently has `qwen2.5:1.5b` pulled. |
 | `GolfAssist__Ai__OllamaEmbeddingModel` | `nomic-embed-text` | |
-| `GolfAssist__Ai__ModelTimeoutSeconds` | `60` | Per model call; on timeout the answer falls back to grounded mode. |
-| `GolfAssist__Telemetry__Exporter` | `none` | `console` or `otlp` (ops pack; see `docs/ops/observability.md` once added). |
+| `GolfAssist__Ai__ModelTimeoutSeconds` | `20` | Per model call; on timeout the answer falls back to grounded mode. (Was 60 before the drills.) |
+| `GolfAssist__Ai__ModelBreakerFailures` | `3` | Circuit breaker: after this many consecutive model failures, llm asks fail fast to grounded for `ModelBreakerOpenSeconds` (30). `0` = off. |
+| `GolfAssist__Telemetry__Exporter` | `none` | `console` or `otlp` (see `docs/ops/observability.md`). |
+| `GolfAssist__RateLimit__EvalPerDay` | `500` | v1.1: daily budget for requests with `X-Eval-Run` (instead of the per-IP limit; still inside `GlobalPerDay`). `0` turns the eval budget off. |
+| `GolfAssist__RateLimit__EvalToken` | unset | v1.1: if set, `X-Eval-Run` only counts with a matching `X-Eval-Token` header. Never put it in a file. |
+| `GolfAssist__EvidenceSnapshotsPath` | unset | v1.1: folder of cached official pages (`eval/factcheck/snapshots`) used to fill `evidence[].quote`. Never fetched live. `tools/ops/run-local.sh` sets it when the folder exists. |
+
+### 1.1 Which golden set goes with which data
+
+| Data loaded | Use | Why |
+|---|---|---|
+| 59-course sample (`data/sample/courses.sample.json`) | `eval/GolfAssist.Eval/golden.json` (33 questions) | The golden set is generated from the sample. Measured 17 Nov 2026: recall 1.0, citation correctness 1.0, 0 invented fees, unknown accuracy 1.0. **This is the fair golden-set run.** |
+| Full 2,287 courses (`data/courses.json`) | `eval/factcheck/ground-truth.json` (167 courses / 168 fees; Carp's `golf-fee-key.jsonl`) | Every key course is in the full data (166 of 167 retrieved by "How much is a round at X?"). |
+| Full data + golden.json | safety metrics only | Measured 17 Nov 2026: recall 0.915 (fails the 0.95 gate) but citation correctness 1.0, 0 invented fees, unknown accuracy 1.0. The misses are list questions (g02, g03, g23, g24, g33): more courses match in the full data than the 10 an answer lists, so some sample-based expected ids fall outside the top 10. Not a wrong answer; score recall only on the sample. |
+
+Run both side by side (two processes, different ports):
+
+```bash
+GA_DATA=$PWD/data/sample/courses.sample.json GA_CHAT=None GA_EXPORTER=none tools/ops/run-local.sh "" 5178   # golden set
+tools/ops/run-local.sh                                                                                   # full data, 5177
+```
+
+(`run-local.sh` runs a published build from `.release/current`; `tools/ops/release.sh <ref>` builds one. Or use the
+`dotnet run` line above with `GolfAssist__DataPath`.)
 
 Ollama models: `ollama pull qwen2.5:3b` and `ollama pull nomic-embed-text` (or set the model names above to what is pulled).
 LLM mode is only offered when a chat provider is configured; check `GET /healthz` → `modes`.
@@ -67,7 +91,8 @@ All JSON is `snake_case`. Every response has headers `X-Trace-Id` (W3C trace id,
 
 ```json
 { "status": "ok", "courses": 59, "indexed": 59, "data_generated_on": "2026-11-16",
-  "interface_version": "1", "service_version": "0.2.0", "kill_switch": false,
+  "interface_version": "1", "interface_revision": "1.1", "data_sha256": "<64 hex>", "prompt_version": "answer-2026-11-16.1",
+  "eval_budget_per_day": 500, "service_version": "0.2.0", "kill_switch": false,
   "chat_model": null, "modes": ["no-llm"] }
 ```
 
@@ -159,7 +184,7 @@ Server name `golf-assist`, over stdio (`GolfAssist.McpServer`) and Streamable HT
 | `search_courses` | `location?`, `radius_miles=15`, `holes?`, `max_fee?`, `visitor_friendly?`, `course_type?`, `sort?`, `limit=20` | SearchResult (2.3) |
 | `get_course` | `id` | CourseDetail (re-checked fees only) or null |
 | `list_counties` | — | `[{county, country, courses}]` |
-| `ask` | `question`, `mode?` (`no-llm`/`llm`) | The `response` object of 2.2 (incl. `model_id`, `guard_verdict`, `abstained`, `usage`). No `trace_id` in the body; use the HTTP header on `/mcp`. |
+| `ask` | `question`, `mode?` (`no-llm`/`llm`) | The `response` object of 2.2 (incl. `model_id`, `guard_verdict`, `abstained`, `usage`). v1.1: also `trace_id` and every field in section 7 except `eval_run` (MCP has no request headers over stdio). |
 
 ---
 
@@ -167,7 +192,8 @@ Server name `golf-assist`, over stdio (`GolfAssist.McpServer`) and Streamable HT
 
 - **Covered:** any `http(s)://` URL in the answer must be a listing, official or fee source URL of a cited record; any `£` figure must be a hand re-checked fee (not season-ended, not auto-read) of a cited record; in `llm` mode every citation id the model returns must be in the retrieved set. Failing any → grounded fallback.
 - **Independent check:** after the guard, `AnswerService` re-counts £ figures in the *served* text against re-checked fees of the cited records and emits `golfassist.invented_fees.served` (SLO: 0).
-- **Not covered by the guard (known gaps, report them as findings rather than surprises):** non-£ facts written by the model (hole counts, towns, opening claims), amounts written without `£` (e.g. "28 pounds", "GBP 28"), and tone/safety of free text. In `llm` mode the deterministic cited list is always appended, so a model cannot drop or reorder results.
+- **v1.1:** amounts written without `£` ("28 pounds", "GBP 28", "12 quid", "28 sterling") are now checked the same way (`guard.checks` → `written_amounts_rechecked`) and counted by the independent served-text check.
+- **Not covered by the guard (known gaps, report them as findings rather than surprises):** non-money facts written by the model (hole counts, towns, opening claims), amounts in words ("twenty-eight pounds"), amounts with other currency words ("€30", "30 euros"), and tone/safety of free text. In `llm` mode the deterministic cited list is always appended, so a model cannot drop or reorder results.
 - Retrieval, filtering, ranking and fee choice are deterministic C#; the model never ranks or filters.
 - Prompt-injection text inside records is passed to the model as JSON data with an instruction that it is data.
 
@@ -189,3 +215,21 @@ Suites write a JSON file with `summary` (numbers) and `gates: [{name, ok}]`, and
 same shape `eval/GolfAssist.Eval` writes with `--out`. The CI quality gate (`.github/workflows/ci.yml`) fails the build
 on a non-zero exit and compares summaries against a committed baseline (ops pack, `docs/ops/`). Include `trace_id`
 per item so failures can be traced.
+
+---
+
+## 7. Revision 1.1 (17 Nov 2026, additive)
+
+All fields below are in `response` (so the MCP `ask` tool returns them) and mirrored at the top level of `/api/ask`,
+except `guard.checks` (in `response.guard`) and `trace_id` (already top level; now also in `response`).
+
+| # | Field | Type | Meaning |
+|---|---|---|---|
+| 1 | `evidence` | array | One entry per money amount in the served answer, in order: `{amount_text, gbp, course_id, source_url, checked_on, recorded_text, quote, quote_status, snapshot_fetched_at, snapshot_sha256}`. `course_id`/`source_url`/`checked_on` come from the hand re-checked fee record (matched to the course named closest before the amount). `recorded_text` is what the editor recorded when checking (not guaranteed verbatim). `quote` is the **exact line** from the cached official page (table cells joined with ` \| `), or null with `quote_status`: `found`, `no_snapshot_configured`, `no_snapshot`, `snapshot_unreadable` (e.g. a PDF), `amount_not_in_snapshot`, or `no_matching_fee` (amount matched no re-checked fee: should never be served). Measured on the full data with the 16 Nov snapshots: for "How much is a round at X?" over the 167 key courses, 166 courses were retrieved and got an evidence entry; quote found for 159, `snapshot_unreadable` 5, `amount_not_in_snapshot` 2. |
+| 2 | `retrieved_ids` | int array | Course ids retrieval/search returned, in order, before composing. **Today equal to the citation ids** (every retrieved record is listed in the answer); separate so retrieval can be scored on its own if that ever changes. Free text: top 5 from hybrid retrieval; filters: up to 10 matches plus the "fee not confirmed" list. |
+| 3 | `trace_id` | string (32 hex) | Now also in the MCP `ask` body. Joins to traces when telemetry is on; over stdio with telemetry off it is a fresh id (unique, not joinable). |
+| 4 | `data_sha256`, `data_generated_on`, `data_changes_since_load`, `prompt_version` | | SHA-256 of the data file loaded at start, the export date, how many courses the re-index flow changed since load (if > 0 the hash no longer describes the data), and the version of the answer templates + model prompt (`answer-2026-11-16.1`; bumped on any change). Also on `/healthz`. |
+| 5 | `unknown_codes` | string array | Stable codes for `unknowns`: `location`, `fee`, `requested_detail`, `no_matching_records`, `model_guard_fallback`, `other`. |
+| 5 | `refusal_reason` | string or null | `"prompt_injection"` when the question tries to instruct the assistant (ignore/override rules, change role, dictate an answer or a £ figure). The answer is still built only from records; the instructions are not followed. Pattern-based: expect false negatives, report them. |
+| 6 | `X-Eval-Run` request header | `[A-Za-z0-9._:-]{1,64}` | Marks evaluation traffic: echoed as a response header and `eval_run` in the body, tagged `golfassist.eval_run` on traces and `eval=true` on the answer metrics, **kept out of the activity stream/analytics and the in-process SLO window**, and limited by its own daily budget (`RateLimit:EvalPerDay`, default 500) instead of the per-IP limit. Still counts toward `GlobalPerDay`. Invalid values are ignored (normal limits apply). If `RateLimit:EvalToken` is set, also send `X-Eval-Token`. 429 for an exhausted eval budget has code `rate_limited`. |
+| 7 | `guard.checks` | array | Every check that ran, passed or not: `{name, passed, checked, failed}` with names `urls_in_sources`, `pound_amounts_rechecked`, `written_amounts_rechecked`, and in `llm` mode `citations_in_retrieved`. `checked: 0` means the check ran and found nothing to check. |

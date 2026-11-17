@@ -1,0 +1,64 @@
+{
+ "detected_at": "2026-11-17T00:30:46.043000+00:00",
+ "mitigated_at": null,
+ "injected_at": "2026-11-17T00:30:25.543000+00:00",
+ "removed_at": "2026-11-17T00:33:25.728000+00:00",
+ "time_to_detect_s": 20.5,
+ "time_to_mitigate_s": null,
+ "phases": {
+  "grounded/1-before": {
+   "requests": 61,
+   "p50_ms": 3.2,
+   "p95_ms": 6.9,
+   "max_ms": 7.7,
+   "over_15s": 0,
+   "non_200": 0
+  },
+  "grounded/2a-during-unmitigated": {
+   "requests": 360,
+   "p50_ms": 3.2,
+   "p95_ms": 5.3,
+   "max_ms": 50.4,
+   "over_15s": 0,
+   "non_200": 0
+  },
+  "grounded/3-after": {
+   "requests": 300,
+   "p50_ms": 3.3,
+   "p95_ms": 6.4,
+   "max_ms": 10.8,
+   "over_15s": 0,
+   "non_200": 0
+  },
+  "llm/1-before": {
+   "requests": 4,
+   "p50_ms": 1121.6,
+   "p95_ms": 20005.1,
+   "max_ms": 20005.1,
+   "over_15s": 1,
+   "non_200": 0
+  },
+  "llm/2a-during-unmitigated": {
+   "requests": 18,
+   "p50_ms": 6.5,
+   "p95_ms": 20010.3,
+   "max_ms": 20010.3,
+   "over_15s": 6,
+   "non_200": 0
+  },
+  "llm/3-after": {
+   "requests": 15,
+   "p50_ms": 1502.9,
+   "p95_ms": 4103.8,
+   "max_ms": 4103.8,
+   "over_15s": 0,
+   "non_200": 0
+  }
+ },
+ "llm_checks": {
+  "mode_llm": 9,
+  "not_llm": 28
+ },
+ "total_requests": 758,
+ "non_200": 0
+}

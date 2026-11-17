@@ -1,0 +1,31 @@
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 795    2.200875/s
+    checks_succeeded...: 96.47% 767 out of 795
+    checks_failed......: 3.52%  28 out of 795
+
+    ✓ grounded 200
+    ✓ llm 200
+    ✗ llm mode llm
+      ↳  24% — ✓ 9 / ✗ 28
+
+    HTTP
+    http_req_duration..............: avg=232.33ms min=2ms   med=3.32ms max=20.01s p(90)=5.42ms p(95)=8.28ms
+      { expected_response:true }...: avg=232.33ms min=2ms   med=3.32ms max=20.01s p(90)=5.42ms p(95)=8.28ms
+    http_req_failed................: 0.00%  0 out of 758
+    http_reqs......................: 758    2.098445/s
+
+    EXECUTION
+    iteration_duration.............: avg=232.62ms min=2.3ms med=3.58ms max=20.01s p(90)=5.69ms p(95)=8.57ms
+    iterations.....................: 758    2.098445/s
+    vus............................: 1      min=0        max=2 
+    vus_max........................: 10     min=10       max=10
+
+    NETWORK
+    data_received..................: 3.7 MB 10 kB/s
+    data_sent......................: 140 kB 387 B/s
+
+
+

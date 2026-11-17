@@ -201,7 +201,7 @@ public static class OpsExtensions
         var p = ctx.Request.Path;
         var route = p.StartsWithSegments("/api/ask") ? "ask" : p.StartsWithSegments("/api/search") ? "search" : p.StartsWithSegments("/mcp") ? "mcp"
             : p.StartsWithSegments("/api") ? "api" : null;
-        if (route == null) { await next(); return; }
+        if (route == null || ctx.Items.ContainsKey("eval_run")) { await next(); return; } // eval runs stay out of the SLO window
         var sw = Stopwatch.StartNew();
         var status = 500;
         try { await next(); status = ctx.Response.StatusCode; }

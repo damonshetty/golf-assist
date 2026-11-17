@@ -13,6 +13,7 @@ public sealed record AskRequest(string? Question, string? Mode);
 public sealed record AskApiResponse(string AnswerId, AskResponse Response)
 {
     public string InterfaceVersion => ApiInfo.InterfaceVersion;
+    public string InterfaceRevision => ApiInfo.InterfaceRevision;
     public string ServiceVersion => ApiInfo.ServiceVersion;
     public string TraceId { get; init; } = "";
     public string Mode => Response.Mode;
@@ -21,11 +22,43 @@ public sealed record AskApiResponse(string AnswerId, AskResponse Response)
     public bool Abstained => Response.Abstained;
     public double LatencyMs => Response.LatencyMs;
     public GolfAssist.Core.Observability.AnswerUsage Usage => Response.Usage;
+    // v1.1 (additive): mirrored from Response for convenience.
+    public IReadOnlyList<int> RetrievedIds => Response.RetrievedIds;
+    public IReadOnlyList<AmountEvidence> Evidence => Response.Evidence;
+    public IReadOnlyList<string> UnknownCodes => Response.UnknownCodes;
+    public string? RefusalReason => Response.RefusalReason;
+    public string? DataSha256 => Response.DataSha256;
+    public string? DataGeneratedOn => Response.DataGeneratedOn;
+    public string PromptVersion => Response.PromptVersion;
+    public string? EvalRun => Response.EvalRun;
+}
+
+/// <summary>X-Eval-Run (interface v1.1): marks evaluation traffic. Echoed back, tagged on traces, kept out of the activity
+/// stream and the in-process SLO window, and limited by its own daily budget (RateLimit:EvalPerDay).</summary>
+public static partial class EvalRun
+{
+    public const string Header = "X-Eval-Run";
+    public const string TokenHeader = "X-Eval-Token";
+    public const string ItemKey = "eval_run";
+
+    public static string? From(IHeaderDictionary h, GolfAssist.Core.RateLimitOptions o)
+    {
+        var v = h[Header].ToString();
+        if (o.EvalPerDay <= 0 || v.Length == 0 || !Valid().IsMatch(v)) return null;
+        if (!string.IsNullOrEmpty(o.EvalToken) && !System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
+                System.Text.Encoding.UTF8.GetBytes(o.EvalToken), System.Text.Encoding.UTF8.GetBytes(h[TokenHeader].ToString())))
+            return null;
+        return v;
+    }
+
+    [System.Text.RegularExpressions.GeneratedRegex("^[A-Za-z0-9._:-]{1,64}$")] private static partial System.Text.RegularExpressions.Regex Valid();
 }
 
 public static class ApiInfo
 {
     public const string InterfaceVersion = "1";
+    /// <summary>Additive revision within v1 (docs/eval-interface.md). interface_version stays "1" so v1 clients keep matching.</summary>
+    public const string InterfaceRevision = "1.1";
     public static readonly string ServiceVersion = GolfAssist.Core.Observability.Telemetry.Version;
 }
 

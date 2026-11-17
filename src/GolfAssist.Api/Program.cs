@@ -42,10 +42,13 @@ builder.Services.AddRateLimiter(o =>
 {
     o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
     o.GlobalLimiter = PartitionedRateLimiter.CreateChained(
-        PartitionedRateLimiter.Create<HttpContext, string>(ctx => Limited(ctx)
-            ? RateLimitPartition.GetFixedWindowLimiter("ip:" + (ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown"),
-                _ => new FixedWindowRateLimiterOptions { PermitLimit = rl.PerIpPerDay, Window = window, QueueLimit = 0 })
-            : RateLimitPartition.GetNoLimiter("free")),
+        // Eval runs (X-Eval-Run, interface v1.1) use their own daily budget instead of the per-IP limit.
+        PartitionedRateLimiter.Create<HttpContext, string>(ctx => !Limited(ctx) ? RateLimitPartition.GetNoLimiter("free")
+            : ctx.Items.ContainsKey(EvalRun.ItemKey)
+                ? RateLimitPartition.GetFixedWindowLimiter("eval",
+                    _ => new FixedWindowRateLimiterOptions { PermitLimit = Math.Max(1, rl.EvalPerDay), Window = window, QueueLimit = 0 })
+                : RateLimitPartition.GetFixedWindowLimiter("ip:" + (ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown"),
+                    _ => new FixedWindowRateLimiterOptions { PermitLimit = rl.PerIpPerDay, Window = window, QueueLimit = 0 })),
         PartitionedRateLimiter.Create<HttpContext, string>(ctx => Limited(ctx)
             ? RateLimitPartition.GetFixedWindowLimiter("global",
                 _ => new FixedWindowRateLimiterOptions { PermitLimit = rl.GlobalPerDay, Window = window, QueueLimit = 0 })
@@ -68,6 +71,13 @@ app.Use(async (ctx, next) =>
     ctx.Items["trace_id"] = traceId;
     ctx.Response.Headers["X-Trace-Id"] = traceId;
     ctx.Response.Headers["X-GolfAssist-Version"] = ApiInfo.ServiceVersion;
+    var rlo = ctx.RequestServices.GetRequiredService<IOptionsMonitor<GolfAssistOptions>>().CurrentValue.RateLimit;
+    if (EvalRun.From(ctx.Request.Headers, rlo) is { } run)
+    {
+        ctx.Items[EvalRun.ItemKey] = run;
+        ctx.Response.Headers[EvalRun.Header] = run;
+        Activity.Current?.SetTag("golfassist.eval_run", run);
+    }
     await next();
 });
 var opsEnabled = app.Services.GetRequiredService<IOptionsMonitor<GolfAssistOptions>>().CurrentValue.Ops.Enabled;
@@ -93,7 +103,8 @@ app.UseRateLimiter();
 app.MapGet("/healthz", (CourseStore s, CourseIndex i, AnswerService a, IOptionsMonitor<GolfAssistOptions> o) => Results.Ok(new
 {
     status = o.CurrentValue.KillSwitch ? "paused" : "ok", courses = s.Courses.Count, indexed = i.Count, data_generated_on = s.Meta.GeneratedOn,
-    interface_version = ApiInfo.InterfaceVersion, service_version = ApiInfo.ServiceVersion, kill_switch = o.CurrentValue.KillSwitch,
+    interface_version = ApiInfo.InterfaceVersion, interface_revision = ApiInfo.InterfaceRevision, data_sha256 = s.DataSha256,
+    prompt_version = AnswerCodes.PromptVersion, eval_budget_per_day = o.CurrentValue.RateLimit.EvalPerDay, service_version = ApiInfo.ServiceVersion, kill_switch = o.CurrentValue.KillSwitch,
     chat_model = a.ChatModelId, modes = a.ChatModelId == null ? new[] { "no-llm" } : new[] { "no-llm", "llm" },
 }));
 
@@ -125,13 +136,16 @@ api.MapPost("/ask", async (AskRequest req, AnswerService answers, IEventStream e
     var mode = string.Equals(req.Mode, "llm", StringComparison.OrdinalIgnoreCase) && sp.GetService<IChatClient>() != null
         && flags.CurrentValue.Features.LlmAnswers ? AnswerMode.Llm : AnswerMode.NoLlm;
     var sw = Stopwatch.StartNew();
-    var r = await answers.AskAsync(req.Question, mode, ct);
+    var evalRun = http.Items[EvalRun.ItemKey] as string;
+    var r = await answers.AskAsync(req.Question, mode, ct, evalRun);
+    r = r with { TraceId = http.Items["trace_id"] as string ?? r.TraceId };
     var id = Guid.NewGuid().ToString("n");
     http.Items["slo.mode"] = r.Mode;
     http.Items["slo.verdict"] = r.GuardVerdict;
     http.Items["slo.abstained"] = r.Abstained;
     http.Items["slo.invented"] = answers.InventedFeesIn(r);
-    await Publish(events, EventKinds.Ask, req.Question, sw.Elapsed.TotalMilliseconds, r.Citations.Count, r.Mode, null, id);
+    if (evalRun == null) // eval runs are kept out of the activity stream / analytics
+        await Publish(events, EventKinds.Ask, req.Question, sw.Elapsed.TotalMilliseconds, r.Citations.Count, r.Mode, null, id);
     return Results.Ok(new AskApiResponse(id, r) { TraceId = http.Items["trace_id"] as string ?? "" });
 });
 api.MapPost("/feedback", async (FeedbackRequest req, IEventStream events) =>

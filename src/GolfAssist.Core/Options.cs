@@ -7,6 +7,8 @@ public sealed class GolfAssistOptions
 
     public string? DataPath { get; set; }
     public string? GeoPath { get; set; }
+    /// <summary>Optional folder of cached official fee pages (eval/factcheck/snapshots) used only to quote evidence lines. Never fetched live.</summary>
+    public string? EvidenceSnapshotsPath { get; set; }
     /// <summary>Kill switch: when true, every /api, /mcp and /hooks request gets 503. Re-read live from config.</summary>
     public bool KillSwitch { get; set; }
     /// <summary>Phase 0 safety catch: Azure providers refuse to start unless this is true.</summary>
@@ -59,6 +61,13 @@ public sealed class RateLimitOptions
     public int PerIpPerDay { get; set; } = 100;
     public int GlobalPerDay { get; set; } = 2000;
     public int WindowSeconds { get; set; } = 86400;
+    /// <summary>
+    /// Separate daily budget for requests carrying X-Eval-Run (interface v1.1): they skip the per-IP limit but still count
+    /// against GlobalPerDay (the cost cap). 0 disables the eval budget (eval requests are then limited like any other).
+    /// </summary>
+    public int EvalPerDay { get; set; } = 500;
+    /// <summary>Optional shared secret: when set, X-Eval-Run is honoured only with a matching X-Eval-Token header. Never in files.</summary>
+    public string? EvalToken { get; set; }
 }
 
 public sealed class AiOptions

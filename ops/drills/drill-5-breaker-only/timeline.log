@@ -1,0 +1,9 @@
+2026-11-17T00:29:55.504Z drill start; k6 for 360s; inject at +30s; fault lasts 3 min
+2026-11-17T00:30:25.541Z pre-fault alerts firing: none
+2026-11-17T00:30:25.543Z FAULT INJECTED: model backend blackhole
+2026-11-17T00:30:46.043Z DETECTED (new alert): ask_latency_p95 (sev3) value=llm-mode 20004.7 ms (n=17) / grounded 4.8 ms (n=502) / all 6.7 ms
+2026-11-17T00:30:46.045Z NO_MITIGATE set: runbook step not applied
+2026-11-17T00:33:25.728Z FAULT REMOVED: model backend reachable again
+2026-11-17T00:33:45.739Z RESTORED: Features:LlmAnswers=true
+2026-11-17T00:35:57.205Z traffic stopped
+2026-11-17T00:35:57.223Z drill end

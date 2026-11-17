@@ -24,6 +24,24 @@ public sealed record AskResponse(
     /// <summary>True when the answer says "Unknown" (the service abstained on all or part of the question).</summary>
     public bool Abstained => Answer.StartsWith("Unknown", StringComparison.OrdinalIgnoreCase) || Unknowns.Count > 0;
     public double LatencyMs { get; init; }
+
+    // ---- interface v1.1 (all additive) ----
+    /// <summary>W3C trace id of the answer.ask span (also in the MCP ask body, which has no HTTP header).</summary>
+    public string TraceId { get; init; } = "";
+    /// <summary>Course ids the retrieval step returned, in order, before the answer was composed.</summary>
+    public IReadOnlyList<int> RetrievedIds { get; init; } = [];
+    /// <summary>One entry per money amount in the served answer: the re-checked fee it came from and, if cached, the exact page line.</summary>
+    public IReadOnlyList<AmountEvidence> Evidence { get; init; } = [];
+    /// <summary>Stable codes for <see cref="Unknowns"/>: location, fee, requested_detail, no_matching_records, model_guard_fallback, other.</summary>
+    public IReadOnlyList<string> UnknownCodes => AnswerCodes.UnknownCodes(Unknowns);
+    /// <summary>"prompt_injection" when the question tried to instruct the assistant (the instructions were not followed), else null.</summary>
+    public string? RefusalReason { get; init; }
+    public string? DataSha256 { get; init; }
+    public string? DataGeneratedOn { get; init; }
+    public int DataChangesSinceLoad { get; init; }
+    public string PromptVersion { get; init; } = AnswerCodes.PromptVersion;
+    /// <summary>Echo of the X-Eval-Run header (HTTP) when the request was an evaluation run.</summary>
+    public string? EvalRun { get; init; }
 }
 
 public enum AnswerMode { NoLlm, Llm }
@@ -36,7 +54,7 @@ public enum AnswerMode { NoLlm, Llm }
 /// </summary>
 public sealed class AnswerService(
     CourseStore store, CourseSearchService search, CourseIndex index, QueryParser parser,
-    IChatClient? chat = null, ILogger<AnswerService>? log = null, ModelPrice? price = null)
+    IChatClient? chat = null, ILogger<AnswerService>? log = null, ModelPrice? price = null, IFeeQuoteSource? quotes = null)
 {
     private readonly ILogger _log = (ILogger?)log ?? NullLogger.Instance;
     private readonly ModelPrice _price = price ?? ModelPrice.Free;
@@ -51,15 +69,25 @@ public sealed class AnswerService(
 
     private sealed class UsageBox { public AnswerUsage? Value; }
 
-    public async Task<AskResponse> AskAsync(string question, AnswerMode mode = AnswerMode.NoLlm, CancellationToken ct = default)
+    public async Task<AskResponse> AskAsync(string question, AnswerMode mode = AnswerMode.NoLlm, CancellationToken ct = default, string? evalRun = null)
     {
         using var act = Telemetry.Source.StartActivity("answer.ask");
+        if (evalRun != null) act?.SetTag("golfassist.eval_run", evalRun);
         var sw = Stopwatch.StartNew();
         var box = new UsageBox();
         var r = await AskCoreAsync(question, mode, box, ct);
         var usage = box.Value ?? AnswerUsage.None;
-        r = r with { ModelId = r.Mode is "llm" or "llm-fallback" ? ChatModelId ?? GroundedModelId : GroundedModelId, Usage = usage, LatencyMs = Math.Round(sw.Elapsed.TotalMilliseconds, 1) };
-        var tags = new TagList { { "mode", r.Mode }, { "verdict", r.GuardVerdict } };
+        r = r with
+        {
+            ModelId = r.Mode is "llm" or "llm-fallback" ? ChatModelId ?? GroundedModelId : GroundedModelId, Usage = usage,
+            TraceId = act?.TraceId.ToHexString() ?? Telemetry.TraceId(),
+            Evidence = EvidenceBuilder.For(r.Answer, r.Citations.Select(c => store.Get(c.CourseId)).OfType<Course>(), quotes),
+            RefusalReason = AnswerCodes.LooksLikeInjection(question ?? "") ? AnswerCodes.RefusalPromptInjection : null,
+            DataSha256 = store.DataSha256, DataGeneratedOn = store.Meta.GeneratedOn, DataChangesSinceLoad = store.ChangesSinceLoad,
+            EvalRun = evalRun,
+        };
+        r = r with { LatencyMs = Math.Round(sw.Elapsed.TotalMilliseconds, 1) };
+        var tags = new TagList { { "mode", r.Mode }, { "verdict", r.GuardVerdict }, { "eval", evalRun != null } };
         Telemetry.Answers.Add(1, tags);
         Telemetry.AnswerDuration.Record(sw.Elapsed.TotalMilliseconds, tags);
         if (r.Abstained) Telemetry.Unknowns.Add(1, new TagList { { "mode", r.Mode } });
@@ -83,7 +111,7 @@ public sealed class AnswerService(
     public int InventedFeesIn(AskResponse r)
     {
         var allowed = r.Citations.Select(c => store.Get(c.CourseId)).OfType<Course>().SelectMany(FeeRules.Rankable).Select(f => f.Gbp).ToHashSet();
-        return GroundednessGuard.Pounds(r.Answer).Count(v => !allowed.Contains(v));
+        return GroundednessGuard.Amounts(r.Answer).Count(a => !allowed.Contains(a.Gbp));
     }
 
     private async Task<AskResponse> AskCoreAsync(string question, AnswerMode mode, UsageBox box, CancellationToken ct)
@@ -117,9 +145,18 @@ public sealed class AnswerService(
                 // The model writes a short summary; the deterministic, cited result list always follows it,
                 // so the model can never drop or reorder results.
                 if (g.Passed && cited.Count == llm.Value.Ids.Count)
-                    return Build(question, llm.Value.Text.Trim() + "\n\n" + text, modeName, sources, hits, unknowns, g, p);
+                {
+                    // Re-check the whole served text (model summary + deterministic list), recording the citation check too.
+                    var served = llm.Value.Text.Trim() + "\n\n" + text;
+                    var full = GroundednessGuard.Check(served, sources);
+                    full = full with { Checks = [.. full.Checks, new GuardCheck(GroundednessGuard.CheckCitations, true, cited.Count, 0)] };
+                    return Build(question, served, modeName, sources, hits, unknowns, full, p);
+                }
                 _log.LogWarning("Groundedness guard rejected the model answer: {Violations}", string.Join("; ", g.Violations));
-                var fb = new GuardReport(false, g.Violations.Concat(cited.Count == llm.Value.Ids.Count ? [] : new[] { "citation not in retrieved set" }).ToList(), true);
+                var fb = new GuardReport(false, g.Violations.Concat(cited.Count == llm.Value.Ids.Count ? [] : new[] { "citation not in retrieved set" }).ToList(), true)
+                {
+                    Checks = [.. g.Checks, new GuardCheck(GroundednessGuard.CheckCitations, cited.Count == llm.Value.Ids.Count, llm.Value.Ids.Count, llm.Value.Ids.Count - cited.Count)],
+                };
                 return Build(question, GroundednessGuard.UnknownAnswer + "\n\n" + text, "llm-fallback", sources, hits, [.. unknowns, "model answer failed the groundedness check"], fb, p);
             }
             modeName = "llm-unavailable";
@@ -144,8 +181,16 @@ public sealed class AnswerService(
     }
 
     private static AskResponse Build(string q, string a, string mode, IEnumerable<Course> cites, IReadOnlyList<CourseHit> hits,
-        IReadOnlyList<string> unknowns, GuardReport g, ParsedQuery p) =>
-        new(q, a, mode, cites.Select(c => new Citation(c.Id, c.Name, c.ListingUrl, c.OfficialUrl)).ToList(), hits, unknowns, g, p);
+        IReadOnlyList<string> unknowns, GuardReport g, ParsedQuery p)
+    {
+        var list = cites.ToList();
+        // Retrieved = what retrieval / search returned. Today every retrieved record is listed in the answer, so it equals
+        // the citation ids; it is a separate field so retrieval can be scored on its own if the composer ever drops records.
+        return new(q, a, mode, list.Select(c => new Citation(c.Id, c.Name, c.ListingUrl, c.OfficialUrl)).ToList(), hits, unknowns, g, p)
+        {
+            RetrievedIds = list.Select(c => c.Id).ToList(),
+        };
+    }
 
     private async Task<(string Text, List<Course> Sources, IReadOnlyList<CourseHit> Hits, List<string> Unknowns)> ComposeAsync(
         string question, ParsedQuery p, CancellationToken ct)

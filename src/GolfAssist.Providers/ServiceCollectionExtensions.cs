@@ -75,7 +75,8 @@ public static class ServiceCollectionExtensions
         services.AddSingleton(sp => new AnswerService(
             sp.GetRequiredService<CourseStore>(), sp.GetRequiredService<CourseSearchService>(), sp.GetRequiredService<CourseIndex>(),
             sp.GetRequiredService<QueryParser>(), sp.GetService<IChatClient>(), sp.GetService<ILogger<AnswerService>>(),
-            new GolfAssist.Core.Observability.ModelPrice(o.Ai.PriceGbpPer1MInput, o.Ai.PriceGbpPer1MOutput))
+            new GolfAssist.Core.Observability.ModelPrice(o.Ai.PriceGbpPer1MInput, o.Ai.PriceGbpPer1MOutput),
+            !string.IsNullOrWhiteSpace(o.EvidenceSnapshotsPath) && Directory.Exists(o.EvidenceSnapshotsPath) ? new SnapshotQuoteSource(o.EvidenceSnapshotsPath) : null)
         { ModelTimeoutSeconds = Math.Max(1, o.Ai.ModelTimeoutSeconds) });
 
         // Messaging

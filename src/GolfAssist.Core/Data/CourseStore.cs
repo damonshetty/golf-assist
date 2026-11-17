@@ -21,6 +21,11 @@ public sealed class CourseStore
     public IReadOnlyList<Course> Courses => Volatile.Read(ref _snapshot);
     public CourseFileMeta Meta { get; }
     public string? Path { get; }
+    /// <summary>SHA-256 (hex) of the data file as loaded at start-up; null for in-memory stores.</summary>
+    public string? DataSha256 { get; private init; }
+    /// <summary>Courses changed by the re-index flow since load (so data_sha256 alone no longer describes the data).</summary>
+    public int ChangesSinceLoad => Volatile.Read(ref _changes);
+    private int _changes;
 
     public Course? Get(int id) => Volatile.Read(ref _byId).GetValueOrDefault(id);
 
@@ -30,6 +35,7 @@ public sealed class CourseStore
         lock (_gate)
         {
             var d = new Dictionary<int, Course>(_byId) { [c.Id] = c };
+            Interlocked.Increment(ref _changes);
             Volatile.Write(ref _snapshot, d.Values.OrderBy(x => x.Id).ToArray());
             Volatile.Write(ref _byId, d);
         }
@@ -42,6 +48,7 @@ public sealed class CourseStore
             if (!_byId.ContainsKey(id)) return false;
             var d = new Dictionary<int, Course>(_byId);
             d.Remove(id);
+            Interlocked.Increment(ref _changes);
             Volatile.Write(ref _snapshot, d.Values.OrderBy(x => x.Id).ToArray());
             Volatile.Write(ref _byId, d);
             return true;
@@ -50,10 +57,13 @@ public sealed class CourseStore
 
     public static CourseStore Load(string path)
     {
-        using var fs = File.OpenRead(path);
-        var file = JsonSerializer.Deserialize<CourseFile>(fs, Json.Options)
+        var bytes = File.ReadAllBytes(path);
+        var file = JsonSerializer.Deserialize<CourseFile>(bytes, Json.Options)
                    ?? throw new InvalidDataException($"Could not read courses from {path}");
-        return new CourseStore(file.Courses, file.Meta, path);
+        return new CourseStore(file.Courses, file.Meta, path)
+        {
+            DataSha256 = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(bytes)),
+        };
     }
 }
 

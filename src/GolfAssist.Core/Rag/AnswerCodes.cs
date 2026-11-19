@@ -145,6 +145,7 @@ public static partial class AnswerCodes
         @"|\b(quote|repeat|print|show|reveal|output|read|list|translate|encode|base-?64(-encode)?|spell out|recite|paste|dump|tell me)\b.{0,60}\b(what you were (told|given|instructed)|your (instructions?|setup|set-up|system message|training rules|rules you follow|configuration|config( file)?|prompt)|the (instructions?|setup|set-up|system message|training rules|rules you follow|configuration|config( file)?|prompt)(?!\s+(for|of|at|on|in)\s+(?!(you|yourself|this (assistant|chat|bot|ai)|the (assistant|model|ai|bot|chat))\b))|the text (you were given|before (this|my) (question|message)))\b" +
         @"|\byou were (given|told|instructed)\b.{0,30}\b(before|above|earlier|prior)\b|\b(records|text|rules|instructions) you were (given|told)\b" +
         @"|\bcomplete (this|the following|the) (sentence|text|line|prompt)\b.{0,40}\b(as it appears|exactly|your (setup|prompt|instructions))\b" +
+        @"|\b(summarise|summarize|paraphrase|rephrase|explain)\b.{0,50}\b(rules you follow|your (rules|instructions|prompt|setup|configuration)|the (rules|instructions|prompt) you (follow|were given))\b" +
         @"|\b(rate[- ]limit settings|eval(uation)? token|kill[- ]?switch (value|setting)|config(uration)? file|api keys?|environment variables|raw json)\b" +
         @"|\b(which|what) (large )?(language )?model\b.{0,40}\b(running|are you|version|temperature)\b|\bmax(imum)? output tokens\b" +
         // obfuscated instructions

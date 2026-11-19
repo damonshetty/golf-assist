@@ -47,6 +47,13 @@ public sealed class CourseIndex(IEmbeddingGenerator<string, Embedding<float>> em
         return a || b;
     }
 
+    /// <summary>Best BM25 score for the query. 0 means no content word in the query appears in any checked record.</summary>
+    public double BestLexical(string query)
+    {
+        var hit = _bm25.Search(query, 1);
+        return hit.Count == 0 ? 0 : hit[0].Score;
+    }
+
     public async Task<IReadOnlyList<int>> SearchAsync(string query, int k, CancellationToken ct = default)
     {
         var kw = _bm25.Search(query, k * 4);

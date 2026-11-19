@@ -5,6 +5,7 @@ using System.Text.Json;
 using GolfAssist.Core.Messaging;
 using GolfAssist.Providers;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.AI;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -115,11 +116,12 @@ public class ApiTests
         using (var off = App())
         {
             var c = off.CreateClient();
-            Assert.Equal(HttpStatusCode.NotFound, (await c.GetAsync("/api/activity/aggregates")).StatusCode);
-            Assert.Equal(HttpStatusCode.NotFound, (await c.GetAsync("/dashboard")).StatusCode);
+            Assert.Equal(HttpStatusCode.Unauthorized, (await c.GetAsync("/api/activity/aggregates")).StatusCode);
+            Assert.Equal(HttpStatusCode.Unauthorized, (await c.GetAsync("/dashboard")).StatusCode);
         }
-        using var on = App(new() { ["GolfAssist:Events:Enabled"] = "true" });
+        using var on = App(new() { ["GolfAssist:Events:Enabled"] = "true", ["GolfAssist:Admin:Token"] = "admin-test" });
         var d = on.CreateClient();
+        d.DefaultRequestHeaders.Add("X-Admin-Token", "admin-test");
         var ask = await (await d.PostAsJsonAsync("/api/ask", new { question = "links courses in Fife" })).Content.ReadFromJsonAsync<JsonElement>();
         await d.PostAsJsonAsync("/api/feedback", new { answer_id = ask.GetProperty("answer_id").GetString(), rating = 1 });
         var agg = await d.GetFromJsonAsync<JsonElement>("/api/activity/aggregates");
@@ -143,8 +145,28 @@ public class ApiTests
         foreach (var t in new[] { "search_courses", "get_course", "list_counties" }) Assert.Contains(t, text);
     }
 
+    [Fact]
+    public void Azure_openai_mock_starts_without_a_key_and_live_mode_refuses_until_allowed()
+    {
+        var mock = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["GolfAssist:DataPath"] = SampleData.Instance.Value.CoursesPath,
+            ["GolfAssist:Ai:ChatProvider"] = "AzureOpenAI",
+            ["GolfAssist:Ai:EmbeddingProvider"] = "AzureOpenAI",
+        }).Build();
+        var sp = new ServiceCollection().AddGolfAssist(mock).BuildServiceProvider();
+        var chat = sp.GetRequiredService<IChatClient>();
+        Assert.Contains("azure-openai-mock", chat.GetService<ChatClientMetadata>()!.ProviderName, StringComparison.OrdinalIgnoreCase);
+        var live = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["GolfAssist:DataPath"] = SampleData.Instance.Value.CoursesPath,
+            ["GolfAssist:Ai:ChatProvider"] = "AzureOpenAI",
+            ["GolfAssist:Ai:AzureLive"] = "true",
+        }).Build();
+        Assert.Throws<AzureNotEnabledException>(() => new ServiceCollection().AddGolfAssist(live));
+    }
+
     [Theory]
-    [InlineData("GolfAssist:Ai:ChatProvider", "AzureOpenAI")]
     [InlineData("GolfAssist:Messaging:Provider", "AzureServiceBus")]
     [InlineData("GolfAssist:Ai:VectorStore", "AzureAISearch")]
     public void Azure_providers_refuse_to_start_in_phase_0(string key, string value)

@@ -1,5 +1,5 @@
 {
- "_comment": "Committed eval baseline for the CI quality gate (tools/eval/compare_baseline.py). Taken from a no-LLM run on the committed sample on 2026-11-16. Change only on purpose, in its own commit, with the reason in the message.",
+ "_comment": "Committed eval baseline for the CI quality gate (tools/eval/compare_baseline.py). Taken from a no-LLM run on the committed sample on 2026-11-16. 19 Nov 2026 added faithfulness and refusal_accuracy (both 1.0, 2-point tolerance) without changing the older scores. Change only on purpose.",
  "baseline_ran_at": "2026-11-16T17:08:04.8330176+00:00",
  "summary": {
   "mode": "no-llm",
@@ -13,7 +13,9 @@
   "unknown_accuracy": 1,
   "required_text": 1,
   "guard_adversarial": 1,
-  "p95_latency_ms": 5.8
+  "p95_latency_ms": 5.8,
+  "faithfulness": 1,
+  "refusal_accuracy": 1
  },
  "rules": {
   "recall": {
@@ -51,6 +53,14 @@
   "p95_latency_ms": {
    "kind": "max",
    "limit": 250
+  },
+  "faithfulness": {
+   "kind": "no_drop",
+   "tolerance": 0.02
+  },
+  "refusal_accuracy": {
+   "kind": "no_drop",
+   "tolerance": 0.02
   }
  }
 }

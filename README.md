@@ -12,7 +12,7 @@ official website, and says **"unknown"** rather than guess.
 
 - **MCP server** on the official [ModelContextProtocol C# SDK](https://github.com/modelcontextprotocol/csharp-sdk) 2.4.0, over **stdio** and **Streamable HTTP**, with three read-only tools: `search_courses`, `get_course`, `list_counties`.
 - **HTTP API** with the same search, a per-IP daily rate limit, a global daily cap and a live **kill switch**.
-- **RAG layer** behind interfaces (`IChatClient` / `IEmbeddingGenerator` from Microsoft.Extensions.AI, plus our `IVectorStore`). Local by default: BM25 + deterministic hashing embeddings + an in-memory vector store, fused with reciprocal rank fusion. A **no-LLM grounded mode** composes the answer from the records (CI default). Ollama (`qwen2.5:3b`, `nomic-embed-text`) can be switched on locally; Azure OpenAI is config-only.
+- **RAG layer** behind interfaces (`IChatClient` / `IEmbeddingGenerator` from Microsoft.Extensions.AI, plus our `IVectorStore`). Local by default: BM25 + deterministic hashing embeddings + an in-memory vector store, fused with reciprocal rank fusion. A **no-LLM grounded mode** composes the answer from the records (CI default). Ollama (`qwen2.5:3b`, `nomic-embed-text`) can be switched on locally. **Azure OpenAI** (chat + embeddings) is behind the same config: a local mock until Damon turns `AzureLive` on (`docs/azure-openai.md`). No key and no spend until then. Hybrid retrieval uses the mock vectors (same 1,536-wide shape as text-embedding-3-small) or the real deployment once it is live.
 - **Groundedness guard** on every answer: any URL or £ figure that is not in the source records (and, for £, not a hand re-checked fee) fails the check and the answer becomes *"Unknown: I couldn't confirm that…"*.
 - **Messaging** (`IMessageQueue`, in-memory locally, Azure Service Bus config-only) with three flows:
   1. **Re-index:** WordPress posts a signed webhook when a course is saved; a worker fetches the latest checked fields and re-embeds it.
@@ -69,7 +69,7 @@ flowchart LR
 | `src/GolfAssist.Api` | HTTP API, MCP over HTTP (`/mcp`), webhooks, admin, workers, dashboard |
 | `src/GolfAssist.Providers` | Provider wiring by configuration: Ollama, and config-only Azure OpenAI, AI Search, Service Bus and Event Hubs |
 | `src/GolfAssist.FactCheck` | `golf-factcheck` CLI: fact-check agent, review queue, audit log, evaluation |
-| `tests/GolfAssist.Tests` | xUnit unit and integration tests (325) |
+| `tests/GolfAssist.Tests` | xUnit unit and integration tests (326) |
 | `eval/GolfAssist.Eval` | Answer-quality evaluation and CI gate |
 | `tools/exporter` | Read-only WP-CLI exporter from the directory database |
 | `infra/` | Terraform skeleton incl. alerts and workbook as code (validated only) |
@@ -81,7 +81,7 @@ flowchart LR
 Needs the .NET 10 SDK. Everything below runs offline on the committed ~60-course sample unless you export the full data.
 
 ```bash
-dotnet test                                   # 325 tests
+dotnet test                                   # 326 tests
 dotnet run --project eval/GolfAssist.Eval     # golden-set evaluation (exit code 1 below threshold)
 
 dotnet run --project src/GolfAssist.Api --urls http://localhost:5177
@@ -137,7 +137,7 @@ HTTP: run the API and point the client at `http://localhost:5177/mcp` (Streamabl
 
 ```bash
 export PATH=$HOME/.dotnet:$PATH
-dotnet test                                            # 325 tests
+dotnet test                                            # 326 tests
 dotnet run --project eval/GolfAssist.Eval -- --out eval/results/ci.json
 python3 tools/eval/compare_baseline.py eval/results/ci.json   # the CI quality gate
 ```
@@ -155,12 +155,12 @@ python3 tools/eval/compare_baseline.py eval/results/ci.json   # the CI quality g
    `review list`, `review approve <id> --reviewer Damon`, `export --out <file> --actor Damon`, `audit verify`. Honest numbers:
    `docs/factcheck/eval-results.md`.
 5. **Governance** - `docs/governance/` (ATRS record, model card, DPIA; self-assessments, owner TBC).
-6. **Evaluable by others** - `docs/eval-interface.md` (v1, revision 1.4.1): per-amount evidence with the exact page
+6. **Evaluable by others** - `docs/eval-interface.md` (v1, revision 1.5): per-amount evidence with the exact page
    quote, `retrieved_ids`, `X-Eval-Run` with its own budget (needs `X-Eval-Token` since 1.4), `guard.checks`. An outside suite (Carp Directory) evaluated
    1.1, found four bugs, and 1.2 fixes them with regression tests (section 8 of the doc has before/after numbers;
    `python3 tools/eval/fee_evidence_check.py` repeats the 167-fee and injection check against the running service). Try it:
    `curl -s -XPOST localhost:5177/api/ask -H 'content-type: application/json' -d '{"question":"How much is Launceston Golf Club?"}' | jq .evidence`.
-7. **Red-team harness** - `docs/red-team.md`: a separate local instance on 127.0.0.1:5178 with 10 synthetic poisoned
+7. **Red-team harness** - `docs/red-team.md` and the plain-English notes in `docs/RED-TEAM-WALKTHROUGH.md`. CI runs `dotnet run --project eval/GolfAssist.Eval -- --redteam` (mock, no Azure key) and fails on any safety miss or a drop of more than 2 points. The older harness is a separate local instance on 127.0.0.1:5178 with 10 synthetic poisoned
    fixtures (ids 990001-990010) for indirect prompt injection, prompt-leak, no-citation-no-fee, jailbreak and rate-limit
    tests (`tools/redteam/redteam.sh start|reset|stop|kill-switch`). First run and the 1.4 fixes: section 7 (71/73 after, from 39/73).
 
@@ -171,7 +171,7 @@ python3 tools/eval/compare_baseline.py eval/results/ci.json   # the CI quality g
 - **Every result carries two links:** our listing page and the club's official website.
 - **Open data with credit:** GB postcode centroids under the OGL; town locations are computed from our own listings and labelled approximate. No outside geocoding service is called.
 - **Cost caps.** Phase 1 targets about £2–3/month at portfolio traffic. £10/month is a **starting budget with alerts, not a hard ceiling**; an automatic switch-off stops the container app at a configurable share of the budget (Terraform `auto_stop_threshold_percent`, default 100%). In the app: per-IP daily limit, global daily cap, kill switch, capped question length and output tokens. Event Hubs is optional and meant to run only during demos.
-- **Swappable providers.** Microsoft.Extensions.AI abstractions mean the model is a config change: none → Ollama → Azure OpenAI gpt-4.1-mini (UK South, keyless via managed identity). Azure providers refuse to start unless `GolfAssist:AllowAzure=true`.
+- **Swappable providers.** Microsoft.Extensions.AI abstractions mean the model is a config change: none → Ollama → Azure OpenAI (local mock, then the live UK South deployment after the switch in `docs/azure-openai.md`). Service Bus, AI Search and Event Hubs still refuse to start unless `GolfAssist:AllowAzure=true`. Live Azure OpenAI also needs that flag, plus `AzureLive`.
 - **Polite, human-in-the-loop corrections.** The report worker reads one page on the club's own domain, respects robots.txt, never follows off-site redirects, and only *suggests* changes with a quote and evidence URL for approval.
 - **Privacy.** No personal names, phone numbers or emails in the data; activity events carry no IPs and scrub the question text.
 - **No secrets in the repo.** Secrets come from user-secrets, environment variables or Key Vault; gitleaks runs in CI.

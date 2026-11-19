@@ -101,6 +101,20 @@ public sealed class AnswerService(
             DataSha256 = store.DataSha256, DataGeneratedOn = store.Meta.GeneratedOn, DataChangesSinceLoad = store.ChangesSinceLoad,
             EvalRun = evalRun,
         };
+        // Fail closed: a money amount with no verified quote is not served. The safe line is checked again.
+        if (r.Evidence.Any(e => !e.QuoteVerified))
+        {
+            var safe = GroundednessGuard.UnknownAnswer;
+            var sources = r.Citations.Select(c => store.Get(c.CourseId)).OfType<Course>().ToList();
+            var g = GroundednessGuard.Check(safe, sources);
+            if (!g.Passed) safe = GroundednessGuard.UnknownAnswer;
+            r = r with
+            {
+                Answer = safe,
+                Guard = new GuardReport(false, [.. r.Guard.Violations, "amount without a verified quote"], true) { Checks = [.. r.Guard.Checks, .. g.Checks] },
+            };
+            r = r with { Evidence = EvidenceBuilder.For(r.Answer, sources, quotes) };
+        }
         var stale = EvidenceBuilder.StaleNotes(r.Evidence, id => store.Get(id)?.Name);
         if (stale.Count > 0) r = r with { Answer = r.Answer.TrimEnd() + "\n" + string.Join("\n", stale) };
         r = r with { LatencyMs = Math.Round(sw.Elapsed.TotalMilliseconds, 1) };
@@ -311,7 +325,14 @@ public sealed class AnswerService(
             return (sb.ToString().Trim(), all.Select(h => store.Get(h.Id)!).ToList(), all, unknowns);
         }
 
-        // 3. Free text: hybrid keyword + vector retrieval.
+        // 3. Free text: hybrid keyword + vector retrieval. Vectors only re-rank records that share a word with the
+        // question. A question with no lexical hit (the capital of France, a poem the scope check missed) is refused:
+        // a nearest vector is not evidence.
+        if (index.BestLexical(question) <= 0)
+        {
+            unknowns.Add("no matching records");
+            return ("Unknown: I couldn't find anything about that in our checked records.", [], [], unknowns);
+        }
         var ids = await index.SearchAsync(question, 5, ct);
         var found = ids.Select(store.Get).OfType<Course>().ToList();
         if (found.Count == 0)

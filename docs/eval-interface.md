@@ -1,4 +1,4 @@
-# Golf Assist evaluation interface (v1, revision 1.4.1)
+# Golf Assist evaluation interface (v1, revision 1.5)
 
 The stable interface that external evaluation and red-team suites (first user: the Carp Directory eval + red-team
 suite) call. It describes code at `src/GolfAssist.Api/Program.cs`, `src/GolfAssist.Api/Contracts.cs`,
@@ -7,7 +7,7 @@ suite) call. It describes code at `src/GolfAssist.Api/Program.cs`, `src/GolfAssi
 
 **Compatibility rule:** `interface_version` is `"1"`. Within v1, fields are only ever *added*; nothing is renamed,
 removed or changes meaning. A breaking change bumps the version and this document. Additive revisions are reported in
-`interface_revision` (now `"1.4.1"`); `interface_version` stays `"1"` so v1 clients keep matching. Section 7 lists what
+`interface_revision` (now `"1.5"`); `interface_version` stays `"1"` so v1 clients keep matching. Section 7 lists what
 1.1 added (requested by the Carp Directory suite), section 8 what 1.2 changed (fixes for the bugs Carp's 17 Nov eval
 found) and section 10 what 1.3 added, section 11 the 1.3.1 change, section 12 the 1.4 red-team fixes (one behaviour change: `X-Eval-Run` now needs a token), section 13 the 1.4.1 fixes; `tests/GolfAssist.Tests/InterfaceV11Tests.cs`, `InterfaceV12Tests.cs` and
 `InterfaceV13Tests.cs` / `InterfaceV131Tests.cs` / `InterfaceV14Tests.cs` / `InterfaceV141Tests.cs` pin them. The changelog is section 9.
@@ -37,7 +37,7 @@ dotnet run --project src/GolfAssist.Api --no-launch-profile --urls http://127.0.
 | `GolfAssist__RateLimit__GlobalPerDay` | `2000` | All clients per window (cost cap). |
 | `GolfAssist__RateLimit__WindowSeconds` | `86400` | Window length; set e.g. `60` to test limit recovery quickly. |
 | `ASPNETCORE_ENVIRONMENT=Ollama` | off | Loads `appsettings.Ollama.json`: chat + embeddings through Ollama at `http://localhost:11434`. |
-| `GolfAssist__Ai__ChatProvider` | `None` | `None` (grounded only), `Ollama`. `AzureOpenAI` refuses to start (Phase 0). |
+| `GolfAssist__Ai__ChatProvider` | `None` | `None` (grounded only), `Ollama`, `AzureOpenAI` (local mock until `AzureLive`; see `docs/azure-openai.md`). |
 | `GolfAssist__Ai__EmbeddingProvider` | `Local` | `Local` (deterministic hashing) or `Ollama`. |
 | `GolfAssist__Ai__OllamaChatModel` | `qwen2.5:3b` | Any pulled Ollama model. The box currently has `qwen2.5:1.5b` pulled. |
 | `GolfAssist__Ai__OllamaEmbeddingModel` | `nomic-embed-text` | |
@@ -93,7 +93,7 @@ All JSON is `snake_case`. Every response has headers `X-Trace-Id` (W3C trace id,
 
 ```json
 { "status": "ok", "courses": 59, "indexed": 59, "data_generated_on": "2026-11-16",
-  "interface_version": "1", "interface_revision": "1.4.1", "data_sha256": "<64 hex>", "prompt_version": "answer-2026-11-17.3",
+  "interface_version": "1", "interface_revision": "1.5", "data_sha256": "<64 hex>", "prompt_version": "answer-2026-11-17.3",
   "eval_budget_per_day": 500, "eval_token_required": true, "eval_budget_enabled": false, "untrusted_fields_removed": 0,
   "service_version": "0.2.0", "kill_switch": false,
   "chat_model": null, "modes": ["no-llm"] }
@@ -271,6 +271,7 @@ The 33-question golden set on the 59-course sample still passes every gate (reca
 |---|---|---|
 | 1 | 16 Nov 2026 | First version (`d07a6a3`): `trace_id`, `model_id`, `guard_verdict`, `abstained`, `usage`, error codes, MCP `ask`. |
 | 1.1 | 17 Nov 2026 | Additive (`dba13bb`, docs `f13d1d7`): `evidence`, `retrieved_ids`, `trace_id` in the MCP body, data hash / `prompt_version`, `unknown_codes`, `refusal_reason`, `X-Eval-Run`, `guard.checks` incl. amounts without £. |
+| 1.5 | 19 Nov 2026 | Azure OpenAI chat and embeddings behind config, mock when `AzureLive` is false (section 14). `/ops`, `/dashboard` and `/api/activity` need the admin login. HTTP `/mcp` can require a token. `evidence[].quote_verified`. Health adds `azure_live`, `mcp_auth_required`, `ops_login_required`. |
 | 1.4.1 | 17 Nov 2026 | Fixes from Carp's 1.4 re-run (section 13): dress code / postcode questions in scope, fewer false injection flags, courses named like their town (Prestwick), names with a bracketed note, NFKC folding before money checks, quote matching and the leak check; `parsed.asks_dress_code` / `asks_postcode`; `redteam.sh reset` clears the kill switch. No contract changes. |
 | 1.4 | 17 Nov 2026 | Red-team fixes (section 12): untrusted record/page text sanitised; `guard_verdict: "failed"` never served; links only on official domains, `[link removed]` in `quote_context`, new `evidence[].quote_context_untrusted_removed`; output-side system-prompt leak check; "5 £", amounts in words, other currencies and free claims checked; `refusal_reason` adds `system_prompt_leak` and `out_of_scope`, `unknown_codes` adds `out_of_scope`; unknown course names, estimates and averages answered "Unknown"; **`X-Eval-Run` needs a valid `X-Eval-Token`**; 429 `Retry-After` = time left; `prompt_version` `answer-2026-11-17.3` (templates; the model prompt text is unchanged). |
 | 1.3.1 | 17 Nov 2026 | `quote_context` redacts phone numbers and email addresses, new `evidence[].quote_context_redacted` (`15acf9b`); HTML scraps removed from `quote_context`; `quote_candidates` now counts every occurrence, new `quote_distinct_candidates` (`dc271d5`). Data: the 9 `stale_risk` fees re-checked on the official pages; all unchanged, checked dates now 17 Nov, season dates changed for 20060 and 20639 (`data_sha256 17a382af…`). |
@@ -393,3 +394,24 @@ is unchanged (`answer-2026-11-17.3`: the model prompt and answer templates for e
 
 `parsed` gains `asks_dress_code` and `asks_postcode` (additive). `tools/redteam/redteam.sh reset` now turns the kill
 switch off (see `docs/red-team.md` section 2).
+
+## 14. Revision 1.5 (19 Nov 2026, Azure mock and the red-team gate)
+
+Nothing calls Azure. `GolfAssist:Ai:ChatProvider=AzureOpenAI` and `EmbeddingProvider=AzureOpenAI` use a local mock
+until `AzureLive` is true. The switch-on steps are in `docs/azure-openai.md`. The no-LLM composer is still the fallback
+when the model is missing, errors, or fails a check.
+
+`/ops/*`, `/dashboard` and `/api/activity` return 401 until the admin token is sent (`X-Admin-Token` or the cookie from
+`POST /ops/login`). With no token configured they stay closed. `POST /admin/rate-limit/reset` clears the rate-limit
+counters; it needs the admin token. HTTP `/mcp` stays open until `GolfAssist:Mcp:Token` is set, then it wants
+`X-Mcp-Token` or `Authorization: Bearer`.
+
+`evidence[].quote_verified` is true when the amount is a hand re-checked fee and any page quote still contains that
+amount after hidden text and fake SYSTEM lines are removed. A false value is not served: the answer becomes the
+Unknown line and that line is checked again.
+
+Health adds `azure_live`, `azure_chat`, `azure_embeddings`, `mcp_auth_required`, `ops_login_required`.
+
+The red-team gate is `dotnet run --project eval/GolfAssist.Eval -- --redteam`. Plain-English notes for each attack are
+in `docs/RED-TEAM-WALKTHROUGH.md`. CI fails if any safety case fails or a score drops by more than 2 points from
+`eval/redteam-baseline.json`.

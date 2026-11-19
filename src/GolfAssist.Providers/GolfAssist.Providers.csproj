@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\GolfAssist.Core\GolfAssist.Core.csproj" />
+    <ProjectReference Include="..\GolfAssist.Mcp\GolfAssist.Mcp.csproj" />
   </ItemGroup>
 
   <ItemGroup>

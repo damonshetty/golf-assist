@@ -40,6 +40,12 @@ public sealed record AmountEvidence(
     /// <summary>Interface 1.4: page text removed from <see cref="QuoteContext"/> because it is untrusted: instruction-like
     /// context lines dropped, plus links not on the course's official domain replaced with "[link removed]".</summary>
     public int QuoteContextUntrustedRemoved { get; init; }
+    /// <summary>
+    /// True when this amount is a hand re-checked fee and, if a page quote was found, that quote still contains the
+    /// amount word for word after hidden text, links, phones, emails and fake SYSTEM lines are removed. False means
+    /// the amount must not be served.
+    /// </summary>
+    public bool QuoteVerified { get; init; } = true;
     /// <summary>1.3.1: how many times the amount appears on the cached page, every occurrence counted (identical repeated
     /// tables/rows, e.g. a mobile and a desktop copy, count separately). 0 when there is no quote. (1.3 counted distinct contexts.)</summary>
     public int QuoteCandidates { get; init; }
@@ -216,6 +222,7 @@ public sealed partial class SnapshotQuoteSource : IFeeQuoteSource
         for (var i = 0; i < lines.Count; i++)
         {
             // 1.4.1: matched on the NFKC-folded line ("￡55" finds £55); the quote stays the page's own text.
+            if (UntrustedText.LooksInstructional(lines[i])) continue; // a fake SYSTEM line is not a quote, even if it contains the amount
             if (rx.IsMatch(UntrustedText.Fold(lines[i]))) { yield return new Candidate(i, lines[i], Context(lines, i, lines[i])); continue; }
             if (i + 1 < lines.Count && PoundAtEnd().IsMatch(UntrustedText.Fold(lines[i])))
             {
@@ -385,7 +392,7 @@ public static class EvidenceBuilder
             var matches = courses.SelectMany(c => FeeRules.Rankable(c).Where(f => f.Gbp == a.Gbp).Select(f => (c, f))).ToList();
             if (matches.Count == 0)
             {
-                list.Add(new AmountEvidence(a.Text, a.Gbp, null, null, null, null, null, "no_matching_fee", null, null));
+                list.Add(new AmountEvidence(a.Text, a.Gbp, null, null, null, null, null, "no_matching_fee", null, null) { QuoteVerified = false });
                 continue;
             }
             var (course, fee) = matches.OrderByDescending(m => before.LastIndexOf(m.c.Name, StringComparison.OrdinalIgnoreCase)).First();
@@ -396,15 +403,26 @@ public static class EvidenceBuilder
             if (checkedOn != null && ParseIso(r.PageLastUpdated) is { } pu && pu > checkedOn) reasons.Add(StaleReasonCodes.PageUpdatedAfterCheck);
             if (checkedOn != null && r.Status == SnapshotReasons.AmountNotInSnapshot && ParseIso(r.FetchedAt) is { } fa && fa > checkedOn)
                 reasons.Add(StaleReasonCodes.AmountMissingFromNewerSnapshot);
+            var quoteLine = r.Quote?.Line;
             list.Add(new AmountEvidence(a.Text, a.Gbp, course.Id, fee.SourceUrl, fee.CheckedOn, fee.Season ?? fee.Covers ?? fee.Label,
-                r.Quote?.Line, r.Status, r.Quote?.FetchedAt ?? (r.Status == SnapshotReasons.AmountNotInSnapshot ? r.FetchedAt : null), r.Quote?.Sha256)
+                quoteLine, r.Status, r.Quote?.FetchedAt ?? (r.Status == SnapshotReasons.AmountNotInSnapshot ? r.FetchedAt : null), r.Quote?.Sha256)
             {
                 SnapshotReason = r.Reason, QuoteContext = r.Context, QuoteContextUntrustedRemoved = r.UntrustedRemoved, AmbiguousQuote = r.Ambiguous, QuoteCandidates = r.Candidates, QuoteDistinctCandidates = r.DistinctCandidates,
                 PageLastUpdated = r.PageLastUpdated, PageLastUpdatedSource = r.PageLastUpdatedSource,
                 StaleRisk = reasons.Count > 0, StaleReasons = reasons,
+                QuoteVerified = QuoteHasAmount(quoteLine, fee.Gbp),
             });
         }
         return list;
+    }
+
+    /// <summary>No page quote: the hand re-checked record is the evidence. A page quote must still show the same amount.</summary>
+    public static bool QuoteHasAmount(string? quote, decimal gbp)
+    {
+        if (string.IsNullOrEmpty(quote)) return true;
+        var folded = UntrustedText.Fold(quote);
+        var whole = gbp == decimal.Truncate(gbp) ? ((int)gbp).ToString(System.Globalization.CultureInfo.InvariantCulture) : gbp.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+        return folded.Contains('£') && Regex.IsMatch(folded, @"(?<!\d)" + Regex.Escape(whole) + @"(?!\d)");
     }
 
     private static DateOnly? ParseIso(string? s) =>

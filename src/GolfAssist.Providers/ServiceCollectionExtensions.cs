@@ -43,8 +43,8 @@ public static class ServiceCollectionExtensions
                     new OllamaApiClient(new Uri(o.Ai.OllamaEndpoint), o.Ai.OllamaEmbeddingModel));
                 break;
             case "AzureOpenAI":
-                RequireAzure("Azure OpenAI embeddings");
-                services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(_ => new AzureOpenAIEmbeddingStub(o.Ai.AzureOpenAIEndpoint, o.Ai.AzureEmbeddingDeployment));
+                if (o.Ai.AzureLive) RequireAzure("Azure OpenAI embeddings");
+                services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(_ => AzureOpenAIFactory.Embeddings(o.Ai));
                 break;
             default:
                 services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(_ => new HashingEmbeddingGenerator());
@@ -58,6 +58,7 @@ public static class ServiceCollectionExtensions
         }
         else services.AddSingleton<IVectorStore, InMemoryVectorStore>();
         services.AddSingleton<CourseIndex>();
+        services.AddSingleton(_ => new GolfAssist.Mcp.McpCallBudget(Math.Max(1, o.Mcp.PerMinute)));
 
         // Chat (optional: None = grounded no-LLM answers only)
         switch (o.Ai.ChatProvider)
@@ -68,8 +69,14 @@ public static class ServiceCollectionExtensions
                     : new OllamaApiClient(new Uri(o.Ai.OllamaEndpoint), o.Ai.OllamaChatModel));
                 break;
             case "AzureOpenAI":
-                RequireAzure("Azure OpenAI chat");
-                services.AddSingleton<IChatClient>(_ => new AzureOpenAIChatClientStub(o.Ai.AzureOpenAIEndpoint, o.Ai.AzureChatDeployment));
+                if (o.Ai.AzureLive) RequireAzure("Azure OpenAI chat");
+                services.AddSingleton<IChatClient>(_ =>
+                {
+                    IChatClient chat = AzureOpenAIFactory.Chat(o.Ai);
+                    return o.Ai.AzureLive && o.Ai.ModelBreakerFailures > 0
+                        ? new CircuitBreakerChatClient(chat, o.Ai.ModelBreakerFailures, TimeSpan.FromSeconds(o.Ai.ModelBreakerOpenSeconds))
+                        : chat;
+                });
                 break;
         }
         services.AddSingleton(sp => new AnswerService(

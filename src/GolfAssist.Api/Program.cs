@@ -2,7 +2,6 @@ using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using System.Threading.RateLimiting;
 using GolfAssist.Api;
 using GolfAssist.Core;
 using GolfAssist.Core.Data;
@@ -34,47 +33,7 @@ builder.Services.AddMcpServer(o => o.ServerInfo = new() { Name = "golf-assist", 
     .WithTools<CourseTools>(GolfAssist.Core.Data.Json.Options)
     .WithTools<AskTools>(GolfAssist.Core.Data.Json.Options);
 builder.Services.AddHostedService<QueueWorker>();
-
-// Per-IP daily limit plus a global daily cap (cost guard). /healthz is never limited.
-var rl = builder.Configuration.GetSection("GolfAssist:RateLimit").Get<RateLimitOptions>() ?? new RateLimitOptions();
-var window = TimeSpan.FromSeconds(Math.Max(1, rl.WindowSeconds));
-// Interface 1.4: each fixed window starts when its partition is first used; remembering that start lets a 429 say how
-// long is really left (FixedWindowRateLimiter's own RetryAfter is the whole window).
-var windowStarts = new System.Collections.Concurrent.ConcurrentDictionary<string, long>();
-FixedWindowRateLimiterOptions Window(string key, int permits)
-{
-    windowStarts.TryAdd(key, Environment.TickCount64);
-    return new FixedWindowRateLimiterOptions { PermitLimit = permits, Window = window, QueueLimit = 0 };
-}
-string LocalKey(HttpContext ctx) => ctx.Items.ContainsKey(EvalRun.ItemKey) ? "eval" : "ip:" + (ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown");
-int SecondsLeft(string key)
-{
-    if (!windowStarts.TryGetValue(key, out var start)) return (int)window.TotalSeconds;
-    var w = (long)window.TotalMilliseconds;
-    var left = w - (Environment.TickCount64 - start) % w;
-    return (int)Math.Ceiling(left / 1000.0) + 1; // +1: replenishment runs on a 100 ms timer
-}
-builder.Services.AddRateLimiter(o =>
-{
-    o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-    o.GlobalLimiter = PartitionedRateLimiter.CreateChained(
-        // Eval runs (X-Eval-Run with a valid X-Eval-Token, interface 1.4) use their own budget instead of the per-IP limit.
-        PartitionedRateLimiter.Create<HttpContext, string>(ctx => !Limited(ctx) ? RateLimitPartition.GetNoLimiter("free")
-            : ctx.Items.ContainsKey(EvalRun.ItemKey)
-                ? RateLimitPartition.GetFixedWindowLimiter("eval", k => Window(k, Math.Max(1, rl.EvalPerDay)))
-                : RateLimitPartition.GetFixedWindowLimiter(LocalKey(ctx), k => Window(k, rl.PerIpPerDay))),
-        PartitionedRateLimiter.Create<HttpContext, string>(ctx => Limited(ctx)
-            ? RateLimitPartition.GetFixedWindowLimiter("global", k => Window(k, rl.GlobalPerDay))
-            : RateLimitPartition.GetNoLimiter("free")));
-    o.OnRejected = async (ctx, ct) =>
-    {
-        // Retry-After and the message give the time left until the limiting window resets (the later of this client's
-        // window and the global one, so a retry after it is not refused again by the same window).
-        var secs = Math.Clamp(Math.Max(SecondsLeft(LocalKey(ctx.HttpContext)), SecondsLeft("global")), 1, (int)window.TotalSeconds);
-        ctx.HttpContext.Response.Headers.RetryAfter = secs.ToString();
-        await ctx.HttpContext.Response.WriteAsJsonAsync(new ApiError("rate_limited", $"Rate limit reached. Please try again in {RetryText(secs)}."), ct);
-    };
-});
+builder.Services.AddSingleton<RequestGate>();
 static string RetryText(int secs) => secs <= 120 ? $"{secs} seconds" : secs < 7200 ? $"{(secs + 59) / 60} minutes" : $"{(secs + 3599) / 3600} hours";
 static bool Limited(HttpContext ctx) => ctx.Request.Path.StartsWithSegments("/api") || ctx.Request.Path.StartsWithSegments("/mcp");
 
@@ -115,7 +74,57 @@ app.Use(async (ctx, next) =>
     }
     await next();
 });
-app.UseRateLimiter();
+
+// HTTP MCP auth. Empty token: open, so local stdio-style clients keep working. A set token is required on every /mcp call.
+app.Use(async (ctx, next) =>
+{
+    if (!ctx.Request.Path.StartsWithSegments("/mcp")) { await next(); return; }
+    var token = ctx.RequestServices.GetRequiredService<IOptionsMonitor<GolfAssistOptions>>().CurrentValue.Mcp.Token;
+    if (string.IsNullOrEmpty(token)) { await next(); return; }
+    var given = ctx.Request.Headers["X-Mcp-Token"].ToString();
+    if (given.Length == 0 && ctx.Request.Headers.Authorization.ToString().StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
+        given = ctx.Request.Headers.Authorization.ToString()["Bearer ".Length..].Trim();
+    if (given.Length == token.Length && CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(token), Encoding.UTF8.GetBytes(given)))
+    {
+        await next();
+        return;
+    }
+    ctx.Response.StatusCode = StatusCodes.Status401Unauthorized;
+    await ctx.Response.WriteAsJsonAsync(new ApiError("mcp_auth", "HTTP MCP needs the configured token."));
+});
+
+// Per-IP limit, one shared eval-run budget (a new X-Eval-Run id does not get a fresh budget), and a global cap.
+// /healthz, /ops and /dashboard are not limited. 429 Retry-After is the seconds still left in the window.
+app.Use(async (ctx, next) =>
+{
+    if (!Limited(ctx)) { await next(); return; }
+    var o = ctx.RequestServices.GetRequiredService<IOptionsMonitor<GolfAssistOptions>>().CurrentValue.RateLimit;
+    var eval = ctx.Items.ContainsKey(EvalRun.ItemKey);
+    var local = eval ? "eval" : "ip:" + (ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown");
+    var localLimit = eval ? Math.Max(1, o.EvalPerDay) : o.PerIpPerDay;
+    var gate = ctx.RequestServices.GetRequiredService<RequestGate>();
+    if (!gate.TryAcquire(local, localLimit, o.GlobalPerDay, o.WindowSeconds, out var secs))
+    {
+        ctx.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+        ctx.Response.Headers.RetryAfter = secs.ToString();
+        await ctx.Response.WriteAsJsonAsync(new ApiError("rate_limited", $"Rate limit reached. Please try again in {RetryText(secs)}."));
+        return;
+    }
+    await next();
+});
+
+// /ops, /dashboard and the activity API need a login before they are reachable. The admin token is the login.
+app.Use(async (ctx, next) =>
+{
+    var opts = ctx.RequestServices.GetRequiredService<IOptionsMonitor<GolfAssistOptions>>().CurrentValue;
+    var p = ctx.Request.Path;
+    var guarded = p.StartsWithSegments("/ops") || p.StartsWithSegments("/dashboard") || p.StartsWithSegments("/api/activity");
+    if (!guarded || !opts.Ops.RequireLogin || p.StartsWithSegments("/ops/login")) { await next(); return; }
+    if (AdminTokenMatches(ctx, opts.Admin.Token)) { await next(); return; }
+    ctx.Response.StatusCode = StatusCodes.Status401Unauthorized;
+    if (WantsHtml(ctx)) await ctx.Response.WriteAsync(OpsLoginPage());
+    else await ctx.Response.WriteAsJsonAsync(new ApiError("login_required", "This page needs an admin login. POST the token to /ops/login or send X-Admin-Token."));
+});
 
 app.MapGet("/healthz", (CourseStore s, CourseIndex i, AnswerService a, IOptionsMonitor<GolfAssistOptions> o) => Results.Ok(new
 {
@@ -125,6 +134,8 @@ app.MapGet("/healthz", (CourseStore s, CourseIndex i, AnswerService a, IOptionsM
     eval_token_required = true, eval_budget_enabled = !string.IsNullOrEmpty(o.CurrentValue.RateLimit.EvalToken) && o.CurrentValue.RateLimit.EvalPerDay > 0,
     untrusted_fields_removed = s.UntrustedFieldsRemoved, service_version = ApiInfo.ServiceVersion, kill_switch = o.CurrentValue.KillSwitch,
     chat_model = a.ChatModelId, modes = a.ChatModelId == null ? new[] { "no-llm" } : new[] { "no-llm", "llm" },
+    azure_live = o.CurrentValue.Ai.AzureLive, azure_chat = o.CurrentValue.Ai.ChatProvider, azure_embeddings = o.CurrentValue.Ai.EmbeddingProvider,
+    mcp_auth_required = !string.IsNullOrEmpty(o.CurrentValue.Mcp.Token), ops_login_required = o.CurrentValue.Ops.RequireLogin,
 }));
 
 var api = app.MapGroup("/api");
@@ -235,9 +246,43 @@ if (opsEnabled)
     }));
 }
 admin.MapGet("/suggestions", async (ISuggestionStore s) => Results.Ok(await s.ListAsync()));
+admin.MapPost("/rate-limit/reset", (RequestGate gate) =>
+{
+    gate.Reset();
+    return Results.Ok(new { reset = true });
+});
+
+app.MapGet("/ops/login", () => Results.Content(OpsLoginPage(), "text/html"));
+app.MapPost("/ops/login", (HttpContext ctx, IOptionsMonitor<GolfAssistOptions> o) =>
+{
+    var token = o.CurrentValue.Admin.Token;
+    var given = ctx.Request.HasFormContentType ? ctx.Request.Form["token"].ToString() : "";
+    if (string.IsNullOrEmpty(token) || given.Length != token.Length
+        || !CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(token), Encoding.UTF8.GetBytes(given)))
+        return Results.Content(OpsLoginPage("That token was not accepted."), "text/html", statusCode: StatusCodes.Status401Unauthorized);
+    ctx.Response.Cookies.Append("ga_ops", given, new CookieOptions { HttpOnly = true, SameSite = SameSiteMode.Strict, Path = "/" });
+    return Results.Redirect("/ops/dashboard");
+});
 
 app.MapMcp("/mcp");
 app.Run();
+
+static bool AdminTokenMatches(HttpContext ctx, string? token)
+{
+    if (string.IsNullOrEmpty(token)) return false;
+    var given = ctx.Request.Headers["X-Admin-Token"].ToString();
+    if (given.Length == 0) given = ctx.Request.Cookies["ga_ops"] ?? "";
+    return given.Length == token.Length && CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(token), Encoding.UTF8.GetBytes(given));
+}
+
+static bool WantsHtml(HttpContext ctx) =>
+    ctx.Request.Headers.Accept.ToString().Contains("text/html", StringComparison.OrdinalIgnoreCase)
+    || ctx.Request.Path.StartsWithSegments("/ops/dashboard") || ctx.Request.Path.StartsWithSegments("/dashboard");
+
+static string OpsLoginPage(string? error = null) =>
+    "<!doctype html><meta charset=utf-8><title>Golf Assist login</title><h1>Golf Assist</h1><p>This page is not public. Enter the admin token.</p>"
+    + (error == null ? "" : "<p>" + System.Net.WebUtility.HtmlEncode(error) + "</p>")
+    + "<form method=post action=/ops/login><label>Token <input name=token type=password autocomplete=current-password></label> <button>Sign in</button></form>";
 
 static async Task Publish(IEventStream s, string kind, string? text, double ms, int n, string? mode, int? rating, string? answerId)
 {

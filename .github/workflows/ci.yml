@@ -32,6 +32,11 @@ jobs:
       - name: Quality gate - no regression against the committed eval baseline
         shell: bash  # -eo pipefail, so the gate exit code survives the tee
         run: python3 tools/eval/compare_baseline.py eval/results/ci.json eval/baseline.json | tee eval/results/gate.txt
+      - name: Red-team gate (mock, no Azure key; fails on any safety miss or a drop over 2 points)
+        shell: bash
+        run: |
+          dotnet run --project eval/GolfAssist.Eval -c Release --no-build -- --redteam --out eval/results/redteam.json
+          python3 tools/eval/compare_redteam.py eval/results/redteam.json eval/redteam-baseline.json | tee eval/results/redteam-gate.txt
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4

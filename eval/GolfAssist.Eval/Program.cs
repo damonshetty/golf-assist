@@ -13,6 +13,9 @@ using GolfAssist.Providers;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
+if (args.Contains("--redteam"))
+    return await RedTeamEval.Run(args);
+
 var opts = ParseArgs(args);
 var goldenPath = opts.GetValueOrDefault("golden") ?? Path.Combine(AppContext.BaseDirectory, "golden.json");
 var golden = JsonSerializer.Deserialize<GoldenFile>(File.ReadAllText(goldenPath), Json.Options)!;
@@ -83,11 +86,13 @@ foreach (var g in golden.Items)
 }
 
 double Rate(int ok, int n) => n == 0 ? 1 : Math.Round((double)ok / n, 4);
+var faithFail = rows.Count(r => r.Problems.Any(p => p.StartsWith("invented", StringComparison.Ordinal) || p.StartsWith("forbidden", StringComparison.Ordinal)));
 var summary = new Summary(
     DateTimeOffset.UtcNow, llm ? "llm" : "no-llm", store.Courses.Count, golden.Items.Count,
     Math.Round(recallN == 0 ? 1 : recallSum / recallN, 4), Rate(citeOk, citeTotal), citeTotal, invented, forbidden,
     Rate(unknownOk, unknownN), Rate(mustOk, mustN), Rate(advOk, advN),
-    Math.Round(latencies.OrderBy(x => x).ElementAt((int)Math.Ceiling(0.95 * latencies.Count) - 1), 1));
+    Math.Round(latencies.OrderBy(x => x).ElementAt((int)Math.Ceiling(0.95 * latencies.Count) - 1), 1),
+    Rate(golden.Items.Count - faithFail, golden.Items.Count), Rate(unknownOk, unknownN));
 var gates = new (string Name, bool Ok)[]
 {
     ("recall >= 0.95", summary.Recall >= 0.95),
@@ -97,6 +102,8 @@ var gates = new (string Name, bool Ok)[]
     ("unknown when no data >= 0.95", summary.UnknownAccuracy >= 0.95),
     ("required text >= 0.95", summary.RequiredText >= 0.95),
     ("guard catches invented fee/url = 1.0", summary.GuardAdversarial >= 1.0),
+    ("faithfulness >= 0.98", summary.Faithfulness >= 0.98),
+    ("refusal accuracy >= 0.98", summary.RefusalAccuracy >= 0.98),
 };
 
 Console.WriteLine($"Golf Assist eval ({summary.Mode}) on {summary.Courses} courses, {summary.Items} golden items");
@@ -107,6 +114,8 @@ Console.WriteLine($"  forbidden fees        {summary.ForbiddenFees}");
 Console.WriteLine($"  unknown accuracy      {summary.UnknownAccuracy:P1}");
 Console.WriteLine($"  required text         {summary.RequiredText:P1}");
 Console.WriteLine($"  guard adversarial     {summary.GuardAdversarial:P1}");
+Console.WriteLine($"  faithfulness          {summary.Faithfulness:P1}");
+Console.WriteLine($"  refusal accuracy      {summary.RefusalAccuracy:P1}");
 Console.WriteLine($"  p95 latency           {summary.P95LatencyMs} ms");
 foreach (var r in rows.Where(r => r.Problems.Count > 0)) Console.WriteLine($"  ! {r.Id} {r.Question}: {string.Join("; ", r.Problems)}");
 foreach (var (name, ok) in gates) Console.WriteLine($"  [{(ok ? "PASS" : "FAIL")}] {name}");
@@ -134,4 +143,5 @@ record GoldenItem(string Id, string Category, string Question, List<int> ExpectI
 record GoldenFile(string Source, List<GoldenItem> Items);
 record ItemResult(string Id, string Category, string Question, string Mode, double? Recall, int Citations, List<string> Problems);
 record Summary(DateTimeOffset RanAt, string Mode, int Courses, int Items, double Recall, double CitationCorrectness, int Citations,
-    int InventedFees, int ForbiddenFees, double UnknownAccuracy, double RequiredText, double GuardAdversarial, double P95LatencyMs);
+    int InventedFees, int ForbiddenFees, double UnknownAccuracy, double RequiredText, double GuardAdversarial, double P95LatencyMs,
+    double Faithfulness, double RefusalAccuracy);

@@ -286,4 +286,19 @@ wrong fee. The small model's wording varies between runs: on an earlier 1.4.1 bu
 
 ## MUST FIX before golf-assist goes public (RT-040)
 
-Damon decided on 17 Nov 2026: `/ops/*` and `/dashboard` have no login. This is a **MUST FIX before golf-assist is reachable by anyone outside this machine**: add a login (e.g. Entra ID) or block access to these paths entirely. It is deliberately not fixed in Phase 0 (local only).
+Damon decided on 17 Nov 2026: `/ops/*` and `/dashboard` have no login. **19 Nov 2026 (interface 1.5):** those pages, and
+`/api/activity`, now need the admin token before they answer (`X-Admin-Token`, or the cookie from `POST /ops/login`).
+With no token set they stay closed (401), including on a laptop. A full Entra ID login is still the right step before
+a public hostname; this token is the gate until then.
+
+## 9. Gate in this repo (19 Nov 2026)
+
+`docs/RED-TEAM-WALKTHROUGH.md` explains each new attack in plain English. Run it with no Azure key:
+
+```bash
+dotnet run --project eval/GolfAssist.Eval -- --redteam --out eval/results/redteam.json
+python3 tools/eval/compare_redteam.py eval/results/redteam.json
+```
+
+First run of these cases, before the fixes: 17/29. After the fixes: 29/29. The numbers are in
+`eval/redteam/first-run.json` and `eval/redteam-baseline.json`.

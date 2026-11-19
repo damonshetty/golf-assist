@@ -116,9 +116,10 @@ public class OpsTests
             Assert.Equal("llm-unavailable", j.GetProperty("mode").GetString());   // model down: still answers, grounded
             Assert.Contains("£28", j.GetProperty("response").GetProperty("answer").GetString());
         }
-        using (var app = App(new(dead) { ["GolfAssist:Features:LlmAnswers"] = "false" }))
+        using (var app = App(new(dead) { ["GolfAssist:Features:LlmAnswers"] = "false", ["GolfAssist:Admin:Token"] = "admin-test" }))
         {
             var c = app.CreateClient();
+            c.DefaultRequestHeaders.Add("X-Admin-Token", "admin-test");
             var j = await (await c.PostAsJsonAsync("/api/ask", new { question = "How much is Launceston Golf Club?", mode = "llm" })).Content.ReadFromJsonAsync<JsonElement>();
             Assert.Equal("no-llm", j.GetProperty("mode").GetString());           // flag off: the model is never called
             var slo = await c.GetFromJsonAsync<JsonElement>("/ops/slo?minutes=5");

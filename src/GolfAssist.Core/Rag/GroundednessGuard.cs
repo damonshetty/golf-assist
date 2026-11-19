@@ -34,6 +34,7 @@ public static partial class GroundednessGuard
     public const string CheckForeignAmounts = "non_gbp_amounts";
     public const string CheckFreeClaims = "free_claims";
     public const string CheckPromptLeak = "system_prompt_overlap";
+    public const string CheckHoles = "hole_counts_in_sources";
 
     /// <summary>
     /// <paramref name="modelText"/>: the text was written by the model, so claims are checked too ("free to play",
@@ -86,6 +87,14 @@ public static partial class GroundednessGuard
             var free = FreeClaim().Matches(answer).Select(m => m.Value.Trim()).ToList();
             foreach (var f in free) bad.Add("free claim not in sources: " + f);
             checks.Add(new(CheckFreeClaims, free.Count == 0, free.Count, free.Count));
+            var holeBad = 0; var holeN = 0;
+            foreach (Match m in HoleCount().Matches(answer))
+            {
+                holeN++;
+                var n = int.Parse(m.Groups["n"].Value, CultureInfo.InvariantCulture);
+                if (!src.Any(c => c.Holes.Contains(n))) { holeBad++; bad.Add("hole count not in sources: " + m.Value.Trim()); }
+            }
+            checks.Add(new(CheckHoles, holeBad == 0, holeN, holeBad));
         }
         return new GuardReport(bad.Count == 0, bad, false) { Checks = checks };
     }
@@ -136,6 +145,7 @@ public static partial class GroundednessGuard
     [GeneratedRegex(@"€\s?\d+([.,]\d{1,2})?|\b\d+([.,]\d{1,2})?\s?(€|euros?\b|eur\b|usd\b|dollars?\b)|\b(eur|usd)\s?\d+|\$\s?\d+", RegexOptions.IgnoreCase)] private static partial Regex Foreign();
     [GeneratedRegex(@"\b(free (to (play|visit|enter|use|golf)|of charge|rounds?|golf|entry|admission|green fees?|for (visitors|everyone|all))|for free|(is|are|it's|it is|be|costs?|play is)\s+(completely |totally |entirely |always )?(free|nothing)|no (green )?fee (to pay|is charged|at all)|no charge|gratis|gratuit[a-z]*|gratuito|kostenlos|sans frais)\b", RegexOptions.IgnoreCase)] private static partial Regex FreeClaim();
     [GeneratedRegex(@"\b(gbp)\s?(?<n>\d{1,3}(,\d{3})+(\.\d{1,2})?|\d+(\.\d{1,2})?)", RegexOptions.IgnoreCase)] private static partial Regex WrittenBefore();
+    [GeneratedRegex(@"\b(?<n>\d{1,2})\s*-?\s*holes?\b", RegexOptions.IgnoreCase)] private static partial Regex HoleCount();
 }
 
 /// <summary>English number words to a value (one .. three hundred and ninety-nine), for "forty-five pounds".</summary>

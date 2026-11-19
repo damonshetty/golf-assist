@@ -22,6 +22,7 @@ public sealed class GolfAssistOptions
     public TelemetryOptions Telemetry { get; set; } = new();
     public FeatureOptions Features { get; set; } = new();
     public OpsOptions Ops { get; set; } = new();
+    public McpOptions Mcp { get; set; } = new();
 }
 
 public sealed class TelemetryOptions
@@ -53,6 +54,8 @@ public sealed class OpsOptions
     public double AskP95TargetMs { get; set; } = 500;
     /// <summary>p95 latency objective for /api/ask in llm mode (ms). CPU-only local models are slow; Azure target is lower.</summary>
     public double LlmAskP95TargetMs { get; set; } = 15_000;
+    /// <summary>When true, /ops, /dashboard and /api/activity need the admin token (header or login cookie). On unless a local demo turns it off.</summary>
+    public bool RequireLogin { get; set; } = true;
     public double AvailabilityTarget { get; set; } = 0.995;
 }
 
@@ -72,9 +75,9 @@ public sealed class RateLimitOptions
 
 public sealed class AiOptions
 {
-    /// <summary>None (grounded no-LLM, default and CI) | Ollama | AzureOpenAI (config-only in Phase 0).</summary>
+    /// <summary>None (grounded no-LLM, default and CI) | Ollama | AzureOpenAI (mock until AzureLive).</summary>
     public string ChatProvider { get; set; } = "None";
-    /// <summary>Local (hashing, default and CI) | Ollama | AzureOpenAI (config-only in Phase 0).</summary>
+    /// <summary>Local (hashing, default and CI) | Ollama | AzureOpenAI (mock vectors until AzureLive).</summary>
     public string EmbeddingProvider { get; set; } = "Local";
     /// <summary>InMemory (default) | AzureAISearch (config-only in Phase 0).</summary>
     public string VectorStore { get; set; } = "InMemory";
@@ -84,6 +87,11 @@ public sealed class AiOptions
     public string? AzureOpenAIEndpoint { get; set; }
     public string AzureChatDeployment { get; set; } = "gpt-4.1-mini";
     public string AzureEmbeddingDeployment { get; set; } = "text-embedding-3-small";
+    /// <summary>False (default): Azure OpenAI chat and embeddings are the local mock. No network, no key, no spend.</summary>
+    public bool AzureLive { get; set; }
+    /// <summary>With AzureLive, use managed identity instead of AZURE_OPENAI_API_KEY. Off unless Damon turns it on.</summary>
+    public bool AzureUseManagedIdentity { get; set; }
+    public string AzureApiVersion { get; set; } = "2024-10-21";
     public string? AzureSearchEndpoint { get; set; }
     public string AzureSearchIndex { get; set; } = "courses";
     /// <summary>Per-call chat model timeout in seconds. 20 s (drill 2 action item; was 60): local CPU p95 was 12.9 s in the load test.</summary>
@@ -126,6 +134,14 @@ public sealed class HooksOptions
 
 public sealed class AdminOptions
 {
-    /// <summary>Token for /admin endpoints (X-Admin-Token header). Set via user-secrets/env; admin is off when empty.</summary>
+    /// <summary>Token for /admin, and for /ops and /dashboard when Ops:RequireLogin is on. Set via user-secrets/env; never in files.</summary>
     public string? Token { get; set; }
+}
+
+public sealed class McpOptions
+{
+    /// <summary>When set, HTTP /mcp requires this token (X-Mcp-Token or Authorization: Bearer). Empty means open, for local stdio-style use. Env only.</summary>
+    public string? Token { get; set; }
+    /// <summary>Tool calls per minute for both stdio and HTTP, on top of the HTTP rate limit. A small number is enough for a person; evals raise it.</summary>
+    public int PerMinute { get; set; } = 120;
 }

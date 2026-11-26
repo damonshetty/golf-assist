@@ -114,6 +114,19 @@ app.Use(async (ctx, next) =>
     await next();
 });
 
+// When GolfAssist:Private:Token is set, /api, /mcp and /hooks need X-GolfAssist-Token (or the same value as a bearer token). /healthz stays public for probes.
+app.Use(async (ctx, next) =>
+{
+    var opts = ctx.RequestServices.GetRequiredService<IOptionsMonitor<GolfAssistOptions>>().CurrentValue;
+    var token = opts.Private.Token;
+    var p = ctx.Request.Path;
+    var guarded = p.StartsWithSegments("/api") || p.StartsWithSegments("/mcp") || p.StartsWithSegments("/hooks");
+    if (!guarded || string.IsNullOrEmpty(token)) { await next(); return; }
+    if (TokenMatches(ctx, token, "X-GolfAssist-Token")) { await next(); return; }
+    ctx.Response.StatusCode = StatusCodes.Status401Unauthorized;
+    await ctx.Response.WriteAsJsonAsync(new ApiError("private_access_required", "This API is private. Send X-GolfAssist-Token."));
+});
+
 // /ops, /dashboard and the activity API need a login before they are reachable. The admin token is the login.
 app.Use(async (ctx, next) =>
 {
@@ -137,6 +150,7 @@ app.MapGet("/healthz", (CourseStore s, CourseIndex i, AnswerService a, IOptionsM
     chat_model = a.ChatModelId, modes = a.ChatModelId == null ? new[] { "no-llm" } : new[] { "no-llm", "llm" },
     azure_live = o.CurrentValue.Ai.AzureLive, azure_chat = o.CurrentValue.Ai.ChatProvider, azure_embeddings = o.CurrentValue.Ai.EmbeddingProvider,
     mcp_auth_required = !string.IsNullOrEmpty(o.CurrentValue.Mcp.Token), ops_login_required = o.CurrentValue.Ops.RequireLogin,
+    private_access_required = !string.IsNullOrEmpty(o.CurrentValue.Private.Token),
 }));
 
 var api = app.MapGroup("/api");
@@ -268,11 +282,16 @@ app.MapPost("/ops/login", (HttpContext ctx, IOptionsMonitor<GolfAssistOptions> o
 app.MapMcp("/mcp");
 app.Run();
 
-static bool AdminTokenMatches(HttpContext ctx, string? token)
+static bool AdminTokenMatches(HttpContext ctx, string? token) =>
+    TokenMatches(ctx, token, "X-Admin-Token", cookie: "ga_ops");
+
+static bool TokenMatches(HttpContext ctx, string? token, string header, string? cookie = null)
 {
     if (string.IsNullOrEmpty(token)) return false;
-    var given = ctx.Request.Headers["X-Admin-Token"].ToString();
-    if (given.Length == 0) given = ctx.Request.Cookies["ga_ops"] ?? "";
+    var given = ctx.Request.Headers[header].ToString();
+    if (given.Length == 0 && ctx.Request.Headers.Authorization.ToString() is { Length: > 7 } auth && auth.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
+        given = auth["Bearer ".Length..].Trim();
+    if (given.Length == 0 && cookie is not null) given = ctx.Request.Cookies[cookie] ?? "";
     return given.Length == token.Length && CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(token), Encoding.UTF8.GetBytes(given));
 }
 

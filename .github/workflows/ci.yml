@@ -59,6 +59,19 @@ jobs:
       - run: terraform init -backend=false -input=false
       - run: terraform validate
 
+  terraform-validate-private-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: infra/private-demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate
+
   secret-scan:
     runs-on: ubuntu-latest
     timeout-minutes: 5

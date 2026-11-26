@@ -27,10 +27,12 @@ secrets*.txt
 
 # Terraform
 infra/.terraform/
+infra/private-demo/.terraform/
 *.tfstate
 *.tfstate.*
 *.tfvars
 !infra/example.tfvars
+!infra/private-demo/example.tfvars
 crash.log
 eval/factcheck/snapshots/
 ops-flags.json

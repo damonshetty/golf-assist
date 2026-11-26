@@ -1,0 +1,26 @@
+.git
+.github
+.idea
+.vs
+**/.env
+**/.env.*
+!**/.env.example
+**/bin
+**/obj
+**/TestResults
+**/*.user
+infra/.terraform
+**/*.tfstate
+**/*.tfstate.*
+eval/results
+.redteam
+.release
+data/courses.json
+data/state
+*.md
+!README.md
+!DATA-CREDITS.md
+# Never copy key or credential files into a build context
+**/ukgolfmap_azure_openai_key.txt
+**/*secret*
+**/*password*

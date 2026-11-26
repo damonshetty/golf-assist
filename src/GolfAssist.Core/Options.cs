@@ -23,6 +23,13 @@ public sealed class GolfAssistOptions
     public FeatureOptions Features { get; set; } = new();
     public OpsOptions Ops { get; set; } = new();
     public McpOptions Mcp { get; set; } = new();
+    public PrivateOptions Private { get; set; } = new();
+}
+
+/// <summary>When Token is set, /api, /mcp and /hooks need it (header X-GolfAssist-Token). /healthz stays open for probes. Off when empty, so local and CI stay unchanged.</summary>
+public sealed class PrivateOptions
+{
+    public string? Token { get; set; }
 }
 
 public sealed class TelemetryOptions

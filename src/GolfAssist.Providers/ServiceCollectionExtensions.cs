@@ -29,7 +29,7 @@ public static class ServiceCollectionExtensions
         void RequireAzure(string what) { if (!o.AllowAzure) throw new AzureNotEnabledException(what); }
 
         var dataPath = DataPaths.ResolveCourses(o.DataPath);
-        services.AddSingleton(_ => CourseStore.Load(dataPath));
+        services.AddSingleton(_ => CourseStore.Load(dataPath, o.ListingBaseUrl));
         services.AddSingleton<IGeocoder>(sp => new LocalGeocoder(sp.GetRequiredService<CourseStore>(), DataPaths.ResolveGeo(o.GeoPath)));
         services.AddSingleton<CourseSearchService>();
         services.AddSingleton<QueryParser>();

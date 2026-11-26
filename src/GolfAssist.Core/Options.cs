@@ -6,6 +6,8 @@ public sealed class GolfAssistOptions
     public const string Section = "GolfAssist";
 
     public string? DataPath { get; set; }
+    /// <summary>When set (e.g. https://ukgolfmap.co.uk), every course listing_url is rewritten to this origin, keeping the /places/... path. Empty leaves URLs as exported (often http://localhost:8083).</summary>
+    public string? ListingBaseUrl { get; set; }
     public string? GeoPath { get; set; }
     /// <summary>Optional folder of cached official fee pages (eval/factcheck/snapshots) used only to quote evidence lines. Never fetched live.</summary>
     public string? EvidenceSnapshotsPath { get; set; }

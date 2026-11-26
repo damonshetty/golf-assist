@@ -11,14 +11,15 @@ variable "location" {
 }
 
 variable "resource_group_name" {
-  description = "New site resource group. Leaves the existing Foundry account in rg-shared-uk-south untouched."
+  description = "Site resource group for the Container Apps environment and app. Defaults to the existing empty rg-ukgolfmap-uk-south. Import this group before apply. Do not put the app in rg-shared-uk-south (Foundry stays there)."
   type        = string
   default     = "rg-ukgolfmap-uk-south"
 }
 
 variable "prefix" {
-  type    = string
-  default = "golfassist"
+  description = "Name prefix. With the default, the app is ca-golf-assist and the environment is cae-golf-assist."
+  type        = string
+  default     = "golf-assist"
 }
 
 variable "container_image" {
@@ -86,9 +87,15 @@ variable "allowed_ip_cidrs" {
 }
 
 variable "data_path" {
-  description = "Courses file inside the image. The first demo image should bake in the 92-course snapshot."
+  description = "Courses file inside the image. The published image bakes in the public 92-course snapshot."
   type        = string
   default     = "/app/data/launch92/courses.json"
+}
+
+variable "listing_base_url" {
+  description = "Origin used for course listing_url values (paths stay /places/...)."
+  type        = string
+  default     = "https://ukgolfmap.co.uk"
 }
 
 variable "per_ip_daily_limit" {

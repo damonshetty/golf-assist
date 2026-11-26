@@ -195,6 +195,10 @@ resource "azurerm_container_app" "api" {
         value = var.data_path
       }
       env {
+        name  = "GolfAssist__ListingBaseUrl"
+        value = var.listing_base_url
+      }
+      env {
         name  = "GolfAssist__RateLimit__PerIpPerDay"
         value = tostring(var.per_ip_daily_limit)
       }

@@ -6,15 +6,22 @@ namespace GolfAssist.Core.Data;
 public sealed class CourseStore
 {
     private readonly object _gate = new();
+    private readonly string? _listingBaseUrl;
     private Dictionary<int, Course> _byId;
     private Course[] _snapshot;
 
-    public CourseStore(IEnumerable<Course> courses, CourseFileMeta? meta = null, string? path = null)
+    public CourseStore(IEnumerable<Course> courses, CourseFileMeta? meta = null, string? path = null, string? listingBaseUrl = null)
     {
+        _listingBaseUrl = string.IsNullOrWhiteSpace(listingBaseUrl) ? null : listingBaseUrl.Trim();
         // Interface 1.4: record text is untrusted. Instruction-like text, links in place names and invisible characters are
         // removed once, here, so nothing downstream (index, composer, model prompt, MCP, /api/courses) ever sees them.
         var removed = 0;
-        _snapshot = courses.Select(c => { var s = GolfAssist.Core.Rag.UntrustedText.Sanitise(c, out var n); removed += n; return s; }).OrderBy(c => c.Id).ToArray();
+        _snapshot = courses.Select(c =>
+        {
+            var s = GolfAssist.Core.Rag.UntrustedText.Sanitise(ListingUrls.Apply(c, _listingBaseUrl), out var n);
+            removed += n;
+            return s;
+        }).OrderBy(c => c.Id).ToArray();
         UntrustedFieldsRemoved = removed;
         _byId = _snapshot.ToDictionary(c => c.Id);
         Meta = meta ?? new CourseFileMeta { Count = _snapshot.Length };
@@ -39,7 +46,7 @@ public sealed class CourseStore
     /// <summary>Replace or add one course (re-index flow). Copy-on-write so readers never see a half update.</summary>
     public void Upsert(Course c)
     {
-        c = GolfAssist.Core.Rag.UntrustedText.Sanitise(c, out var removed);
+        c = GolfAssist.Core.Rag.UntrustedText.Sanitise(ListingUrls.Apply(c, _listingBaseUrl), out var removed);
         lock (_gate)
         {
             UntrustedFieldsRemoved += removed;
@@ -64,12 +71,12 @@ public sealed class CourseStore
         }
     }
 
-    public static CourseStore Load(string path)
+    public static CourseStore Load(string path, string? listingBaseUrl = null)
     {
         var bytes = File.ReadAllBytes(path);
         var file = JsonSerializer.Deserialize<CourseFile>(bytes, Json.Options)
                    ?? throw new InvalidDataException($"Could not read courses from {path}");
-        return new CourseStore(file.Courses, file.Meta, path)
+        return new CourseStore(file.Courses, file.Meta, path, listingBaseUrl)
         {
             DataSha256 = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(bytes)),
         };

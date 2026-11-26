@@ -108,3 +108,7 @@ terraform validate
 ## What Damon would need to approve later
 
 This document and the Terraform are not permission to spend. A later yes would cover: building and pushing the image (including the gitignored 92-course file), filling `secrets.tfvars`, running `terraform apply` on `infra/private-demo` only, and pasting the Foundry key into the Container Apps secret. Entra Easy Auth, a custom domain, and wiring the widget on ukgolfmap.co.uk are out of scope until asked.
+
+## Recreate in rg-ukgolfmap-uk-south (26 November 2026)
+
+The first running app was created in `rg-shared-uk-south` as `ca-golf-assist`. Best practice is a dedicated site group. Container Apps cannot be moved between resource groups reliably, so the next step (when approved) is to create a new environment and app with `infra/private-demo` in the already-empty `rg-ukgolfmap-uk-south`, then delete only the old app and its environment. Foundry stays in the shared group. The public Container Apps URL will change. See `infra/private-demo/README.md`.

@@ -1,3 +1,6 @@
+# Build context for the Golf Assist API image. Secrets stay out.
+# data/launch92/courses.json (public 92-course listing snapshot) is included.
+# The full data/courses.json export stays out of the image.
 .git
 .github
 .idea
@@ -9,9 +12,12 @@
 **/obj
 **/TestResults
 **/*.user
-infra/.terraform
+**/.terraform
 **/*.tfstate
 **/*.tfstate.*
+**/*.tfvars
+!infra/example.tfvars
+!infra/private-demo/example.tfvars
 eval/results
 .redteam
 .release
@@ -24,3 +30,5 @@ data/state
 **/ukgolfmap_azure_openai_key.txt
 **/*secret*
 **/*password*
+**/*credential*
+**/ghcr_golf_assist_token.txt

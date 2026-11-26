@@ -1,5 +1,6 @@
-# Terraform skeleton for the Phase 1 Azure deployment. Validated with `terraform validate` only.
-# NEVER applied in Phase 0: there is no Azure subscription yet and nothing may be spent without Damon's go-ahead.
+# Terraform for Golf Assist on Azure. Validated with `terraform validate` only.
+# Damon has created the shared Foundry account and a £10 subscription budget. Do not run plan or apply
+# against Azure until the existing resources have been imported (IMPORT.md) and he has said yes.
 terraform {
   required_version = ">= 1.9"
   required_providers {

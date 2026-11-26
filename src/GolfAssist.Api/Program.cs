@@ -16,6 +16,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Options;
 
+GolfAssist.Core.EnvFile.LoadLocal();
 var builder = WebApplication.CreateBuilder(args);
 // Live flags file (kill switch, feature flags) for rollback without a redeploy. Optional; re-read on change.
 // GOLFASSIST_FLAGS_FILE comes from the environment (or any config source) and points at the file.

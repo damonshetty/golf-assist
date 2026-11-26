@@ -109,3 +109,30 @@ resource "azurerm_consumption_budget_resource_group" "budget" {
     contact_groups = [azurerm_monitor_action_group.budget_stop.id]
   }
 }
+
+# Subscription budget Damon already created in the portal (£10, alerts at 50/80/100% to the alert email).
+# Import it before any apply (see IMPORT.md). This resource models the email alerts only.
+# Auto-stop stays on the site resource-group budget above so a Terraform apply cannot change the live
+# subscription budget's action groups without an explicit later decision.
+resource "azurerm_consumption_budget_subscription" "monthly" {
+  count           = var.enable_subscription_budget ? 1 : 0
+  name            = var.subscription_budget_name
+  subscription_id = var.subscription_id
+  amount          = var.monthly_budget_gbp
+  time_grain      = "Monthly"
+
+  time_period {
+    start_date = var.budget_start_date
+  }
+
+  dynamic "notification" {
+    for_each = toset(var.budget_alert_thresholds)
+    content {
+      enabled        = true
+      threshold      = notification.value
+      operator       = "GreaterThanOrEqualTo"
+      threshold_type = "Actual"
+      contact_emails = [var.alert_email]
+    }
+  }
+}

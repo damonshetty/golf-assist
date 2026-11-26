@@ -1,6 +1,16 @@
-# Example values only. Copy to a git-ignored *.tfvars file in Phase 1. Never commit real values.
+# Example values only. Copy to a git-ignored *.tfvars file. Never commit a real subscription id.
+# Do not apply until the existing resources have been imported (see IMPORT.md) and Damon has said yes.
+
 subscription_id             = "00000000-0000-0000-0000-000000000000"
-alert_email                 = "alerts@example.invalid"
-monthly_budget_gbp          = 10  # starting budget with alerts, not a hard ceiling
-auto_stop_threshold_percent = 100 # raise (e.g. 150) once we see the value we get
+alert_email                 = "damon_53@hotmail.com"
+monthly_budget_gbp          = 10
+budget_alert_thresholds     = [50, 80, 100]
+subscription_budget_name    = "ukgolfmap-monthly"
+shared_resource_group_name  = "rg-shared-uk-south"
+site_resource_group_name    = "rg-ukgolfmap-uk-south"
+foundry_account_name        = "aif-shared-uksouth-damon"
+foundry_project_name        = "ukgolfmap"
+openai_chat_capacity        = 10 # set to the portal TPM / 1000 if it is 20
+openai_embedding_capacity   = 10
+auto_stop_threshold_percent = 100
 enable_event_hubs           = false

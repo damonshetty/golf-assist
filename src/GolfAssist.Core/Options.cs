@@ -92,6 +92,12 @@ public sealed class AiOptions
     /// <summary>With AzureLive, use managed identity instead of AZURE_OPENAI_API_KEY. Off unless Damon turns it on.</summary>
     public bool AzureUseManagedIdentity { get; set; }
     public string AzureApiVersion { get; set; } = "2024-10-21";
+    /// <summary>
+    /// Auto (default): use the OpenAI-compatible v1 API when the endpoint host is services.ai.azure.com
+    /// (Microsoft Foundry / AI Services), otherwise the classic /openai/deployments/{name} path.
+    /// OpenAIV1 and Deployments force one style.
+    /// </summary>
+    public string AzureApiStyle { get; set; } = "Auto";
     public string? AzureSearchEndpoint { get; set; }
     public string AzureSearchIndex { get; set; } = "courses";
     /// <summary>Per-call chat model timeout in seconds. 20 s (drill 2 action item; was 60): local CPU p95 was 12.9 s in the load test.</summary>

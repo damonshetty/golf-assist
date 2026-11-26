@@ -28,30 +28,46 @@ vectors. A question that shares no word with any checked record is refused. A ne
 
 The key is not read. `AZURE_OPENAI_API_KEY` can be unset.
 
-## Switch on, after Damon approves a subscription
+## Switch on, against the existing Foundry account
 
-Do this only when there is a real Azure OpenAI resource (gpt-4.1-mini and text-embedding-3-small, UK South is the
-plan in `infra/`). No secret goes in a file or in git.
+Damon created a Microsoft Foundry (AIServices) account `aif-shared-uksouth-damon` in `rg-shared-uk-south`, with
+project `ukgolfmap`. Deployments `gpt-4.1-mini` (version 2025-04-14) and `text-embedding-3-small` are
+**Global Standard** — UK South regional quota was insufficient and Data Zone was unsupported. The OpenAI-compatible
+endpoint is `https://aif-shared-uksouth-damon.services.ai.azure.com/` (`/openai/v1/chat/completions` and
+`/openai/v1/embeddings`). Terraform in `infra/` now matches this; import before any apply (`infra/IMPORT.md`).
+Do not apply or create further Azure resources without Damon's yes.
 
-1. Create the resource and the two deployments outside this repo. Note the endpoint, for example
-   `https://YOUR-NAME.openai.azure.com/`.
-2. Put the key in the environment for the process, not in `appsettings.json`:
-   `export AZURE_OPENAI_API_KEY='...'` 
-   Or, on Azure itself, set `GolfAssist__Ai__AzureUseManagedIdentity=true` and do not set a key. The app then asks
-   for a token for `https://cognitiveservices.azure.com/.default`.
-3. Point at the resource:
+No secret goes in git. Copy `.env.example` to `.env.local` (gitignored) or export the variables in the shell.
+
+1. Put the key in `AZURE_OPENAI_API_KEY` in the environment or in `.env.local`, never in `appsettings.json`.
+   The API and the eval runner load `.env.local` automatically if present. On Azure itself, set
+   `GolfAssist__Ai__AzureUseManagedIdentity=true` and do not set a key.
+2. Point at the Foundry resource (already filled in `.env.example`):
    ```bash
    export GolfAssist__AllowAzure=true
    export GolfAssist__Ai__AzureLive=true
-   export GolfAssist__Ai__AzureOpenAIEndpoint='https://YOUR-NAME.openai.azure.com/'
+   export GolfAssist__Ai__AzureOpenAIEndpoint='https://aif-shared-uksouth-damon.services.ai.azure.com/'
    export GolfAssist__Ai__AzureChatDeployment='gpt-4.1-mini'
    export GolfAssist__Ai__AzureEmbeddingDeployment='text-embedding-3-small'
+   export GolfAssist__Ai__AzureApiStyle='OpenAIV1'
    export GolfAssist__Ai__ChatProvider=AzureOpenAI
    export GolfAssist__Ai__EmbeddingProvider=AzureOpenAI
    ```
-4. Start the API. The first start embeds every course. That is the spend. `azure_live` on `/healthz` is true and
-   `chat_model` starts with `azure-openai:`.
-5. If the endpoint or the key is missing, startup throws. It does not quietly call the network, and it does not
+   A one-call check (status and model names only; the key is never printed):
+   `python3 tools/azure/verify_foundry.py`
+3. Build the 92-course snapshot and index it (embeddings only; a few batched calls):
+   ```bash
+   python3 tools/launch92/build_courses.py
+   dotnet run --project eval/GolfAssist.Eval -- --mode azure --data data/launch92/courses.json --index-only
+   ```
+4. Run the existing golden set against Azure. The golden set was built from the 59-course sample, so use that
+   data (the default), not the 92-course file, or recall will fail for the wrong reason:
+   ```bash
+   dotnet run --project eval/GolfAssist.Eval -- --mode azure --out eval/results/azure-golden.json
+   ```
+5. Start the API the same way. The first start embeds every course in `GolfAssist__DataPath`. `azure_live` on
+   `/healthz` is true and `chat_model` starts with `azure-openai:`.
+6. If the endpoint or the key is missing, startup throws. It does not quietly call the network, and it does not
    pretend the mock is the live model.
 
 `AzureLive=true` without `AllowAzure=true` refuses to start. That is the old safety catch, kept for the live path.

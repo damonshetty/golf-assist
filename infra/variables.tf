@@ -5,15 +5,51 @@ variable "subscription_id" {
 }
 
 variable "location" {
-  description = "Azure region. UK South keeps data and the gpt-4.1-mini regional deployment in the UK."
+  description = "Azure region for the resource groups. Model deployments are Global Standard, hosted in this account in UK South."
   type        = string
   default     = "uksouth"
 }
 
 variable "prefix" {
-  description = "Short name prefix for resources."
+  description = "Short name prefix for site-specific resources (Container Apps, Search, Service Bus)."
   type        = string
   default     = "golfassist"
+}
+
+variable "shared_resource_group_name" {
+  description = "Existing shared resource group that holds the Foundry account."
+  type        = string
+  default     = "rg-shared-uk-south"
+}
+
+variable "site_resource_group_name" {
+  description = "Resource group for Golf Assist site resources. Not created yet."
+  type        = string
+  default     = "rg-ukgolfmap-uk-south"
+}
+
+variable "foundry_account_name" {
+  description = "Microsoft Foundry (AIServices) account name and custom subdomain."
+  type        = string
+  default     = "aif-shared-uksouth-damon"
+}
+
+variable "foundry_project_name" {
+  description = "Foundry project under the shared account."
+  type        = string
+  default     = "ukgolfmap"
+}
+
+variable "foundry_rai_policy_name" {
+  description = "Content filter policy on the model deployments (DefaultV2 in the portal)."
+  type        = string
+  default     = "Microsoft.DefaultV2"
+}
+
+variable "subscription_budget_name" {
+  description = "Existing subscription budget name (already created in the portal)."
+  type        = string
+  default     = "ukgolfmap-monthly"
 }
 
 variable "container_image" {
@@ -45,9 +81,9 @@ variable "auto_stop_threshold_percent" {
 }
 
 variable "alert_email" {
-  description = "Where budget alerts go (Damon's choice; placeholder until he confirms)."
+  description = "Where budget alerts go. Damon set damon_53@hotmail.com on the portal budget."
   type        = string
-  default     = "alerts@example.invalid"
+  default     = "damon_53@hotmail.com"
 }
 
 variable "budget_start_date" {
@@ -57,13 +93,13 @@ variable "budget_start_date" {
 }
 
 variable "enable_openai" {
-  description = "Create the Azure OpenAI account and gpt-4.1-mini (UK South regional) + embedding deployments."
+  description = "Manage the existing Foundry account and gpt-4.1-mini + embedding deployments. Import, do not recreate."
   type        = bool
   default     = true
 }
 
 variable "openai_chat_model_version" {
-  description = "gpt-4.1-mini model version to deploy (check the regional model list in Phase 1)."
+  description = "gpt-4.1-mini model version (Global Standard deployment)."
   type        = string
   default     = "2025-04-14"
 }
@@ -90,4 +126,28 @@ variable "global_daily_limit" {
   description = "Global daily request cap passed to the app (cost guard)."
   type        = number
   default     = 2000
+}
+
+variable "openai_chat_capacity" {
+  description = "gpt-4.1-mini Global Standard capacity in thousands of tokens per minute. Portal is about 10-20."
+  type        = number
+  default     = 10
+}
+
+variable "openai_embedding_capacity" {
+  description = "text-embedding-3-small Global Standard capacity in thousands of tokens per minute."
+  type        = number
+  default     = 10
+}
+
+variable "openai_embedding_model_version" {
+  description = "text-embedding-3-small model version."
+  type        = string
+  default     = "1"
+}
+
+variable "enable_subscription_budget" {
+  description = "Manage the existing subscription budget ukgolfmap-monthly. Import it before apply so Terraform does not try to create a second budget."
+  type        = bool
+  default     = true
 }

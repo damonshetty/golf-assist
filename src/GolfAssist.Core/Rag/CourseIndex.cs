@@ -36,7 +36,26 @@ public sealed class CourseIndex(IEmbeddingGenerator<string, Embedding<float>> em
 
     public async Task BuildAsync(IEnumerable<Course> courses, CancellationToken ct = default)
     {
-        foreach (var c in courses) await UpsertAsync(c, ct);
+        // Batch embeddings so a 92-course rebuild is a handful of calls, not one per course.
+        const int batchSize = 16;
+        var list = courses as IList<Course> ?? courses.ToList();
+        for (var i = 0; i < list.Count; i += batchSize)
+        {
+            var n = Math.Min(batchSize, list.Count - i);
+            var batch = new Course[n];
+            var texts = new string[n];
+            for (var j = 0; j < n; j++)
+            {
+                batch[j] = list[i + j];
+                texts[j] = DocumentText(batch[j]);
+                _bm25.Upsert(batch[j].Id, texts[j]);
+            }
+            var embeds = await embedder.GenerateAsync(texts, cancellationToken: ct);
+            if (embeds.Count != n) throw new InvalidOperationException("Embedding batch size did not match the number of courses.");
+            var records = new VectorRecord[n];
+            for (var j = 0; j < n; j++) records[j] = new VectorRecord(batch[j].Id, embeds[j].Vector);
+            await vectors.UpsertAsync(records, ct);
+        }
         Reindexed = 0;
     }
 

@@ -13,3 +13,19 @@ output "service_bus_queues" {
 output "event_hubs_enabled" {
   value = var.enable_event_hubs
 }
+
+output "foundry_account_name" {
+  value = var.enable_openai ? azurerm_cognitive_account.foundry[0].name : null
+}
+
+output "foundry_openai_endpoint" {
+  value = var.enable_openai ? "https://${azurerm_cognitive_account.foundry[0].custom_subdomain_name}.services.ai.azure.com/" : null
+}
+
+output "shared_resource_group" {
+  value = azurerm_resource_group.shared.name
+}
+
+output "site_resource_group" {
+  value = azurerm_resource_group.rg.name
+}

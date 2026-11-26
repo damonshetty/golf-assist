@@ -4,9 +4,10 @@ An accuracy-first assistant and MCP server over a UK golf directory's hand-check
 It answers questions like *"9-hole courses near Wigan under £20"* with citations to our listing page and the club's
 official website, and says **"unknown"** rather than guess.
 
-> **Phase 0 (this repo today):** runs entirely on a laptop. No Azure account, no spend, no model required.
-> The Azure pieces (Azure OpenAI gpt-4.1-mini in UK South, AI Search, Service Bus, Event Hubs, Container Apps) are
-> wired through configuration and Terraform but are **never called or applied** in Phase 0.
+> **Local default (this repo today):** runs on a laptop with no model and no spend. A Microsoft Foundry account now
+> exists (Global Standard `gpt-4.1-mini` and `text-embedding-3-small`). Golf Assist only calls it when `AzureLive` is
+> on, with the key in the environment or `.env.local` — never in git. See `docs/azure-openai.md`. Terraform is
+> validated only; do not plan or apply until existing resources are imported (`infra/IMPORT.md`) and Damon says yes.
 
 ## What it does
 
@@ -178,7 +179,7 @@ python3 tools/eval/compare_baseline.py eval/results/ci.json   # the CI quality g
 
 ## Infrastructure (Terraform, validate only)
 
-`infra/` defines Container Apps (Consumption, 0–2 replicas), AI Search Free, Azure OpenAI (gpt-4.1-mini UK South regional + text-embedding-3-small), Service Bus Basic with `course-reindex` and `report-change` queues (max delivery 5, dead-lettering on expiry), optional Event Hubs (`enable_event_hubs`, default off), App Insights + Log Analytics (daily cap), Key Vault (RBAC), a user-assigned managed identity with least-privilege roles, and the budget with alerts and the configurable switch-off. CI runs `terraform fmt -check` and `terraform validate`; nothing is applied.
+`infra/` defines Container Apps (Consumption, 0–2 replicas), AI Search Free, the existing Foundry account (Global Standard gpt-4.1-mini + text-embedding-3-small), Service Bus Basic with `course-reindex` and `report-change` queues (max delivery 5, dead-lettering on expiry), optional Event Hubs (`enable_event_hubs`, default off), App Insights + Log Analytics (daily cap), Key Vault (RBAC), a user-assigned managed identity with least-privilege roles, and the budget with alerts and the configurable switch-off. CI runs `terraform fmt -check` and `terraform validate`; nothing is applied.
 
 ## Data credit
 

@@ -8,8 +8,16 @@ locals {
 
 data "azurerm_client_config" "current" {}
 
+# Existing shared group (import before any apply). Holds the Foundry account and model deployments.
+resource "azurerm_resource_group" "shared" {
+  name     = var.shared_resource_group_name
+  location = var.location
+  tags     = local.tags
+}
+
+# Site-specific group for Container Apps, Search, Service Bus, etc. Not created yet. Do not apply until Damon says yes.
 resource "azurerm_resource_group" "rg" {
-  name     = "rg-${var.prefix}"
+  name     = var.site_resource_group_name
   location = var.location
   tags     = local.tags
 }
@@ -78,52 +86,72 @@ resource "azurerm_role_assignment" "app_search" {
   principal_id         = azurerm_user_assigned_identity.app.principal_id
 }
 
-# ---------- Azure OpenAI: gpt-4.1-mini, UK South regional (Damon's choice) ----------
-resource "azurerm_cognitive_account" "openai" {
-  count                 = var.enable_openai ? 1 : 0
-  name                  = "oai-${var.prefix}"
-  location              = azurerm_resource_group.rg.location
-  resource_group_name   = azurerm_resource_group.rg.name
-  kind                  = "OpenAI"
-  sku_name              = "S0"
-  custom_subdomain_name = "oai-${var.prefix}"
-  local_auth_enabled    = false
-  tags                  = local.tags
+# ---------- Microsoft Foundry (AIServices) in the shared resource group ----------
+# Matches the account Damon created: aif-shared-uksouth-damon, project ukgolfmap,
+# Global Standard deployments (UK South regional quota was insufficient; Data Zone was unsupported).
+# Import these before any apply. See infra/IMPORT.md.
+resource "azurerm_cognitive_account" "foundry" {
+  count                      = var.enable_openai ? 1 : 0
+  name                       = var.foundry_account_name
+  location                   = azurerm_resource_group.shared.location
+  resource_group_name        = azurerm_resource_group.shared.name
+  kind                       = "AIServices"
+  sku_name                   = "S0"
+  custom_subdomain_name      = var.foundry_account_name
+  project_management_enabled = true
+  # API key auth is on because the local/box path uses AZURE_OPENAI_API_KEY. Managed identity is the later goal.
+  local_auth_enabled = true
+  tags               = local.tags
+  identity {
+    type = "SystemAssigned"
+  }
+}
+
+resource "azurerm_cognitive_account_project" "ukgolfmap" {
+  count                = var.enable_openai ? 1 : 0
+  name                 = var.foundry_project_name
+  cognitive_account_id = azurerm_cognitive_account.foundry[0].id
+  location             = azurerm_resource_group.shared.location
+  identity {
+    type = "SystemAssigned"
+  }
 }
 
 resource "azurerm_cognitive_deployment" "chat" {
   count                = var.enable_openai ? 1 : 0
   name                 = "gpt-4.1-mini"
-  cognitive_account_id = azurerm_cognitive_account.openai[0].id
+  cognitive_account_id = azurerm_cognitive_account.foundry[0].id
+  rai_policy_name      = var.foundry_rai_policy_name
   model {
     format  = "OpenAI"
     name    = "gpt-4.1-mini"
     version = var.openai_chat_model_version
   }
   sku {
-    name     = "Standard" # regional (UK South), not Global
-    capacity = 10         # thousand tokens per minute: a low cap is a cost guard
+    name     = "GlobalStandard"
+    capacity = var.openai_chat_capacity
   }
 }
 
 resource "azurerm_cognitive_deployment" "embed" {
   count                = var.enable_openai ? 1 : 0
   name                 = "text-embedding-3-small"
-  cognitive_account_id = azurerm_cognitive_account.openai[0].id
+  cognitive_account_id = azurerm_cognitive_account.foundry[0].id
+  rai_policy_name      = var.foundry_rai_policy_name
   model {
     format  = "OpenAI"
     name    = "text-embedding-3-small"
-    version = "1"
+    version = var.openai_embedding_model_version
   }
   sku {
-    name     = "Standard"
-    capacity = 10
+    name     = "GlobalStandard"
+    capacity = var.openai_embedding_capacity
   }
 }
 
 resource "azurerm_role_assignment" "app_openai" {
   count                = var.enable_openai ? 1 : 0
-  scope                = azurerm_cognitive_account.openai[0].id
+  scope                = azurerm_cognitive_account.foundry[0].id
   role_definition_name = "Cognitive Services OpenAI User"
   principal_id         = azurerm_user_assigned_identity.app.principal_id
 }

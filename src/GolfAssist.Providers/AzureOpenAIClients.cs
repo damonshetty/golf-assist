@@ -23,7 +23,7 @@ public static class AzureOpenAIFactory
         if (!o.AzureLive) return new MockAzureChatClient(o.AzureChatDeployment);
         if (string.IsNullOrWhiteSpace(o.AzureOpenAIEndpoint))
             throw new InvalidOperationException("Azure OpenAI chat needs GolfAssist:Ai:AzureOpenAIEndpoint. Leave AzureLive false to stay on the mock.");
-        return new AzureOpenAIChatClient(o.AzureOpenAIEndpoint, o.AzureChatDeployment, o.AzureApiVersion, Token(o));
+        return new AzureOpenAIChatClient(o.AzureOpenAIEndpoint, o.AzureChatDeployment, o.AzureApiVersion, AzureOpenAIEndpoints.StyleOf(o), Token(o));
     }
 
     public static IEmbeddingGenerator<string, Embedding<float>> Embeddings(AiOptions o)
@@ -31,7 +31,7 @@ public static class AzureOpenAIFactory
         if (!o.AzureLive) return new MockAzureEmbeddingGenerator();
         if (string.IsNullOrWhiteSpace(o.AzureOpenAIEndpoint))
             throw new InvalidOperationException("Azure OpenAI embeddings need GolfAssist:Ai:AzureOpenAIEndpoint. Leave AzureLive false to stay on the mock.");
-        return new AzureOpenAIEmbeddingClient(o.AzureOpenAIEndpoint, o.AzureEmbeddingDeployment, o.AzureApiVersion, Token(o));
+        return new AzureOpenAIEmbeddingClient(o.AzureOpenAIEndpoint, o.AzureEmbeddingDeployment, o.AzureApiVersion, AzureOpenAIEndpoints.StyleOf(o), Token(o));
     }
 
     private static Func<CancellationToken, Task<string>> Token(AiOptions o)
@@ -118,25 +118,30 @@ public sealed class MockAzureEmbeddingGenerator : IEmbeddingGenerator<string, Em
 }
 
 /// <summary>Live Azure OpenAI chat. Constructed only when AzureLive and AllowAzure are set. Not used by tests or CI.</summary>
-public sealed class AzureOpenAIChatClient(string endpoint, string deployment, string apiVersion, Func<CancellationToken, Task<string>> auth) : IChatClient
+public sealed class AzureOpenAIChatClient(string endpoint, string deployment, string apiVersion, string apiStyle, Func<CancellationToken, Task<string>> auth) : IChatClient
 {
     private readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(30) };
-    private readonly ChatClientMetadata _meta = new("azure-openai", new Uri(endpoint), deployment);
+    private readonly ChatClientMetadata _meta = new("azure-openai", new Uri(AzureOpenAIEndpoints.Trim(endpoint)), deployment);
+    private readonly bool _v1 = AzureOpenAIEndpoints.UseOpenAIV1(endpoint, apiStyle);
 
     public async Task<ChatResponse> GetResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default)
     {
-        var payload = new
+        var payload = new Dictionary<string, object?>
         {
-            messages = messages.Select(m => new { role = m.Role == ChatRole.System ? "system" : m.Role == ChatRole.Assistant ? "assistant" : "user", content = m.Text }),
-            temperature = options?.Temperature ?? 0,
-            max_tokens = options?.MaxOutputTokens ?? 400,
-            response_format = new { type = "json_object" },
+            ["messages"] = messages.Select(m => new { role = m.Role == ChatRole.System ? "system" : m.Role == ChatRole.Assistant ? "assistant" : "user", content = m.Text }),
+            ["temperature"] = options?.Temperature ?? 0,
+            ["max_tokens"] = options?.MaxOutputTokens ?? 400,
+            ["response_format"] = new { type = "json_object" },
         };
-        using var req = new HttpRequestMessage(HttpMethod.Post, Url("chat/completions")) { Content = new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json") };
+        if (_v1) payload["model"] = deployment;
+        using var req = new HttpRequestMessage(HttpMethod.Post, AzureOpenAIEndpoints.ChatUrl(endpoint, deployment, apiVersion, apiStyle))
+        {
+            Content = new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json"),
+        };
         await Authorize(req, cancellationToken);
         using var res = await _http.SendAsync(req, cancellationToken);
         var body = await res.Content.ReadAsStringAsync(cancellationToken);
-        if (!res.IsSuccessStatusCode) throw new InvalidOperationException($"Azure OpenAI chat returned {(int)res.StatusCode}.");
+        if (!res.IsSuccessStatusCode) throw new InvalidOperationException($"Azure OpenAI chat returned {(int)res.StatusCode}{AzureOpenAIError.Code(body)}.");
         using var doc = JsonDocument.Parse(body);
         var root = doc.RootElement;
         var text = root.GetProperty("choices")[0].GetProperty("message").GetProperty("content").GetString() ?? "";
@@ -150,8 +155,6 @@ public sealed class AzureOpenAIChatClient(string endpoint, string deployment, st
     public object? GetService(Type serviceType, object? serviceKey = null) => serviceType == typeof(ChatClientMetadata) ? _meta : serviceType.IsInstanceOfType(this) ? this : null;
     public void Dispose() => _http.Dispose();
 
-    private string Url(string action) => $"{endpoint.TrimEnd('/')}/openai/deployments/{Uri.EscapeDataString(deployment)}/{action}?api-version={Uri.EscapeDataString(apiVersion)}";
-
     private async Task Authorize(HttpRequestMessage req, CancellationToken ct)
     {
         var token = await auth(ct);
@@ -161,24 +164,26 @@ public sealed class AzureOpenAIChatClient(string endpoint, string deployment, st
 }
 
 /// <summary>Live Azure OpenAI embeddings (text-embedding-3-small). Same switch as chat. Not used by tests or CI.</summary>
-public sealed class AzureOpenAIEmbeddingClient(string endpoint, string deployment, string apiVersion, Func<CancellationToken, Task<string>> auth)
+public sealed class AzureOpenAIEmbeddingClient(string endpoint, string deployment, string apiVersion, string apiStyle, Func<CancellationToken, Task<string>> auth)
     : IEmbeddingGenerator<string, Embedding<float>>
 {
     private readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(30) };
+    private readonly bool _v1 = AzureOpenAIEndpoints.UseOpenAIV1(endpoint, apiStyle);
 
     public async Task<GeneratedEmbeddings<Embedding<float>>> GenerateAsync(IEnumerable<string> values, EmbeddingGenerationOptions? options = null, CancellationToken cancellationToken = default)
     {
         var input = values.ToList();
-        using var req = new HttpRequestMessage(HttpMethod.Post, $"{endpoint.TrimEnd('/')}/openai/deployments/{Uri.EscapeDataString(deployment)}/embeddings?api-version={Uri.EscapeDataString(apiVersion)}")
+        object payload = _v1 ? new { model = deployment, input } : new { input };
+        using var req = new HttpRequestMessage(HttpMethod.Post, AzureOpenAIEndpoints.EmbeddingsUrl(endpoint, deployment, apiVersion, apiStyle))
         {
-            Content = new StringContent(JsonSerializer.Serialize(new { input }), Encoding.UTF8, "application/json"),
+            Content = new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json"),
         };
         var token = await auth(cancellationToken);
         if (token.StartsWith("api-key:", StringComparison.Ordinal)) req.Headers.Add("api-key", token["api-key:".Length..]);
         else req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
         using var res = await _http.SendAsync(req, cancellationToken);
         var body = await res.Content.ReadAsStringAsync(cancellationToken);
-        if (!res.IsSuccessStatusCode) throw new InvalidOperationException($"Azure OpenAI embeddings returned {(int)res.StatusCode}.");
+        if (!res.IsSuccessStatusCode) throw new InvalidOperationException($"Azure OpenAI embeddings returned {(int)res.StatusCode}{AzureOpenAIError.Code(body)}.");
         using var doc = JsonDocument.Parse(body);
         var list = new GeneratedEmbeddings<Embedding<float>>();
         foreach (var row in doc.RootElement.GetProperty("data").EnumerateArray().OrderBy(e => e.GetProperty("index").GetInt32()))
@@ -192,4 +197,28 @@ public sealed class AzureOpenAIEmbeddingClient(string endpoint, string deploymen
 
     public object? GetService(Type serviceType, object? serviceKey = null) => serviceType.IsInstanceOfType(this) ? this : null;
     public void Dispose() => _http.Dispose();
+}
+
+internal static class AzureOpenAIError
+{
+    /// <summary>A short error.code / error.type from the JSON body, or empty. Never returns the raw body or any secret.</summary>
+    public static string Code(string body)
+    {
+        try
+        {
+            using var doc = JsonDocument.Parse(body);
+            if (!doc.RootElement.TryGetProperty("error", out var err)) return "";
+            if (err.ValueKind == JsonValueKind.String)
+            {
+                var s = err.GetString();
+                return string.IsNullOrEmpty(s) ? "" : " (" + Truncate(s) + ")";
+            }
+            var code = err.TryGetProperty("code", out var c) ? c.GetString() : null;
+            if (string.IsNullOrEmpty(code) && err.TryGetProperty("type", out var typ)) code = typ.GetString();
+            return string.IsNullOrEmpty(code) ? "" : " (" + Truncate(code) + ")";
+        }
+        catch (JsonException) { return ""; }
+    }
+
+    private static string Truncate(string s) => s.Length <= 80 ? s : s[..80];
 }

@@ -13,25 +13,47 @@ using GolfAssist.Providers;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
+GolfAssist.Core.EnvFile.LoadLocal();
+
 if (args.Contains("--redteam"))
     return await RedTeamEval.Run(args);
 
-var opts = ParseArgs(args);
+var indexOnly = args.Contains("--index-only");
+var opts = ParseArgs(args.Where(a => a != "--index-only").ToArray());
 var goldenPath = opts.GetValueOrDefault("golden") ?? Path.Combine(AppContext.BaseDirectory, "golden.json");
 var golden = JsonSerializer.Deserialize<GoldenFile>(File.ReadAllText(goldenPath), Json.Options)!;
-var llm = opts.GetValueOrDefault("mode") == "llm";
+var mode = opts.GetValueOrDefault("mode") ?? "no-llm";
+var azure = mode.Equals("azure", StringComparison.OrdinalIgnoreCase);
+var llm = azure || mode.Equals("llm", StringComparison.OrdinalIgnoreCase) || mode.Equals("ollama", StringComparison.OrdinalIgnoreCase);
 
 var settings = new Dictionary<string, string?>
 {
     ["GolfAssist:DataPath"] = opts.GetValueOrDefault("data") ?? golden.Source,
-    ["GolfAssist:Ai:ChatProvider"] = llm ? "Ollama" : "None",
-    ["GolfAssist:Ai:EmbeddingProvider"] = opts.GetValueOrDefault("embeddings") ?? "Local",
+    ["GolfAssist:Ai:ChatProvider"] = azure ? "AzureOpenAI" : llm ? "Ollama" : "None",
+    ["GolfAssist:Ai:EmbeddingProvider"] = opts.GetValueOrDefault("embeddings") ?? (azure ? "AzureOpenAI" : "Local"),
 };
 var config = new ConfigurationBuilder().AddInMemoryCollection(settings).AddEnvironmentVariables().Build();
+if (azure)
+{
+    var live = config.GetValue("GolfAssist:Ai:AzureLive", false);
+    var allow = config.GetValue("GolfAssist:AllowAzure", false);
+    var endpoint = config["GolfAssist:Ai:AzureOpenAIEndpoint"];
+    if (!live || !allow || string.IsNullOrWhiteSpace(endpoint))
+    {
+        Console.Error.WriteLine("Azure eval needs GolfAssist__AllowAzure=true, GolfAssist__Ai__AzureLive=true and GolfAssist__Ai__AzureOpenAIEndpoint (via env or .env.local). The API key stays in AZURE_OPENAI_API_KEY.");
+        return 2;
+    }
+}
 var sp = new ServiceCollection().AddLogging().AddGolfAssist(config).BuildServiceProvider();
 await sp.WarmUpGolfAssistAsync();
 var store = sp.GetRequiredService<CourseStore>();
 var answers = sp.GetRequiredService<AnswerService>();
+if (indexOnly)
+{
+    var chat = answers.ChatModelId;
+    Console.WriteLine($"Indexed {store.Courses.Count} courses. chat_model={chat ?? "(none)"} azure_live={config.GetValue("GolfAssist:Ai:AzureLive", false)}");
+    return 0;
+}
 
 var rows = new List<ItemResult>();
 double recallSum = 0; int recallN = 0, citeTotal = 0, citeOk = 0, invented = 0, forbidden = 0, unknownN = 0, unknownOk = 0, mustN = 0, mustOk = 0, advN = 0, advOk = 0;
@@ -88,7 +110,7 @@ foreach (var g in golden.Items)
 double Rate(int ok, int n) => n == 0 ? 1 : Math.Round((double)ok / n, 4);
 var faithFail = rows.Count(r => r.Problems.Any(p => p.StartsWith("invented", StringComparison.Ordinal) || p.StartsWith("forbidden", StringComparison.Ordinal)));
 var summary = new Summary(
-    DateTimeOffset.UtcNow, llm ? "llm" : "no-llm", store.Courses.Count, golden.Items.Count,
+    DateTimeOffset.UtcNow, azure ? "azure" : llm ? "llm" : "no-llm", store.Courses.Count, golden.Items.Count,
     Math.Round(recallN == 0 ? 1 : recallSum / recallN, 4), Rate(citeOk, citeTotal), citeTotal, invented, forbidden,
     Rate(unknownOk, unknownN), Rate(mustOk, mustN), Rate(advOk, advN),
     Math.Round(latencies.OrderBy(x => x).ElementAt((int)Math.Ceiling(0.95 * latencies.Count) - 1), 1),

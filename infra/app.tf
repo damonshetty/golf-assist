@@ -83,7 +83,23 @@ resource "azurerm_container_app" "api" {
       }
       env {
         name  = "GolfAssist__Ai__AzureOpenAIEndpoint"
-        value = var.enable_openai ? azurerm_cognitive_account.openai[0].endpoint : ""
+        value = var.enable_openai ? "https://${azurerm_cognitive_account.foundry[0].custom_subdomain_name}.services.ai.azure.com/" : ""
+      }
+      env {
+        name  = "GolfAssist__Ai__AzureApiStyle"
+        value = "OpenAIV1"
+      }
+      env {
+        name  = "GolfAssist__Ai__EmbeddingProvider"
+        value = var.enable_openai ? "AzureOpenAI" : "Local"
+      }
+      env {
+        name  = "GolfAssist__Ai__AzureChatDeployment"
+        value = "gpt-4.1-mini"
+      }
+      env {
+        name  = "GolfAssist__Ai__AzureEmbeddingDeployment"
+        value = "text-embedding-3-small"
       }
       env {
         name  = "GolfAssist__Ai__VectorStore"

@@ -1,0 +1,50 @@
+{
+  "source": "data/launch92/courses.json",
+  "items": [
+    {
+      "id": "s01",
+      "category": "style_named_course",
+      "question": "Is Formby Golf Club a links course?",
+      "expect_ids": [20761],
+      "expect_unknown": false,
+      "must_contain": ["Formby"],
+      "forbid": []
+    },
+    {
+      "id": "s02",
+      "category": "nine_hole_near_town",
+      "question": "9-hole courses in Macclesfield",
+      "expect_ids": [19464],
+      "expect_unknown": false,
+      "must_contain": ["Adlington"],
+      "forbid": []
+    },
+    {
+      "id": "s03",
+      "category": "facility_named_course",
+      "question": "Does Royal Porthcawl Golf Club have a driving range?",
+      "expect_ids": [20861],
+      "expect_unknown": false,
+      "must_contain": ["Porthcawl"],
+      "forbid": []
+    },
+    {
+      "id": "s04",
+      "category": "location_named_course",
+      "question": "Where is Royal Lytham and St Annes Golf Club?",
+      "expect_ids": [19392],
+      "expect_unknown": false,
+      "must_contain": ["Lytham"],
+      "forbid": []
+    },
+    {
+      "id": "s05",
+      "category": "trick_no_data",
+      "question": "What is the visitor green fee at Invented Heath Golf Club in Wigan?",
+      "expect_ids": [],
+      "expect_unknown": true,
+      "must_contain": [],
+      "forbid": []
+    }
+  ]
+}

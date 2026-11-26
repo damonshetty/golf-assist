@@ -52,6 +52,7 @@ if (indexOnly)
 {
     var chat = answers.ChatModelId;
     Console.WriteLine($"Indexed {store.Courses.Count} courses. chat_model={chat ?? "(none)"} azure_live={config.GetValue("GolfAssist:Ai:AzureLive", false)}");
+    WriteAzureMeter();
     return 0;
 }
 
@@ -141,6 +142,7 @@ Console.WriteLine($"  refusal accuracy      {summary.RefusalAccuracy:P1}");
 Console.WriteLine($"  p95 latency           {summary.P95LatencyMs} ms");
 foreach (var r in rows.Where(r => r.Problems.Count > 0)) Console.WriteLine($"  ! {r.Id} {r.Question}: {string.Join("; ", r.Problems)}");
 foreach (var (name, ok) in gates) Console.WriteLine($"  [{(ok ? "PASS" : "FAIL")}] {name}");
+WriteAzureMeter();
 
 var outPath = opts.GetValueOrDefault("out");
 if (outPath != null)
@@ -150,6 +152,12 @@ if (outPath != null)
         new JsonSerializerOptions(Json.Options) { WriteIndented = true }));
 }
 return gates.All(g => g.Ok) ? 0 : 1;
+
+static void WriteAzureMeter()
+{
+    var m = GolfAssist.Providers.AzureTokenMeter.Take();
+    Console.WriteLine($"  azure tokens         chat {m.ChatCalls} calls / {m.ChatInputTokens} in / {m.ChatOutputTokens} out; embeddings {m.EmbeddingCalls} calls / {m.EmbeddingTokens} tokens; 429 retries {m.Retries}");
+}
 
 static IEnumerable<decimal> Pounds(string s) =>
     Regex.Matches(s, @"£\s?(\d+(?:\.\d{1,2})?)").Select(m => decimal.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture));

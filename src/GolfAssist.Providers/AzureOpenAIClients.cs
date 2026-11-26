@@ -134,12 +134,14 @@ public sealed class AzureOpenAIChatClient(string endpoint, string deployment, st
             ["response_format"] = new { type = "json_object" },
         };
         if (_v1) payload["model"] = deployment;
-        using var req = new HttpRequestMessage(HttpMethod.Post, AzureOpenAIEndpoints.ChatUrl(endpoint, deployment, apiVersion, apiStyle))
+        var json = JsonSerializer.Serialize(payload);
+        var url = AzureOpenAIEndpoints.ChatUrl(endpoint, deployment, apiVersion, apiStyle);
+        using var res = await AzureOpenAIHttp.SendAsync(_http, async ct =>
         {
-            Content = new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json"),
-        };
-        await Authorize(req, cancellationToken);
-        using var res = await _http.SendAsync(req, cancellationToken);
+            var req = new HttpRequestMessage(HttpMethod.Post, url) { Content = new StringContent(json, Encoding.UTF8, "application/json") };
+            await Authorize(req, ct);
+            return req;
+        }, cancellationToken);
         var body = await res.Content.ReadAsStringAsync(cancellationToken);
         if (!res.IsSuccessStatusCode) throw new InvalidOperationException($"Azure OpenAI chat returned {(int)res.StatusCode}{AzureOpenAIError.Code(body)}.");
         using var doc = JsonDocument.Parse(body);
@@ -147,6 +149,7 @@ public sealed class AzureOpenAIChatClient(string endpoint, string deployment, st
         var text = root.GetProperty("choices")[0].GetProperty("message").GetProperty("content").GetString() ?? "";
         long input = root.TryGetProperty("usage", out var u) && u.TryGetProperty("prompt_tokens", out var p) ? p.GetInt64() : 0;
         long output = u.ValueKind == JsonValueKind.Object && u.TryGetProperty("completion_tokens", out var c) ? c.GetInt64() : 0;
+        AzureTokenMeter.AddChat(input, output);
         return new ChatResponse(new ChatMessage(ChatRole.Assistant, text)) { ModelId = deployment, Usage = new UsageDetails { InputTokenCount = input, OutputTokenCount = output } };
     }
 
@@ -174,14 +177,16 @@ public sealed class AzureOpenAIEmbeddingClient(string endpoint, string deploymen
     {
         var input = values.ToList();
         object payload = _v1 ? new { model = deployment, input } : new { input };
-        using var req = new HttpRequestMessage(HttpMethod.Post, AzureOpenAIEndpoints.EmbeddingsUrl(endpoint, deployment, apiVersion, apiStyle))
+        var json = JsonSerializer.Serialize(payload);
+        var url = AzureOpenAIEndpoints.EmbeddingsUrl(endpoint, deployment, apiVersion, apiStyle);
+        using var res = await AzureOpenAIHttp.SendAsync(_http, async ct =>
         {
-            Content = new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json"),
-        };
-        var token = await auth(cancellationToken);
-        if (token.StartsWith("api-key:", StringComparison.Ordinal)) req.Headers.Add("api-key", token["api-key:".Length..]);
-        else req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
-        using var res = await _http.SendAsync(req, cancellationToken);
+            var req = new HttpRequestMessage(HttpMethod.Post, url) { Content = new StringContent(json, Encoding.UTF8, "application/json") };
+            var token = await auth(ct);
+            if (token.StartsWith("api-key:", StringComparison.Ordinal)) req.Headers.Add("api-key", token["api-key:".Length..]);
+            else req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            return req;
+        }, cancellationToken);
         var body = await res.Content.ReadAsStringAsync(cancellationToken);
         if (!res.IsSuccessStatusCode) throw new InvalidOperationException($"Azure OpenAI embeddings returned {(int)res.StatusCode}{AzureOpenAIError.Code(body)}.");
         using var doc = JsonDocument.Parse(body);
@@ -192,11 +197,38 @@ public sealed class AzureOpenAIEmbeddingClient(string endpoint, string deploymen
             list.Add(new Embedding<float>(vec) { ModelId = "azure-openai:" + deployment });
         }
         if (list.Count != input.Count) throw new InvalidOperationException("Azure OpenAI embeddings returned a different number of vectors than inputs.");
+        long embedTok = 0;
+        if (doc.RootElement.TryGetProperty("usage", out var usage))
+        {
+            if (usage.TryGetProperty("total_tokens", out var tot)) embedTok = tot.GetInt64();
+            else if (usage.TryGetProperty("prompt_tokens", out var pt)) embedTok = pt.GetInt64();
+        }
+        AzureTokenMeter.AddEmbeddings(embedTok);
         return list;
     }
 
     public object? GetService(Type serviceType, object? serviceKey = null) => serviceType.IsInstanceOfType(this) ? this : null;
     public void Dispose() => _http.Dispose();
+}
+
+
+internal static class AzureOpenAIHttp
+{
+    public static async Task<HttpResponseMessage> SendAsync(HttpClient http, Func<CancellationToken, Task<HttpRequestMessage>> create, CancellationToken ct)
+    {
+        const int maxAttempts = 5;
+        for (var attempt = 1; ; attempt++)
+        {
+            var req = await create(ct);
+            var res = await http.SendAsync(req, ct);
+            if ((int)res.StatusCode != 429 || attempt >= maxAttempts) return res;
+            var wait = TimeSpan.FromSeconds(10 * attempt);
+            if (res.Headers.RetryAfter?.Delta is { } d && d > TimeSpan.Zero && d < TimeSpan.FromMinutes(2)) wait = d;
+            res.Dispose();
+            AzureTokenMeter.AddRetry();
+            await Task.Delay(wait, ct);
+        }
+    }
 }
 
 internal static class AzureOpenAIError

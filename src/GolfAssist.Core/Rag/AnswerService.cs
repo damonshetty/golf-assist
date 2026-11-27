@@ -420,7 +420,7 @@ public sealed class AnswerService(
         return string.Join(" | ", bits);
     }
 
-    /// <summary>Deterministic fee line so a model summary cannot drop a known price. Cheapest first. Null when none.</summary>
+    /// <summary>Deterministic fee line so a model summary cannot drop a known price. Cheapest first. Null unless at least two results have a known fee.</summary>
     public static string? KnownFeesLine(IEnumerable<Course> courses)
     {
         var parts = courses
@@ -429,7 +429,7 @@ public sealed class AnswerService(
             .OrderBy(x => x.Fee!.Gbp).ThenBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
             .Select(x => $"{x.Name} {FeeRules.Phrase(FeeRules.Money(x.Fee!.Gbp), x.Fee.Kind)}")
             .ToList();
-        return parts.Count == 0 ? null : "Known green fees, cheapest first: " + string.Join("; ", parts) + ".";
+        return parts.Count < 2 ? null : "Known green fees, cheapest first: " + string.Join("; ", parts) + ".";
     }
 
     private async Task<(string Text, List<int> Ids)?> TryLlmAsync(string question, List<Course> sources, UsageBox box, CancellationToken ct)

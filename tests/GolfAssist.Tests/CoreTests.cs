@@ -68,6 +68,16 @@ public class KnownFeesLineTests
         Assert.Equal("Known green fees, cheapest first: Birchwood Park Golf Club £20 for 18 holes; Helsby Golf Club £30 for 18 holes; The Astbury £50 for 18 holes.", line);
         Assert.DoesNotContain("Missing Fee Club", line);
     }
+
+    [Fact]
+    public void KnownFeesLine_is_omitted_when_fewer_than_two_known_fees()
+    {
+        var formby = Make.Course(1, Make.Fee(155, true, "eighteen_hole")) with { Name = "Formby Golf Club" };
+        var unknown = Make.Course(2) with { Name = "Missing Fee Club" };
+        Assert.Null(AnswerService.KnownFeesLine([formby, unknown]));
+        Assert.Null(AnswerService.KnownFeesLine([formby]));
+        Assert.Null(AnswerService.KnownFeesLine([]));
+    }
 }
 
 public class GeocoderTests

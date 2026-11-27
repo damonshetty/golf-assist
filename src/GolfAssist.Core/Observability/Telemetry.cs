@@ -1,3 +1,4 @@
+using GolfAssist.Core;
 using System.Diagnostics;
 using System.Diagnostics.Metrics;
 
@@ -46,5 +47,18 @@ public sealed record AnswerUsage(long InputTokens, long OutputTokens, decimal Es
 public sealed record ModelPrice(decimal InputPer1M, decimal OutputPer1M)
 {
     public static readonly ModelPrice Free = new(0m, 0m);
+    /// <summary>Global Standard gpt-4.1-mini, UK South Retail API GBP, checked 26 Nov 2026 (£0.300741 / £1.2030 per 1M in/out).</summary>
+    public static readonly ModelPrice AzureGpt41MiniGlobal = new(0.3007m, 1.2030m);
+
     public decimal Cost(long input, long output) => Math.Round((input * InputPer1M + output * OutputPer1M) / 1_000_000m, 6);
+
+    /// <summary>Use configured prices when set; otherwise the known Azure Global gpt-4.1-mini rates if Azure is live. Local stays free.</summary>
+    public static ModelPrice FromConfig(AiOptions ai)
+    {
+        if (ai.PriceGbpPer1MInput > 0 || ai.PriceGbpPer1MOutput > 0)
+            return new ModelPrice(ai.PriceGbpPer1MInput, ai.PriceGbpPer1MOutput);
+        if (ai.AzureLive && string.Equals(ai.ChatProvider, "AzureOpenAI", StringComparison.OrdinalIgnoreCase))
+            return AzureGpt41MiniGlobal;
+        return Free;
+    }
 }

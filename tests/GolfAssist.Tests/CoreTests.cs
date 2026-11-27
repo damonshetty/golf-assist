@@ -38,6 +38,21 @@ public class FeeRulesTests
     [InlineData(15, "£15")]
     [InlineData(22.5, "£22.50")]
     public void Money_formats_like_the_site(decimal v, string expected) => Assert.Equal(expected, FeeRules.Money(v));
+
+    [Theory]
+    [InlineData("nine_hole", "9 holes")]
+    [InlineData("eighteen_hole", "18 holes")]
+    [InlineData("unspecified", null)]
+    [InlineData(null, null)]
+    public void CoversLabel_never_says_unspecified(string? kind, string? expected)
+    {
+        Assert.Equal(expected, FeeRules.CoversLabel(kind));
+        Assert.DoesNotContain("unspecified", FeeRules.Phrase("£155", kind), StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public void Phrase_for_an_unspecified_basis_is_just_the_amount()
+        => Assert.Equal("£155", FeeRules.Phrase("£155", "unspecified"));
 }
 
 public class GeocoderTests

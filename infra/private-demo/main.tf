@@ -199,6 +199,14 @@ resource "azurerm_container_app" "api" {
         value = var.listing_base_url
       }
       env {
+        name  = "GolfAssist__Ai__PriceGbpPer1MInput"
+        value = "0.3007"
+      }
+      env {
+        name  = "GolfAssist__Ai__PriceGbpPer1MOutput"
+        value = "1.2030"
+      }
+      env {
         name  = "GolfAssist__RateLimit__PerIpPerDay"
         value = tostring(var.per_ip_daily_limit)
       }

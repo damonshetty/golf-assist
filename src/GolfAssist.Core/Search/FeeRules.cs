@@ -39,4 +39,19 @@ public static class FeeRules
     }
 
     public static string Money(decimal v) => v == Math.Floor(v) ? $"£{v:0}" : $"£{v:0.00}";
+
+    /// <summary>What a re-checked fee covers, for prompts and answers. Null when the listing does not say 9 or 18 holes. Never returns "unspecified".</summary>
+    public static string? CoversLabel(string? kind) => kind switch
+    {
+        "nine_hole" => "9 holes",
+        "eighteen_hole" => "18 holes",
+        _ => null,
+    };
+
+    /// <summary>£15, or "£15 for 9 holes" / "£15 for 18 holes". An unspecified-basis fee is just the amount.</summary>
+    public static string Phrase(string display, string? kind)
+    {
+        var covers = CoversLabel(kind);
+        return covers is null ? display : $"{display} for {covers}";
+    }
 }

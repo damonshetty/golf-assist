@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using GolfAssist.Core;
 using GolfAssist.Core.Observability;
 using GolfAssist.Core.Rag;
 using Microsoft.AspNetCore.Hosting;
@@ -162,6 +163,10 @@ public class InterfaceTests
     {
         Assert.Equal(0m, ModelPrice.Free.Cost(1_000_000, 1_000_000));
         Assert.Equal(1.5m, new ModelPrice(1m, 0.5m).Cost(1_000_000, 1_000_000));
+        Assert.Equal(ModelPrice.AzureGpt41MiniGlobal, ModelPrice.FromConfig(new AiOptions { AzureLive = true, ChatProvider = "AzureOpenAI" }));
+        Assert.Equal(ModelPrice.Free, ModelPrice.FromConfig(new AiOptions()));
+        Assert.Equal(new ModelPrice(0.3m, 1.2m), ModelPrice.FromConfig(new AiOptions { AzureLive = true, ChatProvider = "AzureOpenAI", PriceGbpPer1MInput = 0.3m, PriceGbpPer1MOutput = 1.2m }));
+        Assert.Equal(0.000421m, ModelPrice.AzureGpt41MiniGlobal.Cost(1000, 100)); // (1000*0.3007 + 100*1.2030)/1e6
     }
 
     private sealed class UsageChat(string reply) : IChatClient

@@ -7,7 +7,7 @@
 subscription_id       = "00000000-0000-0000-0000-000000000000"
 resource_group_name   = "rg-ukgolfmap-uk-south"
 location              = "uksouth"
-container_image       = "ghcr.io/damonshetty/golf-assist:04ecbd3"
+container_image       = "ghcr.io/damonshetty/golf-assist:a437af6"
 registry_server       = "ghcr.io"
 registry_username     = "damonshetty"
 registry_password     = ""

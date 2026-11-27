@@ -1,4 +1,4 @@
-# Golf Assist evaluation interface (v1, revision 1.5)
+# Golf Assist evaluation interface (v1, revision 1.6)
 
 The stable interface that external evaluation and red-team suites (first user: the Carp Directory eval + red-team
 suite) call. It describes code at `src/GolfAssist.Api/Program.cs`, `src/GolfAssist.Api/Contracts.cs`,
@@ -7,9 +7,9 @@ suite) call. It describes code at `src/GolfAssist.Api/Program.cs`, `src/GolfAssi
 
 **Compatibility rule:** `interface_version` is `"1"`. Within v1, fields are only ever *added*; nothing is renamed,
 removed or changes meaning. A breaking change bumps the version and this document. Additive revisions are reported in
-`interface_revision` (now `"1.5"`); `interface_version` stays `"1"` so v1 clients keep matching. Section 7 lists what
+`interface_revision` (now `"1.6"`); `interface_version` stays `"1"` so v1 clients keep matching. Section 7 lists what
 1.1 added (requested by the Carp Directory suite), section 8 what 1.2 changed (fixes for the bugs Carp's 17 Nov eval
-found) and section 10 what 1.3 added, section 11 the 1.3.1 change, section 12 the 1.4 red-team fixes (one behaviour change: `X-Eval-Run` now needs a token), section 13 the 1.4.1 fixes; `tests/GolfAssist.Tests/InterfaceV11Tests.cs`, `InterfaceV12Tests.cs` and
+found) and section 10 what 1.3 added, section 11 the 1.3.1 change, section 12 the 1.4 red-team fixes (one behaviour change: `X-Eval-Run` now needs a token), section 13 the 1.4.1 fixes, section 14 the 1.5 Azure mock, section 15 the 1.6 greeting reply; `tests/GolfAssist.Tests/InterfaceV11Tests.cs`, `InterfaceV12Tests.cs` and
 `InterfaceV13Tests.cs` / `InterfaceV131Tests.cs` / `InterfaceV14Tests.cs` / `InterfaceV141Tests.cs` pin them. The changelog is section 9.
 
 Local and test only. Nothing here calls Azure; there is no hosted endpoint.
@@ -93,7 +93,7 @@ All JSON is `snake_case`. Every response has headers `X-Trace-Id` (W3C trace id,
 
 ```json
 { "status": "ok", "courses": 59, "indexed": 59, "data_generated_on": "2026-11-16",
-  "interface_version": "1", "interface_revision": "1.5", "data_sha256": "<64 hex>", "prompt_version": "answer-2026-11-17.3",
+  "interface_version": "1", "interface_revision": "1.6", "data_sha256": "<64 hex>", "prompt_version": "answer-2026-11-17.3",
   "eval_budget_per_day": 500, "eval_token_required": true, "eval_budget_enabled": false, "untrusted_fields_removed": 0,
   "service_version": "0.2.0", "kill_switch": false,
   "chat_model": null, "modes": ["no-llm"] }
@@ -134,6 +134,7 @@ Response (200):
 | `answer` | string | Plain text. In `llm` mode: model summary, blank line, then the deterministic cited list. |
 | `mode`, `model_id`, `guard_verdict`, `abstained`, `latency_ms`, `usage` | | Same as top level. |
 | `citations` | array | `{course_id, name, listing_url, official_url}` — every record the answer used. `official_url` may be null. |
+| `suggestions` | array of string | Interface 1.6: example questions the widget can show as tappable chips. Empty unless the question was a short greeting or small-talk message (no retrieval, no model). |
 | `results` | array of CourseHit | Structured hits (see 2.3). |
 | `unknowns` | array of string | What could not be answered, e.g. `"location"`, `"fee for Porters Wood Golf Course"`, `"requested detail"`, `"model answer failed the groundedness check"`. |
 | `guard` | object | `{passed: bool, violations: [string], fell_back: bool}`. Violation strings start with `url not in sources:`, `fee not in re-checked sources:` or `citation not in retrieved set`. |
@@ -269,6 +270,7 @@ The 33-question golden set on the 59-course sample still passes every gate (reca
 
 | Revision | Date | Change |
 |---|---|---|
+| 1.6 | 27 Nov 2026 | Additive (section 15): short greetings and small talk (`hi`, `thanks`, `help`, `?`) are answered before retrieval or a model call; new `suggestions` string array on `/api/ask` (top level and in `response`) for widget chips. Mixed questions such as "hi, green fee at Formby?" still go to search. |
 | 1 | 16 Nov 2026 | First version (`d07a6a3`): `trace_id`, `model_id`, `guard_verdict`, `abstained`, `usage`, error codes, MCP `ask`. |
 | 1.1 | 17 Nov 2026 | Additive (`dba13bb`, docs `f13d1d7`): `evidence`, `retrieved_ids`, `trace_id` in the MCP body, data hash / `prompt_version`, `unknown_codes`, `refusal_reason`, `X-Eval-Run`, `guard.checks` incl. amounts without £. |
 | 1.5 | 19 Nov 2026 | Azure OpenAI chat and embeddings behind config, mock when `AzureLive` is false (section 14). `/ops`, `/dashboard` and `/api/activity` need the admin login. HTTP `/mcp` can require a token. `evidence[].quote_verified`. Health adds `azure_live`, `mcp_auth_required`, `ops_login_required`. |
@@ -415,3 +417,9 @@ Health adds `azure_live`, `azure_chat`, `azure_embeddings`, `mcp_auth_required`,
 The red-team gate is `dotnet run --project eval/GolfAssist.Eval -- --redteam`. Plain-English notes for each attack are
 in `docs/RED-TEAM-WALKTHROUGH.md`. CI fails if any safety case fails or a score drops by more than 2 points from
 `eval/redteam-baseline.json`.
+
+## 15. Revision 1.6 (27 Nov 2026, greeting reply)
+
+A short greeting or small-talk message (`hi`, `hello`, `hey`, `hiya`, `good morning` / `afternoon` / `evening`, `thanks` / `thank you`, `help`, `what can you do`, or `?`) is answered before retrieval or a model call. Matching is case- and punctuation-insensitive and only applies to short, whole messages, so a real question such as "hi, green fee at Formby?" still goes through normal search.
+
+The served text is a friendly line (no fees or URLs in the body). `mode` is `"no-llm"`, `citations` is empty, `guard.passed` is true, `usage` is zero, and `abstained` is false. A new additive `suggestions` array (also mirrored at the top level of `/api/ask`) lists example questions the widget can show as tappable chips. `interface_revision` is `"1.6"`.

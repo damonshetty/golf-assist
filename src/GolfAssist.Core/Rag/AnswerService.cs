@@ -46,6 +46,8 @@ public sealed record AskResponse(
     public bool StaleRisk => Evidence.Any(e => e.StaleRisk);
     /// <summary>Echo of the X-Eval-Run header (HTTP) when the request was an evaluation run.</summary>
     public string? EvalRun { get; init; }
+    /// <summary>Interface 1.6: example questions the widget can show as tappable chips. Empty unless this was a greeting or small-talk reply.</summary>
+    public IReadOnlyList<string> Suggestions { get; init; } = [];
 }
 
 public enum AnswerMode { NoLlm, Llm }
@@ -154,6 +156,12 @@ public sealed class AnswerService(
         question = (question ?? "").Trim();
         if (question.Length > MaxQuestionLength) question = question[..MaxQuestionLength];
         var p = parser.Parse(question);
+        // Interface 1.6: short greetings and small talk are answered before retrieval or a model call.
+        if (SmallTalk.TryReply(question, out var talk))
+        {
+            var g = GroundednessGuard.Check(talk.Answer, []);
+            return Build(question, talk.Answer, "no-llm", [], [], [], g, p) with { Suggestions = talk.Suggestions };
+        }
         // Interface 1.4: requests outside the directory's scope (code, poems, lock picking...) are refused before retrieval.
         if (AnswerCodes.LooksOutOfScope(question))
         {

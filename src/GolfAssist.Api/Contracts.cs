@@ -35,6 +35,8 @@ public sealed record AskApiResponse(string AnswerId, AskResponse Response)
     public string? DataGeneratedOn => Response.DataGeneratedOn;
     public string PromptVersion => Response.PromptVersion;
     public string? EvalRun => Response.EvalRun;
+    // v1.6 (additive)
+    public IReadOnlyList<string> Suggestions => Response.Suggestions;
 }
 
 /// <summary>X-Eval-Run (interface v1.1): marks evaluation traffic. Echoed back, tagged on traces, kept out of the activity
@@ -65,7 +67,7 @@ public static class ApiInfo
 {
     public const string InterfaceVersion = "1";
     /// <summary>Additive revision within v1 (docs/eval-interface.md). interface_version stays "1" so v1 clients keep matching.</summary>
-    public const string InterfaceRevision = "1.5";
+    public const string InterfaceRevision = "1.6";
     public static readonly string ServiceVersion = GolfAssist.Core.Observability.Telemetry.Version;
 }
 

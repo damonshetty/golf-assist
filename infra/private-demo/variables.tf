@@ -107,3 +107,15 @@ variable "global_daily_limit" {
   type    = number
   default = 2000
 }
+
+variable "ops_public_read_only" {
+  description = "Open the read-only showcase (GET /dashboard, /ops/dashboard, /api/activity/aggregates, /ops/slo, /ops/alerts, /ops/flags) without a login. Aggregates only; /admin and the visitor API keep their tokens."
+  type        = bool
+  default     = false
+}
+
+variable "activity_events_enabled" {
+  description = "Keep the in-memory activity ring that /dashboard reads (counts, latencies, ratings; question text is not stored)."
+  type        = bool
+  default     = false
+}

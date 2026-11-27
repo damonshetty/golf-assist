@@ -65,6 +65,16 @@ public sealed class OpsOptions
     public double LlmAskP95TargetMs { get; set; } = 15_000;
     /// <summary>When true, /ops, /dashboard and /api/activity need the admin token (header or login cookie). On unless a local demo turns it off.</summary>
     public bool RequireLogin { get; set; } = true;
+    /// <summary>
+    /// When true, the read-only showcase view is open without a login: GET /dashboard, /ops/dashboard,
+    /// /api/activity/aggregates, /ops/slo, /ops/alerts and /ops/flags only (aggregate numbers, no question text, no IPs).
+    /// Everything else (/admin, POSTs, /api/ask, /mcp, /hooks) keeps its token. Off by default.
+    /// </summary>
+    public bool PublicReadOnly { get; set; }
+    /// <summary>Per-IP request budget per minute for the public read-only endpoints (separate from the /api visitor budget).</summary>
+    public int PublicPerIpPerMinute { get; set; } = 60;
+    /// <summary>Global request budget per minute for the public read-only endpoints, across all IPs.</summary>
+    public int PublicGlobalPerMinute { get; set; } = 600;
     public double AvailabilityTarget { get; set; } = 0.995;
 }
 
@@ -137,6 +147,11 @@ public sealed class EventsOptions
     /// <summary>Local (in-memory ring + optional file) | AzureEventHubs (config-only in Phase 0).</summary>
     public string Provider { get; set; } = "Local";
     public string? FilePath { get; set; }
+    /// <summary>
+    /// Keep the (already scrubbed, truncated) question text on Local events. The dashboard only needs counts, latencies and
+    /// ratings, so a public showcase can set this false and no question text is held at all.
+    /// </summary>
+    public bool StoreText { get; set; } = true;
     public string? EventHubsNamespace { get; set; }
     public string EventHubName { get; set; } = "assistant-activity";
 }

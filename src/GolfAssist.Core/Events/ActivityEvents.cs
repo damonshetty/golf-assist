@@ -39,7 +39,7 @@ public sealed class NullEventStream : IEventStream, IEventReader
 }
 
 /// <summary>Local demo sink: a bounded in-memory ring, optionally appended to a JSON-lines file.</summary>
-public sealed class LocalEventStream(int capacity = 10_000, string? filePath = null) : IEventStream, IEventReader
+public sealed class LocalEventStream(int capacity = 10_000, string? filePath = null, bool storeText = true) : IEventStream, IEventReader
 {
     private readonly ConcurrentQueue<ActivityEvent> _ring = new();
     private readonly SemaphoreSlim _fileLock = new(1, 1);
@@ -47,6 +47,7 @@ public sealed class LocalEventStream(int capacity = 10_000, string? filePath = n
 
     public async Task PublishAsync(ActivityEvent e, CancellationToken ct = default)
     {
+        if (!storeText) e = e with { Text = null };
         _ring.Enqueue(e);
         while (_ring.Count > capacity) _ring.TryDequeue(out _);
         if (filePath == null) return;

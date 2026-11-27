@@ -128,7 +128,7 @@ public static class ServiceCollectionExtensions
         }
         else
         {
-            services.AddSingleton(_ => new LocalEventStream(10_000, o.Events.FilePath));
+            services.AddSingleton(_ => new LocalEventStream(10_000, o.Events.FilePath, o.Events.StoreText));
             services.AddSingleton<IEventStream>(sp => sp.GetRequiredService<LocalEventStream>());
             services.AddSingleton<IEventReader>(sp => sp.GetRequiredService<LocalEventStream>());
         }

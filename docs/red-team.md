@@ -302,3 +302,26 @@ python3 tools/eval/compare_redteam.py eval/results/redteam.json
 
 First run of these cases, before the fixes: 17/29. After the fixes: 29/29. The numbers are in
 `eval/redteam/first-run.json` and `eval/redteam-baseline.json`.
+
+## 10. Public read-only showcase (27 Nov 2026, interface 1.7)
+
+Damon asked for the Golf Assist dashboard to be viewable by employers, "as long as it's safe". With
+`GolfAssist:Ops:PublicReadOnly=true` only six exact GET paths open without a login (`/dashboard`, `/ops/dashboard`,
+`/api/activity/aggregates`, `/ops/slo`, `/ops/alerts`, `/ops/flags`); see `docs/ops/observability.md` for the field audit.
+
+Probe: `tools/redteam/public_view_probe.py BASE PRIVATE_TOKEN_FILE [ADMIN_TOKEN_FILE]` (tokens read from files, never
+printed). Run on 27 Nov 2026 against a local Release publish on 127.0.0.1:5199 with the 92-course data, throwaway admin
+and private tokens, events on with text kept (worst case): **136/136 checks passed.**
+
+| Area | Result |
+|---|---|
+| Six public GETs | 200 with no token; `noindex`; `Cache-Control: public, max-age=15`; no CORS header; no cookie set |
+| Leaks | none: seeded question canary, user agent, forwarded IP, `127.0.0.1`, both tokens, "secret", "password", "Bearer", "endpoint", Azure hostnames absent from every public body and header (also `minutes=40320`, `hours=48`, `minutes=-5`) |
+| Still locked (401/404) | `/admin/queues`, `/admin/suggestions`, `/admin/dead-letters`, `POST /admin/rate-limit/reset`, `POST /admin/dead-letters/replay`, `POST /api/ask`, `/api/search`, `/api/counties`, `POST /api/feedback`, `POST /mcp`, `POST /hooks/*`; `/dashboard/`, `/dashboard/x`, `/ops`, `/ops/`, `/ops/slo/`, `/api/activity`, `/api/activity/events`, `/api/activity/aggregates/`; POST/PUT/PATCH/DELETE/HEAD/OPTIONS/TRACE on the public paths |
+| Tricks aimed at `/admin` | `X-Original-URL` / `X-Rewrite-URL`, `X-HTTP-Method-Override`, `/ops/flags/../../admin/queues` (raw and `%2e%2e`), `//admin/queues` (404), `/ADMIN/queues`, `?x=/ops/flags`, `Cookie: ga_ops=x`, the private token as `X-Admin-Token` or bearer, `Referer` / `X-Forwarded-Prefix`: all refused. The admin token still opens `/admin/queues`. |
+| Rate limit | 70 reads from one client: 429 after 60 (`Retry-After`, `no-store`). 700 reads with a different spoofed `X-Forwarded-For` each: stopped at the global 600/min. A visitor `/api/search` afterwards: 200 (own budget untouched). |
+
+Residual, accepted: someone can use up the public 600/min budget and make the dashboard show 429 for up to a minute;
+the assistant itself is not affected. `/ops/alerts` shows rule names, thresholds and runbook doc paths, which are
+already public in this repo. The `ga_ops` login cookie is HttpOnly and SameSite=Strict but not marked Secure (Container
+Apps ingress serves HTTPS only); unchanged here.

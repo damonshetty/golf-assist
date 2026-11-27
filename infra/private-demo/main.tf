@@ -226,6 +226,21 @@ resource "azurerm_container_app" "api" {
         name  = "GolfAssist__Ops__RequireLogin"
         value = "true"
       }
+      # Public read-only showcase: GET /dashboard, /ops/dashboard and their four aggregate JSON endpoints open without a
+      # login (own per-minute rate limit, noindex). /admin, /api/ask, /mcp and /hooks keep their tokens.
+      env {
+        name  = "GolfAssist__Ops__PublicReadOnly"
+        value = tostring(var.ops_public_read_only)
+      }
+      # /dashboard reads the in-memory activity ring. Counts, latencies and ratings only: no question text is kept.
+      env {
+        name  = "GolfAssist__Events__Enabled"
+        value = tostring(var.activity_events_enabled)
+      }
+      env {
+        name  = "GolfAssist__Events__StoreText"
+        value = "false"
+      }
     }
   }
 }

@@ -199,7 +199,8 @@ public static class OpsExtensions
     public static IApplicationBuilder UseSloRecording(this IApplicationBuilder app) => app.Use(async (ctx, next) =>
     {
         var p = ctx.Request.Path;
-        var route = p.StartsWithSegments("/api/ask") ? "ask" : p.StartsWithSegments("/api/search") ? "search" : p.StartsWithSegments("/mcp") ? "mcp"
+        // The activity read-out is a view, not visitor traffic: dashboard polling stays out of the SLO window.
+        var route = p.StartsWithSegments("/api/activity") ? null : p.StartsWithSegments("/api/ask") ? "ask" : p.StartsWithSegments("/api/search") ? "search" : p.StartsWithSegments("/mcp") ? "mcp"
             : p.StartsWithSegments("/api") ? "api" : null;
         if (route == null || ctx.Items.ContainsKey("eval_run")) { await next(); return; } // eval runs stay out of the SLO window
         var sw = Stopwatch.StartNew();

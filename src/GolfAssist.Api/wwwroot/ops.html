@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Golf Assist - SLOs and alerts (local)</title>
 <style>
   body { font-family: system-ui, sans-serif; margin: 1.5rem; color: #1b1b1b; max-width: 72rem; }
@@ -21,7 +22,7 @@
 </head>
 <body>
 <h1>Golf Assist: SLOs and alerts</h1>
-<p class="note">Local, in-process numbers from <code>/ops/slo</code> and <code>/ops/alerts</code> (no question text, no IPs). Refreshes every 5 seconds.
+<p class="note">Local, in-process numbers from <code>/ops/slo</code> and <code>/ops/alerts</code> (aggregate numbers only: no question text, no IPs). Refreshes every 10 seconds.
   <label>Window <select id="w"><option>5</option><option>15</option><option selected>60</option><option>1440</option></select> minutes</label></p>
 <div class="grid" id="tiles" aria-live="polite"></div>
 <table aria-label="Alerts"><thead><tr><th scope="col">Alert</th><th scope="col">Severity</th><th scope="col">State</th><th scope="col">Value</th><th scope="col">Condition</th></tr></thead><tbody id="alerts"></tbody></table>
@@ -38,7 +39,7 @@ async function load() {
   document.getElementById('alerts').innerHTML = alerts.map(a => `<tr><td>${a.name}</td><td>${a.severity}</td><td class="${a.firing ? 'firing' : 'quiet'}">${a.firing ? 'FIRING since ' + new Date(a.since).toLocaleTimeString('en-GB') : 'ok'}</td><td>${a.value ?? ''}</td><td>${a.condition}</td></tr>`).join('');
   document.getElementById('meta').textContent = `${slo.requests} requests in the last ${slo.window_minutes} min (${slo.rate_limited} rate-limited, ${slo.kill_switched} kill-switched). Search p95 ${slo.search_p95_ms} ms. Updated ${new Date(slo.at).toLocaleTimeString('en-GB')}.`;
 }
-load(); setInterval(load, 5000); document.getElementById('w').onchange = load;
+load(); setInterval(load, 10000); document.getElementById('w').onchange = load;
 </script>
 </body>
 </html>

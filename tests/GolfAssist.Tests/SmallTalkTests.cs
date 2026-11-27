@@ -121,7 +121,7 @@ public class SmallTalkTests
         var r = await app.CreateClient().PostAsJsonAsync("/api/ask", new { question = "Hi" });
         r.EnsureSuccessStatusCode();
         var j = await r.Content.ReadFromJsonAsync<JsonElement>();
-        Assert.Equal("1.6", j.GetProperty("interface_revision").GetString());
+        Assert.Equal("1.7", j.GetProperty("interface_revision").GetString());
         Assert.Equal("no-llm", j.GetProperty("mode").GetString());
         Assert.False(j.GetProperty("abstained").GetBoolean());
         Assert.Equal("passed", j.GetProperty("guard_verdict").GetString());

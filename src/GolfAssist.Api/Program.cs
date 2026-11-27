@@ -35,8 +35,9 @@ builder.Services.AddMcpServer(o => o.ServerInfo = new() { Name = "golf-assist", 
     .WithTools<AskTools>(GolfAssist.Core.Data.Json.Options);
 builder.Services.AddHostedService<QueueWorker>();
 builder.Services.AddSingleton<RequestGate>();
+builder.Services.AddSingleton<PublicRequestGate>();
 static string RetryText(int secs) => secs <= 120 ? $"{secs} seconds" : secs < 7200 ? $"{(secs + 59) / 60} minutes" : $"{(secs + 3599) / 3600} hours";
-static bool Limited(HttpContext ctx) => ctx.Request.Path.StartsWithSegments("/api") || ctx.Request.Path.StartsWithSegments("/mcp");
+static bool Limited(HttpContext ctx) => !PublicView.IsPublic(ctx) && (ctx.Request.Path.StartsWithSegments("/api") || ctx.Request.Path.StartsWithSegments("/mcp"));
 
 var app = builder.Build();
 await app.Services.WarmUpGolfAssistAsync();
@@ -57,6 +58,42 @@ app.Use(async (ctx, next) =>
     }
     await next();
 });
+// Ops views: noindex and hardening headers always. With GolfAssist:Ops:PublicReadOnly on, the six exact read-only GET paths in
+// PublicView are marked public here (own per-IP and global per-minute budget, short public cache) and skip the login below.
+app.Use(async (ctx, next) =>
+{
+    var p = ctx.Request.Path;
+    if (!(p.StartsWithSegments("/ops") || p.StartsWithSegments("/dashboard") || p.StartsWithSegments("/api/activity") || p.StartsWithSegments("/admin")))
+    {
+        await next();
+        return;
+    }
+    PublicView.AddViewHeaders(ctx.Response);
+    var ops = ctx.RequestServices.GetRequiredService<IOptionsMonitor<GolfAssistOptions>>().CurrentValue.Ops;
+    if (!ops.PublicReadOnly || !PublicView.Matches(ctx.Request))
+    {
+        ctx.Response.Headers.CacheControl = "no-store";
+        await next();
+        return;
+    }
+    var gate = ctx.RequestServices.GetRequiredService<PublicRequestGate>().Gate;
+    if (!gate.TryAcquire(PublicView.ClientKey(ctx), Math.Max(1, ops.PublicPerIpPerMinute), Math.Max(1, ops.PublicGlobalPerMinute), 60, out var secs))
+    {
+        ctx.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+        ctx.Response.Headers.RetryAfter = secs.ToString();
+        ctx.Response.Headers.CacheControl = "no-store";
+        await ctx.Response.WriteAsJsonAsync(new ApiError("rate_limited", $"Rate limit reached. Please try again in {RetryText(secs)}."));
+        return;
+    }
+    ctx.Items[PublicView.ItemKey] = true;
+    ctx.Response.OnStarting(() =>
+    {
+        ctx.Response.Headers.CacheControl = ctx.Response.StatusCode == StatusCodes.Status200OK ? "public, max-age=15" : "no-store";
+        return Task.CompletedTask;
+    });
+    await next();
+});
+
 var opsEnabled = app.Services.GetRequiredService<IOptionsMonitor<GolfAssistOptions>>().CurrentValue.Ops.Enabled;
 if (opsEnabled) app.UseSloRecording();
 
@@ -121,7 +158,7 @@ app.Use(async (ctx, next) =>
     var token = opts.Private.Token;
     var p = ctx.Request.Path;
     var guarded = p.StartsWithSegments("/api") || p.StartsWithSegments("/mcp") || p.StartsWithSegments("/hooks");
-    if (!guarded || string.IsNullOrEmpty(token)) { await next(); return; }
+    if (!guarded || string.IsNullOrEmpty(token) || PublicView.IsPublic(ctx)) { await next(); return; }
     if (TokenMatches(ctx, token, "X-GolfAssist-Token")) { await next(); return; }
     ctx.Response.StatusCode = StatusCodes.Status401Unauthorized;
     await ctx.Response.WriteAsJsonAsync(new ApiError("private_access_required", "This API is private. Send X-GolfAssist-Token."));
@@ -133,7 +170,7 @@ app.Use(async (ctx, next) =>
     var opts = ctx.RequestServices.GetRequiredService<IOptionsMonitor<GolfAssistOptions>>().CurrentValue;
     var p = ctx.Request.Path;
     var guarded = p.StartsWithSegments("/ops") || p.StartsWithSegments("/dashboard") || p.StartsWithSegments("/api/activity");
-    if (!guarded || !opts.Ops.RequireLogin || p.StartsWithSegments("/ops/login")) { await next(); return; }
+    if (!guarded || !opts.Ops.RequireLogin || p.StartsWithSegments("/ops/login") || PublicView.IsPublic(ctx)) { await next(); return; }
     if (AdminTokenMatches(ctx, opts.Admin.Token)) { await next(); return; }
     ctx.Response.StatusCode = StatusCodes.Status401Unauthorized;
     if (WantsHtml(ctx)) await ctx.Response.WriteAsync(OpsLoginPage());
@@ -150,6 +187,7 @@ app.MapGet("/healthz", (CourseStore s, CourseIndex i, AnswerService a, IOptionsM
     chat_model = a.ChatModelId, modes = a.ChatModelId == null ? new[] { "no-llm" } : new[] { "no-llm", "llm" },
     azure_live = o.CurrentValue.Ai.AzureLive, azure_chat = o.CurrentValue.Ai.ChatProvider, azure_embeddings = o.CurrentValue.Ai.EmbeddingProvider,
     mcp_auth_required = !string.IsNullOrEmpty(o.CurrentValue.Mcp.Token), ops_login_required = o.CurrentValue.Ops.RequireLogin,
+    ops_public_read_only = o.CurrentValue.Ops.PublicReadOnly,
     private_access_required = !string.IsNullOrEmpty(o.CurrentValue.Private.Token),
 }));
 

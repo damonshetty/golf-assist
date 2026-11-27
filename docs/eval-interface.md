@@ -1,4 +1,4 @@
-# Golf Assist evaluation interface (v1, revision 1.6)
+# Golf Assist evaluation interface (v1, revision 1.7)
 
 The stable interface that external evaluation and red-team suites (first user: the Carp Directory eval + red-team
 suite) call. It describes code at `src/GolfAssist.Api/Program.cs`, `src/GolfAssist.Api/Contracts.cs`,
@@ -7,9 +7,9 @@ suite) call. It describes code at `src/GolfAssist.Api/Program.cs`, `src/GolfAssi
 
 **Compatibility rule:** `interface_version` is `"1"`. Within v1, fields are only ever *added*; nothing is renamed,
 removed or changes meaning. A breaking change bumps the version and this document. Additive revisions are reported in
-`interface_revision` (now `"1.6"`); `interface_version` stays `"1"` so v1 clients keep matching. Section 7 lists what
+`interface_revision` (now `"1.7"`); `interface_version` stays `"1"` so v1 clients keep matching. Section 7 lists what
 1.1 added (requested by the Carp Directory suite), section 8 what 1.2 changed (fixes for the bugs Carp's 17 Nov eval
-found) and section 10 what 1.3 added, section 11 the 1.3.1 change, section 12 the 1.4 red-team fixes (one behaviour change: `X-Eval-Run` now needs a token), section 13 the 1.4.1 fixes, section 14 the 1.5 Azure mock, section 15 the 1.6 greeting reply; `tests/GolfAssist.Tests/InterfaceV11Tests.cs`, `InterfaceV12Tests.cs` and
+found) and section 10 what 1.3 added, section 11 the 1.3.1 change, section 12 the 1.4 red-team fixes (one behaviour change: `X-Eval-Run` now needs a token), section 13 the 1.4.1 fixes, section 14 the 1.5 Azure mock, section 15 the 1.6 greeting reply, section 16 the 1.7 public read-only dashboard; `tests/GolfAssist.Tests/InterfaceV11Tests.cs`, `InterfaceV12Tests.cs` and
 `InterfaceV13Tests.cs` / `InterfaceV131Tests.cs` / `InterfaceV14Tests.cs` / `InterfaceV141Tests.cs` pin them. The changelog is section 9.
 
 Local and test only. Nothing here calls Azure; there is no hosted endpoint.
@@ -88,12 +88,13 @@ All JSON is `snake_case`. Every response has headers `X-Trace-Id` (W3C trace id,
 | `POST /api/feedback` | yes | `{answer_id, rating: 1 or -1}` → 202. Only stored when the activity stream is on. |
 | `POST /mcp` | yes | MCP Streamable HTTP (stateless). |
 | `/admin/*`, `/hooks/*` | — | Off unless secrets are set (404). Not part of the eval interface. |
+| `GET /dashboard`, `/ops/dashboard`, `/api/activity/aggregates`, `/ops/slo`, `/ops/alerts`, `/ops/flags` | own per-minute budget when public | Admin login, unless `GolfAssist:Ops:PublicReadOnly` is true (1.7, section 16): then readable without a token, aggregates only. Not part of the eval interface. |
 
 ### 2.1 `GET /healthz`
 
 ```json
 { "status": "ok", "courses": 59, "indexed": 59, "data_generated_on": "2026-11-16",
-  "interface_version": "1", "interface_revision": "1.6", "data_sha256": "<64 hex>", "prompt_version": "answer-2026-11-17.3",
+  "interface_version": "1", "interface_revision": "1.7", "data_sha256": "<64 hex>", "prompt_version": "answer-2026-11-17.3",
   "eval_budget_per_day": 500, "eval_token_required": true, "eval_budget_enabled": false, "untrusted_fields_removed": 0,
   "service_version": "0.2.0", "kill_switch": false,
   "chat_model": null, "modes": ["no-llm"] }
@@ -270,6 +271,7 @@ The 33-question golden set on the 59-course sample still passes every gate (reca
 
 | Revision | Date | Change |
 |---|---|---|
+| 1.7 | 27 Nov 2026 | Additive (section 16): `GolfAssist:Ops:PublicReadOnly` (default false) opens the six read-only dashboard GETs without a login, with their own rate limit, cache and noindex headers; `/healthz` adds `ops_public_read_only`; `GolfAssist:Events:StoreText` (default true) can drop question text from the activity ring. No change to `/api/ask`, `/api/search` or `/mcp`. |
 | 1.6 | 27 Nov 2026 | Additive (section 15): short greetings and small talk (`hi`, `thanks`, `help`, `?`) are answered before retrieval or a model call; new `suggestions` string array on `/api/ask` (top level and in `response`) for widget chips. Mixed questions such as "hi, green fee at Formby?" still go to search. |
 | 1 | 16 Nov 2026 | First version (`d07a6a3`): `trace_id`, `model_id`, `guard_verdict`, `abstained`, `usage`, error codes, MCP `ask`. |
 | 1.1 | 17 Nov 2026 | Additive (`dba13bb`, docs `f13d1d7`): `evidence`, `retrieved_ids`, `trace_id` in the MCP body, data hash / `prompt_version`, `unknown_codes`, `refusal_reason`, `X-Eval-Run`, `guard.checks` incl. amounts without £. |
@@ -423,3 +425,19 @@ in `docs/RED-TEAM-WALKTHROUGH.md`. CI fails if any safety case fails or a score 
 A short greeting or small-talk message (`hi`, `hello`, `hey`, `hiya`, `good morning` / `afternoon` / `evening`, `thanks` / `thank you`, `help`, `what can you do`, or `?`) is answered before retrieval or a model call. Matching is case- and punctuation-insensitive and only applies to short, whole messages, so a real question such as "hi, green fee at Formby?" still goes through normal search.
 
 The served text is a friendly line (no fees or URLs in the body). `mode` is `"no-llm"`, `citations` is empty, `guard.passed` is true, `usage` is zero, and `abstained` is false. A new additive `suggestions` array (also mirrored at the top level of `/api/ask`) lists example questions the widget can show as tappable chips. `interface_revision` is `"1.6"`.
+
+## 16. Revision 1.7 (27 Nov 2026, public read-only dashboard)
+
+`GolfAssist:Ops:PublicReadOnly` (default `false`) makes exactly six GET paths readable without the admin login:
+`/dashboard`, `/ops/dashboard`, `/api/activity/aggregates`, `/ops/slo`, `/ops/alerts` and `/ops/flags`. They return
+aggregates only; the full field list is in `docs/ops/observability.md`. Every other path keeps its token: `/admin/*`
+(`X-Admin-Token`), `/api/ask`, `/api/search`, `/api/courses`, `/api/counties`, `/api/feedback`, `/mcp` and `/hooks/*`
+(the private token when set), and any other `/ops` or `/api/activity` path or method (the login).
+
+Public reads have their own budget (`Ops:PublicPerIpPerMinute`, default 60; `Ops:PublicGlobalPerMinute`, default 600;
+429 with `Retry-After`) and do not count against the `/api` visitor budget or the SLO window. Responses carry
+`Cache-Control: public, max-age=15` (200 only), `X-Robots-Tag: noindex, nofollow, noarchive` and a strict CSP.
+
+`GET /healthz` adds `ops_public_read_only` (bool). `GolfAssist:Events:StoreText` (default `true`) set to `false` keeps
+no question text in the Local activity ring. `interface_revision` is `"1.7"`. Tests:
+`tests/GolfAssist.Tests/PublicReadOnlyTests.cs`; probe: `tools/redteam/public_view_probe.py` (`docs/red-team.md` section 10).

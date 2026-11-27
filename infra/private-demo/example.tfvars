@@ -18,3 +18,6 @@ admin_token           = ""
 private_access_token  = ""
 listing_base_url      = "https://ukgolfmap.co.uk"
 allowed_ip_cidrs      = []
+# Public read-only dashboard for employers (27 Nov 2026). Set both false to put it back behind the admin login.
+ops_public_read_only    = true
+activity_events_enabled = true

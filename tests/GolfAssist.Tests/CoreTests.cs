@@ -55,6 +55,21 @@ public class FeeRulesTests
         => Assert.Equal("£155", FeeRules.Phrase("£155", "unspecified"));
 }
 
+public class KnownFeesLineTests
+{
+    [Fact]
+    public void KnownFeesLine_lists_every_known_fee_cheapest_first()
+    {
+        var birch = Make.Course(1, Make.Fee(20, true, "eighteen_hole")) with { Name = "Birchwood Park Golf Club" };
+        var helsby = Make.Course(2, Make.Fee(30, true, "eighteen_hole")) with { Name = "Helsby Golf Club" };
+        var astbury = Make.Course(3, Make.Fee(50, true, "eighteen_hole")) with { Name = "The Astbury" };
+        var unknown = Make.Course(4) with { Name = "Missing Fee Club" };
+        var line = AnswerService.KnownFeesLine([birch, astbury, unknown, helsby]);
+        Assert.Equal("Known green fees, cheapest first: Birchwood Park Golf Club £20 for 18 holes; Helsby Golf Club £30 for 18 holes; The Astbury £50 for 18 holes.", line);
+        Assert.DoesNotContain("Missing Fee Club", line);
+    }
+}
+
 public class GeocoderTests
 {
     private readonly LocalGeocoder _geo = SampleData.Instance.Value.Geocoder;

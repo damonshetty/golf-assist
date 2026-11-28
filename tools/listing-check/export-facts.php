@@ -55,22 +55,56 @@ foreach ( $rows as $r ) {
 	$open = 'open' === ( $r['course_status'] ?: 'open' );
 	$add( 'status', 'Status', $open ? 'Open' : ucfirst( str_replace( '_', ' ', (string) $r['course_status'] ) ) );
 	if ( $open ) {
-		foreach ( array(
-			'green_fee_from'     => 'Green fee from',
-			'green_fee_9'        => '9 holes',
-			'green_fee_weekday'  => '18 holes, weekday',
-			'green_fee_weekend'  => '18 holes, weekend',
-			'green_fee_twilight' => 'Twilight',
-			'green_fee_junior'   => 'Junior',
-		) as $k => $label ) {
+		// 0.4.7 (FSR 28 Nov, MUST 1/2 + polish): the facts say what each fee buys in plain words, in the same order and
+		// with the same labels as the listing page (theme functions), never raw scraped text:
+		//  - the page's "From" fee leads; when the 9-hole fee is cheaper it is the lead and the stored from fee is named by
+		//    what it covers ("Visitor, 18 holes, Monday to Friday: £28");
+		//  - "Standard" (not "Cheapest") when a cheaper twilight fee exists;
+		//  - an out-of-date fee (season ended, or an earlier year's list) keeps its figure with the note beside it.
+		$vr    = function_exists( 'dirs_venue_row' ) ? dirs_venue_row( (int) $r['post_id'] ) : null;
+		$vr    = $vr ? $vr : $r;
+		$cov   = function_exists( 'dirs_fee_covers' ) ? dirs_fee_covers( $vr ) : '';
+		$old   = function_exists( 'dirs_fee_old_info' ) ? dirs_fee_old_info( $vr ) : null;
+		$num   = function ( $v ) { return is_numeric( $v ) ? (float) $v : null; };
+		$gf    = $num( $r['green_fee_from'] );
+		$g9    = $num( $r['green_fee_9'] );
+		$tw    = $num( $r['green_fee_twilight'] );
+		$sfx   = $old ? ' (' . $old['label'] . ')' : '';
+		$fees  = array();
+		if ( null !== $gf ) {
+			$lead  = null === $g9 || $g9 >= $gf - 0.005;
+			$flab  = $lead ? ( null !== $tw && $tw < $gf - 0.005 ? 'Standard visitor green fee' : 'Green fee from' ) : ( '' !== $cov ? ucfirst( $cov ) : 'Visitor green fee' );
+			$fees[] = array( $lead ? 0 : 1, $flab, $money( $gf ) . ( $lead && '' !== $cov ? ' (' . $cov . ')' : '' ) );
+		}
+		if ( null !== $g9 && ( null === $gf || abs( $g9 - $gf ) >= 0.005 ) ) {
+			$fees[] = array( null !== $gf && $g9 < $gf ? 0 : 1, null !== $gf && $g9 < $gf ? 'Green fee from (9 holes)' : '9 holes', $money( $g9 ) );
+		}
+		foreach ( array( 'green_fee_weekday' => '18 holes, weekday', 'green_fee_weekend' => '18 holes, weekend', 'green_fee_twilight' => 'Twilight', 'green_fee_junior' => 'Junior' ) as $k => $label ) {
 			$m = $money( $r[ $k ] );
-			if ( '' !== $m ) {
-				$covers = 'green_fee_from' === $k ? trim( (string) $r['green_fee_from_covers'] ) : '';
-				$add( 'fee', $label, $m . ( '' !== $covers ? ' (' . $covers . ')' : '' ), $psrc, $pchk );
+			if ( '' !== $m && ! ( in_array( $k, array( 'green_fee_weekday', 'green_fee_weekend' ), true ) && null !== $gf && abs( (float) $r[ $k ] - $gf ) < 0.005 ) ) {
+				$fees[] = array( 2, $label, $m );
 			}
 		}
-		$add( 'fee_season', 'Price list', $r['price_season'], $psrc, $pchk );
-		$add( 'fee_details', 'Price details', $r['price_notes'], $psrc, $pchk );
+		usort( $fees, function ( $a, $b ) { return $a[0] <=> $b[0]; } );
+		foreach ( $fees as $f ) {
+			$add( 'fee', $f[1], $f[2] . $sfx, $psrc, $pchk );
+		}
+		if ( $old ) {
+			$add( 'fee_status', 'Price status', $old['note'], $psrc, $pchk );
+		}
+		$season = trim( (string) $r['price_season'] );
+		$season = preg_replace( array( '/\s*\([^()]*\b(?:undated|not dated)\b[^()]*\)/i', '/,?\s*\b(?:undated|not dated)\b/i' ), '', $season );
+		$season = trim( (string) $season, " ,;" );
+		$undated = (bool) preg_match( '/undated|not dated/i', (string) $r['price_season'] );
+		$add( 'fee_season', 'Price list', ( '' !== $season && ! preg_match( '/^current$/i', $season ) ? $season : 'Current' ) . ( $undated ? ' (the club doesn’t date this price list)' : '' ), $psrc, $pchk );
+		$notes = (string) $r['price_notes'];
+		if ( function_exists( 'dirs_note_safe_parts' ) ) {
+			$notes = (string) dirs_note_safe_parts( $notes )[0];
+		}
+		if ( function_exists( 'dirs_price_notes_display' ) ) {
+			$notes = dirs_price_notes_display( $vr, $notes );
+		}
+		$add( 'fee_details', 'Price details', $notes, $psrc, $pchk );
 	}
 	$add( 'access', 'Visitors', $access[ $r['access_type'] ] ?? '' );
 	$add( 'visitor_times', 'Visitor times', $r['visitor_times'] );

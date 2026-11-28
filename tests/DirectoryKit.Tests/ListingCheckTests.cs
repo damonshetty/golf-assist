@@ -108,4 +108,45 @@ public class ListingCheckTests
         Assert.Empty(Rules(r, "19263"));
         Assert.Contains("address-no-postcode", Rules(r, "99"));
     }
+
+    private static CheckReport One(string fields, DateOnly? today = null) => new ListingChecker(Profile(), today ?? Today).Run(ListingDocument.Parse(
+        "{ \"meta\": { \"site_name\": \"UK Golf Map\" }, \"listings\": [ { \"post_id\": \"7\", \"post_title\": \"T\", \"street\": \"1 Road\", \"city\": \"Leeds\", \"zip\": \"LS1 1AA\", " +
+        "\"latitude\": \"53.8\", \"longitude\": \"-1.6\", \"last_checked\": \"2026-11-18\", \"source_type\": \"official_site\", \"prices_url\": \"https://club.test/fees\", \"prices_checked\": \"2026-11-18\", " + fields + " } ] }"));
+
+    // FSR 28 Nov, MUST 1 (Marsden): the "from" text must not name a different round length from the From price.
+    [Fact]
+    public void From_text_naming_18_holes_under_a_9_hole_from_is_an_error()
+    {
+        var bad = One("\"green_fee_from\": \"15\", \"green_fee_9\": \"12\", \"price_notes\": \"The from price is for: Visitor without a member, 18 holes, winter. Winter 9 holes £12.\"");
+        Assert.Contains("price-from-text-holes", Rules(bad, "7"));
+        // exporter display fields win: the page shows the lead by amount, so no contradiction
+        var fixedLead = One("\"green_fee_from\": \"15\", \"green_fee_9\": \"12\", \"from_holes_display\": \"9\", \"price_notes\": \"The from price is for: Visitor, 18 holes.\", \"price_notes_display\": \"The £15 fee is for: Visitor, 18 holes.\"");
+        Assert.DoesNotContain("price-from-text-holes", Rules(fixedLead, "7"));
+        var marsden = One("\"green_fee_from\": \"12\", \"green_fee_9\": \"12\", \"from_holes_display\": \"9\", \"price_notes\": \"The from price is for: 9 holes, winter rates (using mats). Visitor without a member, 18 holes, winter: £15.\"");
+        Assert.DoesNotContain("price-from-text-holes", Rules(marsden, "7"));
+        // "18 holes (9-hole course)" is an 18-hole price
+        var nineCourse = One("\"green_fee_from\": \"25\", \"from_holes_display\": \"18\", \"price_notes\": \"The from price is for: Mon to Friday, 18 holes (9-hole course).\"");
+        Assert.DoesNotContain("price-from-text-holes", Rules(nineCourse, "7"));
+    }
+
+    // FSR 28 Nov, MUST 2: a fee whose season ended is flagged the day after (Porthcawl's winter rate ends 31 Dec 2026).
+    [Fact]
+    public void Season_end_passing_without_a_note_is_an_error_the_next_day()
+    {
+        const string f = "\"green_fee_from\": \"138\", \"season_end\": \"2026-12-31\"";
+        Assert.DoesNotContain("price-season-ended", Rules(One(f, new DateOnly(2026, 12, 31)), "7"));
+        Assert.Contains("price-season-ended", Rules(One(f, new DateOnly(2027, 1, 1)), "7"));
+        var noted = One(f + ", \"fee_out_of_date\": \"Winter 2026 rate, now ended. Check the current price.\"", new DateOnly(2027, 1, 1));
+        Assert.Empty(Rules(noted, "7"));
+        Assert.Contains(noted.Findings, x => x.Rule == "price-out-of-date" && x.Severity == Severity.Warning);
+    }
+
+    [Fact]
+    public void Out_of_date_fee_in_title_description_or_jsonld_is_an_error()
+    {
+        var r = One("\"green_fee_from\": \"120\", \"fee_out_of_date\": \"Summer 2026 rate, now ended. Check.\", \"seo_description\": \"Sandiway: green fee from £120.\", \"og_title\": \"Sandiway: Golf Course, visitors welcome\", \"jsonld_price_range\": \"£120\"");
+        Assert.Equal(2, r.Findings.Count(x => x.Rule == "price-out-of-date-in-seo"));
+        var ok = One("\"green_fee_from\": \"120\", \"fee_out_of_date\": \"Summer 2026 rate, now ended. Check.\", \"seo_description\": \"Sandiway: visitors welcome.\", \"jsonld_price_range\": \"\"");
+        Assert.DoesNotContain("price-out-of-date-in-seo", Rules(ok, "7"));
+    }
 }

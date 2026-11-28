@@ -32,7 +32,16 @@ public sealed record ScopedAnswer(
     string Mode);
 
 /// <summary>A topic a visitor can ask about, the words that point at it, and the fact keys that answer it.</summary>
-public sealed record Topic(string Name, string Noun, string[] Keywords, string[] FactKeys);
+/// <remarks>
+/// Optional (FSR 28 Nov, partial coverage): <c>KeywordNouns</c> names what was asked by the word that matched
+/// ("beginner" -> "whether it suits beginners"); <c>KeywordLabels</c> narrows a broad topic to the fact label the word
+/// means ("pro shop" -> "Pro shop", so a bar fact never answers a pro-shop question); <c>ValueWords</c> keeps only facts
+/// whose value mentions one of them (senior rates); <c>FallbackKeys</c> answer only when no FactKeys fact exists
+/// (fee figures kept in the price details).
+/// </remarks>
+public sealed record Topic(string Name, string Noun, string[] Keywords, string[] FactKeys,
+    Dictionary<string, string>? KeywordNouns = null, Dictionary<string, string>? KeywordLabels = null,
+    string[]? ValueWords = null, string[]? FallbackKeys = null);
 
 /// <summary>Per-site wording and topics (JSON). Carp, golf or any directory ships its own.</summary>
 public sealed class AnswerProfile

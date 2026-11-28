@@ -66,6 +66,8 @@ public sealed class TripPlanner(TripProfile profile)
         if (v.Fee.Items.Count == 0) return (null, $"no green fee published on the {profile.Owner}'s own website");
         if (!v.Fee.HandChecked || string.IsNullOrWhiteSpace(v.Fee.CheckedOn))
             return (null, $"green fee not yet checked against the {profile.Owner}'s price list");
+        if (!string.IsNullOrWhiteSpace(v.Fee.OutOfDate))
+            return (null, $"its published green fee is out of date ({OutOfDateShort(v.Fee.OutOfDate)}), so it can't be compared");
         foreach (var k in profile.RankFeeKinds)
         {
             var f = v.Fee.Items.FirstOrDefault(i => i.Kind == k && i.Amount > 0);
@@ -75,6 +77,19 @@ public sealed class TripPlanner(TripProfile profile)
         }
         return (null, $"only a short-round fee is published, so it can't be compared with {profile.FullRoundLabel} prices");
     }
+
+    /// <summary>"Summer 2026 rate (1 April – 31 October 2026), now ended. Check …" -> the first sentence, lower-cased start.</summary>
+    private static string OutOfDateShort(string note)
+    {
+        var first = note.Split(". ", 2)[0].TrimEnd('.');
+        return first.Length > 0 && char.IsUpper(first[0]) && !char.IsDigit(first[0]) ? char.ToLowerInvariant(first[0]) + first[1..] : first;
+    }
+
+    /// <summary>"From £15 (Mondays only)": a fee's day limit is shown wherever the fee is.</summary>
+    private static string FeeName(TripVenue v, FeeItem i) =>
+        i.Kind == "from" && !string.IsNullOrWhiteSpace(v.Fee.FromDays)
+            ? $"{i.Label} {Money(i.Amount)} ({v.Fee.FromDays})"
+            : $"{i.Label} {Money(i.Amount)}";
 
     private bool IsShortRound(string? covers)
     {
@@ -93,18 +108,20 @@ public sealed class TripPlanner(TripProfile profile)
         reasons.Add($"{(string.IsNullOrWhiteSpace(v.AccessLabel) ? "Takes visitors" : v.AccessLabel)} (from the {profile.Owner}'s own website, checked {Day(v.CheckedOn)})");
         if (fee is not null)
         {
-            var what = fee.Kind == "from" && !string.IsNullOrWhiteSpace(v.Fee.FromCovers) ? $"from {Money(fee.Amount)} ({v.Fee.FromCovers})" : $"{fee.Label} {Money(fee.Amount)}";
-            reasons.Add($"Ranked #{rank} on its green fee: {what}, checked on the {profile.Owner}'s price list {Day(v.Fee.CheckedOn)}");
+            var what = fee.Kind == "from" && !string.IsNullOrWhiteSpace(v.Fee.FromCovers) ? $"from {Money(fee.Amount)} ({v.Fee.FromCovers})" : FeeName(v, fee);
+            reasons.Add($"Ranked #{rank} on its green fee: {what}, checked on the {profile.Owner}'s price list {Day(v.Fee.CheckedOn)}"
+                + (v.Fee.ListUndated ? $" (the {profile.Owner} doesn't date its price list)" : ""));
             if (req.BudgetPerRound is decimal cap) reasons.Add($"Within your budget of {Money(cap)} a round");
-            if (!string.IsNullOrWhiteSpace(v.Fee.Season)) cautions.Add($"Price list: {v.Fee.Season}");
+            if (!string.IsNullOrWhiteSpace(v.Fee.Season)) cautions.Add($"Price list: {PlainSeason(v.Fee.Season!, v.Fee.ListUndated)}");
         }
         else
         {
             reasons.Add($"Not ranked: {whyNot}");
+            if (!string.IsNullOrWhiteSpace(v.Fee.OutOfDate)) cautions.Add(v.Fee.OutOfDate!);
             if (req.BudgetPerRound is decimal cap) cautions.Add($"We can't say if it's within {Money(cap)}: check the fee with the {profile.Owner}");
         }
         if (string.IsNullOrWhiteSpace(v.VisitorTimes) && v.Access == "visitors_some_days") cautions.Add($"Visitor days aren't listed: ask the {profile.Owner}");
-        var summary = v.Fee.Items.Count == 0 ? null : string.Join(" · ", v.Fee.Items.Select(i => $"{i.Label} {Money(i.Amount)}"));
+        var summary = v.Fee.Items.Count == 0 ? null : string.Join(" · ", v.Fee.Items.Select(i => FeeName(v, i)));
         return new TripItem(v.Id, v.Name, v.Url, v.Town, Math.Round(mi, 1), !v.PinConfirmed, rank, fee?.Amount, fee?.Label, group, null,
             reasons, cautions, summary, v.Fee.HandChecked ? v.Fee.CheckedOn : null, v.Fee.SourceUrl, v.CheckedOn, string.IsNullOrWhiteSpace(v.BookingUrl) ? null : v.BookingUrl);
     }
@@ -115,6 +132,14 @@ public sealed class TripPlanner(TripProfile profile)
         double dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
         var a = Math.Sin(dLat / 2) * Math.Sin(dLat / 2) + Math.Cos(lat1 * Math.PI / 180) * Math.Cos(lat2 * Math.PI / 180) * Math.Sin(dLon / 2) * Math.Sin(dLon / 2);
         return 2 * R * Math.Asin(Math.Min(1, Math.Sqrt(a)));
+    }
+
+    /// <summary>"current (undated 'from' prices)" -> "current (the club doesn't date this price list)": no jargon.</summary>
+    private string PlainSeason(string season, bool undated)
+    {
+        var s = System.Text.RegularExpressions.Regex.Replace(season, @",?\s*\(?\b(?:undated|not dated)\b[^),;]*\)?", "").Trim(' ', ',', ';');
+        if (s.Length == 0) s = "current";
+        return undated ? $"{s} (the {profile.Owner} doesn't date this price list)" : s;
     }
 
     private static string Money(decimal m) => "£" + (m == Math.Floor(m) ? m.ToString("0", Uk) : m.ToString("0.00", Uk));

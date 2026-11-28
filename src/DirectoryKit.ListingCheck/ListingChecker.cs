@@ -49,6 +49,8 @@ public sealed partial class ListingChecker(CheckProfile profile, DateOnly today)
         foreach (var f in Coords(l, F)) yield return f;
         foreach (var f in Yardage(l, F)) yield return f;
         foreach (var f in Prices(l, F)) yield return f;
+        foreach (var f in FromTextHoles(l, F)) yield return f;
+        foreach (var f in OutOfDate(l, F)) yield return f;
         foreach (var f in Address(l, F)) yield return f;
 
         if (profile.CheckedField is { } cf)
@@ -143,6 +145,67 @@ public sealed partial class ListingChecker(CheckProfile profile, DateOnly today)
                 }
             }
         }
+    }
+
+    [GeneratedRegex(@"\(\s*9[- ]hole course\s*\)|9[- ]hole (?:short )?course", RegexOptions.IgnoreCase)] private static partial Regex NineHoleCourse();
+    [GeneratedRegex(@"\b(?:9|nine)[- ]holes?\b", RegexOptions.IgnoreCase)] private static partial Regex NineWords();
+    [GeneratedRegex(@"\b(?:18|eighteen)[- ]holes?\b|twice round", RegexOptions.IgnoreCase)] private static partial Regex EighteenWords();
+    [GeneratedRegex(@"£\s?\d")] private static partial Regex PoundAmount();
+
+    /// <summary>9 or 18 when a fee text names one round length only, else 0 ("18 holes (9-hole course)" is 18).</summary>
+    public static int TextHoles(string? t)
+    {
+        var s = NineHoleCourse().Replace(t ?? "", " ");
+        bool n = NineWords().IsMatch(s), e = EighteenWords().IsMatch(s);
+        return n && !e ? 9 : e && !n ? 18 : 0;
+    }
+
+    /// <summary>
+    /// FSR 28 Nov (Marsden): the notes' "The from price is for: …" must describe the price the page calls "From". A lead that
+    /// names 18 holes under a 9-hole From (or the reverse) contradicts it.
+    /// </summary>
+    private IEnumerable<Finding> FromTextHoles(Listing l, Func<string, Severity, string, Finding> F)
+    {
+        var notes = profile.PriceNotesDisplayField is { } d && l.Has(d) ? l[d] : (profile.PriceNotesField is { } pn ? l[pn] : null);
+        if (notes is null || !notes.StartsWith(profile.FromTextLead, StringComparison.OrdinalIgnoreCase)) yield break;
+        var lead = notes[profile.FromTextLead.Length..].Split(". ", 2)[0];
+        int textHoles = TextHoles(lead);
+        int fromHoles = profile.FromHolesField is { } fh && int.TryParse(l[fh], NumberStyles.Integer, CultureInfo.InvariantCulture, out var h) ? h : FromHolesFromRaw(l);
+        if (textHoles != 0 && fromHoles != 0 && textHoles != fromHoles)
+            yield return F("price-from-text-holes", Severity.Error,
+                $"The page's From price is a {fromHoles}-hole fee but the notes say \"{profile.FromTextLead} {lead.Trim()}\" ({textHoles} holes).");
+    }
+
+    /// <summary>Without an exported hole count: the From is the 9-hole fee when that is cheaper than the stored from fee.</summary>
+    private int FromHolesFromRaw(Listing l)
+    {
+        decimal? P(string? k) => k is not null && decimal.TryParse(l[k]?.Replace("£", ""), NumberStyles.Number, CultureInfo.InvariantCulture, out var v) && v > 0 ? v : null;
+        var from = P(profile.PriceFields.FirstOrDefault()); var nine = P(profile.NineHolePriceField);
+        if (nine is not null && (from is null || nine < from)) return 9;
+        return TextHoles(profile.PriceLabelFields.Length > 0 ? l[profile.PriceLabelFields[0]] : null);
+    }
+
+    /// <summary>
+    /// FSR 28 Nov (Damon's rule): an out-of-date official fee may show, but only with a clear note, and never in the
+    /// title, description, og:title or JSON-LD priceRange. A fee whose season has ended with no note is an error, so a
+    /// season ending 31 Dec is flagged on 1 Jan; one with the note is a warning to recheck the venue's price list.
+    /// </summary>
+    private IEnumerable<Finding> OutOfDate(Listing l, Func<string, Severity, string, Finding> F)
+    {
+        var note = profile.OutOfDateNoteField is { } nf ? l[nf] : null;
+        var end = profile.SeasonEndField is { } sf ? l[sf] : null;
+        var ended = end is not null && DateOnly.TryParseExact(end, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var e) && e < today;
+        var hasPrice = profile.PriceFields.Any(k => l[k] is not null);
+        if (ended && note is null && hasPrice)
+        {
+            yield return F("price-season-ended", Severity.Error, $"The from fee's season ended {end} but the page shows it with no out-of-date note.");
+            yield break;
+        }
+        if (note is null) yield break;
+        foreach (var k in profile.SeoFields)
+            if (l[k] is { } v && PoundAmount().IsMatch(v))
+                yield return F("price-out-of-date-in-seo", Severity.Error, $"{k} shows a price (\"{v}\") although the fee is out of date ({note.Split(". ")[0]}).");
+        yield return F("price-out-of-date", Severity.Warning, $"Shown with the note \"{note.Split(". ")[0]}\": recheck the price list.");
     }
 
     private static string Norm(string s) => new(s.ToLowerInvariant().Where(char.IsLetterOrDigit).ToArray());

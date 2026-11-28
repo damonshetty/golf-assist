@@ -20,7 +20,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£120 (1 round, Monday to Friday and Sundays from 11am, 12 October 2026 - 28 February 2027 (GB&I golf union members with a WHS number only))",
+                    "value": "£120",
                     "source_url": "https://www.gantongolfclub.com/visitors/request-a-tee-time/",
                     "checked_on": "2026-11-18"
                 },
@@ -34,7 +34,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: 1 round, Mon-Fri and Sundays from 11am, 12 Oct 2026 - 28 Feb 2027, only for GB&I golf union members with a WHS number. No green fees 21 Dec 2026 - 3 Jan 2027 (members only). March 2027 £150. Summer 2027 rates, county card, early twilight and twilight rates also published; international rate £350.",
+                    "value": "The from price is for: 1 round, Mon-Fri and Sundays from 11am, 12 Oct 2026 - 28 Feb 2027, only for GB&I golf union members with a WHS number. No green fees 21 Dec 2026 - 3 Jan 2027 (members only). March 2027 £150. Summer 2027 rates, county card, early twilight and twilight rates also published. International rate £350.",
                     "source_url": "https://www.gantongolfclub.com/visitors/request-a-tee-time/",
                     "checked_on": "2026-11-18"
                 },
@@ -138,29 +138,29 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£20 (Visitors, 18 holes (9-hole course), 31 Oct - 31 March)",
+                    "label": "Green fee from (9 holes)",
+                    "value": "£10",
                     "source_url": "https://www.bradfordmoorgolfclub.co.uk/visitors",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee",
-                    "label": "9 holes",
-                    "value": "£10",
+                    "label": "Visitors, 18 holes, 9-hole course, 31 Oct - 31 March",
+                    "value": "£20",
                     "source_url": "https://www.bradfordmoorgolfclub.co.uk/visitors",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "31 October - 31 March (undated)",
+                    "value": "31 October - 31 March (the club doesn’t date this price list)",
                     "source_url": "https://www.bradfordmoorgolfclub.co.uk/visitors",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitors, 18 holes (9-hole course), winter (31 Oct - 31 Mar). Winter 9 holes £10. Rest of the year £28 (18) / £15 (9). Members' guests £18 / £10 (winter £10 / £5). Online payment only.",
+                    "value": "Winter 9 holes £10. Members' guests £18 / £10 (winter £10 / £5). Online payment only.",
                     "source_url": "https://www.bradfordmoorgolfclub.co.uk/visitors",
                     "checked_on": "2026-11-18"
                 },
@@ -250,15 +250,22 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£37.50 (Midweek, peak times)",
+                    "label": "Standard visitor green fee",
+                    "value": "£37.50 (Midweek, peak times) (2026 rate, now ended)",
                     "source_url": "https://www.keighleygolfclub.com/green_fees",
                     "checked_on": "2026-10-08"
                 },
                 {
                     "key": "fee",
                     "label": "Twilight",
-                    "value": "£25",
+                    "value": "£25 (2026 rate, now ended)",
+                    "source_url": "https://www.keighleygolfclub.com/green_fees",
+                    "checked_on": "2026-10-08"
+                },
+                {
+                    "key": "fee_status",
+                    "label": "Price status",
+                    "value": "2026 rate (1 April – 30 September 2026), now ended. Check the current price on the club’s website before you go.",
                     "source_url": "https://www.keighleygolfclub.com/green_fees",
                     "checked_on": "2026-10-08"
                 },
@@ -272,7 +279,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Midweek, peak times (2026 summer list, ended). The club now publishes its 1 April - 30 September 2027 list: midweek peak £40, off-peak £30, Thursday reduced rate £27.50; weekend peak £45, off-peak £35; 9 holes £20 / £25; twilight 18 holes £25; dawn £20; juniors £15; county card £25. No winter rate published.",
+                    "value": "The from price is for: Midweek, peak times (2026 summer list, ended). The club now publishes its 1 April - 30 September 2027 list: midweek peak £40, off-peak £30, Thursday reduced rate £27.50. Weekend peak £45, off-peak £35. 9 holes £20 / £25. Twilight 18 holes £25. Dawn £20. Juniors £15. County card £25. No winter rate published.",
                     "source_url": "https://www.keighleygolfclub.com/green_fees",
                     "checked_on": "2026-10-08"
                 },
@@ -355,15 +362,15 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£25 (Mon to Friday, 18 holes (9-hole course))",
+                    "label": "Green fee from (9 holes)",
+                    "value": "£15",
                     "source_url": "https://queensburygc.co.uk/fees-%26-opens",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee",
-                    "label": "9 holes",
-                    "value": "£15",
+                    "label": "Mon to Friday, 18 holes, 9-hole course",
+                    "value": "£25",
                     "source_url": "https://queensburygc.co.uk/fees-%26-opens",
                     "checked_on": "2026-11-18"
                 },
@@ -377,7 +384,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Mon to Friday, 18 holes (9-hole course). 9 holes £15 weekdays / £20 weekends; county card & member guests £18.",
+                    "value": "County card & member guests £18.",
                     "source_url": "https://queensburygc.co.uk/fees-%26-opens",
                     "checked_on": "2026-11-18"
                 },
@@ -467,15 +474,15 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£22.50 (Visitor, 18 holes, from (9-hole course), Winter Green Fees)",
+                    "label": "Green fee from (9 holes)",
+                    "value": "£17.50",
                     "source_url": "https://www.lightcliffegolfclub.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee",
-                    "label": "9 holes",
-                    "value": "£17.50",
+                    "label": "Visitor, 18 holes on the 9-hole course, winter",
+                    "value": "£22.50",
                     "source_url": "https://www.lightcliffegolfclub.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -490,13 +497,6 @@
                     "key": "fee_season",
                     "label": "Price list",
                     "value": "Winter Green Fees (1st November 2026 to 31st March 2027), published as 'from' price",
-                    "source_url": "https://www.lightcliffegolfclub.co.uk/green-fees",
-                    "checked_on": "2026-11-18"
-                },
-                {
-                    "key": "fee_details",
-                    "label": "Price details",
-                    "value": "The from price is for: Visitor, 18 holes, from (9-hole course), winter (1 Nov 2026 - 31 Mar 2027). 9 holes from £17.50; juniors £12.50 (18) / £7.50 (9); member guest from £17.50 (18) / £12.50 (9).",
                     "source_url": "https://www.lightcliffegolfclub.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -573,7 +573,14 @@
                 {
                     "key": "fee",
                     "label": "Twilight",
-                    "value": "£11",
+                    "value": "£11 (2024 prices, not this year’s)",
+                    "source_url": "https://gottsparkgolfclub.co.uk/prices-2023/",
+                    "checked_on": "2026-10-08"
+                },
+                {
+                    "key": "fee_status",
+                    "label": "Price status",
+                    "value": "2024 prices, not this year’s. Check the current price on the club’s website before you go.",
                     "source_url": "https://gottsparkgolfclub.co.uk/prices-2023/",
                     "checked_on": "2026-10-08"
                 },
@@ -587,7 +594,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "Last published list (Prices 2024; no newer list published) had visitor rates from £14.50; no current list, so no from-price shown. That price was for: Adult weekday. 2024 list: adult weekend/BH £17; twilight (2pm) £11.",
+                    "value": "Last published list (Prices 2024; no newer list published) had visitor rates from £14.50. No current list, so no from-price shown. That price was for: Adult weekday. 2024 list: adult weekend/BH £17. Twilight (2pm) £11.",
                     "source_url": "https://gottsparkgolfclub.co.uk/prices-2023/",
                     "checked_on": "2026-10-08"
                 },
@@ -643,7 +650,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£25 (Visitor, Monday to Friday (November to March), 'From £25')",
+                    "value": "£25 (Visitor, Monday to Friday, November to March)",
                     "source_url": "https://horsforthgolfclub.co.uk/visitors/green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -664,7 +671,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor, Monday to Friday, November to March (from). Weekends and bank holidays from £28 (Nov-Mar); April-October from £40 Mon-Fri, from £45 weekends/BH; members' guests £20-£25; juniors £10; weekend twilight after 4pm £35.",
+                    "value": "The from price is for: Visitor, Monday to Friday, November to March (from). Weekends and bank holidays from £28 (Nov-Mar). April-October from £40 Mon-Fri, from £45 weekends/BH. Members' guests £20-£25. Juniors £10. Weekend twilight after 4pm £35.",
                     "source_url": "https://horsforthgolfclub.co.uk/visitors/green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -775,7 +782,7 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
+                    "label": "Standard visitor green fee",
                     "value": "£35",
                     "source_url": "https://www.leedsgolfcentre.com/play/fees",
                     "checked_on": "2026-11-18"
@@ -790,14 +797,14 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current (undated), Wike Ridge, Monday to Friday morning (before 1pm)",
+                    "value": "current, Wike Ridge, Monday to Friday morning (before 1pm) (the club doesn’t date this price list)",
                     "source_url": "https://www.leedsgolfcentre.com/play/fees",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor, 18 holes Wike Ridge. Wike Ridge: Mon-Fri £35 before 1pm, £27.50 after 1pm; weekends/BH £45 before 1pm, £37.50 after 1pm; twilight (after 5pm) £22.50.",
+                    "value": "The from price is for: Visitor, 18 holes Wike Ridge. Wike Ridge: Mon-Fri £35 before 1pm, £27.50 after 1pm. Weekends/BH £45 before 1pm, £37.50 after 1pm. Twilight (after 5pm) £22.50.",
                     "source_url": "https://www.leedsgolfcentre.com/play/fees",
                     "checked_on": "2026-11-18"
                 },
@@ -902,7 +909,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Monday to Friday, winter 2026/27 (1 Nov 2026 - 31 Mar 2027). Spring shoulder 2027 (April) £95; summer 2027 (1 May - 30 Sept) £140. Winter group packages (8+ golfers, from 11.30am) on application.",
+                    "value": "The from price is for: Monday to Friday, winter 2026/27 (1 Nov 2026 - 31 Mar 2027). Spring shoulder 2027 (April) £95. Summer 2027 (1 May - 30 Sept) £140. Winter group packages (8+ golfers, from 11.30am) on application.",
                     "source_url": "https://www.sandmoorgolf.co.uk/visitors/green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -1014,7 +1021,14 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£33 (Visitor, weekday 18 holes (Monday - Thursday), Summer 2026)",
+                    "value": "£33 (Visitor, weekday 18 holes, Monday - Thursday, Summer 2026) (Summer 2026 rate, now ended)",
+                    "source_url": "https://themanorleeds.co.uk/golf/green-fees/",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "fee_status",
+                    "label": "Price status",
+                    "value": "Summer 2026 rate (until 31 October 2026), now ended. Check the current price on the club’s website before you go.",
                     "source_url": "https://themanorleeds.co.uk/golf/green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -1028,7 +1042,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor, weekday 18 holes (Monday - Thursday), Summer 2026 list. Weekday 9 holes £21; weekend (Fri-Sun/BH) 18 holes £42, 9 holes £26; members' guests £24-£29. Some online prices are discounted for upfront payment.",
+                    "value": "The from price is for: Visitor, weekday 18 holes (Monday - Thursday), Summer 2026 list. Weekday 9 holes £21. Weekend (Fri-Sun/BH) 18 holes £42, 9 holes £26. Members' guests £24-£29. Some online prices are discounted for upfront payment.",
                     "source_url": "https://themanorleeds.co.uk/golf/green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -1154,7 +1168,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor, 18 holes, Sunday to Friday, November & December 2026. 2026 list: January-March £35; April before 1330h £60, after £45; May £68 / £54; June-September £80 before 1330h, £62 1330-1700h, £35 after 1700h. County cards accepted after 1:30pm.",
+                    "value": "The from price is for: Visitor, 18 holes, Sunday to Friday, November & December 2026. 2026 list: January-March £35. April before 1330h £60, after £45. May £68 / £54. June-September £80 before 1330h, £62 1330-1700h, £35 after 1700h. County cards accepted after 1:30pm.",
                     "source_url": "https://www.wetherbygolfclub.co.uk/wp-content/uploads/2025/10/Visitors-Pricelist-2026.pdf",
                     "checked_on": "2026-11-18"
                 },
@@ -1244,15 +1258,15 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£10 (18 holes, 9-hole short course)",
+                    "label": "Green fee from (9 holes)",
+                    "value": "£6",
                     "source_url": "https://teetimegolfcentre.com/prices/",
                     "checked_on": "2026-10-08"
                 },
                 {
                     "key": "fee",
-                    "label": "9 holes",
-                    "value": "£6",
+                    "label": "18 holes, 9-hole short course",
+                    "value": "£10",
                     "source_url": "https://teetimegolfcentre.com/prices/",
                     "checked_on": "2026-10-08"
                 },
@@ -1266,7 +1280,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: 18 holes, 9-hole short course. 9 holes £6; concessions £5/£9. Trackman range: 50 balls £5.50, 100 balls £10. Club hire £3.",
+                    "value": "Concessions £5/£9. Trackman range: 50 balls £5.50, 100 balls £10. Club hire £3.",
                     "source_url": "https://teetimegolfcentre.com/prices/",
                     "checked_on": "2026-10-08"
                 },
@@ -1357,7 +1371,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£15 (Adults (18 and over), Winter Green Fees (from November 1st 2026))",
+                    "value": "£15",
                     "source_url": "https://douglasvalleygolfclub.co.uk/green-fees/",
                     "checked_on": "2026-10-08"
                 },
@@ -1378,7 +1392,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Adults (18 and over), winter from 1 November 2026. Seniors (60+) £12.50; juniors (under 18) £12.50.",
+                    "value": "The from price is for: Adults (18 and over), winter from 1 November 2026. Seniors (60+) £12.50. Juniors (under 18) £12.50.",
                     "source_url": "https://douglasvalleygolfclub.co.uk/green-fees/",
                     "checked_on": "2026-10-08"
                 },
@@ -1489,15 +1503,15 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£18 (Weekday and weekend visitors, 18 holes, Winter Green Fees)",
+                    "label": "Green fee from (9 holes)",
+                    "value": "£10",
                     "source_url": "https://www.westhoughtongolfclub.co.uk/",
                     "checked_on": "2026-10-08"
                 },
                 {
                     "key": "fee",
-                    "label": "9 holes",
-                    "value": "£10",
+                    "label": "Weekday and weekend visitors, 18 holes, Winter Green Fees",
+                    "value": "£18",
                     "source_url": "https://www.westhoughtongolfclub.co.uk/",
                     "checked_on": "2026-10-08"
                 },
@@ -1511,7 +1525,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Weekday and weekend visitors, 18 holes, winter. 9 holes £10; Lancashire County Card holders and members' guests £15 for 18 holes, £10 for 9 holes.",
+                    "value": "The £18 fee is for: Weekday and weekend visitors, 18 holes, winter. 9 holes £10. Lancashire County Card holders and members' guests £15 for 18 holes, £10 for 9 holes.",
                     "source_url": "https://www.westhoughtongolfclub.co.uk/",
                     "checked_on": "2026-10-08"
                 },
@@ -1728,14 +1742,14 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current (undated); 'Midweek from £30' (green fees vary by time of day)",
+                    "value": "current; 'Midweek from £30' (green fees vary by time of day) (the club doesn’t date this price list)",
                     "source_url": "https://www.burygolfclub.com/green-fees/",
                     "checked_on": "2026-10-08"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Without a member, midweek. Green fees vary by time of day: midweek from £30, weekend from £30; with a member £20.",
+                    "value": "The from price is for: Without a member, midweek. Green fees vary by time of day: midweek from £30, weekend from £30. With a member £20.",
                     "source_url": "https://www.burygolfclub.com/green-fees/",
                     "checked_on": "2026-10-08"
                 },
@@ -1847,14 +1861,14 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Winter Rates Nov 1st - Mar 31st (current, undated)",
+                    "value": "Winter Rates Nov 1st - Mar 31st (the club doesn’t date this price list)",
                     "source_url": "https://www.accringtongolfclub.com/green_fees",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Per round 18 holes, Mon - Fri, winter (1 Nov - 31 Mar). Winter weekends £30. Summer (1 Apr - 31 Oct): £30 weekdays, £35 Sat/Sun/BH; 9 holes £17.50. With a member: £20 (18 holes). Juniors (under 18) 50% reduction.",
+                    "value": "The from price is for: Per round 18 holes, Mon - Fri, winter (1 Nov - 31 Mar). Winter weekends £30. Summer (1 Apr - 31 Oct): £30 weekdays, £35 Sat/Sun/BH. 9 holes £17.50. With a member: £20 (18 holes). Juniors (under 18) 50% reduction.",
                     "source_url": "https://www.accringtongolfclub.com/green_fees",
                     "checked_on": "2026-11-18"
                 },
@@ -1945,7 +1959,14 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£60 (Weekday, Green Fees 1st October to the 30th October)",
+                    "value": "£60 (Weekday, 1 - 30 October) (2026 rate, now ended)",
+                    "source_url": "https://www.lancastergc.co.uk/visitors_and_golf_days",
+                    "checked_on": "2026-10-08"
+                },
+                {
+                    "key": "fee_status",
+                    "label": "Price status",
+                    "value": "2026 rate (1 October – 30 October 2026), now ended. Check the current price on the club’s website before you go.",
                     "source_url": "https://www.lancastergc.co.uk/visitors_and_golf_days",
                     "checked_on": "2026-10-08"
                 },
@@ -2078,7 +2099,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£35 (2026 Visitor Green Fee Rates, 1st October Onwards (Winter Rate))",
+                    "value": "£35 (Visitor, winter rate from 1 October 2026)",
                     "source_url": "https://www.ashtonleagolfclub.co.uk/green_fees_and_booking",
                     "checked_on": "2026-11-18"
                 },
@@ -2092,7 +2113,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor, winter rate from 1 October 2026. Summer (1 April - 30 Sept 2026) £60; winter (1 Jan - 31 Mar 2026) £35.",
+                    "value": "The from price is for: Visitor, winter rate from 1 October 2026. Summer (1 April - 30 Sept 2026) £60. Winter (1 Jan - 31 Mar 2026) £35.",
                     "source_url": "https://www.ashtonleagolfclub.co.uk/green_fees_and_booking",
                     "checked_on": "2026-11-18"
                 },
@@ -2225,14 +2246,14 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current (undated)",
+                    "value": "Current (the club doesn’t date this price list)",
                     "source_url": "https://www.bacupgolfclub.co.uk/visitors",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Monday - Friday. Weekend (incl. BH) £22; juniors free with a paying visitor.",
+                    "value": "The from price is for: Monday - Friday. Weekend (incl. BH) £22. Juniors free with a paying visitor.",
                     "source_url": "https://www.bacupgolfclub.co.uk/visitors",
                     "checked_on": "2026-11-18"
                 },
@@ -2316,7 +2337,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£22.50 (This season, 'mid-week green fees from £22.50 pp')",
+                    "value": "£22.50 (Visitor, midweek, this season)",
                     "source_url": "https://www.burnleygolfclub.com/green_fees",
                     "checked_on": "2026-11-18"
                 },
@@ -2330,7 +2351,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Mid-week, per person. Mid-week from £22.50 pp; weekend from £25 pp (book online to see offers).",
+                    "value": "The from price is for: Mid-week, per person. Mid-week from £22.50 pp. Weekend from £25 pp (book online to see offers).",
                     "source_url": "https://www.burnleygolfclub.com/green_fees",
                     "checked_on": "2026-11-18"
                 },
@@ -2421,14 +2442,14 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current (undated), weekdays until 12pm",
+                    "value": "current, weekdays until 12pm (the club doesn’t date this price list)",
                     "source_url": "https://www.chorleygolfclub.co.uk/green-fees-and-booking",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor 18 holes, weekdays until 12pm. Weekdays 12:10-2:50pm £40, 3pm onwards £35; Sundays £45; Lancashire County Card £25; £5 pp discount for 2-4 players.",
+                    "value": "The from price is for: Visitor 18 holes, weekdays until 12pm. Sundays £45. Lancashire County Card £25. £5 pp discount for 2-4 players.",
                     "source_url": "https://www.chorleygolfclub.co.uk/green-fees-and-booking",
                     "checked_on": "2026-11-18"
                 },
@@ -2561,14 +2582,14 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current (undated)",
+                    "value": "Current (the club doesn’t date this price list)",
                     "source_url": "https://colnegolfclub.com/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor. Member guest £15; junior (u19) £10.",
+                    "value": "The from price is for: Visitor. Member guest £15. Junior (u19) £10.",
                     "source_url": "https://colnegolfclub.com/",
                     "checked_on": "2026-11-18"
                 },
@@ -2652,14 +2673,14 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current (undated), 'Prices from £20 per person', book online for best price",
+                    "value": "current, 'Prices from £20 per person', book online for best price (the club doesn’t date this price list)",
                     "source_url": "https://www.loyalteegolf.co.uk/duxbury-park-golf-course/pay-play/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Green fee per person. Prices vary by tee time; book online.",
+                    "value": "The from price is for: Green fee per person. Prices vary by tee time. Book online.",
                     "source_url": "https://www.loyalteegolf.co.uk/duxbury-park-golf-course/pay-play/",
                     "checked_on": "2026-11-18"
                 },
@@ -2756,15 +2777,15 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£26 (Midweek 18 holes, Pay & Play 2026 Tariffs)",
+                    "label": "Green fee from (9 holes)",
+                    "value": "£14",
                     "source_url": "https://www.garstanggolf.co.uk/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee",
-                    "label": "9 holes",
-                    "value": "£14",
+                    "label": "Midweek, 18 holes, pay and play, 2026",
+                    "value": "£26",
                     "source_url": "https://www.garstanggolf.co.uk/",
                     "checked_on": "2026-11-18"
                 },
@@ -2778,7 +2799,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Midweek 18 holes. Midweek 9 holes £14, 27 £38, 36 £48; weekends/BH 18 holes £30 (9 holes £16 after 2pm), 36 £55.",
+                    "value": "The £26 fee is for: Midweek 18 holes.",
                     "source_url": "https://www.garstanggolf.co.uk/",
                     "checked_on": "2026-11-18"
                 },
@@ -2882,15 +2903,15 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£30 (Visitor 18 holes, 2026 Green Fees)",
+                    "label": "Green fee from (9 holes)",
+                    "value": "£15",
                     "source_url": "https://www.ghyllgolfclub.co.uk/green-fees",
                     "checked_on": "2026-10-08"
                 },
                 {
                     "key": "fee",
-                    "label": "9 holes",
-                    "value": "£15",
+                    "label": "Visitor, 18 holes, 2026",
+                    "value": "£30",
                     "source_url": "https://www.ghyllgolfclub.co.uk/green-fees",
                     "checked_on": "2026-10-08"
                 },
@@ -2904,7 +2925,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor 18 holes. 9 holes £15; with a member £25.",
+                    "value": "The £30 fee is for: Visitor 18 holes. 9 holes £15. With a member £25.",
                     "source_url": "https://www.ghyllgolfclub.co.uk/green-fees",
                     "checked_on": "2026-10-08"
                 },
@@ -3008,29 +3029,29 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£16 (18 holes)",
+                    "label": "Green fee from (9 holes)",
+                    "value": "£10",
                     "source_url": "https://highfieldgolfcourse.co.uk/green-fees/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee",
-                    "label": "9 holes",
-                    "value": "£10",
+                    "label": "18 holes",
+                    "value": "£16",
                     "source_url": "https://highfieldgolfcourse.co.uk/green-fees/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current (undated)",
+                    "value": "Current (the club doesn’t date this price list)",
                     "source_url": "https://highfieldgolfcourse.co.uk/green-fees/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: 18 holes. 9 holes £10.",
+                    "value": "The £16 fee is for: 18 holes. 9 holes £10.",
                     "source_url": "https://highfieldgolfcourse.co.uk/green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -3099,7 +3120,7 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
+                    "label": "Standard visitor green fee",
                     "value": "£30 (Visitors 18 holes weekday, per person, winter 2026-27)",
                     "source_url": "https://www.morecambegolfclub.com/green_fees",
                     "checked_on": "2026-11-18"
@@ -3121,7 +3142,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitors 18 holes weekday, winter (1 Nov 2026 - 31 Mar 2027). Winter weekend £35; Monday special £25; twilight (15:00-18:00) weekdays £25, weekends £30. Summer 2026: weekday £40, weekend £45, Monday special £27.50.",
+                    "value": "The from price is for: Visitors 18 holes weekday, winter (1 Nov 2026 - 31 Mar 2027). Winter weekend £35. Monday special £25. Summer 2026: weekday £40, weekend £45, Monday special £27.50.",
                     "source_url": "https://www.morecambegolfclub.com/green_fees",
                     "checked_on": "2026-11-18"
                 },
@@ -3205,7 +3226,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£19 (Weekday, winter season (16 holes), 1 November to mid-March)",
+                    "value": "£19 (Weekday, winter season, 16 holes, 1 November to mid-March)",
                     "source_url": "https://www.mytton-golf.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -3226,7 +3247,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: weekday, winter season, 16 holes (1 Nov to mid-March, weather dependent). Winter weekend £21; hotel residents (before 4pm) £19; juniors (under 16) £13. Summer season (mid-March to 31 October): weekdays 7-8am £22, 8am-2pm £26, 2-3:30pm £22, twilight from £20; weekends 6-11am £32, 11am-5pm £30, twilight £26; 9 holes after 4pm £11; juniors £14.",
+                    "value": "The from price is for: weekday, winter season, 16 holes (1 Nov to mid-March, weather dependent). Winter weekend £21. Hotel residents (before 4pm) £19. Juniors (under 16) £13. Summer season (mid-March to 31 October): weekdays 7-8am £22, 8am-2pm £26, 2-3:30pm £22, twilight from £20. Weekends 6-11am £32, 11am-5pm £30, twilight £26. 9 holes after 4pm £11. Juniors £14.",
                     "source_url": "https://www.mytton-golf.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -3337,15 +3358,15 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£24 (18 holes)",
+                    "label": "Green fee from (9 holes)",
+                    "value": "£14",
                     "source_url": "https://poultonlefyldegolfclub.co.uk/book-a-round/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee",
-                    "label": "9 holes",
-                    "value": "£14",
+                    "label": "18 holes",
+                    "value": "£24",
                     "source_url": "https://poultonlefyldegolfclub.co.uk/book-a-round/",
                     "checked_on": "2026-11-18"
                 },
@@ -3359,14 +3380,14 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current (undated)",
+                    "value": "Current (the club doesn’t date this price list)",
                     "source_url": "https://poultonlefyldegolfclub.co.uk/book-a-round/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: 18 holes. 9 holes £14; under 16: 9 holes £9, 18 holes £15.",
+                    "value": "The £24 fee is for: 18 holes. 9 holes £14. Under 16: 9 holes £9, 18 holes £15.",
                     "source_url": "https://poultonlefyldegolfclub.co.uk/book-a-round/",
                     "checked_on": "2026-11-18"
                 },
@@ -3492,7 +3513,14 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£75 (Standard rate, Monday to Friday, 18 holes, summer 31 March - 25 October 2026)",
+                    "value": "£75 (Summer 2026 rate, now ended)",
+                    "source_url": "https://www.prestongolfclub.com/visitors",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "fee_status",
+                    "label": "Price status",
+                    "value": "Summer 2026 rate (31 March – 25 October 2026), now ended. Check the current price on the club’s website before you go.",
                     "source_url": "https://www.prestongolfclub.com/visitors",
                     "checked_on": "2026-11-18"
                 },
@@ -3506,7 +3534,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: standard rate Mon-Fri, 18 holes, summer 2026 (season ended 25 October). Summer: Sunday £85; 9 holes £40; James Braid & County Card £50. No 2026/27 winter list yet - the page still shows winter 2025/26 (standard Mon-Sun excluding Saturdays £30, 9 holes £20). Buggies £35 per round / £45 per day; electric trolley £8.50; pull trolley £4 per round / £6 per day.",
+                    "value": "The from price is for: standard rate Mon-Fri, 18 holes, summer 2026 (season ended 25 October). Summer: Sunday £85. 9 holes £40. James Braid & County Card £50. No 2026/27 winter list yet - the page still shows winter 2025/26 (standard Mon-Sun excluding Saturdays £30, 9 holes £20). Buggies £35 per round / £45 per day. Electric trolley £8.50. Pull trolley £4 per round / £6 per day.",
                     "source_url": "https://www.prestongolfclub.com/visitors",
                     "checked_on": "2026-11-18"
                 },
@@ -3646,7 +3674,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Monday to Friday green fee, March 2027. 1 April - 30 September 2027 Mon-Fri £420; October 2027 & March 2028 £294; England Golf member rate £840 per tee time (April - September 2027). Weekend, bank holiday and 36-hole rates subject to availability.",
+                    "value": "The from price is for: Monday to Friday green fee, March 2027. 1 April - 30 September 2027 Mon-Fri £420. October 2027 & March 2028 £294. England Golf member rate £840 per tee time (April - September 2027).",
                     "source_url": "https://www.royallytham.org/golf/green-fees/",
                     "checked_on": "2026-10-08"
                 },
@@ -3765,7 +3793,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£80 (18 holes (morning), Mon - Fri, Nov/Dec 2026)",
+                    "value": "£80 (18 holes, morning, Mon - Fri, Nov/Dec 2026)",
                     "source_url": "https://www.stannesoldlinks.com/2021_and_2022_green_fees",
                     "checked_on": "2026-10-08"
                 },
@@ -3779,7 +3807,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: 18 holes (morning), Mon - Fri, Nov/Dec 2026. Afternoon after 1:30pm £80 (Mon-Thu and Fri); Sunday afternoon (twilight after 2pm) £80. 2027 rates published separately.",
+                    "value": "The from price is for: 18 holes (morning), Mon - Fri, Nov/Dec 2026. Afternoon after 1:30pm £80 (Mon-Thu and Fri). Sunday afternoon (twilight after 2pm) £80. 2027 rates published separately.",
                     "source_url": "https://www.stannesoldlinks.com/2021_and_2022_green_fees",
                     "checked_on": "2026-10-08"
                 },
@@ -3897,29 +3925,29 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£25 (Visitors 18 holes per round)",
+                    "label": "Green fee from (9 holes)",
+                    "value": "£18",
                     "source_url": "https://www.whalleygolfclub.co.uk/visitors/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee",
-                    "label": "9 holes",
-                    "value": "£18",
+                    "label": "Visitors 18 holes per round",
+                    "value": "£25",
                     "source_url": "https://www.whalleygolfclub.co.uk/visitors/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current (undated)",
+                    "value": "Current (the club doesn’t date this price list)",
                     "source_url": "https://www.whalleygolfclub.co.uk/visitors/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitors 18 holes per round. 9 holes £18; playing with a member £15.",
+                    "value": "The £25 fee is for: Visitors 18 holes per round. 9 holes £18. Playing with a member £15.",
                     "source_url": "https://www.whalleygolfclub.co.uk/visitors/",
                     "checked_on": "2026-11-18"
                 },
@@ -4045,7 +4073,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Monday - Friday, per person. Saturday & Sunday £60; member guest £30 (winter: £35 / £40 / £25).",
+                    "value": "The from price is for: Monday - Friday, per person. Saturday & Sunday £60. Member guest £30 (winter: £35 / £40 / £25).",
                     "source_url": "https://www.wilpshiregolfclub.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -4136,7 +4164,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Weekdays, per round (1 Apr 2026 - 31 Mar 2027). Weekday 4-ball £150; twilight after 4.30pm (summer only) £25; Sundays £45 (after 11.30am £37.50), 4-ball £160; members' guests £27.50.",
+                    "value": "The from price is for: Weekdays, per round (1 Apr 2026 - 31 Mar 2027). Twilight after 4.30pm (summer only) £25. Members' guests £27.50.",
                     "source_url": "https://www.northendengolfclub.com/green_fees",
                     "checked_on": "2026-11-18"
                 },
@@ -4241,7 +4269,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£40 (Visitors weekday, Green Fees 2025 / 2026, WEF 1st April 2026)",
+                    "value": "£40 (Visitor, weekday, from 1 April 2026)",
                     "source_url": "https://www.saddleworthgolfclub.org.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -4255,7 +4283,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitors weekday. Weekend £40 (afternoon only); County Card weekday £30, weekend £35 (afternoon only); guest with a member £25 weekday, £30 weekend.",
+                    "value": "The from price is for: Visitors weekday. Weekend £40 (afternoon only). County Card weekday £30, weekend £35 (afternoon only). Guest with a member £25 weekday, £30 weekend.",
                     "source_url": "https://www.saddleworthgolfclub.org.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -4352,15 +4380,15 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£20 (18 holes, standard price, winter 2026-27)",
+                    "label": "Green fee from (9 holes)",
+                    "value": "£14",
                     "source_url": "https://cheadlegolf.com/play/green-fees/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee",
-                    "label": "9 holes",
-                    "value": "£14",
+                    "label": "18 holes, standard price, winter 2026-27",
+                    "value": "£20",
                     "source_url": "https://cheadlegolf.com/play/green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -4374,7 +4402,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: 18 holes, standard price, winter (1 Nov 2026 - 31 Mar 2027). Winter 9 holes £14; with a member £17 (9 holes £12). Summer (1 Apr - 31 Oct 2026): 18 holes £39, 9 holes £25.",
+                    "value": "The £20 fee is for: 18 holes, standard price, winter (1 Nov 2026 - 31 Mar 2027). Winter 9 holes £14. With a member £17 (9 holes £12). Summer (1 Apr - 31 Oct 2026): 18 holes £39, 9 holes £25.",
                     "source_url": "https://cheadlegolf.com/play/green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -4479,14 +4507,14 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current (undated), page updated 22 Oct 2026",
+                    "value": "current, page updated 22 Oct 2026 (the club doesn’t date this price list)",
                     "source_url": "https://www.houldsworthgolfclub.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Mon - Fri, without a member. Weekend & public hols without a member £40 before 2pm, £35 after 2pm; with a member £20 / £25.",
+                    "value": "The from price is for: Mon - Fri, without a member. Weekend & public hols without a member £40 before 2pm, £35 after 2pm. With a member £20 / £25.",
                     "source_url": "https://www.houldsworthgolfclub.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -4556,7 +4584,14 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£40 (Weekday AM)",
+                    "value": "£40 (Weekday AM) (2026 rate, now ended)",
+                    "source_url": "https://www.marplegolfclub.co.uk/green-fees",
+                    "checked_on": "2026-10-08"
+                },
+                {
+                    "key": "fee_status",
+                    "label": "Price status",
+                    "value": "2026 rate (until 31 October 2026), now ended. Check the current price on the club’s website before you go.",
                     "source_url": "https://www.marplegolfclub.co.uk/green-fees",
                     "checked_on": "2026-10-08"
                 },
@@ -4570,7 +4605,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Weekday AM. Weekday PM (until 4pm) £35; twilight (4pm on) £25; weekend AM £45, PM £40. March all day £22.50 / £27.50.",
+                    "value": "The from price is for: Weekday AM. Weekday PM (until 4pm) £35. Twilight (4pm on) £25. Weekend AM £45, PM £40. March all day £22.50 / £27.50.",
                     "source_url": "https://www.marplegolfclub.co.uk/green-fees",
                     "checked_on": "2026-10-08"
                 },
@@ -4654,21 +4689,21 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£27 (Monday to Friday, Winter Rates (Nov-Mar))",
+                    "value": "£27 (Monday to Friday, Winter Rates, Nov-Mar)",
                     "source_url": "https://www.gathurstgc.co.uk/golf/visitors-green-fees/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Winter Rates (Nov-Mar), current (undated)",
+                    "value": "Winter Rates (Nov-Mar), current (the club doesn’t date this price list)",
                     "source_url": "https://www.gathurstgc.co.uk/golf/visitors-green-fees/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Monday to Friday, winter (Nov-Mar). Winter Saturday & Sunday £35; guest of a member £18; junior guest £6.",
+                    "value": "The from price is for: Monday to Friday, winter (Nov-Mar). Winter Saturday & Sunday £35. Guest of a member £18. Junior guest £6.",
                     "source_url": "https://www.gathurstgc.co.uk/golf/visitors-green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -4920,14 +4955,14 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current (undated)",
+                    "value": "Current (the club doesn’t date this price list)",
                     "source_url": "https://www.hindleyhallgolfclub.co.uk/green_fees",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Standard visitor, 18 holes, Monday to Friday. Weekend/BH visitor £40; members guest £20.",
+                    "value": "The from price is for: Standard visitor, 18 holes, Monday to Friday. Weekend/BH visitor £40. Members guest £20.",
                     "source_url": "https://www.hindleyhallgolfclub.co.uk/green_fees",
                     "checked_on": "2026-11-18"
                 },
@@ -5011,7 +5046,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "No visitor green fees November 2026 - February 2027. Visitor green fee March 2027 £320; April - September 2027 £420; October 2027 £370. Golf and lunch (Tuesday) April - September 2027 £480.",
+                    "value": "No visitor green fees November 2026 - February 2027. Visitor green fee March 2027 £320. April - September 2027 £420. October 2027 £370. Golf and lunch (Tuesday) April - September 2027 £480.",
                     "source_url": "https://www.royal-liverpool-golf.com/Visitor-Tee-Booking",
                     "checked_on": "2026-11-18"
                 },
@@ -5136,29 +5171,29 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£28 (Heritage Course, 18 holes)",
+                    "label": "Green fee from (9 holes)",
+                    "value": "£16.50",
                     "source_url": "https://adlingtongolfcentre.co.uk/prices/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee",
-                    "label": "9 holes",
-                    "value": "£16.50",
+                    "label": "Heritage Course, 18 holes",
+                    "value": "£28",
                     "source_url": "https://adlingtongolfcentre.co.uk/prices/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current (undated), Heritage Course standard price",
+                    "value": "current, Heritage Course standard price (the club doesn’t date this price list)",
                     "source_url": "https://adlingtongolfcentre.co.uk/prices/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Heritage Course, 18 holes. Heritage Course 9 holes £16.50; Academy Course 9 holes £13, 18 holes £21.50; concessions and golf-card discounts available. Range 25 balls £6.50.",
+                    "value": "The £28 fee is for: Heritage Course, 18 holes. Heritage Course 9 holes £16.50. Academy Course 9 holes £13, 18 holes £21.50. Concessions and golf-card discounts available. Range 25 balls £6.50.",
                     "source_url": "https://adlingtongolfcentre.co.uk/prices/",
                     "checked_on": "2026-11-18"
                 },
@@ -5227,7 +5262,7 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
+                    "label": "Standard visitor green fee",
                     "value": "£45 (Visitor 18 holes, Monday, Tuesday, Thursday, winter 2026-27)",
                     "source_url": "https://www.knutsfordgolf.com/green-fees",
                     "checked_on": "2026-11-18"
@@ -5256,7 +5291,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor 18 holes, Monday, Tuesday, Thursday, winter (1 Nov 2026 - 31 Mar 2027). Friday & Sunday £50; off-peak after 1pm £40; 9 holes £30 / £35; junior visitor 18 holes £25, 9 holes £15. Member guest £25. Buggy £30 (18 holes) for visitors.",
+                    "value": "The from price is for: Visitor 18 holes, Monday, Tuesday, Thursday, winter (1 Nov 2026 - 31 Mar 2027). Friday & Sunday £50. Off-peak after 1pm £40. 9 holes £30 / £35. Junior visitor 18 holes £25, 9 holes £15. Member guest £25. Buggy £30 (18 holes) for visitors.",
                     "source_url": "https://www.knutsfordgolf.com/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -5437,15 +5472,15 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£38 (Visitor, weekday before 10 am, from 1st April 2026)",
+                    "label": "Green fee from (9 holes)",
+                    "value": "£20",
                     "source_url": "https://www.alderseygreengolfclub.co.uk/visitors/visitors-green-fees/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee",
-                    "label": "9 holes",
-                    "value": "£20",
+                    "label": "Visitor, weekday before 10 am, from 1st April 2026",
+                    "value": "£38",
                     "source_url": "https://www.alderseygreengolfclub.co.uk/visitors/visitors-green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -5466,7 +5501,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor, weekday before 10am (from 1 April 2026). Weekday 10am-4pm £32, after 4pm £22; weekend/BH before 10am £42, 10am-2pm £38, 2-4pm £32, after 4pm £27; 9 holes weekday £20; with a member £22 weekday / £27 weekend; County Card weekday £27. Buggy £32, pull trolley £5.",
+                    "value": "The £38 fee is for: Visitor, weekday before 10am (from 1 April 2026). Weekday 10am-4pm £32, after 4pm £22. Weekend/BH before 10am £42, 10am-2pm £38, 2-4pm £32, after 4pm £27. 9 holes weekday £20. With a member £22 weekday / £27 weekend. County Card weekday £27. Buggy £32, pull trolley £5.",
                     "source_url": "https://www.alderseygreengolfclub.co.uk/visitors/visitors-green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -5551,6 +5586,13 @@
                     "key": "status",
                     "label": "Status",
                     "value": "Open",
+                    "source_url": "https://www.delameregolf.co.uk/golf/visitors-green-fees/",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "fee_status",
+                    "label": "Price status",
+                    "value": "2025 prices (May – September 2025), not this year’s. Check the current price on the club’s website before you go.",
                     "source_url": "https://www.delameregolf.co.uk/golf/visitors-green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -5683,14 +5725,14 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Day Visitors In The Winter (1st Oct - 31st March), current (undated)",
+                    "value": "Day Visitors In The Winter (1st Oct - 31st March), current (the club doesn’t date this price list)",
                     "source_url": "https://www.eatongolfclub.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Over 18, weekdays. Winter weekends/BH £70; summer (1 Apr - 30 Sept) £80 / £95; Cheshire Union Cards winter £40 / £50.",
+                    "value": "The from price is for: Over 18, weekdays. Winter weekends/BH £70. Summer (1 Apr - 30 Sept) £80 / £95. Cheshire Union Cards winter £40 / £50.",
                     "source_url": "https://www.eatongolfclub.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -5786,13 +5828,6 @@
                     "checked_on": "2026-11-02"
                 },
                 {
-                    "key": "fee",
-                    "label": "18 holes, weekday",
-                    "value": "£30",
-                    "source_url": "https://www.helsbygolfclub.org/green-fee-rates-20262027",
-                    "checked_on": "2026-11-02"
-                },
-                {
                     "key": "fee_season",
                     "label": "Price list",
                     "value": "Winter Rates 26/27",
@@ -5802,7 +5837,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "Mon-Thu summer £50, winter £30; Friday & Sunday £60 / £40; County Cards £40 Mon-Fri.",
+                    "value": "Mon-Thu summer £50, winter £30. Friday & Sunday £60 / £40. County Cards £40 Mon-Fri.",
                     "source_url": "https://www.helsbygolfclub.org/green-fee-rates-20262027",
                     "checked_on": "2026-11-02"
                 },
@@ -5921,7 +5956,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Weekday casual visitor, 18 holes (1 Nov 2026 - 28 Feb 2027), includes £2 insurance charge. Summer (1 Apr - 30 Sept 2026) £40; March/October £35; all day £50 (summer); with a member £15-£20; off-peak from £25.",
+                    "value": "The from price is for: Weekday casual visitor, 18 holes (1 Nov 2026 - 28 Feb 2027), includes £2 insurance charge. Summer (1 Apr - 30 Sept 2026) £40. March/October £35. All day £50 (summer). With a member £15-£20. Off-peak from £25.",
                     "source_url": "https://www.birchwoodgolfclub.co.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -6005,21 +6040,21 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£25 (Autumn/Winter Season 1st October to 31st March £25 (weekday))",
+                    "value": "£25 (Weekday, autumn/winter season, 1 October - 31 March)",
                     "source_url": "https://www.turtongolfclub.com/green_fees_and_societies",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Autumn/Winter season, 1 October - 31 March (year not stated, undated)",
+                    "value": "Autumn/Winter season, 1 October - 31 March (the club doesn’t date this price list)",
                     "source_url": "https://www.turtongolfclub.com/green_fees_and_societies",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor green fee, weekday or weekend, autumn/winter season. Spring/summer (1 April - 30 September) £40 weekday / £50 weekend; 4-ball: 4 play for the price of 3; Monday & Friday off-peak prices from the pro. Stay and play packages are with a nearby hotel (not on site).",
+                    "value": "The from price is for: Visitor green fee, weekday or weekend, autumn or winter season. Spring/summer (1 April - 30 September) £40 weekday / £50 weekend. Monday & Friday off-peak prices from the pro. Stay and play packages are with a nearby hotel (not on site).",
                     "source_url": "https://www.turtongolfclub.com/green_fees_and_societies",
                     "checked_on": "2026-11-18"
                 },
@@ -6117,21 +6152,21 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£20 (Visitor Fees ... Monday – Thursday £20)",
+                    "value": "£20 (Visitor, Monday - Thursday)",
                     "source_url": "https://greatleverandfarnworthgolfclub.co.uk/visitor-fees/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current (undated)",
+                    "value": "Current (the club doesn’t date this price list)",
                     "source_url": "https://greatleverandfarnworthgolfclub.co.uk/visitor-fees/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor green fee, Monday to Thursday. Friday £25; weekends & bank holidays £30 until 3pm, £25 from 3pm; with a member £15.",
+                    "value": "The from price is for: Visitor green fee, Monday to Thursday. Friday £25. Weekends & bank holidays £30 until 3pm, £25 from 3pm. With a member £15.",
                     "source_url": "https://greatleverandfarnworthgolfclub.co.uk/visitor-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -6222,21 +6257,21 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£20 (Monday - Friday without a member, 18 holes, winter (1 Nov - 31 Mar))",
+                    "value": "£20",
                     "source_url": "https://pikefold.co.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "1 November - 31 March (undated)",
+                    "value": "1 November - 31 March (the club doesn’t date this price list)",
                     "source_url": "https://pikefold.co.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor without a member, 18 holes, Monday to Friday, winter (1 Nov - 31 Mar). Winter Saturday & Sunday without a member £25; with a member £15; junior with a member £10. Summer (1 Apr - 31 Oct): £35 weekday, £40 weekend, with a member £20, junior with a member £15.",
+                    "value": "The from price is for: Visitor without a member, 18 holes, Monday to Friday, winter (1 Nov - 31 Mar). Winter Saturday & Sunday without a member £25. With a member £15. Junior with a member £10. Summer (1 Apr - 31 Oct): £35 weekday, £40 weekend, with a member £20, junior with a member £15.",
                     "source_url": "https://pikefold.co.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -6341,7 +6376,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£25 (Green Fee Rates 2026 ... Visitor Price after 1300h £25.00 - £32.00)",
+                    "value": "£25 (Visitor after 1pm, 2026 rates)",
                     "source_url": "https://www.bradleyhallgolf.co.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -6355,7 +6390,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor, after 1pm (price varies £25-£32), Sunday to Friday. Visitor before 11.30am £40 (Sun-Fri); after 1pm £25-£32; members' guests £25; no visitors on Saturday.",
+                    "value": "The from price is for: Visitor, after 1pm (price varies £25-£32), Sunday to Friday. Visitor before 11.30am £40 (Sun-Fri). After 1pm £25-£32. Members' guests £25. No visitors on Saturday.",
                     "source_url": "https://www.bradleyhallgolf.co.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -6452,29 +6487,29 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£30 (Visitor, 18 holes (twice round), Mon - Fri, Winter Rates 1 Nov - 31 Mar)",
+                    "label": "Green fee from (9 holes)",
+                    "value": "£22",
                     "source_url": "https://www.aegc.co.uk/visitors/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee",
-                    "label": "9 holes",
-                    "value": "£22",
+                    "label": "Visitor green fee",
+                    "value": "£30",
                     "source_url": "https://www.aegc.co.uk/visitors/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Winter rates, 1 November - 31 March (undated)",
+                    "value": "Winter rates, 1 November - 31 March (the club doesn’t date this price list)",
                     "source_url": "https://www.aegc.co.uk/visitors/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor, 18 holes (twice round), Monday to Friday, winter (1 Nov - 31 Mar). Winter: 9 holes £22 Mon-Fri; Sat-Sun £36 (18) / £25 (9); member guest £22 / £15. Summer (1 Apr - 31 Oct): Mon-Fri £45 (18) / £30 (9); Sat-Sun £52 / £35. 5% discount for booking online.",
+                    "value": "The £30 fee is for: Visitor, 18 holes (twice round), Monday to Friday, winter (1 Nov - 31 Mar). Winter: 9 holes £22 Mon-Fri. Member guest £22 / £15. Sat-Sun £52 / £35. 5% discount for booking online.",
                     "source_url": "https://www.aegc.co.uk/visitors/",
                     "checked_on": "2026-11-18"
                 },
@@ -6572,7 +6607,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£50 (Winter (Oct - March) ... Casual and Small Groups (up to 2 Tee Slots) - Standard Rate ... £50 per person)",
+                    "value": "£50 (Casual visitor, standard rate, winter, October - March)",
                     "source_url": "https://www.astburygolfclub.com/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -6586,7 +6621,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor standard rate, casual and small groups (up to 2 tee slots), winter. Summer (April - September 2026) standard £60; county card & iGolfers 18 holes £35 summer / £27 winter; juniors £30 / £25; 18-hole 4-ball discounted rate £200 / £165 per tee time; summer twilight 4-ball £160.",
+                    "value": "Summer (April - September 2026) standard £60. County card & iGolfers 18 holes £35 summer / £27 winter. Juniors £30 / £25.",
                     "source_url": "https://www.astburygolfclub.com/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -6670,21 +6705,21 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£27 (Winter Green Fees 1st October to 31st March ... 18 Holes ... Weekday ... 1 Ball £27.00)",
+                    "value": "£27 (Weekday, 18 holes, 1 ball, winter, 1 October - 31 March)",
                     "source_url": "https://www.maccgolfclub.co.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Winter, 1 October - 31 March (undated)",
+                    "value": "Winter, 1 October - 31 March (the club doesn’t date this price list)",
                     "source_url": "https://www.maccgolfclub.co.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor, 18 holes, weekday, one player, winter. Winter: weekend & bank holidays £30; 12 holes £21 weekday / £24 weekend; with a member £20. Summer (1 April - 30 September): £35 weekday / £40 weekend; county card £10 off (summer) / £5 off (winter). Buggy £35 visitors, pull trolley £7.50.",
+                    "value": "The from price is for: Visitor, 18 holes, weekday, one player, winter. Winter: weekend & bank holidays £30. 12 holes £21 weekday / £24 weekend. With a member £20. Summer (1 April - 30 September): £35 weekday / £40 weekend. County card £10 off (summer) / £5 off (winter). Buggy £35 visitors, pull trolley £7.50.",
                     "source_url": "https://www.maccgolfclub.co.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -6775,7 +6810,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£24.10 (Weekday Green Fees Non-members ... 18 holes Adults £24.10)",
+                    "value": "£24.10 (Adult non-member, 18 holes, weekday)",
                     "source_url": "https://www.woodsidegolf.co.uk/download/woodside-green-fees.pdf",
                     "checked_on": "2026-11-18"
                 },
@@ -6789,14 +6824,14 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current (undated)",
+                    "value": "Current (the club doesn’t date this price list)",
                     "source_url": "https://www.woodsidegolf.co.uk/download/woodside-green-fees.pdf",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Adult non-member, 18 holes, weekday. Weekend & bank holiday 18 holes £27.20; 9 holes £18.10 weekday / £21.30 weekend; seniors (over 60) £23.10 weekday 18 holes; juniors £13.95 / £17.20. Buggy hire and club hire available. Footgolf and mini golf on site.",
+                    "value": "The from price is for: Adult non-member, 18 holes, weekday. Weekend & bank holiday 18 holes £27.20. 9 holes £18.10 weekday / £21.30 weekend. Seniors (over 60) £23.10 weekday 18 holes. Juniors £13.95 / £17.20. Buggy hire and club hire available. Footgolf and mini golf on site.",
                     "source_url": "https://www.woodsidegolf.co.uk/download/woodside-green-fees.pdf",
                     "checked_on": "2026-11-18"
                 },
@@ -6901,7 +6936,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£35 (Below you will find our current Green Fees for the Summer 2026. Visitor SUMMER Rates 18 HOLES Monday - Friday = £35)",
+                    "value": "£35 (Visitor, 18 holes, Monday - Friday, Summer 2026)",
                     "source_url": "https://www.pryorshayes.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -6915,7 +6950,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor, 18 holes, Monday to Friday. Weekend £40; 9 holes £23 weekday / £25 weekend. Buggy £25, GPS Motocaddy £15.",
+                    "value": "The from price is for: Visitor, 18 holes, Monday to Friday. Weekend costs £40. 9 holes £23 weekday / £25 weekend. Buggy £25, GPS Motocaddy £15.",
                     "source_url": "https://www.pryorshayes.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -7026,13 +7061,6 @@
                 },
                 {
                     "key": "fee",
-                    "label": "18 holes, weekday",
-                    "value": "£40",
-                    "source_url": "https://www.harwoodgolfclub.com/visitors/",
-                    "checked_on": "2026-11-18"
-                },
-                {
-                    "key": "fee",
                     "label": "18 holes, weekend",
                     "value": "£55",
                     "source_url": "https://www.harwoodgolfclub.com/visitors/",
@@ -7048,14 +7076,14 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current (undated)",
+                    "value": "Current (the club doesn’t date this price list)",
                     "source_url": "https://www.harwoodgolfclub.com/visitors/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: 18 holes, visitor without a member, midweek. Weekend £55. Juniors under 18 £15 midweek, £20 weekend. With a member £20 midweek, £25 weekend (juniors £10). Society packages from £35.",
+                    "value": "The from price is for: 18 holes, visitor without a member, midweek. Weekend costs £55. Juniors under 18 £15 midweek, £20 weekend. With a member £20 midweek, £25 weekend (juniors £10). Society packages from £35.",
                     "source_url": "https://www.harwoodgolfclub.com/visitors/",
                     "checked_on": "2026-11-18"
                 },
@@ -7202,7 +7230,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Weekday visitor, Monday - Friday, winter. Weekend visitor £40; member guest £22.50 weekday / £25 weekend. Buggy £25.",
+                    "value": "The from price is for: Weekday visitor, Monday - Friday, winter. Weekend visitor £40. Member guest £22.50 weekday / £25 weekend. Buggy £25.",
                     "source_url": "https://alsagergolfclub.co.uk/green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -7287,6 +7315,13 @@
                     "key": "status",
                     "label": "Status",
                     "value": "Open",
+                    "source_url": "https://www.fairmont.com/en/hotels/mere/fairmont-cheshire-the-mere/offers/pay-and-play-offer.html",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "fee_season",
+                    "label": "Price list",
+                    "value": "Current",
                     "source_url": "https://www.fairmont.com/en/hotels/mere/fairmont-cheshire-the-mere/offers/pay-and-play-offer.html",
                     "checked_on": "2026-11-18"
                 },
@@ -7390,15 +7425,22 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£120 (Green Fees 2026 ... Weekdays Weekends & Holidays Summer Season (1st April - 31st October) 18 Holes £130 £120)",
+                    "label": "Standard visitor green fee",
+                    "value": "£120 (Summer 2026 rate, now ended)",
                     "source_url": "https://sandiwaygolf.co.uk/visit/",
                     "checked_on": "2026-10-08"
                 },
                 {
                     "key": "fee",
                     "label": "Twilight",
-                    "value": "£100",
+                    "value": "£100 (Summer 2026 rate, now ended)",
+                    "source_url": "https://sandiwaygolf.co.uk/visit/",
+                    "checked_on": "2026-10-08"
+                },
+                {
+                    "key": "fee_status",
+                    "label": "Price status",
+                    "value": "Summer 2026 rate (1 April – 31 October 2026), now ended. Check the current price on the club’s website before you go.",
                     "source_url": "https://sandiwaygolf.co.uk/visit/",
                     "checked_on": "2026-10-08"
                 },
@@ -7412,7 +7454,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor, 18 holes, weekends & holidays (as printed). Weekdays £130 (as printed; weekend column shows £120); twilight after 4pm £100 (weekdays); juniors £35. Buggies £40. Deposit taken when booking online.",
+                    "value": "The from price is for: Visitor, 18 holes, weekends & holidays (as printed). Weekdays £130 (as printed; weekend column shows £120). Twilight after 4pm £100 (weekdays). Juniors £35. Buggies £40. Deposit taken when booking online.",
                     "source_url": "https://sandiwaygolf.co.uk/visit/",
                     "checked_on": "2026-10-08"
                 },
@@ -7523,8 +7565,8 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£15 (Pay As You Play Pricing 18 Holes (Mondays) Adult - £15)",
+                    "label": "Standard visitor green fee",
+                    "value": "£15 (Adult, 18 holes, Mondays only, pay as you play)",
                     "source_url": "https://kal.org.uk/bpgc/bpgc-payp/",
                     "checked_on": "2026-11-18"
                 },
@@ -7543,9 +7585,16 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "fee_season",
+                    "label": "Price list",
+                    "value": "Current",
+                    "source_url": "https://kal.org.uk/bpgc/bpgc-payp/",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Adult, 18 holes, Monday. Tue-Fri 18 holes £23; twilight 10 holes £14; junior £10-£12; buggy £30; 4-ball £60 (Mon) / £84 (Tue-Fri). Floodlit driving range and golf simulator.",
+                    "value": "The from price is for: Adult, 18 holes, Monday. Tue-Fri 18 holes £23. Twilight 10 holes £14. Junior £10-£12. Buggy £30. Floodlit driving range and golf simulator.",
                     "source_url": "https://kal.org.uk/bpgc/bpgc-payp/",
                     "checked_on": "2026-11-18"
                 },
@@ -7622,14 +7671,21 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£45 (Mon - Fri: £45 Per Round or £70 for a Full Day)",
+                    "value": "£45 (Visitor, Monday - Friday, per round)",
+                    "source_url": "https://cleckheatongolfclub.co.uk/visitors/green-fees/",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "fee_season",
+                    "label": "Price list",
+                    "value": "Current",
                     "source_url": "https://cleckheatongolfclub.co.uk/visitors/green-fees/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor, per round. Full day £70; four-ball round £160; same rates at weekends (full day Sunday only). Club says fees vary by time of day, week and year - check with the pro shop.",
+                    "value": "The from price is for: Visitor, per round. Full day £70. Four-ball round £160. Same rates at weekends (full day Sunday only). Club says fees vary by time of day, week and year - check with the pro shop.",
                     "source_url": "https://cleckheatongolfclub.co.uk/visitors/green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -7705,15 +7761,15 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£40 (18 holes, per person for one to three golfers, winter 1 November 2026 - 28 February 2027)",
+                    "label": "Green fee from (9 holes)",
+                    "value": "£20",
                     "source_url": "https://www.fleetwoodgolf.co.uk/visitor_information",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee",
-                    "label": "9 holes",
-                    "value": "£20",
+                    "label": "Visitor green fee",
+                    "value": "£40",
                     "source_url": "https://www.fleetwoodgolf.co.uk/visitor_information",
                     "checked_on": "2026-11-18"
                 },
@@ -7727,7 +7783,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: 18 holes, one to three golfers, winter programme 1 Nov 2026 - 28 Feb 2027. Winter: groups of 4+ £35 each; 10-16 holes £30; 9 holes £20. Lancashire Golf Union and reciprocal club members £30 / £20 / £15. Winter rules: fairways not in use, discounted fee if fewer holes are open. 2026 season list: off peak (Mar-May, Oct) £60, peak (Jun-Sep) £70; juniors (under 19) £35.",
+                    "value": "The £40 fee is for: 18 holes, one to three golfers, winter programme 1 Nov 2026 - 28 Feb 2027. Winter: groups of 4+ £35 each. 10-16 holes £30. 9 holes £20. Lancashire Golf Union and reciprocal club members £30 / £20 / £15. Winter rules: fairways not in use, discounted fee if fewer holes are open. 2026 season list: off peak (Mar-May, Oct) £60, peak (Jun-Sep) £70. Juniors (under 19) £35.",
                     "source_url": "https://www.fleetwoodgolf.co.uk/visitor_information",
                     "checked_on": "2026-11-18"
                 },
@@ -7838,15 +7894,22 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£34 (2026 Green Fee Rates Monday – Friday – 1 st April 2026 – 31 st October 2026 ... Monday – Friday (until 4.00pm) ... Visitor £34.00)",
+                    "label": "Standard visitor green fee",
+                    "value": "£34 (2026 rate, now ended)",
                     "source_url": "https://www.cookridgehall.co.uk/golf/the-course/tariffs-fees",
                     "checked_on": "2026-10-08"
                 },
                 {
                     "key": "fee",
                     "label": "Twilight",
-                    "value": "£25",
+                    "value": "£25 (2026 rate, now ended)",
+                    "source_url": "https://www.cookridgehall.co.uk/golf/the-course/tariffs-fees",
+                    "checked_on": "2026-10-08"
+                },
+                {
+                    "key": "fee_status",
+                    "label": "Price status",
+                    "value": "2026 rate (1 April – 31 October 2026), now ended. Check the current price on the club’s website before you go.",
                     "source_url": "https://www.cookridgehall.co.uk/golf/the-course/tariffs-fees",
                     "checked_on": "2026-10-08"
                 },
@@ -7860,7 +7923,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor, Monday-Friday until 4pm. Saturday and Sunday (after 12pm, until 4pm) £40; Twilight Xtra (every day after 5pm) £25; junior visitor £25.",
+                    "value": "The from price is for: Visitor, Monday-Friday until 4pm. Saturday and Sunday (after 12pm, until 4pm) £40. Twilight Xtra (every day after 5pm) £25. Junior visitor £25.",
                     "source_url": "https://www.cookridgehall.co.uk/golf/the-course/tariffs-fees",
                     "checked_on": "2026-10-08"
                 },
@@ -7965,7 +8028,14 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£50 (Greenfee Rates Summer 2026 ... Green Fees * April £60.00 * May – September £70.00 * October £50.00)",
+                    "value": "£50 (Visitor, October, Summer 2026 rates) (Summer 2026 rate, now ended)",
+                    "source_url": "https://www.howleyhall.co.uk/green-fees",
+                    "checked_on": "2026-10-08"
+                },
+                {
+                    "key": "fee_status",
+                    "label": "Price status",
+                    "value": "Summer 2026 rate (until 31 October 2026), now ended. Check the current price on the club’s website before you go.",
                     "source_url": "https://www.howleyhall.co.uk/green-fees",
                     "checked_on": "2026-10-08"
                 },
@@ -7979,7 +8049,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor, 18 holes, October. April £60; May-September £70; October £50. Fourball and dynamic-pricing offers through the casual booking link. Buggy £35, electric trolley £15, pull trolley £10.",
+                    "value": "The from price is for: Visitor, 18 holes, October. April £60. May-September £70. October £50. Fourball and dynamic-pricing offers through the casual booking link. Buggy £35, electric trolley £15, pull trolley £10.",
                     "source_url": "https://www.howleyhall.co.uk/green-fees",
                     "checked_on": "2026-10-08"
                 },
@@ -8091,7 +8161,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£100 (Visitor who is a member of a UK & Ireland golf club, 18 holes, November 2026 - February 2027)",
+                    "value": "£100",
                     "source_url": "https://www.moortown-golf-club.co.uk/visitors/visitors-green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -8188,8 +8258,8 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£20 (Prices Monday – Friday Single round 18 holes: without a member £20)",
+                    "label": "Standard visitor green fee",
+                    "value": "£20 (Without a member, Monday - Friday, single round, 18 holes)",
                     "source_url": "https://www.oldhamgolfclub.com/green-fees-2/",
                     "checked_on": "2026-11-18"
                 },
@@ -8208,9 +8278,16 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "fee_season",
+                    "label": "Price list",
+                    "value": "Current",
+                    "source_url": "https://www.oldhamgolfclub.com/green-fees-2/",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor without a member, 18 holes, Monday-Friday. Weekend 18 holes £25; 9 holes £14 weekday / £19 weekend; with a member £16 / £20. Oct 2026 - Mar 2027 after 1pm: 18 holes £14 weekday, £19 weekend. Juniors (under 18) 18 holes £12, 9 holes £10.",
+                    "value": "The from price is for: Visitor without a member, 18 holes, Monday-Friday. Weekend 18 holes £25. 9 holes £14 weekday / £19 weekend. With a member £16 / £20. Oct 2026 - Mar 2027 after 1pm: 18 holes £14 weekday, £19 weekend. Juniors (under 18) 18 holes £12, 9 holes £10.",
                     "source_url": "https://www.oldhamgolfclub.com/green-fees-2/",
                     "checked_on": "2026-11-18"
                 },
@@ -8301,14 +8378,21 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£35 (Visitors (Weekday) ... Golf Round Weekday - £35)",
+                    "value": "£35 (Visitor, weekday round)",
+                    "source_url": "https://www.blackleygolfclub.com/green_fees",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "fee_season",
+                    "label": "Price list",
+                    "value": "Current",
                     "source_url": "https://www.blackleygolfclub.com/green_fees",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor, golf round, weekday. Visitors at weekends and bank holidays £40; members' guests £25 weekday / £30 weekend. Buggy £35 per round.",
+                    "value": "The from price is for: Visitor, golf round, weekday. Visitors at weekends and bank holidays £40. Members' guests £25 weekday / £30 weekend. Buggy £35 per round.",
                     "source_url": "https://www.blackleygolfclub.com/green_fees",
                     "checked_on": "2026-11-18"
                 },
@@ -8392,7 +8476,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£20 (Fridays, Winter Green Fees (November to March))",
+                    "value": "£20 (Fridays, Winter Green Fees, November to March)",
                     "source_url": "https://www.mellorgolf.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -8476,7 +8560,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£35 (Visitor, 18 holes, weekday, 1st November 2026 to 31st March 2027)",
+                    "value": "£35",
                     "source_url": "https://www.rvgc.co.uk/visitors/green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -8490,7 +8574,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor, 18 holes, weekday (1 Nov 2026 - 31 Mar 2027). Winter weekends and bank holidays £40. Summer (1 Apr - 31 Oct 2026): weekday 18 holes £50 / day £60; weekends £60 / £70. County cards accepted.",
+                    "value": "The from price is for: Visitor, 18 holes, weekday (1 Nov 2026 - 31 Mar 2027). Winter weekends and bank holidays £40. Summer (1 Apr - 31 Oct 2026): weekday 18 holes £50 / day £60. Weekends £60 / £70. County cards accepted.",
                     "source_url": "https://www.rvgc.co.uk/visitors/green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -8580,15 +8664,15 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£40 ((1st Oct - 31st Mar) 9 Holes 18 Holes Visitor £20.00 £40.00)",
+                    "label": "Green fee from (9 holes)",
+                    "value": "£20",
                     "source_url": "https://www.halegolfclub.com/greenfees",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee",
-                    "label": "9 holes",
-                    "value": "£20",
+                    "label": "Visitor, 18 holes, 1 October - 31 March",
+                    "value": "£40",
                     "source_url": "https://www.halegolfclub.com/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -8602,7 +8686,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor, 18 holes (two loops of the 9), 1 October - 31 March. Visitor 1 Oct-31 Mar: 9 holes £20, 18 holes £40; 1 Apr-30 Sep: £28 / £56. 18 holes means booking a second tee time for the back 9.",
+                    "value": "Visitor 1 Oct-31 Mar: 9 holes £20, 18 holes £40.",
                     "source_url": "https://www.halegolfclub.com/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -8686,7 +8770,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£45 (Green Fees 2026 Standard Green Fees (Mon – Fri) – full days play £45.00)",
+                    "value": "£45 (Standard green fee, Monday - Friday, full day's play, 2026)",
                     "source_url": "https://www.salegolfclub.com/visitors/green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -8700,7 +8784,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor, full day's play, Monday-Friday (2026). 2026: Mon-Fri full day £45; Sundays and bank holidays full day £55. Buggy £30.",
+                    "value": "The from price is for: Visitor, full day's play, Monday-Friday (2026). 2026: Mon-Fri full day £45. Sundays and bank holidays full day £55. Buggy £30.",
                     "source_url": "https://www.salegolfclub.com/visitors/green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -8791,7 +8875,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£35 (Winter green fees (1st October- 31st March) ... Monday to Friday All day £35)",
+                    "value": "£35 (Monday to Friday, all day, winter, 1 October - 31 March)",
                     "source_url": "https://www.darringtongolfclub.com/golf/visitor-information/",
                     "checked_on": "2026-11-18"
                 },
@@ -8924,7 +9008,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£25 (Visitor (Monday - Friday) - 18 Holes, Green Fee Rate 2026/27)",
+                    "value": "£25 (Visitor, Monday - Friday - 18 Holes, Green Fee Rate 2026/27)",
                     "source_url": "https://lowlaithesgolfclub.co.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -8945,7 +9029,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor, 18 holes, Monday-Friday (2026/27 rate). Weekend and bank holiday £30 (9 holes same price); junior visitor (under 18) £15; members' guest £17.50 weekday / £20 weekend.",
+                    "value": "The from price is for: Visitor, 18 holes, Monday-Friday (2026/27 rate). Weekend and bank holiday £30 (9 holes same price). Junior visitor (under 18) £15. Members' guest £17.50 weekday / £20 weekend.",
                     "source_url": "https://lowlaithesgolfclub.co.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -9050,7 +9134,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£16 (Adults (Monday to Friday) 18 holes, Winter Pay and Play)",
+                    "value": "£16 (Adults, Monday to Friday 18 holes, Winter Pay and Play)",
                     "source_url": "https://www.wakefield.gov.uk/sport-and-leisure/sport-activities-and-classes/golf/golf-prices",
                     "checked_on": "2026-11-18"
                 },
@@ -9064,14 +9148,14 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Winter Pay and Play prices (undated)",
+                    "value": "Winter Pay and Play prices (the club doesn’t date this price list)",
                     "source_url": "https://www.wakefield.gov.uk/sport-and-leisure/sport-activities-and-classes/golf/golf-prices",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Adult pay and play, 18 holes, Monday to Friday, winter. Adult weekend 18 holes £18; juniors 18 holes £9. Buggy £25 non-member; trolley hire £3.80.",
+                    "value": "The from price is for: Adult pay and play, 18 holes, Monday to Friday, winter. Adult weekend 18 holes £18. Juniors 18 holes £9. Buggy £25 non-member. Trolley hire £3.80.",
                     "source_url": "https://www.wakefield.gov.uk/sport-and-leisure/sport-activities-and-classes/golf/golf-prices",
                     "checked_on": "2026-11-18"
                 },
@@ -9183,7 +9267,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£46.50 (Main Course Midweek ... £46.50 for 18 Holes)",
+                    "value": "£46.50 (Main Course, 18 holes, midweek)",
                     "source_url": "https://woolleyparkgolfclub.co.uk/prices",
                     "checked_on": "2026-11-18"
                 },
@@ -9197,7 +9281,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Main Course, 18 holes, midweek (from 1 April 2026). Main Course: midweek £46.50 (18) / £26 (9), weekend £57 / £31; day ticket £68 / £78. The Lodge: 9 holes £19.50 midweek / £22 weekend. Buggy £32; electric trolley £10; pull trolleys and club hire free.",
+                    "value": "The from price is for: Main Course, 18 holes, midweek (from 1 April 2026). Day ticket £68 / £78. The Lodge: 9 holes £19.50 midweek / £22 weekend. Buggy £32. Electric trolley £10. Pull trolleys and club hire free.",
                     "source_url": "https://woolleyparkgolfclub.co.uk/prices",
                     "checked_on": "2026-11-18"
                 },
@@ -9287,15 +9371,15 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£25 (18 Hole, Monday - Friday, 24 October 2026 - 31 March 2027)",
+                    "label": "Green fee from (9 holes)",
+                    "value": "£15",
                     "source_url": "https://www.poultonparkgolfclub.co.uk/green-fees-and-booking",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee",
-                    "label": "9 holes",
-                    "value": "£15",
+                    "label": "18 Hole, Monday - Friday, 24 October 2026 - 31 March 2027",
+                    "value": "£25",
                     "source_url": "https://www.poultonparkgolfclub.co.uk/green-fees-and-booking",
                     "checked_on": "2026-11-18"
                 },
@@ -9309,7 +9393,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor, 18 holes, Monday-Friday (24 Oct 2026 - 31 Mar 2027). Weekends and bank holidays £30; 9 holes £15 Mon-Fri / £20 weekends. Guest with a member 9 holes £12, 18 holes weekends £24.",
+                    "value": "The £25 fee is for: Visitor, 18 holes, Monday-Friday (24 Oct 2026 - 31 Mar 2027). Weekends and bank holidays £30. 9 holes £15 Mon-Fri / £20 weekends. Guest with a member 9 holes £12, 18 holes weekends £24.",
                     "source_url": "https://www.poultonparkgolfclub.co.uk/green-fees-and-booking",
                     "checked_on": "2026-11-18"
                 },
@@ -9400,7 +9484,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£30 (Strathtyrum Course, adult, 18 holes, 1 November 2026 - 31 March 2027 (fairway mats in use))",
+                    "value": "£30",
                     "source_url": "https://www.standrews.com/golf/courses/old-course",
                     "checked_on": "2026-11-18"
                 },
@@ -9421,7 +9505,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Strathtyrum Course, adult, 1 Nov 2026 - 31 Mar 2027, fairway mats in use. Same period: Old Course £180, New and Jubilee £80, Eden £40; Balgove (9 holes) £8. High season 2027 (19 April - 17 October): Old £380, New and Jubilee £165, Eden £85, Strathtyrum £65. Under-16 rates on each course page (under-18 from 1 April 2027).",
+                    "value": "The from price is for: Strathtyrum Course, adult, 1 Nov 2026 - 31 Mar 2027, fairway mats in use. Same period: Old Course £180, New and Jubilee £80, Eden £40. Balgove (9 holes) £8. High season 2027 (19 April - 17 October): Old £380, New and Jubilee £165, Eden £85, Strathtyrum £65. Under-16 rates on each course page (under-18 from 1 April 2027).",
                     "source_url": "https://www.standrews.com/golf/courses/old-course",
                     "checked_on": "2026-11-18"
                 },
@@ -9575,7 +9659,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: adult, Monday to Friday, November 2026 - February 2027. Same period Saturday/Sunday £175; juniors half price (£77.50 weekday). March 2027 £180 weekday / £205 weekend; April-September 2027 £320 / £350. Winter course work may bring temporary greens, bunker closures or a shorter course.",
+                    "value": "The from price is for: adult, Monday to Friday, November 2026 - February 2027. Same period Saturday/Sunday £175. Juniors half price (£77.50 weekday). March 2027 £180 weekday / £205 weekend. April-September 2027 £320 / £350. Winter course work may bring temporary greens, bunker closures or a shorter course.",
                     "source_url": "https://www.formbygolfclub.co.uk/play/play-formby/",
                     "checked_on": "2026-11-18"
                 },
@@ -9729,14 +9813,14 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current (undated 'from' prices)",
+                    "value": "Current (the club doesn’t date this price list)",
                     "source_url": "https://fulneckgolfclub.co.uk/the-course/fulneck-golf-club-green-fees/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "'From' prices (vary by time of day): 9 holes from £16 Mon-Fri, from £20 weekends and bank holidays; 18 holes from £21 Mon-Fri, from £26 weekends and bank holidays. Society packages from £25pp (min 12).",
+                    "value": "'From' prices (vary by time of day): 9 holes from £16 Mon-Fri, from £20 weekends and bank holidays. 18 holes from £21 Mon-Fri, from £26 weekends and bank holidays.",
                     "source_url": "https://fulneckgolfclub.co.uk/the-course/fulneck-golf-club-green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -9848,7 +9932,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: 18 holes, weekdays, winter (Jan-Feb and Nov-Dec 2026); no weekend visitor rate in those months. March 2026 £165 weekdays and weekends. Summer 2026: £250 April and October, £275 May-September; Sunday twilight after 3pm £195. 2027 winter £150 (March £185); 2027 summer £275 / £295. Winter weekday rates include coffee and a bacon roll; summer weekday rates include a Welsh breakfast or lunch. Juniors half the adult rate.",
+                    "value": "The from price is for: 18 holes, weekdays, winter (Jan-Feb and Nov-Dec 2026). No weekend visitor rate in those months. March 2026 £165 weekdays and weekends. Summer 2026: £250 April and October, £275 May-September. Sunday twilight after 3pm £195. 2027 winter £150 (March £185). 2027 summer £275 / £295. Winter weekday rates include coffee and a bacon roll. Summer weekday rates include a Welsh breakfast or lunch. Juniors half the adult rate.",
                     "source_url": "https://www.royalporthcawl.com/course/green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -10079,7 +10163,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current (undated)",
+                    "value": "Current (the club doesn’t date this price list)",
                     "source_url": "https://waltonhallgardens.co.uk/walton-hall-golf-course/",
                     "checked_on": "2026-11-18"
                 },
@@ -10191,7 +10275,7 @@
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: 9 holes, midweek or weekend, winter (4 Oct 2026 - 31 Mar 2027). 18 holes £25; with a member £15 (18) / £10 (9); juniors £15 (18) / £10 (9).",
+                    "value": "The from price is for: 9 holes, midweek or weekend, winter (4 Oct 2026 - 31 Mar 2027). 18 holes £25.",
                     "source_url": "https://www.ellandgolfclub.co.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -10260,8 +10344,8 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
-                    "value": "£25 (18 holes, Mon-Fri and Sun (from; varies))",
+                    "label": "Standard visitor green fee",
+                    "value": "£25 (18 holes, Mon-Fri and Sun, from; varies)",
                     "source_url": "https://www.rishtongolfclub.co.uk/visitors",
                     "checked_on": "2026-11-18"
                 },
@@ -10275,14 +10359,14 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current (undated)",
+                    "value": "Current (the club doesn’t date this price list)",
                     "source_url": "https://www.rishtongolfclub.co.uk/visitors",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: 18 holes, Mon-Fri and Sun (from; varies). 9 holes from £20; twilight from £10.",
+                    "value": "The from price is for: 18 holes, Mon-Fri and Sun (from; varies). 9 holes from £20. Twilight from £10.",
                     "source_url": "https://www.rishtongolfclub.co.uk/visitors",
                     "checked_on": "2026-11-18"
                 },
@@ -10373,23 +10457,51 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
+                    "value": "£15 (Adult, 9 holes, Monday - Friday)",
+                    "source_url": "https://brandonandthevillagegolfcourses.co.uk/village-prices-and-times/",
+                    "checked_on": "2026-11-28"
+                },
+                {
+                    "key": "fee",
+                    "label": "18 holes, weekday",
+                    "value": "£20",
+                    "source_url": "https://brandonandthevillagegolfcourses.co.uk/village-prices-and-times/",
+                    "checked_on": "2026-11-28"
+                },
+                {
+                    "key": "fee",
+                    "label": "18 holes, weekend",
+                    "value": "£22",
+                    "source_url": "https://brandonandthevillagegolfcourses.co.uk/village-prices-and-times/",
+                    "checked_on": "2026-11-28"
+                },
+                {
+                    "key": "fee",
+                    "label": "Twilight",
                     "value": "£15",
                     "source_url": "https://brandonandthevillagegolfcourses.co.uk/village-prices-and-times/",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-28"
+                },
+                {
+                    "key": "fee",
+                    "label": "Junior",
+                    "value": "£9",
+                    "source_url": "https://brandonandthevillagegolfcourses.co.uk/village-prices-and-times/",
+                    "checked_on": "2026-11-28"
                 },
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current (undated)",
+                    "value": "Current (the club doesn’t date this price list)",
                     "source_url": "https://brandonandthevillagegolfcourses.co.uk/village-prices-and-times/",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-28"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Adult 9 holes, Mon-Fri.",
+                    "value": "The from price is for: Adult, 9 holes, Monday - Friday. 18 holes £20 Monday - Friday. Weekends and bank holidays: 9 holes £16, 18 holes £22. OAPs and concessions: 9 holes £14, 18 holes £17.50 Monday - Friday. £15 and £19 at weekends. Kids 6-12 £9. Trolley hire £4.50, buggy hire £20 (18 holes).",
                     "source_url": "https://brandonandthevillagegolfcourses.co.uk/village-prices-and-times/",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-28"
                 },
                 {
                     "key": "access",
@@ -10471,28 +10583,21 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£15 (Visitor without a member, 18 holes, winter rates (using mats))",
-                    "source_url": "https://www.marsdengolfclub.co.uk/visitor-green-fees/",
-                    "checked_on": "2026-11-18"
-                },
-                {
-                    "key": "fee",
-                    "label": "9 holes",
-                    "value": "£12",
+                    "value": "£12 (9 holes, winter rates, using mats)",
                     "source_url": "https://www.marsdengolfclub.co.uk/visitor-green-fees/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Winter rates (using mats), undated",
+                    "value": "Winter rates (using mats) (the club doesn’t date this price list)",
                     "source_url": "https://www.marsdengolfclub.co.uk/visitor-green-fees/",
                     "checked_on": "2026-11-18"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor without a member, 18 holes, winter (using mats). Winter 9 holes £12; with a member £12 (18) / £10 (9). Summer without a member: 18 holes £20 weekday / £25 weekend, 9 holes £15 / £20.",
+                    "value": "The from price is for: 9 holes, winter rates (using mats). Visitor without a member, 18 holes, winter: £15. With a member: £12 (18 holes) / £10 (9 holes). Summer without a member: 18 holes £20 weekday / £25 weekend, 9 holes £15 / £20.",
                     "source_url": "https://www.marsdengolfclub.co.uk/visitor-green-fees/",
                     "checked_on": "2026-11-18"
                 },

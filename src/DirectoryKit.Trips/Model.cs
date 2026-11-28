@@ -14,7 +14,13 @@ public sealed record VenueFees(
     [property: JsonPropertyName("checked_on")] string? CheckedOn,
     [property: JsonPropertyName("source_url")] string? SourceUrl,
     [property: JsonPropertyName("season")] string? Season,
-    [property: JsonPropertyName("from_covers")] string? FromCovers);
+    [property: JsonPropertyName("from_covers")] string? FromCovers,
+    /// <summary>True when the venue doesn't date its price list (the fee was still checked on CheckedOn).</summary>
+    [property: JsonPropertyName("list_undated")] bool ListUndated = false,
+    /// <summary>Set when the official fee is out of date (season ended, or an earlier year's list): the site's note. Never ranked.</summary>
+    [property: JsonPropertyName("out_of_date")] string? OutOfDate = null,
+    /// <summary>Day limit on the "from" fee in the venue's words ("Mondays only").</summary>
+    [property: JsonPropertyName("from_days")] string? FromDays = null);
 
 /// <summary>One listing as exported by the site (see tools/trips/export-trip-venues.php for the golf export).</summary>
 public sealed record TripVenue(

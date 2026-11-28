@@ -53,10 +53,31 @@ public sealed partial class ListingAnswerer(AnswerProfile profile, IChatClient? 
         var used = new List<Fact>();
         var sb = new StringBuilder();
         var missing = new List<Topic>();
+        var missingNouns = new List<string>();
         foreach (var t in topics)
         {
-            var fs = listing.Facts.Where(f => t.FactKeys.Contains(f.Key, StringComparer.OrdinalIgnoreCase)).ToList();
-            if (fs.Count == 0) { missing.Add(t); continue; }
+            var hits = t.Keywords.Where(k => lower.Contains(" " + k.ToLowerInvariant(), StringComparison.Ordinal)).ToList();
+            // a broad topic asked about through specific words: one part per word group ("buggy" and "pro shop")
+            var labels = t.KeywordLabels is null ? [] : hits.Where(t.KeywordLabels.ContainsKey).Select(k => t.KeywordLabels[k]).Distinct().ToList();
+            var noun = t.KeywordNouns is not null && hits.FirstOrDefault(t.KeywordNouns.ContainsKey) is { } hk ? t.KeywordNouns[hk] : t.Noun;
+            IEnumerable<Fact> Pick(string[] keys) => listing.Facts.Where(f => keys.Contains(f.Key, StringComparer.OrdinalIgnoreCase)
+                && (t.ValueWords is null || t.ValueWords.Any(w => f.Value.Contains(w, StringComparison.OrdinalIgnoreCase))));
+            var fs = Pick(t.FactKeys).ToList();
+            if (t.FallbackKeys is { Length: > 0 } fb && t.FactKeys.Length > 0 && !fs.Any(f => f.Key.Equals(t.FactKeys[0], StringComparison.OrdinalIgnoreCase)))
+                fs.AddRange(Pick(fb)); // e.g. no fee figures stored, but the price details give them with their dates
+            if (labels.Count > 0)
+            {
+                foreach (var lab in labels)
+                {
+                    var one = fs.Where(f => f.Label.Contains(lab, StringComparison.OrdinalIgnoreCase)).ToList();
+                    if (one.Count == 0) { missingNouns.Add(t.KeywordNouns?.FirstOrDefault(kv => t.KeywordLabels![kv.Key] == lab && hits.Contains(kv.Key)).Value ?? lab.ToLowerInvariant()); continue; }
+                    foreach (var f in one.Where(f => !used.Contains(f))) { sb.Append(f.Label).Append(": ").Append(f.Value.TrimEnd('.')).Append(". "); used.Add(f); }
+                }
+                if (hits.All(t.KeywordLabels!.ContainsKey)) continue; // every word was a specific one: done
+                fs = fs.Where(f => !used.Contains(f)).ToList();
+                if (fs.Count == 0) continue;
+            }
+            if (fs.Count == 0) { missing.Add(t); missingNouns.Add(noun); continue; }
             foreach (var f in fs.Where(f => !used.Contains(f)))
             {
                 sb.Append(f.Label).Append(": ").Append(f.Value.TrimEnd('.')).Append(". ");
@@ -67,14 +88,14 @@ public sealed partial class ListingAnswerer(AnswerProfile profile, IChatClient? 
         if (used.Count == 0)
         {
             var site = listing.Facts.FirstOrDefault(f => f.Key == "website")?.Value;
-            var nouns = string.Join(" or ", missing.Select(m => m.Noun));
-            var text = $"{listing.Name}'s listing doesn't say {nouns}: we only show what the {profile.VenueNoun}'s own website states." + (site is null ? "" : $" Check {site}.");
+            var text = string.Join(" ", missingNouns.Distinct().Select(Part)) + $" We only show what the {profile.VenueNoun}'s own website states." + (site is null ? "" : $" Website: {site}.");
             var siteFact = listing.Facts.FirstOrDefault(f => f.Key == "website");
-            return new(AnswerStatus.NotStated, text, missing.Select(m => m.Name).ToList(), siteFact is null ? [] : [siteFact],
+            return new(AnswerStatus.NotStated, text, topics.Select(m => m.Name).ToList(), siteFact is null ? [] : [siteFact],
                 siteFact is null ? [] : [new Source(siteFact.SourceUrl, siteFact.CheckedOn)], "facts");
         }
-        if (missing.Count > 0)
-            sb.Append($"The listing doesn't say {string.Join(" or ", missing.Select(m => m.Noun))}. ");
+        // FSR 28 Nov: every part of the question the listing doesn't cover is named, with the same plain advice
+        foreach (var n in missingNouns.Distinct())
+            sb.Append(Part(n)).Append(' ');
         sb.Append("Source: ").Append(string.Join("; ", sources.Select(s => $"{s.Url} (checked {Dates.Human(s.CheckedOn)})"))).Append('.');
         var plain = sb.ToString().Trim();
 
@@ -94,6 +115,11 @@ public sealed partial class ListingAnswerer(AnswerProfile profile, IChatClient? 
         catch (Exception) when (!ct.IsCancellationRequested) { /* model unavailable: serve the facts */ }
         return new(AnswerStatus.Answered, plain, topics.Select(t => t.Name).ToList(), used, sources, "llm-fallback");
     }
+
+    /// <summary>"Pro shop? The club's listing doesn't say. Check with the club." (never "Pro shop:", which reads like a fact)</summary>
+    private string Part(string noun) => $"{Cap(noun)}? The {profile.VenueNoun}'s listing doesn't say. Check with the {profile.VenueNoun}.";
+
+    private static string Cap(string s) => s.Length == 0 ? s : char.ToUpperInvariant(s[0]) + s[1..];
 
     private static ScopedAnswer Out(ListingFacts l, AnswerStatus s, string text) => new(s, text, [], [], [], "rules");
 }

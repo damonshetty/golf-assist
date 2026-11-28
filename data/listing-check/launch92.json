@@ -2,7 +2,7 @@
     "meta": {
         "site_name": "UK Golf Map",
         "home_url": "http://localhost:8083/",
-        "generated": "2026-11-28T21:46:24+00:00",
+        "generated": "2026-11-28T23:30:28+00:00",
         "count": 92
     },
     "listings": [
@@ -33,7 +33,14 @@
             "website": "https://www.gantongolfclub.com/",
             "booking_url": "https://www.brsgolf.com/ganton/visitor_home.php",
             "url": "http://localhost:8083/golf/ganton-golf-club/",
-            "address_display": "Ganton, near Scarborough, North Yorkshire YO12 4PA"
+            "address_display": "Ganton, near Scarborough, North Yorkshire YO12 4PA",
+            "from_price_display": "120",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: 1 round, Mon-Fri and Sundays from 11am, 12 Oct 2026 - 28 Feb 2027, only for GB&I golf union members with a WHS number. No green fees 21 Dec 2026 - 3 Jan 2027 (members only). March 2027 £150. Summer 2027 rates, county card, early twilight and twilight rates also published. International rate £350.",
+            "season_end": "2027-02-28",
+            "seo_title": "Ganton Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Ganton Golf Club, Ganton, North Yorkshire: visitors some days. Green fee from £120 (12th October 2026 to 28th February 2027). 18 holes. On-site hotel, stay & play, practice ground, bar / food.",
+            "og_title": "Ganton Golf Club, Ganton, North Yorkshire: Golf Course, green fee from £120"
         },
         {
             "post_id": "19230",
@@ -63,7 +70,14 @@
             "website": "https://www.bradfordmoorgolfclub.co.uk/",
             "booking_url": "https://visitors.brsgolf.com/bradfordmoor",
             "url": "http://localhost:8083/golf/bradford-moor-golf-club/",
-            "address_display": "Scarr Hall, Pollard Lane, Bradford, West Yorkshire BD2 4RW"
+            "address_display": "Scarr Hall, Pollard Lane, Bradford, West Yorkshire BD2 4RW",
+            "from_price_display": "10",
+            "from_holes_display": "9",
+            "price_notes_display": "Winter 9 holes £10. Members' guests £18 / £10 (winter £10 / £5). Online payment only.",
+            "season_end": "2027-03-31",
+            "seo_title": "Bradford Moor Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Bradford Moor Golf Club, Bradford, West Yorkshire: pay and play. Green fee from £10 (9 holes, 31 October - 31 March). 9 holes. Short-game area, bar / food.",
+            "og_title": "Bradford Moor Golf Club, Bradford, West Yorkshire: Golf Course, green fee from £10"
         },
         {
             "post_id": "19235",
@@ -92,7 +106,15 @@
             "last_checked": "2026-11-18",
             "website": "https://www.keighleygolfclub.com/",
             "url": "http://localhost:8083/golf/keighley-golf-club/",
-            "address_display": "Howden Park, Utley, Keighley, West Yorkshire BD20 6DH"
+            "address_display": "Howden Park, Utley, Keighley, West Yorkshire BD20 6DH",
+            "from_price_display": "37.5",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Midweek, peak times (2026 summer list, ended). The club now publishes its 1 April - 30 September 2027 list: midweek peak £40, off-peak £30, Thursday reduced rate £27.50. Weekend peak £45, off-peak £35. 9 holes £20 / £25. Twilight 18 holes £25. Dawn £20. Juniors £15. County card £25. No winter rate published.",
+            "season_end": "2026-09-30",
+            "fee_out_of_date": "2026 rate (1 April – 30 September 2026), now ended. Check the current price on the club’s website before you go.",
+            "seo_title": "Keighley Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Keighley Golf Club, Keighley, West Yorkshire: visitors some days. 18 holes. Pro shop, bar / food.",
+            "og_title": "Keighley Golf Club, Keighley, West Yorkshire: Golf Course, visitors some days"
         },
         {
             "post_id": "19237",
@@ -121,7 +143,14 @@
             "website": "https://queensburygc.co.uk/",
             "booking_url": "https://queensbury.hub.clubv1.com/Visitors/Booking",
             "url": "http://localhost:8083/golf/queensbury-golf-club/",
-            "address_display": "Brighouse Road, Queensbury, West Yorkshire BD13 1QF"
+            "address_display": "Brighouse Road, Queensbury, West Yorkshire BD13 1QF",
+            "from_price_display": "15",
+            "from_holes_display": "9",
+            "price_notes_display": "County card & member guests £18.",
+            "season_end": "2027-03-31",
+            "seo_title": "Queensbury Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Queensbury Golf Club, Queensbury, West Yorkshire: visitors some days. Green fee from £15 (9 holes, Visitor green fees 1st April 2026 - 31 Mar 2027). 9 holes. Bar / food.",
+            "og_title": "Queensbury Golf Club, Queensbury, West Yorkshire: Golf Course, green fee from £15"
         },
         {
             "post_id": "19242",
@@ -139,7 +168,7 @@
             "access_type": "visitors_welcome",
             "holes": "9",
             "green_fee_from": "22.50",
-            "green_fee_from_covers": "Visitor, 18 holes, from (9-hole course), Winter Green Fees",
+            "green_fee_from_covers": "Visitor, 18 holes on the 9-hole course, winter",
             "green_fee_9": "17.50",
             "green_fee_junior": "12.50",
             "price_season": "Winter Green Fees (1st November 2026 to 31st March 2027), published as 'from' price",
@@ -152,7 +181,14 @@
             "website": "https://www.lightcliffegolfclub.co.uk/",
             "booking_url": "https://visitors.brsgolf.com/lightcliffe",
             "url": "http://localhost:8083/golf/lightcliffe-golf-club/",
-            "address_display": "Knowle Top Road, Hipperholme, Halifax, West Yorkshire HX3 8SW"
+            "address_display": "Knowle Top Road, Hipperholme, Halifax, West Yorkshire HX3 8SW",
+            "from_price_display": "17.5",
+            "from_holes_display": "9",
+            "price_notes_display": "",
+            "season_end": "2027-03-31",
+            "seo_title": "Lightcliffe Golf Club, Halifax: Golf Course | UK Golf Map",
+            "seo_description": "Lightcliffe Golf Club, Halifax, West Yorkshire: visitors welcome. Green fee from £17.50 (9 holes, Winter Green Fees, published as 'from' price). 9 holes. Lessons, bar / food.",
+            "og_title": "Lightcliffe Golf Club, Halifax, West Yorkshire: Golf Course, green fee from £17.50"
         },
         {
             "post_id": "19263",
@@ -176,7 +212,12 @@
             "last_checked": "2026-10-08",
             "website": "https://gottsparkgolfclub.co.uk/",
             "url": "http://localhost:8083/golf/gotts-park-golf-club/",
-            "address_display": "Leeds, West Yorkshire"
+            "address_display": "Leeds, West Yorkshire",
+            "price_notes_display": "Last published list (Prices 2024; no newer list published) had visitor rates from £14.50. No current list, so no from-price shown. That price was for: Adult weekday. 2024 list: adult weekend/BH £17. Twilight (2pm) £11.",
+            "fee_out_of_date": "2024 prices, not this year’s. Check the current price on the club’s website before you go.",
+            "seo_title": "Gotts Park Golf Club, Leeds: Golf Course | UK Golf Map",
+            "seo_description": "Gotts Park Golf Club, Leeds, West Yorkshire: pay and play. 18 holes. Lessons. Contact details and visitor info checked on the course’s own website.",
+            "og_title": "Gotts Park Golf Club, Leeds, West Yorkshire: Golf Course, pay and play"
         },
         {
             "post_id": "19264",
@@ -195,7 +236,7 @@
             "par": "71",
             "yardage": "6329",
             "green_fee_from": "25.00",
-            "green_fee_from_covers": "Visitor, Monday to Friday (November to March), 'From £25'",
+            "green_fee_from_covers": "Visitor, Monday to Friday (November to March)",
             "green_fee_junior": "10.00",
             "price_season": "Individual Green Fees, Monday to Friday (November to March), 'From £25'",
             "price_notes": "The from price is for: Visitor, Monday to Friday, November to March (from). Weekends and bank holidays from £28 (Nov-Mar); April-October from £40 Mon-Fri, from £45 weekends/BH; members' guests £20-£25; juniors £10; weekend twilight after 4pm £35.",
@@ -207,7 +248,14 @@
             "website": "https://horsforthgolfclub.co.uk/",
             "booking_url": "https://brsgolf.com/horsforth/opens_home.php",
             "url": "http://localhost:8083/golf/horsforth-golf-club/",
-            "address_display": "Yeadon, West Yorkshire LS18 5EX"
+            "address_display": "Yeadon, West Yorkshire LS18 5EX",
+            "from_price_display": "25",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Visitor, Monday to Friday, November to March (from). Weekends and bank holidays from £28 (Nov-Mar). April-October from £40 Mon-Fri, from £45 weekends/BH. Members' guests £20-£25. Juniors £10. Weekend twilight after 4pm £35.",
+            "season_end": "2027-03-31",
+            "seo_title": "Horsforth Golf Club, Yeadon: Golf Course | UK Golf Map",
+            "seo_description": "Horsforth Golf Club, Yeadon, West Yorkshire: visitors welcome; also driving range. Green fee from £25 (Visitor, Monday to Friday, November to March). 18 holes. Par 71. Buggy hire, driving range, practice ground, short-game area.",
+            "og_title": "Horsforth Golf Club, Yeadon, West Yorkshire: Golf Course, green fee from £25"
         },
         {
             "post_id": "19265",
@@ -236,7 +284,13 @@
             "website": "https://www.leedsgolfcentre.com/",
             "booking_url": "https://visitors.brsgolf.com/leedsgolfcentre",
             "url": "http://localhost:8083/golf/leeds-golf-centre/",
-            "address_display": "Wike Ridge Lane, Shadwell, Leeds, West Yorkshire LS17 9JW"
+            "address_display": "Wike Ridge Lane, Shadwell, Leeds, West Yorkshire LS17 9JW",
+            "from_price_display": "35",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Visitor, 18 holes Wike Ridge. Wike Ridge: Mon-Fri £35 before 1pm, £27.50 after 1pm. Weekends/BH £45 before 1pm, £37.50 after 1pm. Twilight (after 5pm) £22.50.",
+            "seo_title": "Leeds Golf Centre: Golf Course | UK Golf Map",
+            "seo_description": "Leeds Golf Centre, Leeds, West Yorkshire: pay and play; also driving range. Green fee from £35 (current, Wike Ridge, Monday to Friday morning). 18 and 12 holes. Buggy hire, driving range, short-game area, pro shop.",
+            "og_title": "Leeds Golf Centre, Leeds, West Yorkshire: Golf Course, green fee from £35"
         },
         {
             "post_id": "19268",
@@ -267,7 +321,14 @@
             "website": "https://www.sandmoorgolf.co.uk/",
             "booking_url": "https://visitors.brsgolf.com/sandmoor",
             "url": "http://localhost:8083/golf/sand-moor-golf-course/",
-            "address_display": "Alwoodley Lane, Alwoodley, Leeds, West Yorkshire LS17 7DJ"
+            "address_display": "Alwoodley Lane, Alwoodley, Leeds, West Yorkshire LS17 7DJ",
+            "from_price_display": "85",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Monday to Friday, winter 2026/27 (1 Nov 2026 - 31 Mar 2027). Spring shoulder 2027 (April) £95. Summer 2027 (1 May - 30 Sept) £140. Winter group packages (8+ golfers, from 11.30am) on application.",
+            "season_end": "2027-03-31",
+            "seo_title": "Sand Moor Golf Course, Leeds: Golf Course | UK Golf Map",
+            "seo_description": "Sand Moor Golf Course, Leeds, West Yorkshire: visitors welcome; also driving range. Green fee from £85 (Monday to Friday, Winter 2026/27 rate). 18 holes. Par 71. Buggy hire, trolley hire, driving range, practice ground.",
+            "og_title": "Sand Moor Golf Course, Leeds, West Yorkshire: Golf Course, green fee from £85"
         },
         {
             "post_id": "19271",
@@ -298,7 +359,15 @@
             "website": "https://themanorleeds.co.uk/",
             "booking_url": "https://visitors.brsgolf.com/themanor",
             "url": "http://localhost:8083/golf/the-manor-golf-club/",
-            "address_display": "Bradford Road, Drighlington, Bradford, West Yorkshire BD11 1AB"
+            "address_display": "Bradford Road, Drighlington, Bradford, West Yorkshire BD11 1AB",
+            "from_price_display": "33",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: Visitor, weekday 18 holes (Monday - Thursday), Summer 2026 list. Weekday 9 holes £21. Weekend (Fri-Sun/BH) 18 holes £42, 9 holes £26. Members' guests £24-£29. Some online prices are discounted for upfront payment.",
+            "season_end": "2026-10-31",
+            "fee_out_of_date": "Summer 2026 rate (until 31 October 2026), now ended. Check the current price on the club’s website before you go.",
+            "seo_title": "The Manor Golf Club, Bradford: Golf Course | UK Golf Map",
+            "seo_description": "The Manor Golf Club, Bradford, West Yorkshire: visitors welcome; also driving range. 18 holes. Par 71. Buggy hire, trolley hire, driving range, practice ground.",
+            "og_title": "The Manor Golf Club, Bradford, West Yorkshire: Golf Course, visitors welcome"
         },
         {
             "post_id": "19272",
@@ -327,7 +396,14 @@
             "website": "https://www.wetherbygolfclub.co.uk/",
             "booking_url": "https://wetherby.hub.clubv1.com/",
             "url": "http://localhost:8083/golf/wetherby-golf-club/",
-            "address_display": "Linton Lane, Linton, Wetherby, West Yorkshire LS22 4JF"
+            "address_display": "Linton Lane, Linton, Wetherby, West Yorkshire LS22 4JF",
+            "from_price_display": "35",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: Visitor, 18 holes, Sunday to Friday, November & December 2026. 2026 list: January-March £35. April before 1330h £60, after £45. May £68 / £54. June-September £80 before 1330h, £62 1330-1700h, £35 after 1700h. County cards accepted after 1:30pm.",
+            "season_end": "2026-12-31",
+            "seo_title": "Wetherby Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Wetherby Golf Club, Wetherby, West Yorkshire: visitors welcome. Green fee from £35 (Sunday to Friday, 18 holes, November & December 2026). 18 holes. Trolley hire, pro shop, lessons, bar / food.",
+            "og_title": "Wetherby Golf Club, Wetherby, West Yorkshire: Golf Course, green fee from £35"
         },
         {
             "post_id": "19351",
@@ -355,7 +431,13 @@
             "last_checked": "2026-11-18",
             "website": "https://teetimegolfcentre.com/",
             "url": "http://localhost:8083/golf/tee-time-golf-centre/",
-            "address_display": "Fleetwood Road, Thornton-Cleveleys, Cleveleys, Lancashire FY5 1RN"
+            "address_display": "Fleetwood Road, Thornton-Cleveleys, Cleveleys, Lancashire FY5 1RN",
+            "from_price_display": "6",
+            "from_holes_display": "9",
+            "price_notes_display": "Concessions £5/£9. Trackman range: 50 balls £5.50, 100 balls £10. Club hire £3.",
+            "seo_title": "Tee Time Golf Centre, Cleveleys: Golf Course | UK Golf Map",
+            "seo_description": "Tee Time Golf Centre, Cleveleys, Lancashire: pay and play; also driving range. Green fee from £6 (9 holes, 2026 Prices). 9 holes. Club hire, driving range, pro shop, bar / food.",
+            "og_title": "Tee Time Golf Centre, Cleveleys, Lancashire: Golf Course, green fee from £6"
         },
         {
             "post_id": "19352",
@@ -386,7 +468,13 @@
             "website": "https://douglasvalleygolfclub.co.uk/",
             "booking_url": "https://visitors.brsgolf.com/douglasvalley",
             "url": "http://localhost:8083/golf/douglas-valley-golf-club/",
-            "address_display": "A6 Blackrod By-Pass, Blackrod, Bolton, Greater Manchester BL6 5HX"
+            "address_display": "A6 Blackrod By-Pass, Blackrod, Bolton, Greater Manchester BL6 5HX",
+            "from_price_display": "15",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Adults (18 and over), winter from 1 November 2026. Seniors (60+) £12.50. Juniors (under 18) £12.50.",
+            "seo_title": "Douglas Valley Golf Club, Bolton: Golf Course | UK Golf Map",
+            "seo_description": "Douglas Valley Golf Club, Bolton, Greater Manchester: pay and play; also driving range. Green fee from £15 (Winter Green Fees). 9 holes. Par 32. Driving range, pro shop, lessons, bar / food.",
+            "og_title": "Douglas Valley Golf Club, Bolton, Greater Manchester: Golf Course, green fee from £15"
         },
         {
             "post_id": "19354",
@@ -415,7 +503,13 @@
             "website": "https://www.westhoughtongolfclub.co.uk/",
             "booking_url": "https://westhoughton.hub.clubv1.com/Visitors/Booking",
             "url": "http://localhost:8083/golf/westhoughton-golf-club/",
-            "address_display": "Long Island, Off School St, Westhoughton, Greater Manchester BL5 2BR"
+            "address_display": "Long Island, Off School St, Westhoughton, Greater Manchester BL5 2BR",
+            "from_price_display": "10",
+            "from_holes_display": "9",
+            "price_notes_display": "The £18 fee is for: Weekday and weekend visitors, 18 holes, winter. 9 holes £10. Lancashire County Card holders and members' guests £15 for 18 holes, £10 for 9 holes.",
+            "seo_title": "Westhoughton Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Westhoughton Golf Club, Westhoughton, Greater Manchester: visitors welcome. Green fee from £10 (9 holes, Winter Green Fees). 18 holes. Buggy hire, bar / food.",
+            "og_title": "Westhoughton Golf Club, Westhoughton, Greater Manchester: Golf Course, green fee from £10"
         },
         {
             "post_id": "19356",
@@ -445,7 +539,14 @@
             "last_checked": "2026-11-18",
             "website": "https://www.wigangolfclub.co.uk/",
             "url": "http://localhost:8083/golf/wigan-golf-club/",
-            "address_display": "Arley Hall, Haigh, Wigan, Greater Manchester WN1 2UH"
+            "address_display": "Arley Hall, Haigh, Wigan, Greater Manchester WN1 2UH",
+            "from_price_display": "25",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Monday - Sunday, per round, winter 2 Nov 2026 - 25 Apr 2027. Summer 2027 (26 Apr - 31 Oct 2027): Mon-Fri £40, Sunday £50, 27 holes Mon-Fri £55. With a member: winter £20.",
+            "season_end": "2027-04-25",
+            "seo_title": "Wigan Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Wigan Golf Club, Wigan, Greater Manchester: visitors welcome. Green fee from £25 (Monday - Sunday, per round, Winter Rates). 18 holes. Par 70. Buggy hire, trolley hire, practice ground, short-game area.",
+            "og_title": "Wigan Golf Club, Wigan, Greater Manchester: Golf Course, green fee from £25"
         },
         {
             "post_id": "19357",
@@ -475,7 +576,13 @@
             "website": "https://www.burygolfclub.com/",
             "booking_url": "https://bury.hub.clubv1.com/visitors/booking",
             "url": "http://localhost:8083/golf/bury-golf-club/",
-            "address_display": "Unsworth Hall, Blackford Bridge, Bury, Greater Manchester BL9 9TJ"
+            "address_display": "Unsworth Hall, Blackford Bridge, Bury, Greater Manchester BL9 9TJ",
+            "from_price_display": "30",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Without a member, midweek. Green fees vary by time of day: midweek from £30, weekend from £30. With a member £20.",
+            "seo_title": "Bury Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Bury Golf Club, Bury, Greater Manchester: visitors welcome. Green fee from £30 (Without a member, midweek, current; 'Midweek from £30'). 18 holes. Buggy hire, pro shop, lessons, bar / food.",
+            "og_title": "Bury Golf Club, Bury, Greater Manchester: Golf Course, green fee from £30"
         },
         {
             "post_id": "19360",
@@ -503,7 +610,14 @@
             "last_checked": "2026-11-18",
             "website": "https://www.accringtongolfclub.com/",
             "url": "http://localhost:8083/golf/accrington-district-golf-club/",
-            "address_display": "Devon Avenue, Oswaldtwistle, Accrington, Lancashire BB5 4LS"
+            "address_display": "Devon Avenue, Oswaldtwistle, Accrington, Lancashire BB5 4LS",
+            "from_price_display": "25",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: Per round 18 holes, Mon - Fri, winter (1 Nov - 31 Mar). Winter weekends £30. Summer (1 Apr - 31 Oct): £30 weekdays, £35 Sat/Sun/BH. 9 holes £17.50. With a member: £20 (18 holes). Juniors (under 18) 50% reduction.",
+            "season_end": "2027-03-31",
+            "seo_title": "Accrington & District Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Accrington & District Golf Club, Accrington, Lancashire: visitors welcome. Green fee from £25 (Per round 18 holes, Mon - Fri, Winter Rates). 18 holes. Buggy hire, trolley hire, pro shop, lessons.",
+            "og_title": "Accrington & District Golf Club, Accrington, Lancashire: Golf Course, green fee from £25"
         },
         {
             "post_id": "19361",
@@ -522,7 +636,7 @@
             "holes": "18",
             "par": "71",
             "green_fee_from": "60.00",
-            "green_fee_from_covers": "Weekday, Green Fees 1st October to the 30th October",
+            "green_fee_from_covers": "Weekday, 1 - 30 October",
             "price_season": "Green Fees 1st October to the 30th October",
             "price_notes": "The from price is for: Weekday. October: weekend £70 (winter restrictions may apply). 1 April - 30 Sept: weekday from £75, weekend from £80.",
             "prices_checked": "2026-10-08",
@@ -532,7 +646,15 @@
             "last_checked": "2026-11-18",
             "website": "https://www.lancastergc.co.uk/",
             "url": "http://localhost:8083/golf/lancaster-golf-club/",
-            "address_display": "Ashton Hall, Ashton-with-Stodday, Lancaster, Lancashire LA2 0AJ"
+            "address_display": "Ashton Hall, Ashton-with-Stodday, Lancaster, Lancashire LA2 0AJ",
+            "from_price_display": "60",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Weekday. October: weekend £70 (winter restrictions may apply). 1 April - 30 Sept: weekday from £75, weekend from £80.",
+            "season_end": "2026-10-30",
+            "fee_out_of_date": "2026 rate (1 October – 30 October 2026), now ended. Check the current price on the club’s website before you go.",
+            "seo_title": "Lancaster Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Lancaster Golf Club, Lancaster, Lancashire: visitors welcome; also driving range. 18 holes. Par 71. On-site hotel, buggy hire, trolley hire, driving range.",
+            "og_title": "Lancaster Golf Club, Lancaster, Lancashire: Golf Course, visitors welcome"
         },
         {
             "post_id": "19362",
@@ -552,7 +674,7 @@
             "par": "71",
             "yardage": "6359",
             "green_fee_from": "35.00",
-            "green_fee_from_covers": "2026 Visitor Green Fee Rates, 1st October Onwards (Winter Rate)",
+            "green_fee_from_covers": "Visitor, winter rate from 1 October 2026",
             "price_season": "2026 Visitor Green Fee Rates, 1st October Onwards (Winter Rate)",
             "price_notes": "The from price is for: Visitor, winter rate from 1 October 2026. Summer (1 April - 30 Sept 2026) £60; winter (1 Jan - 31 Mar 2026) £35.",
             "prices_checked": "2026-11-18",
@@ -562,7 +684,13 @@
             "last_checked": "2026-11-18",
             "website": "https://www.ashtonleagolfclub.co.uk/",
             "url": "http://localhost:8083/golf/ashton-lea-golf-club/",
-            "address_display": "Tudor Avenue, Lea, Preston, Lancashire PR4 0XA"
+            "address_display": "Tudor Avenue, Lea, Preston, Lancashire PR4 0XA",
+            "from_price_display": "35",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Visitor, winter rate from 1 October 2026. Summer (1 April - 30 Sept 2026) £60. Winter (1 Jan - 31 Mar 2026) £35.",
+            "seo_title": "Ashton & Lea Golf Club, Preston: Golf Course | UK Golf Map",
+            "seo_description": "Ashton & Lea Golf Club, Preston, Lancashire: visitors welcome; also driving range. Green fee from £35 (Visitor, winter rate from 1 October 2026). 18 holes. Par 71. Buggy hire, driving range, practice ground, short-game area.",
+            "og_title": "Ashton & Lea Golf Club, Preston, Lancashire: Golf Course, green fee from £35"
         },
         {
             "post_id": "19363",
@@ -593,7 +721,13 @@
             "website": "https://www.bacupgolfclub.co.uk/",
             "booking_url": "https://www.masterscoreboard.co.uk/bookgen/ClubBookings.php?CWID=1074&Visitor",
             "url": "http://localhost:8083/golf/bacup-golf-club/",
-            "address_display": "Maden Road, Bacup, Lancashire OL13 8HN"
+            "address_display": "Maden Road, Bacup, Lancashire OL13 8HN",
+            "from_price_display": "17",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Monday - Friday. Weekend (incl. BH) £22. Juniors free with a paying visitor.",
+            "seo_title": "Bacup Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Bacup Golf Club, Bacup, Lancashire: visitors welcome. Green fee from £17 (Monday - Friday). 9 holes. Par 70. Bar / food.",
+            "og_title": "Bacup Golf Club, Bacup, Lancashire: Golf Course, green fee from £17"
         },
         {
             "post_id": "19365",
@@ -610,7 +744,7 @@
             "access_type": "visitors_welcome",
             "holes": "18",
             "green_fee_from": "22.50",
-            "green_fee_from_covers": "This season, 'mid-week green fees from £22.50 pp'",
+            "green_fee_from_covers": "Visitor, midweek, this season",
             "price_season": "This season, 'mid-week green fees from £22.50 pp'",
             "price_notes": "The from price is for: Mid-week, per person. Mid-week from £22.50 pp; weekend from £25 pp (book online to see offers).",
             "prices_checked": "2026-11-18",
@@ -620,7 +754,13 @@
             "last_checked": "2026-11-18",
             "website": "https://www.burnleygolfclub.com/",
             "url": "http://localhost:8083/golf/burnley-golf-club/",
-            "address_display": "Glen View Road, Burnley, Lancashire BB11 3RW"
+            "address_display": "Glen View Road, Burnley, Lancashire BB11 3RW",
+            "from_price_display": "22.5",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Mid-week, per person. Mid-week from £22.50 pp. Weekend from £25 pp (book online to see offers).",
+            "seo_title": "Burnley Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Burnley Golf Club, Burnley, Lancashire: visitors welcome. Green fee from £22.50 (Visitor, midweek, this season, 'mid-week green fees from £22.50 pp'). 18 holes. Buggy hire, pro shop, lessons.",
+            "og_title": "Burnley Golf Club, Burnley, Lancashire: Golf Course, green fee from £22.50"
         },
         {
             "post_id": "19366",
@@ -649,7 +789,13 @@
             "last_checked": "2026-11-18",
             "website": "https://www.chorleygolfclub.co.uk/",
             "url": "http://localhost:8083/golf/chorley-golf-club/",
-            "address_display": "Hall o'th' Hill, Heath Charnock, Chorley, Lancashire PR6 9HX"
+            "address_display": "Hall o'th' Hill, Heath Charnock, Chorley, Lancashire PR6 9HX",
+            "from_price_display": "45",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: Visitor 18 holes, weekdays until 12pm. Sundays £45. Lancashire County Card £25. £5 pp discount for 2-4 players.",
+            "seo_title": "Chorley Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Chorley Golf Club, Chorley, Lancashire: visitors welcome. Green fee from £45 (Visitor 18 holes, weekdays until 12pm, current). 18 holes. Buggy hire, trolley hire, pro shop, lessons.",
+            "og_title": "Chorley Golf Club, Chorley, Lancashire: Golf Course, green fee from £45"
         },
         {
             "post_id": "19368",
@@ -679,7 +825,13 @@
             "website": "https://colnegolfclub.com/",
             "booking_url": "https://www.masterscoreboard.co.uk/bookgen/ClubBookings.php?CWID=1411",
             "url": "http://localhost:8083/golf/colne-golf-club/",
-            "address_display": "Law Farm, Skipton Old Road, Colne, Lancashire BB8 7EB"
+            "address_display": "Law Farm, Skipton Old Road, Colne, Lancashire BB8 7EB",
+            "from_price_display": "25",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Visitor. Member guest £15. Junior (u19) £10.",
+            "seo_title": "Colne Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Colne Golf Club, Colne, Lancashire: visitors welcome. Green fee from £25 (Visitor). 9 holes. Bar / food.",
+            "og_title": "Colne Golf Club, Colne, Lancashire: Golf Course, green fee from £25"
         },
         {
             "post_id": "19370",
@@ -708,7 +860,13 @@
             "website": "https://www.loyalteegolf.co.uk/",
             "booking_url": "https://duxbury.intelligentgolf.co.uk/visitorbooking/",
             "url": "http://localhost:8083/golf/duxbury-park-golf-course/",
-            "address_display": "Duxbury Hall Road, Chorley, Lancashire PR7 4AT"
+            "address_display": "Duxbury Hall Road, Chorley, Lancashire PR7 4AT",
+            "from_price_display": "20",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Green fee per person. Prices vary by tee time. Book online.",
+            "seo_title": "Duxbury Park Golf Course: Golf Course | UK Golf Map",
+            "seo_description": "Duxbury Park Golf Course, Chorley, Lancashire: visitors welcome; also driving range. Green fee from £20 (Green fee per person). 18 holes. Buggy hire, trolley hire, club hire, driving range.",
+            "og_title": "Duxbury Park Golf Course, Chorley, Lancashire: Golf Course, green fee from £20"
         },
         {
             "post_id": "19372",
@@ -728,7 +886,7 @@
             "par": "68",
             "yardage": "6115",
             "green_fee_from": "26.00",
-            "green_fee_from_covers": "Midweek 18 holes, Pay & Play 2026 Tariffs",
+            "green_fee_from_covers": "Midweek, 18 holes, pay and play, 2026",
             "green_fee_9": "14.00",
             "price_season": "Pay & Play 2026 Tariffs",
             "price_notes": "The from price is for: Midweek 18 holes. Midweek 9 holes £14, 27 £38, 36 £48; weekends/BH 18 holes £30 (9 holes £16 after 2pm), 36 £55.",
@@ -740,7 +898,13 @@
             "website": "https://www.garstanggolf.co.uk/",
             "booking_url": "https://www.garstanggolf.co.uk/golf/",
             "url": "http://localhost:8083/golf/garstang-golf-centre/",
-            "address_display": "Bowgreave Drive, Garstang, Preston, Lancashire PR3 1YE"
+            "address_display": "Bowgreave Drive, Garstang, Preston, Lancashire PR3 1YE",
+            "from_price_display": "14",
+            "from_holes_display": "9",
+            "price_notes_display": "The £26 fee is for: Midweek 18 holes.",
+            "seo_title": "Garstang Golf Centre, Preston: Golf Course | UK Golf Map",
+            "seo_description": "Garstang Golf Centre, Preston, Lancashire: pay and play. Green fee from £14 (9 holes, Pay & Play 2026 Tariffs). 18 holes. Par 68. Buggy hire, trolley hire, short-game area, bar / food.",
+            "og_title": "Garstang Golf Centre, Preston, Lancashire: Golf Course, green fee from £14"
         },
         {
             "post_id": "19373",
@@ -758,7 +922,7 @@
             "access_type": "visitors_welcome",
             "holes": "9",
             "green_fee_from": "30.00",
-            "green_fee_from_covers": "Visitor 18 holes, 2026 Green Fees",
+            "green_fee_from_covers": "Visitor, 18 holes, 2026",
             "green_fee_9": "15.00",
             "price_season": "2026 Green Fees",
             "price_notes": "The from price is for: Visitor 18 holes. 9 holes £15; with a member £25.",
@@ -770,7 +934,13 @@
             "website": "https://www.ghyllgolfclub.co.uk/",
             "booking_url": "https://ghyll.hub.clubv1.com/Visitors/Booking",
             "url": "http://localhost:8083/golf/ghyll-golf-club/",
-            "address_display": "Ghyll Brow, Skipton Road, Barnoldswick, Lancashire BB18 6JH"
+            "address_display": "Ghyll Brow, Skipton Road, Barnoldswick, Lancashire BB18 6JH",
+            "from_price_display": "15",
+            "from_holes_display": "9",
+            "price_notes_display": "The £30 fee is for: Visitor 18 holes. 9 holes £15. With a member £25.",
+            "seo_title": "Ghyll Golf Club, Barnoldswick: Golf Course | UK Golf Map",
+            "seo_description": "Ghyll Golf Club, Barnoldswick, Lancashire: visitors welcome. Green fee from £15 (9 holes, 2026 Green Fees). 9 holes. Buggy hire, lessons, bar / food.",
+            "og_title": "Ghyll Golf Club, Barnoldswick, Lancashire: Golf Course, green fee from £15"
         },
         {
             "post_id": "19378",
@@ -799,7 +969,13 @@
             "last_checked": "2026-11-18",
             "website": "https://highfieldgolfcourse.co.uk/",
             "url": "http://localhost:8083/golf/highfield-golf-course/",
-            "address_display": "Buckholes Lane, Higher Wheelton, Chorley, Lancashire PR6 8JF"
+            "address_display": "Buckholes Lane, Higher Wheelton, Chorley, Lancashire PR6 8JF",
+            "from_price_display": "10",
+            "from_holes_display": "9",
+            "price_notes_display": "The £16 fee is for: 18 holes. 9 holes £10.",
+            "seo_title": "Highfield Golf Course, Chorley: Golf Course | UK Golf Map",
+            "seo_description": "Highfield Golf Course, Chorley, Lancashire: pay and play. Green fee from £10 (9 holes). 9 holes. Trolley hire.",
+            "og_title": "Highfield Golf Course, Chorley, Lancashire: Golf Course, green fee from £10"
         },
         {
             "post_id": "19383",
@@ -828,7 +1004,14 @@
             "last_checked": "2026-11-18",
             "website": "https://www.morecambegolfclub.com/",
             "url": "http://localhost:8083/golf/morecambe-golf-club/",
-            "address_display": "The Clubhouse, Bare, Morecambe, Lancashire LA4 6AJ"
+            "address_display": "The Clubhouse, Bare, Morecambe, Lancashire LA4 6AJ",
+            "from_price_display": "30",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: Visitors 18 holes weekday, winter (1 Nov 2026 - 31 Mar 2027). Winter weekend £35. Monday special £25. Summer 2026: weekday £40, weekend £45, Monday special £27.50.",
+            "season_end": "2027-03-31",
+            "seo_title": "Morecambe Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Morecambe Golf Club, Morecambe, Lancashire: visitors welcome. Green fee from £30 (Visitors 18 holes weekday, per person, winter 2026-27). 18 holes. Buggy hire, trolley hire, pro shop, bar / food.",
+            "og_title": "Morecambe Golf Club, Morecambe, Lancashire: Golf Course, green fee from £30"
         },
         {
             "post_id": "19385",
@@ -860,7 +1043,13 @@
             "website": "https://www.mytton-golf.co.uk/",
             "booking_url": "https://visitors.brsgolf.com/myttonfold",
             "url": "http://localhost:8083/golf/mytton-fold-golf-club/",
-            "address_display": "Whalley Road, Langho, Blackburn, Lancashire BB6 8AB"
+            "address_display": "Whalley Road, Langho, Blackburn, Lancashire BB6 8AB",
+            "from_price_display": "19",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: weekday, winter season, 16 holes (1 Nov to mid-March, weather dependent). Winter weekend £21. Hotel residents (before 4pm) £19. Juniors (under 16) £13. Summer season (mid-March to 31 October): weekdays 7-8am £22, 8am-2pm £26, 2-3:30pm £22, twilight from £20. Weekends 6-11am £32, 11am-5pm £30, twilight £26. 9 holes after 4pm £11. Juniors £14.",
+            "seo_title": "Mytton Fold Golf Club, Blackburn: Golf Course | UK Golf Map",
+            "seo_description": "Mytton Fold Golf Club, Blackburn, Lancashire: visitors welcome. Green fee from £19 (Weekday, winter season, 16 holes, 1 November to mid-March). 18 holes. Par 70. Buggy hire, trolley hire, club hire, pro shop.",
+            "og_title": "Mytton Fold Golf Club, Blackburn, Lancashire: Golf Course, green fee from £19"
         },
         {
             "post_id": "19389",
@@ -893,7 +1082,13 @@
             "website": "https://poultonlefyldegolfclub.co.uk/",
             "booking_url": "https://www.brsgolf.com/poultonlefylde9/visitor_home.php",
             "url": "http://localhost:8083/golf/poulton-le-fylde-golf-club/",
-            "address_display": "The Eagles, Breck Road, Poulton le Fylde, Lancashire FY6 7HJ"
+            "address_display": "The Eagles, Breck Road, Poulton le Fylde, Lancashire FY6 7HJ",
+            "from_price_display": "14",
+            "from_holes_display": "9",
+            "price_notes_display": "The £24 fee is for: 18 holes. 9 holes £14. Under 16: 9 holes £9, 18 holes £15.",
+            "seo_title": "Poulton le Fylde Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Poulton le Fylde Golf Club, Poulton-le-Fylde, Lancashire: pay and play. Green fee from £14 (9 holes). 9 holes. Par 35. Buggy hire, trolley hire, club hire, pro shop.",
+            "og_title": "Poulton le Fylde Golf Club, Poulton-le-Fylde, Lancashire: Golf Course, green fee from £14"
         },
         {
             "post_id": "19390",
@@ -924,7 +1119,15 @@
             "website": "https://www.prestongolfclub.com/",
             "booking_url": "https://visitors.brsgolf.com/preston",
             "url": "http://localhost:8083/golf/preston-golf-club/",
-            "address_display": "Fulwood Hall Lane, Preston, Lancashire PR2 8DD"
+            "address_display": "Fulwood Hall Lane, Preston, Lancashire PR2 8DD",
+            "from_price_display": "75",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: standard rate Mon-Fri, 18 holes, summer 2026 (season ended 25 October). Summer: Sunday £85. 9 holes £40. James Braid & County Card £50. No 2026/27 winter list yet - the page still shows winter 2025/26 (standard Mon-Sun excluding Saturdays £30, 9 holes £20). Buggies £35 per round / £45 per day. Electric trolley £8.50. Pull trolley £4 per round / £6 per day.",
+            "season_end": "2026-10-25",
+            "fee_out_of_date": "Summer 2026 rate (31 March – 25 October 2026), now ended. Check the current price on the club’s website before you go.",
+            "seo_title": "Preston Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Preston Golf Club, Preston, Lancashire: visitors welcome; also driving range. 18 holes. Par 71. Buggy hire, trolley hire, driving range, practice ground.",
+            "og_title": "Preston Golf Club, Preston, Lancashire: Golf Course, visitors welcome"
         },
         {
             "post_id": "19392",
@@ -952,7 +1155,14 @@
             "website": "https://www.royallytham.org/",
             "booking_url": "https://www.brsgolf.com/royallytham/visitor_home.php",
             "url": "http://localhost:8083/golf/royal-lytham-st-annes-golf-club/",
-            "address_display": "Links Gate, Lytham St. Annes, Lancashire FY8 3LQ"
+            "address_display": "Links Gate, Lytham St. Annes, Lancashire FY8 3LQ",
+            "from_price_display": "280",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Monday to Friday green fee, March 2027. 1 April - 30 September 2027 Mon-Fri £420. October 2027 & March 2028 £294. England Golf member rate £840 per tee time (April - September 2027).",
+            "season_end": "2027-03-31",
+            "seo_title": "Royal Lytham & St Annes Golf Club, Lytham St Annes",
+            "seo_description": "Royal Lytham & St Annes Golf Club, Lytham St Annes, Lancashire: Links, visitors some days; also driving range. Green fee from £280. Buggy hire, trolley hire, club hire, driving range.",
+            "og_title": "Royal Lytham & St Annes Golf Club, Lytham St Annes, Lancashire: Golf Course"
         },
         {
             "post_id": "19395",
@@ -982,7 +1192,14 @@
             "last_checked": "2026-11-18",
             "website": "https://www.stannesoldlinks.com/",
             "url": "http://localhost:8083/golf/st-annes-old-links-golf-club/",
-            "address_display": "Highbury Road East, Lytham St Annes, Lancashire FY8 2LD"
+            "address_display": "Highbury Road East, Lytham St Annes, Lancashire FY8 2LD",
+            "from_price_display": "80",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: 18 holes (morning), Mon - Fri, Nov/Dec 2026. Afternoon after 1:30pm £80 (Mon-Thu and Fri). Sunday afternoon (twilight after 2pm) £80. 2027 rates published separately.",
+            "season_end": "2026-12-31",
+            "seo_title": "St Annes Old Links Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "St Annes Old Links Golf Club, Lytham St Annes, Lancashire: Links, visitors some days. Green fee from £80 (18 holes, morning, Mon - Fri, Nov/Dec 2026). 18 holes. Par 72. Buggy hire, trolley hire, club hire, pro shop.",
+            "og_title": "St Annes Old Links Golf Club, Lytham St Annes, Lancashire: Golf Course, green fee from £80"
         },
         {
             "post_id": "19399",
@@ -1014,7 +1231,13 @@
             "website": "https://www.whalleygolfclub.co.uk/",
             "booking_url": "https://www.brsgolf.com/whalley/visitor_home.php",
             "url": "http://localhost:8083/golf/whalley-golf-club/",
-            "address_display": "Long Leese Barn, Clerk Hill, Whalley, Lancashire BB7 9DR"
+            "address_display": "Long Leese Barn, Clerk Hill, Whalley, Lancashire BB7 9DR",
+            "from_price_display": "18",
+            "from_holes_display": "9",
+            "price_notes_display": "The £25 fee is for: Visitors 18 holes per round. 9 holes £18. Playing with a member £15.",
+            "seo_title": "Whalley Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Whalley Golf Club, Whalley, Lancashire: visitors welcome. Green fee from £18 (9 holes). 9 holes. Par 72. Pro shop, lessons, bar / food.",
+            "og_title": "Whalley Golf Club, Whalley, Lancashire: Golf Course, green fee from £18"
         },
         {
             "post_id": "19400",
@@ -1042,7 +1265,13 @@
             "last_checked": "2026-11-18",
             "website": "https://www.wilpshiregolfclub.co.uk/",
             "url": "http://localhost:8083/golf/wilpshire-golf-club/",
-            "address_display": "72 Whalley Road, Wilpshire, Blackburn, Lancashire BB1 9LF"
+            "address_display": "72 Whalley Road, Wilpshire, Blackburn, Lancashire BB1 9LF",
+            "from_price_display": "55",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Monday - Friday, per person. Saturday & Sunday £60. Member guest £30 (winter: £35 / £40 / £25).",
+            "seo_title": "Wilpshire Golf Club, Blackburn: Golf Course | UK Golf Map",
+            "seo_description": "Wilpshire Golf Club, Blackburn, Lancashire: visitors welcome. Green fee from £55 (Monday - Friday, per person, Visitor Green Fees 2026). 18 holes. Lessons, bar / food.",
+            "og_title": "Wilpshire Golf Club, Blackburn, Lancashire: Golf Course, green fee from £55"
         },
         {
             "post_id": "19404",
@@ -1071,7 +1300,14 @@
             "last_checked": "2026-11-18",
             "website": "https://www.northendengolfclub.com/",
             "url": "http://localhost:8083/golf/northenden-golf-club/",
-            "address_display": "Palatine Road, Northenden, Manchester, Greater Manchester M22 4FR"
+            "address_display": "Palatine Road, Northenden, Manchester, Greater Manchester M22 4FR",
+            "from_price_display": "40",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Weekdays, per round (1 Apr 2026 - 31 Mar 2027). Twilight after 4.30pm (summer only) £25. Members' guests £27.50.",
+            "season_end": "2027-03-31",
+            "seo_title": "Northenden Golf Club, Manchester: Golf Course | UK Golf Map",
+            "seo_description": "Northenden Golf Club, Manchester, Greater Manchester: visitors welcome. Green fee from £40 (Weekdays, per round). 18 holes. Par 72. Buggy hire, short-game area, pro shop, lessons.",
+            "og_title": "Northenden Golf Club, Manchester, Greater Manchester: Golf Course, green fee from £40"
         },
         {
             "post_id": "19407",
@@ -1089,7 +1325,7 @@
             "access_type": "visitors_welcome",
             "holes": "18",
             "green_fee_from": "40.00",
-            "green_fee_from_covers": "Visitors weekday, Green Fees 2025 / 2026, WEF 1st April 2026",
+            "green_fee_from_covers": "Visitor, weekday, from 1 April 2026",
             "price_season": "Green Fees 2025 / 2026, WEF 1st April 2026",
             "price_notes": "The from price is for: Visitors weekday. Weekend £40 (afternoon only); County Card weekday £30, weekend £35 (afternoon only); guest with a member £25 weekday, £30 weekend.",
             "prices_checked": "2026-11-18",
@@ -1100,7 +1336,13 @@
             "website": "https://www.saddleworthgolfclub.org.uk/",
             "booking_url": "https://www.brsgolf.com/saddleworth/visitor_home.php",
             "url": "http://localhost:8083/golf/saddleworth-golf-club/",
-            "address_display": "Mountain Ash, Ladcastle Road, Uppermill, Greater Manchester OL3 6LT"
+            "address_display": "Mountain Ash, Ladcastle Road, Uppermill, Greater Manchester OL3 6LT",
+            "from_price_display": "40",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Visitors weekday. Weekend £40 (afternoon only). County Card weekday £30, weekend £35 (afternoon only). Guest with a member £25 weekday, £30 weekend.",
+            "seo_title": "Saddleworth Golf Club, Uppermill: Golf Course | UK Golf Map",
+            "seo_description": "Saddleworth Golf Club, Uppermill, Greater Manchester: visitors welcome. Green fee from £40 (Visitor, weekday, from 1 April 2026). 18 holes. Short-game area, pro shop, bar / food.",
+            "og_title": "Saddleworth Golf Club, Uppermill, Greater Manchester: Golf Course, green fee from £40"
         },
         {
             "post_id": "19424",
@@ -1130,7 +1372,14 @@
             "website": "https://cheadlegolf.com/",
             "booking_url": "https://cheadle.hub.clubv1.com/visitors/booking",
             "url": "http://localhost:8083/golf/cheadle-golf-club/",
-            "address_display": "Shiers Drive, Cheadle, Greater Manchester SK8 1HW"
+            "address_display": "Shiers Drive, Cheadle, Greater Manchester SK8 1HW",
+            "from_price_display": "14",
+            "from_holes_display": "9",
+            "price_notes_display": "The £20 fee is for: 18 holes, standard price, winter (1 Nov 2026 - 31 Mar 2027). Winter 9 holes £14. With a member £17 (9 holes £12). Summer (1 Apr - 31 Oct 2026): 18 holes £39, 9 holes £25.",
+            "season_end": "2027-03-31",
+            "seo_title": "Cheadle Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Cheadle Golf Club, Cheadle, Greater Manchester: visitors welcome. Green fee from £14 (9 holes, Winter season 1st November 2026 to 31st March 2027). 9 holes. Pro shop, lessons, bar / food.",
+            "og_title": "Cheadle Golf Club, Cheadle, Greater Manchester: Golf Course, green fee from £14"
         },
         {
             "post_id": "19425",
@@ -1159,7 +1408,13 @@
             "website": "https://www.houldsworthgolfclub.co.uk/",
             "booking_url": "https://houldsworth.hub.clubv1.com/visitors/booking",
             "url": "http://localhost:8083/golf/houldsworth-golf-club/",
-            "address_display": "Houldsworth Street, Reddish, Stockport, Greater Manchester SK5 6BN"
+            "address_display": "Houldsworth Street, Reddish, Stockport, Greater Manchester SK5 6BN",
+            "from_price_display": "27.5",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Mon - Fri, without a member. Weekend & public hols without a member £40 before 2pm, £35 after 2pm. With a member £20 / £25.",
+            "seo_title": "Houldsworth Golf Club, Stockport: Golf Course | UK Golf Map",
+            "seo_description": "Houldsworth Golf Club, Stockport, Greater Manchester: visitors welcome. Green fee from £27.50 (Mon - Fri, without a member). 18 holes. Bar / food.",
+            "og_title": "Houldsworth Golf Club, Stockport, Greater Manchester: Golf Course, green fee from £27.50"
         },
         {
             "post_id": "19426",
@@ -1190,7 +1445,15 @@
             "website": "https://www.marplegolfclub.co.uk/",
             "booking_url": "https://visitors.brsgolf.com/marple",
             "url": "http://localhost:8083/golf/marple-golf-club/",
-            "address_display": "Barnsfold Road, Marple, Stockport, Greater Manchester SK6 7EL"
+            "address_display": "Barnsfold Road, Marple, Stockport, Greater Manchester SK6 7EL",
+            "from_price_display": "40",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Weekday AM. Weekday PM (until 4pm) £35. Twilight (4pm on) £25. Weekend AM £45, PM £40. March all day £22.50 / £27.50.",
+            "season_end": "2026-10-31",
+            "fee_out_of_date": "2026 rate (until 31 October 2026), now ended. Check the current price on the club’s website before you go.",
+            "seo_title": "Marple Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Marple Golf Club, Marple, Greater Manchester: visitors welcome. 18 holes. Par 68. Pro shop.",
+            "og_title": "Marple Golf Club, Marple, Greater Manchester: Golf Course, visitors welcome"
         },
         {
             "post_id": "19433",
@@ -1219,7 +1482,14 @@
             "website": "https://www.gathurstgc.co.uk/",
             "booking_url": "https://gathurst.hub.clubv1.com/Visitors/Booking",
             "url": "http://localhost:8083/golf/gathurst-golf-club/",
-            "address_display": "Miles Lane, Shevington, Wigan, Greater Manchester WN6 8EW"
+            "address_display": "Miles Lane, Shevington, Wigan, Greater Manchester WN6 8EW",
+            "from_price_display": "27",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Monday to Friday, winter (Nov-Mar). Winter Saturday & Sunday £35. Guest of a member £18. Junior guest £6.",
+            "season_end": "2027-03-31",
+            "seo_title": "Gathurst Golf Club, Wigan: Golf Course | UK Golf Map",
+            "seo_description": "Gathurst Golf Club, Wigan, Greater Manchester: visitors some days. Green fee from £27 (Monday to Friday, Winter Rates, Nov-Mar, current). 18 holes. Buggy hire, pro shop, bar / food.",
+            "og_title": "Gathurst Golf Club, Wigan, Greater Manchester: Golf Course, green fee from £27"
         },
         {
             "post_id": "19435",
@@ -1249,7 +1519,13 @@
             "last_checked": "2026-11-18",
             "website": "https://www.haydockparkgc.co.uk/",
             "url": "http://localhost:8083/golf/haydock-park-golf-club/",
-            "address_display": "Golborne Park, Newton Lane, Newton-le-Willows, Greater Manchester WA12 0HX"
+            "address_display": "Golborne Park, Newton Lane, Newton-le-Willows, Greater Manchester WA12 0HX",
+            "from_price_display": "35",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: Weekday, 18 holes per person, winter 2026. Winter weekend 18 holes £40 pp. Summer 2026 was £45 weekday / £55 weekend.",
+            "seo_title": "Haydock Park Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Haydock Park Golf Club, Newton-le-Willows, Greater Manchester: visitors welcome. Green fee from £35. 18 holes. Par 70. Buggy hire, pro shop, lessons, bar / food.",
+            "og_title": "Haydock Park Golf Club, Newton-le-Willows, Greater Manchester: Golf Course, green fee from £35"
         },
         {
             "post_id": "19436",
@@ -1277,7 +1553,13 @@
             "last_checked": "2026-11-18",
             "website": "https://www.hindleyhallgolfclub.co.uk/",
             "url": "http://localhost:8083/golf/hindley-hall-golf-club/",
-            "address_display": "Hall Lane, Hindley, Wigan, Greater Manchester WN2 2SQ"
+            "address_display": "Hall Lane, Hindley, Wigan, Greater Manchester WN2 2SQ",
+            "from_price_display": "35",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: Standard visitor, 18 holes, Monday to Friday. Weekend/BH visitor £40. Members guest £20.",
+            "seo_title": "Hindley Hall Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Hindley Hall Golf Club, Hindley, Greater Manchester: visitors welcome. Green fee from £35 (Standard visitor, 18 holes, Monday to Friday). 18 holes. Pro shop, bar / food.",
+            "og_title": "Hindley Hall Golf Club, Hindley, Greater Manchester: Golf Course, green fee from £35"
         },
         {
             "post_id": "19442",
@@ -1304,7 +1586,11 @@
             "website": "https://www.royal-liverpool-golf.com/",
             "booking_url": "http://www.brsgolf.com/royalliverpool/visitor_home.php",
             "url": "http://localhost:8083/golf/royal-liverpool-golf-club/",
-            "address_display": "Meols Drive, Hoylake, Wirral, Merseyside CH47 4AL"
+            "address_display": "Meols Drive, Hoylake, Wirral, Merseyside CH47 4AL",
+            "price_notes_display": "No visitor green fees November 2026 - February 2027. Visitor green fee March 2027 £320. April - September 2027 £420. October 2027 £370. Golf and lunch (Tuesday) April - September 2027 £480.",
+            "seo_title": "Royal Liverpool Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Royal Liverpool Golf Club, Hoylake, Merseyside: visitors some days. 18 holes. Buggy hire, trolley hire, club hire, practice ground.",
+            "og_title": "Royal Liverpool Golf Club, Hoylake, Merseyside: Golf Course, visitors some days"
         },
         {
             "post_id": "19464",
@@ -1333,7 +1619,13 @@
             "last_checked": "2026-11-18",
             "website": "https://adlingtongolfcentre.co.uk/",
             "url": "http://localhost:8083/golf/adlington-golf-centre/",
-            "address_display": "London Road, Adlington, Macclesfield, Cheshire SK10 4NG"
+            "address_display": "London Road, Adlington, Macclesfield, Cheshire SK10 4NG",
+            "from_price_display": "16.5",
+            "from_holes_display": "9",
+            "price_notes_display": "The £28 fee is for: Heritage Course, 18 holes. Heritage Course 9 holes £16.50. Academy Course 9 holes £13, 18 holes £21.50. Concessions and golf-card discounts available. Range 25 balls £6.50.",
+            "seo_title": "Adlington Golf Centre: Golf Course | UK Golf Map",
+            "seo_description": "Adlington Golf Centre, Macclesfield, Cheshire: pay and play; also driving range, par 3 / pitch and putt. Green fee from £16.50 (9 holes). 9 holes. Driving range, practice ground, short-game area, bar / food.",
+            "og_title": "Adlington Golf Centre, Macclesfield, Cheshire: Golf Course, green fee from £16.50"
         },
         {
             "post_id": "19468",
@@ -1364,7 +1656,14 @@
             "website": "https://www.knutsfordgolf.com/",
             "booking_url": "https://knutsford.hub.clubv1.com/visitors/booking",
             "url": "http://localhost:8083/golf/knutsford-golf-club/",
-            "address_display": "Mereheath Lane, Knutsford, Cheshire WA16 6HS"
+            "address_display": "Mereheath Lane, Knutsford, Cheshire WA16 6HS",
+            "from_price_display": "45",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: Visitor 18 holes, Monday, Tuesday, Thursday, winter (1 Nov 2026 - 31 Mar 2027). Friday & Sunday £50. Off-peak after 1pm £40. 9 holes £30 / £35. Junior visitor 18 holes £25, 9 holes £15. Member guest £25. Buggy £30 (18 holes) for visitors.",
+            "season_end": "2027-03-31",
+            "seo_title": "Knutsford Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Knutsford Golf Club, Knutsford, Cheshire: visitors welcome. Green fee from £45 (Visitor 18 holes, Monday, Tuesday, Thursday, winter 2026-27). 9 holes. Short-game area, lessons, bar / food.",
+            "og_title": "Knutsford Golf Club, Knutsford, Cheshire: Golf Course, green fee from £45"
         },
         {
             "post_id": "19470",
@@ -1392,7 +1691,13 @@
             "last_checked": "2026-11-18",
             "website": "https://sandbachgolfclub.co.uk/",
             "url": "http://localhost:8083/golf/sandbach-golf-club/",
-            "address_display": "117 Middlewich Road, Sandbach, Cheshire CW11 1FH"
+            "address_display": "117 Middlewich Road, Sandbach, Cheshire CW11 1FH",
+            "from_price_display": "40",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: 18 holes, non member. With a member: 18 holes £30, 9 holes £20.",
+            "seo_title": "Sandbach Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Sandbach Golf Club, Sandbach, Cheshire: visitors some days. Green fee from £40 (18 holes, non member). 9 holes. Buggy hire, bar / food.",
+            "og_title": "Sandbach Golf Club, Sandbach, Cheshire: Golf Course, green fee from £40"
         },
         {
             "post_id": "19471",
@@ -1423,7 +1728,13 @@
             "website": "https://www.alderseygreengolfclub.co.uk/",
             "booking_url": "https://visitors.brsgolf.com/alderseygreen",
             "url": "http://localhost:8083/golf/aldersey-green-golf-club/",
-            "address_display": "Aldersey Lane, Tattenhall, Chester, Cheshire CH3 9EH"
+            "address_display": "Aldersey Lane, Tattenhall, Chester, Cheshire CH3 9EH",
+            "from_price_display": "20",
+            "from_holes_display": "9",
+            "price_notes_display": "The £38 fee is for: Visitor, weekday before 10am (from 1 April 2026). Weekday 10am-4pm £32, after 4pm £22. Weekend/BH before 10am £42, 10am-2pm £38, 2-4pm £32, after 4pm £27. 9 holes weekday £20. With a member £22 weekday / £27 weekend. County Card weekday £27. Buggy £32, pull trolley £5.",
+            "seo_title": "Aldersey Green Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Aldersey Green Golf Club, Chester, Cheshire: visitors welcome. Green fee from £20 (9 holes, Green Fees – From 1st April 2026, weekday before 10 am). 18 holes. Buggy hire, trolley hire, pro shop, lessons.",
+            "og_title": "Aldersey Green Golf Club, Chester, Cheshire: Golf Course, green fee from £20"
         },
         {
             "post_id": "19474",
@@ -1449,7 +1760,12 @@
             "website": "https://www.delameregolf.co.uk/",
             "booking_url": "http://www.brsgolf.com/delamereforest/visitor_home.php?framed=false",
             "url": "http://localhost:8083/golf/delamere-forest-golf-club/",
-            "address_display": "Station Road, Delamere, Cheshire CW8 2JE"
+            "address_display": "Station Road, Delamere, Cheshire CW8 2JE",
+            "price_notes_display": "May-Sept 2025: Mon-Thu £150, Friday £165, weekend & BH £165.",
+            "fee_out_of_date": "2025 prices (May – September 2025), not this year’s. Check the current price on the club’s website before you go.",
+            "seo_title": "Delamere Forest Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Delamere Forest Golf Club, Delamere, Cheshire: visitors welcome. Buggy hire, pro shop, lessons, bar / food.",
+            "og_title": "Delamere Forest Golf Club, Delamere, Cheshire: Golf Course, visitors welcome"
         },
         {
             "post_id": "19475",
@@ -1480,7 +1796,14 @@
             "website": "https://www.eatongolfclub.co.uk/",
             "booking_url": "https://www.brsgolf.com/eatoncheshire/opens_home.php",
             "url": "http://localhost:8083/golf/eaton-golf-club/",
-            "address_display": "Guy Lane, Waverton, Chester, Cheshire CH3 7PH"
+            "address_display": "Guy Lane, Waverton, Chester, Cheshire CH3 7PH",
+            "from_price_display": "60",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Over 18, weekdays. Winter weekends/BH £70. Summer (1 Apr - 30 Sept) £80 / £95. Cheshire Union Cards winter £40 / £50.",
+            "season_end": "2027-03-31",
+            "seo_title": "Eaton Golf Club, Chester: Golf Course | UK Golf Map",
+            "seo_description": "Eaton Golf Club, Chester, Cheshire: visitors welcome. Green fee from £60 (Over 18, weekdays, Day Visitors In The Winter, current). 18 holes. Pro shop, bar / food.",
+            "og_title": "Eaton Golf Club, Chester, Cheshire: Golf Course, green fee from £60"
         },
         {
             "post_id": "19476",
@@ -1512,7 +1835,13 @@
             "website": "https://www.helsbygolfclub.org/",
             "booking_url": "https://helsby.hub.clubv1.com/visitors/booking",
             "url": "http://localhost:8083/golf/helsby-golf-club/",
-            "address_display": "Towers Lane, Helsby, Cheshire WA6 0JB"
+            "address_display": "Towers Lane, Helsby, Cheshire WA6 0JB",
+            "from_price_display": "30",
+            "from_holes_display": "18",
+            "price_notes_display": "Mon-Thu summer £50, winter £30. Friday & Sunday £60 / £40. County Cards £40 Mon-Fri.",
+            "seo_title": "Helsby Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Helsby Golf Club, Helsby, Cheshire: visitors welcome. Green fee from £30 (Monday to Thursday, 18 holes, Winter Rates 26/27). 18 holes. Par 70. Buggy hire, practice ground, short-game area, pro shop.",
+            "og_title": "Helsby Golf Club, Helsby, Cheshire: Golf Course, green fee from £30"
         },
         {
             "post_id": "19536",
@@ -1541,7 +1870,14 @@
             "website": "https://www.birchwoodgolfclub.co.uk/",
             "booking_url": "https://www.brsgolf.com/birchwood/visitor_menu.php",
             "url": "http://localhost:8083/golf/birchwood-golf-club/",
-            "address_display": "Kelvin Close, Birchwood, Warrington, Cheshire WA3 7PB"
+            "address_display": "Kelvin Close, Birchwood, Warrington, Cheshire WA3 7PB",
+            "from_price_display": "20",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: Weekday casual visitor, 18 holes (1 Nov 2026 - 28 Feb 2027), includes £2 insurance charge. Summer (1 Apr - 30 Sept 2026) £40. March/October £35. All day £50 (summer). With a member £15-£20. Off-peak from £25.",
+            "season_end": "2027-02-28",
+            "seo_title": "Birchwood Golf Club, Warrington: Golf Course | UK Golf Map",
+            "seo_description": "Birchwood Golf Club, Warrington, Cheshire: visitors welcome. Green fee from £20 (Weekday casual visitor, 18 holes, 1st Nov 2026 - 28 Feb 2027). 18 holes. Pro shop.",
+            "og_title": "Birchwood Golf Club, Warrington, Cheshire: Golf Course, green fee from £20"
         },
         {
             "post_id": "20103",
@@ -1559,7 +1895,7 @@
             "holes": "18",
             "par": "70",
             "green_fee_from": "25.00",
-            "green_fee_from_covers": "Autumn/Winter Season 1st October to 31st March £25 (weekday)",
+            "green_fee_from_covers": "Weekday, autumn/winter season (1 October - 31 March)",
             "price_season": "Autumn/Winter season, 1 October - 31 March (year not stated, undated)",
             "price_notes": "The from price is for: Visitor green fee, weekday or weekend, autumn/winter season. Spring/summer (1 April - 30 September) £40 weekday / £50 weekend; 4-ball: 4 play for the price of 3; Monday & Friday off-peak prices from the pro. Stay and play packages are with a nearby hotel (not on site).",
             "prices_checked": "date not given, seen on the club's site on 2026-11-18",
@@ -1569,7 +1905,14 @@
             "last_checked": "2026-11-18",
             "website": "https://www.turtongolfclub.com/",
             "url": "http://localhost:8083/golf/turton-golf-club/",
-            "address_display": "Woodend Farm, Hospital Road, Bromley Cross, Bolton, Lancashire BL7 9QD"
+            "address_display": "Woodend Farm, Hospital Road, Bromley Cross, Bolton, Lancashire BL7 9QD",
+            "from_price_display": "25",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Visitor green fee, weekday or weekend, autumn or winter season. Spring/summer (1 April - 30 September) £40 weekday / £50 weekend. Monday & Friday off-peak prices from the pro. Stay and play packages are with a nearby hotel (not on site).",
+            "season_end": "2027-03-31",
+            "seo_title": "Turton Golf Club, Bolton: Golf Course | UK Golf Map",
+            "seo_description": "Turton Golf Club, Bolton, Lancashire: visitors welcome. Green fee from £25 (Weekday, autumn/winter season, 1 October - 31 March). 18 holes. Par 70. Buggy hire, short-game area, lessons, bar / food.",
+            "og_title": "Turton Golf Club, Bolton, Lancashire: Golf Course, green fee from £25"
         },
         {
             "post_id": "20104",
@@ -1589,7 +1932,7 @@
             "par": "69",
             "yardage": "5791",
             "green_fee_from": "20.00",
-            "green_fee_from_covers": "Visitor Fees ... Monday – Thursday £20",
+            "green_fee_from_covers": "Visitor, Monday - Thursday",
             "price_season": "current (undated)",
             "price_notes": "The from price is for: Visitor green fee, Monday to Thursday. Friday £25; weekends & bank holidays £30 until 3pm, £25 from 3pm; with a member £15.",
             "prices_checked": "date not given, seen on the club's site on 2026-11-18",
@@ -1600,7 +1943,13 @@
             "website": "https://greatleverandfarnworthgolfclub.co.uk/",
             "booking_url": "https://visitors.brsgolf.com/greatleverfarnworth",
             "url": "http://localhost:8083/golf/great-lever-and-farnworth-golf-club/",
-            "address_display": "Plodder Lane, Farnworth, Bolton, Greater Manchester BL4 0LQ"
+            "address_display": "Plodder Lane, Farnworth, Bolton, Greater Manchester BL4 0LQ",
+            "from_price_display": "20",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Visitor green fee, Monday to Thursday. Friday £25. Weekends & bank holidays £30 until 3pm, £25 from 3pm. With a member £15.",
+            "seo_title": "Great Lever and Farnworth Golf Club | UK Golf Map",
+            "seo_description": "Great Lever and Farnworth Golf Club, Farnworth, Greater Manchester: visitors welcome. Green fee from £20 (Visitor, Monday - Thursday). 18 holes. Par 69. Pro shop, bar / food.",
+            "og_title": "Great Lever and Farnworth Golf Club, Farnworth, Greater Manchester: Golf Course"
         },
         {
             "post_id": "20128",
@@ -1630,7 +1979,14 @@
             "website": "https://pikefold.co.uk/",
             "booking_url": "https://www.brsgolf.com/pikefold/visitor_home.php",
             "url": "http://localhost:8083/golf/pike-fold-golf-club/",
-            "address_display": "Hills Lane, Unsworth, Bury, Greater Manchester BL9 8QP"
+            "address_display": "Hills Lane, Unsworth, Bury, Greater Manchester BL9 8QP",
+            "from_price_display": "20",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Visitor without a member, 18 holes, Monday to Friday, winter (1 Nov - 31 Mar). Winter Saturday & Sunday without a member £25. With a member £15. Junior with a member £10. Summer (1 Apr - 31 Oct): £35 weekday, £40 weekend, with a member £20, junior with a member £15.",
+            "season_end": "2027-03-31",
+            "seo_title": "Pike Fold Golf Club, Bury: Golf Course | UK Golf Map",
+            "seo_description": "Pike Fold Golf Club, Bury, Greater Manchester: visitors welcome. Green fee from £20 (1 November - 31 March). 18 holes. Par 71. Short-game area, pro shop, lessons.",
+            "og_title": "Pike Fold Golf Club, Bury, Greater Manchester: Golf Course, green fee from £20"
         },
         {
             "post_id": "20130",
@@ -1648,7 +2004,7 @@
             "access_type": "visitors_some_days",
             "holes": "18",
             "green_fee_from": "25.00",
-            "green_fee_from_covers": "Green Fee Rates 2026 ... Visitor Price after 1300h £25.00 - £32.00",
+            "green_fee_from_covers": "Visitor after 1pm, 2026 rates",
             "price_season": "2026",
             "price_notes": "The from price is for: Visitor, after 1pm (price varies £25-£32), Sunday to Friday. Visitor before 11.30am £40 (Sun-Fri); after 1pm £25-£32; members' guests £25; no visitors on Saturday.",
             "prices_checked": "2026-11-18",
@@ -1659,7 +2015,13 @@
             "website": "https://www.bradleyhallgolf.co.uk/",
             "booking_url": "https://brsgolf.com/bradleyhall/visitor_month.php?course_id=1",
             "url": "http://localhost:8083/golf/halifax-bradley-hall-golf-club/",
-            "address_display": "Holywell Green, Halifax, West Yorkshire HX4 9AN"
+            "address_display": "Holywell Green, Halifax, West Yorkshire HX4 9AN",
+            "from_price_display": "25",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Visitor, after 1pm (price varies £25-£32), Sunday to Friday. Visitor before 11.30am £40 (Sun-Fri). After 1pm £25-£32. Members' guests £25. No visitors on Saturday.",
+            "seo_title": "Halifax Bradley Hall Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Halifax Bradley Hall Golf Club, Halifax, West Yorkshire: visitors some days. Green fee from £25 (Visitor after 1pm, 2026 rates). 18 holes. Practice ground, short-game area, pro shop, lessons.",
+            "og_title": "Halifax Bradley Hall Golf Club, Halifax, West Yorkshire: Golf Course, green fee from £25"
         },
         {
             "post_id": "20136",
@@ -1690,7 +2052,14 @@
             "website": "https://www.aegc.co.uk/",
             "booking_url": "https://www.brsgolf.com/alderleyedge/visitor_home.php",
             "url": "http://localhost:8083/golf/alderley-edge-golf-club/",
-            "address_display": "Brook Lane, Alderley Edge, Cheshire SK9 7RU"
+            "address_display": "Brook Lane, Alderley Edge, Cheshire SK9 7RU",
+            "from_price_display": "22",
+            "from_holes_display": "9",
+            "price_notes_display": "The £30 fee is for: Visitor, 18 holes (twice round), Monday to Friday, winter (1 Nov - 31 Mar). Winter: 9 holes £22 Mon-Fri. Member guest £22 / £15. Sat-Sun £52 / £35. 5% discount for booking online.",
+            "season_end": "2027-03-31",
+            "seo_title": "Alderley Edge Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Alderley Edge Golf Club, Alderley Edge, Cheshire: visitors welcome. Green fee from £22 (9 holes, Winter rates, 1 November - 31 March). 9 holes. Pro shop, lessons, bar / food, golf simulators.",
+            "og_title": "Alderley Edge Golf Club, Alderley Edge, Cheshire: Golf Course, green fee from £22"
         },
         {
             "post_id": "20137",
@@ -1708,7 +2077,7 @@
             "access_type": "visitors_some_days",
             "holes": "18",
             "green_fee_from": "50.00",
-            "green_fee_from_covers": "Winter (Oct - March) ... Casual and Small Groups (up to 2 Tee Slots) - Standard Rate ... £50 per person",
+            "green_fee_from_covers": "Casual visitor, standard rate, winter (October - March)",
             "price_season": "Winter, 1 October 2026 - end March 2027",
             "price_notes": "The from price is for: Visitor standard rate, casual and small groups (up to 2 tee slots), winter. Summer (April - September 2026) standard £60; county card & iGolfers 18 holes £35 summer / £27 winter; juniors £30 / £25; 18-hole 4-ball discounted rate £200 / £165 per tee time; summer twilight 4-ball £160.",
             "prices_checked": "2026-11-18",
@@ -1718,7 +2087,14 @@
             "last_checked": "2026-11-18",
             "website": "https://www.astburygolfclub.com/",
             "url": "http://localhost:8083/golf/astbury-golf-club/",
-            "address_display": "Peel Lane, Astbury, Congleton, Cheshire CW12 4RE"
+            "address_display": "Peel Lane, Astbury, Congleton, Cheshire CW12 4RE",
+            "from_price_display": "50",
+            "from_holes_display": "0",
+            "price_notes_display": "Summer (April - September 2026) standard £60. County card & iGolfers 18 holes £35 summer / £27 winter. Juniors £30 / £25.",
+            "season_end": "2027-03-31",
+            "seo_title": "Astbury Golf Club, Congleton: Golf Course | UK Golf Map",
+            "seo_description": "Astbury Golf Club, Congleton, Cheshire: visitors some days. Green fee from £50 (Casual visitor, standard rate, winter, October - March). 18 holes. Buggy hire, practice ground, short-game area, pro shop.",
+            "og_title": "Astbury Golf Club, Congleton, Cheshire: Golf Course, green fee from £50"
         },
         {
             "post_id": "20138",
@@ -1736,7 +2112,7 @@
             "access_type": "visitors_welcome",
             "holes": "18",
             "green_fee_from": "27.00",
-            "green_fee_from_covers": "Winter Green Fees 1st October to 31st March ... 18 Holes ... Weekday ... 1 Ball £27.00",
+            "green_fee_from_covers": "Weekday, 18 holes, 1 ball, winter (1 October - 31 March)",
             "price_season": "Winter, 1 October - 31 March (undated)",
             "price_notes": "The from price is for: Visitor, 18 holes, weekday, one player, winter. Winter: weekend & bank holidays £30; 12 holes £21 weekday / £24 weekend; with a member £20. Summer (1 April - 30 September): £35 weekday / £40 weekend; county card £10 off (summer) / £5 off (winter). Buggy £35 visitors, pull trolley £7.50.",
             "prices_checked": "date not given, seen on the club's site on 2026-11-18",
@@ -1747,7 +2123,14 @@
             "website": "https://www.maccgolfclub.co.uk/",
             "booking_url": "https://macclesfield.hub.clubv1.com/Visitors/booking",
             "url": "http://localhost:8083/golf/macclesfield-golf-club/",
-            "address_display": "The Hollins, Macclesfield, Cheshire SK11 7EA"
+            "address_display": "The Hollins, Macclesfield, Cheshire SK11 7EA",
+            "from_price_display": "27",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: Visitor, 18 holes, weekday, one player, winter. Winter: weekend & bank holidays £30. 12 holes £21 weekday / £24 weekend. With a member £20. Summer (1 April - 30 September): £35 weekday / £40 weekend. County card £10 off (summer) / £5 off (winter). Buggy £35 visitors, pull trolley £7.50.",
+            "season_end": "2027-03-31",
+            "seo_title": "Macclesfield Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Macclesfield Golf Club, Macclesfield, Cheshire: visitors welcome. Green fee from £27 (Weekday, 18 holes, 1 ball, winter, 1 October - 31 March). 18 holes. Buggy hire, trolley hire, pro shop, bar / food.",
+            "og_title": "Macclesfield Golf Club, Macclesfield, Cheshire: Golf Course, green fee from £27"
         },
         {
             "post_id": "20144",
@@ -1767,7 +2150,7 @@
             "par": "70",
             "yardage": "5900",
             "green_fee_from": "24.10",
-            "green_fee_from_covers": "Weekday Green Fees Non-members ... 18 holes Adults £24.10",
+            "green_fee_from_covers": "Adult non-member, 18 holes, weekday",
             "green_fee_junior": "13.95",
             "price_season": "current (undated)",
             "price_notes": "The from price is for: Adult non-member, 18 holes, weekday. Weekend & bank holiday 18 holes £27.20; 9 holes £18.10 weekday / £21.30 weekend; seniors (over 60) £23.10 weekday 18 holes; juniors £13.95 / £17.20. Buggy hire and club hire available. Footgolf and mini golf on site.",
@@ -1778,7 +2161,13 @@
             "last_checked": "2026-11-18",
             "website": "https://www.woodsidegolf.co.uk/",
             "url": "http://localhost:8083/golf/woodside-golf/",
-            "address_display": "Knutsford Road, Cranage, Holmes Chapel, Cheshire CW4 8HJ"
+            "address_display": "Knutsford Road, Cranage, Holmes Chapel, Cheshire CW4 8HJ",
+            "from_price_display": "24.1",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: Adult non-member, 18 holes, weekday. Weekend & bank holiday 18 holes £27.20. 9 holes £18.10 weekday / £21.30 weekend. Seniors (over 60) £23.10 weekday 18 holes. Juniors £13.95 / £17.20. Buggy hire and club hire available. Footgolf and mini golf on site.",
+            "seo_title": "Woodside Golf, Holmes Chapel: Golf Course | UK Golf Map",
+            "seo_description": "Woodside Golf, Holmes Chapel, Cheshire: pay and play; also driving range, par 3 / pitch and putt, footgolf, crazy, mini and adventure golf. Green fee from £24.10. 18 and 9 holes. Par 70.",
+            "og_title": "Woodside Golf, Holmes Chapel, Cheshire: Golf Course, green fee from £24.10"
         },
         {
             "post_id": "20148",
@@ -1797,7 +2186,7 @@
             "holes": "18",
             "par": "70",
             "green_fee_from": "35.00",
-            "green_fee_from_covers": "Below you will find our current Green Fees for the Summer 2026. Visitor SUMMER Rates 18 HOLES Monday - Friday = £35",
+            "green_fee_from_covers": "Visitor, 18 holes, Monday - Friday, Summer 2026",
             "price_season": "Summer 2026 (stated as current)",
             "price_notes": "The from price is for: Visitor, 18 holes, Monday to Friday. Weekend £40; 9 holes £23 weekday / £25 weekend. Buggy £25, GPS Motocaddy £15.",
             "prices_checked": "2026-11-18",
@@ -1808,7 +2197,13 @@
             "website": "https://www.pryorshayes.co.uk/",
             "booking_url": "https://visitors.brsgolf.com/pryorshayes",
             "url": "http://localhost:8083/golf/pryors-hayes-golf-club/",
-            "address_display": "Willington Road, Oscroft, Chester, Cheshire CH3 8NL"
+            "address_display": "Willington Road, Oscroft, Chester, Cheshire CH3 8NL",
+            "from_price_display": "35",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: Visitor, 18 holes, Monday to Friday. Weekend costs £40. 9 holes £23 weekday / £25 weekend. Buggy £25, GPS Motocaddy £15.",
+            "seo_title": "Pryors Hayes Golf Club, Chester: Golf Course | UK Golf Map",
+            "seo_description": "Pryors Hayes Golf Club, Chester, Cheshire: visitors welcome. Green fee from £35 (Visitor, 18 holes, Monday - Friday, Summer 2026). 18 holes. Par 70. Buggy hire, trolley hire, pro shop, bar / food.",
+            "og_title": "Pryors Hayes Golf Club, Chester, Cheshire: Golf Course, green fee from £35"
         },
         {
             "post_id": "20182",
@@ -1842,7 +2237,13 @@
             "website": "https://www.harwoodgolfclub.com/",
             "booking_url": "https://www.brsgolf.com/harwood/visitor_home.php",
             "url": "http://localhost:8083/golf/harwood-golf-club/",
-            "address_display": "Roading Brook Road, Harwood, Bolton, Greater Manchester BL2 4JQ"
+            "address_display": "Roading Brook Road, Harwood, Bolton, Greater Manchester BL2 4JQ",
+            "from_price_display": "40",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: 18 holes, visitor without a member, midweek. Weekend costs £55. Juniors under 18 £15 midweek, £20 weekend. With a member £20 midweek, £25 weekend (juniors £10). Society packages from £35.",
+            "seo_title": "Harwood Golf Club, Bolton: Golf Course | UK Golf Map",
+            "seo_description": "Harwood Golf Club, Bolton, Greater Manchester: visitors welcome. Green fee from £40 (18 holes, visitor without a member, midweek). 18 holes. Par 70. Buggy hire, pro shop, lessons, bar / food.",
+            "og_title": "Harwood Golf Club, Bolton, Greater Manchester: Golf Course, green fee from £40"
         },
         {
             "post_id": "20196",
@@ -1871,7 +2272,13 @@
             "website": "https://alsagergolfclub.co.uk/",
             "booking_url": "https://www.brsgolf.com/alsager/visitor_home.php",
             "url": "http://localhost:8083/golf/alsager-golf-and-country-club/",
-            "address_display": "Audley Road, Alsager, Stoke-on-Trent, Cheshire ST7 2UR"
+            "address_display": "Audley Road, Alsager, Stoke-on-Trent, Cheshire ST7 2UR",
+            "from_price_display": "35",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Weekday visitor, Monday - Friday, winter. Weekend visitor £40. Member guest £22.50 weekday / £25 weekend. Buggy £25.",
+            "seo_title": "Alsager Golf and Country Club: Golf Course | UK Golf Map",
+            "seo_description": "Alsager Golf and Country Club, Stoke-on-Trent, Cheshire: visitors welcome. Green fee from £35 (Weekday visitor, Monday - Friday, Winter Green Fees). 18 holes. Par 72. Buggy hire, bar / food.",
+            "og_title": "Alsager Golf and Country Club, Stoke-on-Trent, Cheshire: Golf Course, green fee from £35"
         },
         {
             "post_id": "20197",
@@ -1895,7 +2302,10 @@
             "website": "https://www.fairmont.com/",
             "booking_url": "https://www.chronogolf.com/club/19879/widget?medium=widget&source=club",
             "url": "http://localhost:8083/golf/fairmont-cheshire-the-mere/",
-            "address_display": "Chester Road, Knutsford, Cheshire WA16 6LJ"
+            "address_display": "Chester Road, Knutsford, Cheshire WA16 6LJ",
+            "seo_title": "Fairmont Cheshire, The Mere: Golf Course | UK Golf Map",
+            "seo_description": "Fairmont Cheshire, The Mere, Knutsford, Cheshire: visitors welcome; also driving range. 18 holes. Par 71. Stay & play, driving range, short-game area, pro shop.",
+            "og_title": "Fairmont Cheshire, The Mere, Knutsford, Cheshire: Golf Course, visitors welcome"
         },
         {
             "post_id": "20198",
@@ -1913,7 +2323,7 @@
             "access_type": "visitors_welcome",
             "holes": "18",
             "green_fee_from": "120.00",
-            "green_fee_from_covers": "Green Fees 2026 ... Weekdays Weekends & Holidays Summer Season (1st April - 31st October) 18 Holes £130 £120",
+            "green_fee_from_covers": "Visitor, 18 holes, weekends and holidays, summer season (1 April - 31 October)",
             "green_fee_twilight": "100.00",
             "price_season": "Summer 2026 (1 April - 31 October)",
             "price_notes": "The from price is for: Visitor, 18 holes, weekends & holidays (as printed). Weekdays £130 (as printed; weekend column shows £120); twilight after 4pm £100 (weekdays); juniors £35. Buggies £40. Deposit taken when booking online.",
@@ -1925,7 +2335,15 @@
             "website": "https://sandiwaygolf.co.uk/",
             "booking_url": "https://sandiway.intelligentgolf.co.uk/visitorbooking/",
             "url": "http://localhost:8083/golf/sandiway-golf-club/",
-            "address_display": "Chester Road, Sandiway, Northwich, Cheshire CW8 2DJ"
+            "address_display": "Chester Road, Sandiway, Northwich, Cheshire CW8 2DJ",
+            "from_price_display": "120",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Visitor, 18 holes, weekends & holidays (as printed). Weekdays £130 (as printed; weekend column shows £120). Twilight after 4pm £100 (weekdays). Juniors £35. Buggies £40. Deposit taken when booking online.",
+            "season_end": "2026-10-31",
+            "fee_out_of_date": "Summer 2026 rate (1 April – 31 October 2026), now ended. Check the current price on the club’s website before you go.",
+            "seo_title": "Sandiway Golf Club, Northwich: Golf Course | UK Golf Map",
+            "seo_description": "Sandiway Golf Club, Northwich, Cheshire: visitors welcome; also driving range. 18 holes. Buggy hire, driving range, short-game area, pro shop.",
+            "og_title": "Sandiway Golf Club, Northwich, Cheshire: Golf Course, visitors welcome"
         },
         {
             "post_id": "20357",
@@ -1943,7 +2361,7 @@
             "access_type": "pay_and_play",
             "holes": "18",
             "green_fee_from": "15.00",
-            "green_fee_from_covers": "Pay As You Play Pricing 18 Holes (Mondays) Adult - £15",
+            "green_fee_from_covers": "Adult, 18 holes, Mondays only, pay as you play",
             "green_fee_twilight": "14.00",
             "green_fee_junior": "10.00",
             "price_notes": "The from price is for: Adult, 18 holes, Monday. Tue-Fri 18 holes £23; twilight 10 holes £14; junior £10-£12; buggy £30; 4-ball £60 (Mon) / £84 (Tue-Fri). Floodlit driving range and golf simulator.",
@@ -1954,7 +2372,13 @@
             "last_checked": "2026-11-18",
             "website": "https://kal.org.uk/",
             "url": "http://localhost:8083/golf/bradley-park-golf-course/",
-            "address_display": "Bradley Rd, Huddersfield, West Yorkshire HD2 1PZ"
+            "address_display": "Bradley Rd, Huddersfield, West Yorkshire HD2 1PZ",
+            "from_price_display": "15",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: Adult, 18 holes, Monday. Tue-Fri 18 holes £23. Twilight 10 holes £14. Junior £10-£12. Buggy £30. Floodlit driving range and golf simulator.",
+            "seo_title": "Bradley Park Golf Course: Golf Course | UK Golf Map",
+            "seo_description": "Bradley Park Golf Course, Huddersfield, West Yorkshire: pay and play; also driving range. Green fee from £15. 18 holes. Driving range, pro shop, bar / food, golf simulators.",
+            "og_title": "Bradley Park Golf Course, Huddersfield, West Yorkshire: Golf Course, green fee from £15"
         },
         {
             "post_id": "20358",
@@ -1972,7 +2396,7 @@
             "access_type": "visitors_welcome",
             "holes": "18",
             "green_fee_from": "45.00",
-            "green_fee_from_covers": "Mon - Fri: £45 Per Round or £70 for a Full Day",
+            "green_fee_from_covers": "Visitor, Monday - Friday, per round",
             "price_notes": "The from price is for: Visitor, per round. Full day £70; four-ball round £160; same rates at weekends (full day Sunday only). Club says fees vary by time of day, week and year - check with the pro shop.",
             "prices_checked": "2026-11-18",
             "prices_url": "https://cleckheatongolfclub.co.uk/visitors/green-fees/",
@@ -1981,7 +2405,13 @@
             "last_checked": "2026-11-18",
             "website": "https://cleckheatongolfclub.co.uk/",
             "url": "http://localhost:8083/golf/cleckheaton-golf-club/",
-            "address_display": "483 Bradford Road, Cleckheaton, West Yorkshire BD19 6BU"
+            "address_display": "483 Bradford Road, Cleckheaton, West Yorkshire BD19 6BU",
+            "from_price_display": "45",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Visitor, per round. Full day £70. Four-ball round £160. Same rates at weekends (full day Sunday only). Club says fees vary by time of day, week and year - check with the pro shop.",
+            "seo_title": "Cleckheaton Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Cleckheaton Golf Club, Cleckheaton, West Yorkshire: visitors welcome. Green fee from £45 (Visitor, Monday - Friday, per round). 18 holes. Buggy hire, pro shop, bar / food, golf simulators.",
+            "og_title": "Cleckheaton Golf Club, Cleckheaton, West Yorkshire: Golf Course, green fee from £45"
         },
         {
             "post_id": "20362",
@@ -2011,7 +2441,14 @@
             "last_checked": "2026-11-18",
             "website": "https://www.fleetwoodgolf.co.uk/",
             "url": "http://localhost:8083/golf/fleetwood-golf-club/",
-            "address_display": "Golf House, Princes Way, Fleetwood, Lancashire FY7 8AF"
+            "address_display": "Golf House, Princes Way, Fleetwood, Lancashire FY7 8AF",
+            "from_price_display": "20",
+            "from_holes_display": "9",
+            "price_notes_display": "The £40 fee is for: 18 holes, one to three golfers, winter programme 1 Nov 2026 - 28 Feb 2027. Winter: groups of 4+ £35 each. 10-16 holes £30. 9 holes £20. Lancashire Golf Union and reciprocal club members £30 / £20 / £15. Winter rules: fairways not in use, discounted fee if fewer holes are open. 2026 season list: off peak (Mar-May, Oct) £60, peak (Jun-Sep) £70. Juniors (under 19) £35.",
+            "season_end": "2027-02-28",
+            "seo_title": "Fleetwood Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Fleetwood Golf Club, Fleetwood, Lancashire: Links, visitors welcome. Green fee from £20 (9 holes). 18 holes. Practice ground, pro shop, lessons, bar / food.",
+            "og_title": "Fleetwood Golf Club, Fleetwood, Lancashire: Golf Course, green fee from £20"
         },
         {
             "post_id": "20365",
@@ -2030,7 +2467,7 @@
             "holes": "18",
             "par": "72",
             "green_fee_from": "34.00",
-            "green_fee_from_covers": "2026 Green Fee Rates Monday – Friday – 1 st April 2026 – 31 st October 2026 ... Monday – Friday (until 4.00pm) ... Visitor £34.00",
+            "green_fee_from_covers": "Visitor, Monday - Friday until 4pm, 1 April - 31 October 2026",
             "green_fee_twilight": "25.00",
             "price_season": "1 April 2026 - 31 October 2026",
             "price_notes": "The from price is for: Visitor, Monday-Friday until 4pm. Saturday and Sunday (after 12pm, until 4pm) £40; Twilight Xtra (every day after 5pm) £25; junior visitor £25.",
@@ -2042,7 +2479,15 @@
             "website": "https://www.cookridgehall.co.uk/",
             "booking_url": "https://visitors.brsgolf.com/cookridgehall",
             "url": "http://localhost:8083/golf/cookridge-hall-golf-club/",
-            "address_display": "Cookridge Lane, Leeds, West Yorkshire LS16 7NL"
+            "address_display": "Cookridge Lane, Leeds, West Yorkshire LS16 7NL",
+            "from_price_display": "34",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Visitor, Monday-Friday until 4pm. Saturday and Sunday (after 12pm, until 4pm) £40. Twilight Xtra (every day after 5pm) £25. Junior visitor £25.",
+            "season_end": "2026-10-31",
+            "fee_out_of_date": "2026 rate (1 April – 31 October 2026), now ended. Check the current price on the club’s website before you go.",
+            "seo_title": "Cookridge Hall Golf Club, Leeds: Golf Course | UK Golf Map",
+            "seo_description": "Cookridge Hall Golf Club, Leeds, West Yorkshire: visitors welcome; also driving range. 18 holes. Par 72. Driving range, short-game area, pro shop, lessons.",
+            "og_title": "Cookridge Hall Golf Club, Leeds, West Yorkshire: Golf Course, visitors welcome"
         },
         {
             "post_id": "20366",
@@ -2062,7 +2507,7 @@
             "par": "71",
             "yardage": "6327",
             "green_fee_from": "50.00",
-            "green_fee_from_covers": "Greenfee Rates Summer 2026 ... Green Fees * April £60.00 * May – September £70.00 * October £50.00",
+            "green_fee_from_covers": "Visitor, October, Summer 2026 rates",
             "price_season": "October (Summer 2026 rates)",
             "price_notes": "The from price is for: Visitor, 18 holes, October. April £60; May-September £70; October £50. Fourball and dynamic-pricing offers through the casual booking link. Buggy £35, electric trolley £15, pull trolley £10.",
             "prices_checked": "2026-10-08",
@@ -2073,7 +2518,15 @@
             "website": "https://www.howleyhall.co.uk/",
             "booking_url": "https://howleyhall.hub.clubv1.com/",
             "url": "http://localhost:8083/golf/howley-hall-golf-club/",
-            "address_display": "Scotchman Lane, Morley, Leeds, West Yorkshire LS27 0NX"
+            "address_display": "Scotchman Lane, Morley, Leeds, West Yorkshire LS27 0NX",
+            "from_price_display": "50",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Visitor, 18 holes, October. April £60. May-September £70. October £50. Fourball and dynamic-pricing offers through the casual booking link. Buggy £35, electric trolley £15, pull trolley £10.",
+            "season_end": "2026-10-31",
+            "fee_out_of_date": "Summer 2026 rate (until 31 October 2026), now ended. Check the current price on the club’s website before you go.",
+            "seo_title": "Howley Hall Golf Club, Morley: Golf Course | UK Golf Map",
+            "seo_description": "Howley Hall Golf Club, Morley, West Yorkshire: visitors welcome. 18 holes. Par 71. Buggy hire, trolley hire, pro shop, lessons.",
+            "og_title": "Howley Hall Golf Club, Morley, West Yorkshire: Golf Course, visitors welcome"
         },
         {
             "post_id": "20367",
@@ -2101,7 +2554,14 @@
             "website": "https://www.moortown-golf-club.co.uk/",
             "booking_url": "http://www.brsgolf.com/moortown/visitor_home.php",
             "url": "http://localhost:8083/golf/moortown-golf-club/",
-            "address_display": "Harrogate Rd (A61), Alwoodley, Leeds, West Yorkshire LS17 7DB"
+            "address_display": "Harrogate Rd (A61), Alwoodley, Leeds, West Yorkshire LS17 7DB",
+            "from_price_display": "100",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Visitor who is a member of a UK & Ireland golf club, November 2026 - February 2027. UK&I member rate March £125, April £175, 1-16 May £195, 17 May - 18 Oct £230, 18-31 Oct £195, Nov 2027 - Feb 2028 £125. International / non-UK&I member April - October 2027 £295. County cards midweek from 2pm (max two tee times a day).",
+            "season_end": "2027-02-28",
+            "seo_title": "Moortown Golf Club, Leeds: Golf Course | UK Golf Map",
+            "seo_description": "Moortown Golf Club, Leeds, West Yorkshire: visitors welcome. Green fee from £100 (November 2026 - February 2027). Buggy hire, trolley hire, club hire, bar / food.",
+            "og_title": "Moortown Golf Club, Leeds, West Yorkshire: Golf Course, green fee from £100"
         },
         {
             "post_id": "20417",
@@ -2120,7 +2580,7 @@
             "holes": "18",
             "par": "66",
             "green_fee_from": "20.00",
-            "green_fee_from_covers": "Prices Monday – Friday Single round 18 holes: without a member £20",
+            "green_fee_from_covers": "Without a member, Monday - Friday, single round, 18 holes",
             "green_fee_twilight": "14.00",
             "green_fee_junior": "12.00",
             "price_notes": "The from price is for: Visitor without a member, 18 holes, Monday-Friday. Weekend 18 holes £25; 9 holes £14 weekday / £19 weekend; with a member £16 / £20. Oct 2026 - Mar 2027 after 1pm: 18 holes £14 weekday, £19 weekend. Juniors (under 18) 18 holes £12, 9 holes £10.",
@@ -2132,7 +2592,13 @@
             "website": "https://www.oldhamgolfclub.com/",
             "booking_url": "https://visitors.brsgolf.com/oldham",
             "url": "http://localhost:8083/golf/oldham-golf-club/",
-            "address_display": "Lees New Road, Oldham, Greater Manchester OL4 5PN"
+            "address_display": "Lees New Road, Oldham, Greater Manchester OL4 5PN",
+            "from_price_display": "20",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: Visitor without a member, 18 holes, Monday-Friday. Weekend 18 holes £25. 9 holes £14 weekday / £19 weekend. With a member £16 / £20. Oct 2026 - Mar 2027 after 1pm: 18 holes £14 weekday, £19 weekend. Juniors (under 18) 18 holes £12, 9 holes £10.",
+            "seo_title": "Oldham Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Oldham Golf Club, Oldham, Greater Manchester: visitors welcome. Green fee from £20 (Without a member, Monday - Friday, single round, 18 holes). 18 holes. Par 66. Bar / food.",
+            "og_title": "Oldham Golf Club, Oldham, Greater Manchester: Golf Course, green fee from £20"
         },
         {
             "post_id": "20427",
@@ -2149,7 +2615,7 @@
             "access_type": "visitors_welcome",
             "holes": "18",
             "green_fee_from": "35.00",
-            "green_fee_from_covers": "Visitors (Weekday) ... Golf Round Weekday - £35",
+            "green_fee_from_covers": "Visitor, weekday round",
             "price_notes": "The from price is for: Visitor, golf round, weekday. Visitors at weekends and bank holidays £40; members' guests £25 weekday / £30 weekend. Buggy £35 per round.",
             "prices_checked": "2026-11-18",
             "prices_url": "https://www.blackleygolfclub.com/green_fees",
@@ -2158,7 +2624,13 @@
             "last_checked": "2026-11-18",
             "website": "https://www.blackleygolfclub.com/",
             "url": "http://localhost:8083/golf/blackley-golf-club/",
-            "address_display": "Victoria Avenue East, Blackley, Manchester, Greater Manchester M9 7HW"
+            "address_display": "Victoria Avenue East, Blackley, Manchester, Greater Manchester M9 7HW",
+            "from_price_display": "35",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Visitor, golf round, weekday. Visitors at weekends and bank holidays £40. Members' guests £25 weekday / £30 weekend. Buggy £35 per round.",
+            "seo_title": "Blackley Golf Club, Manchester: Golf Course | UK Golf Map",
+            "seo_description": "Blackley Golf Club, Manchester, Greater Manchester: visitors welcome. Green fee from £35 (Visitor, weekday round). 18 holes. Buggy hire, trolley hire, pro shop.",
+            "og_title": "Blackley Golf Club, Manchester, Greater Manchester: Golf Course, green fee from £35"
         },
         {
             "post_id": "20487",
@@ -2186,7 +2658,14 @@
             "last_checked": "2026-11-18",
             "website": "https://www.mellorgolf.co.uk/",
             "url": "http://localhost:8083/golf/mellor-golf-club/",
-            "address_display": "Gibb Lane, Stockport, Cheshire, Greater Manchester SK6 5NA"
+            "address_display": "Gibb Lane, Stockport, Cheshire, Greater Manchester SK6 5NA",
+            "from_price_display": "20",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Fridays, winter (November to March). Winter Monday-Thursday £25, Saturdays £35, Sundays £30. Summer (April to October): Monday-Friday £35, Saturdays £50, Sundays £40. Contact the club for buggies.",
+            "season_end": "2027-03-31",
+            "seo_title": "Mellor Golf Club, Stockport: Golf Course | UK Golf Map",
+            "seo_description": "Mellor Golf Club, Stockport, Greater Manchester: visitors welcome. Green fee from £20 (Fridays, Winter Green Fees, November to March). 18 holes. Lessons, bar / food.",
+            "og_title": "Mellor Golf Club, Stockport, Greater Manchester: Golf Course, green fee from £20"
         },
         {
             "post_id": "20488",
@@ -2216,7 +2695,14 @@
             "website": "https://www.rvgc.co.uk/",
             "booking_url": "http://www.brsgolf.com/reddishvale/visitor_home.php",
             "url": "http://localhost:8083/golf/reddish-vale-golf-club/",
-            "address_display": "Southcliffe Road, Reddish, Stockport, Cheshire, Greater Manchester SK5 7EE"
+            "address_display": "Southcliffe Road, Reddish, Stockport, Cheshire, Greater Manchester SK5 7EE",
+            "from_price_display": "35",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Visitor, 18 holes, weekday (1 Nov 2026 - 31 Mar 2027). Winter weekends and bank holidays £40. Summer (1 Apr - 31 Oct 2026): weekday 18 holes £50 / day £60. Weekends £60 / £70. County cards accepted.",
+            "season_end": "2027-03-31",
+            "seo_title": "Reddish Vale Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Reddish Vale Golf Club, Stockport, Greater Manchester: visitors welcome. Green fee from £35 (1 November 2026 - 31 March 2027). 18 holes. Par 69. Pro shop.",
+            "og_title": "Reddish Vale Golf Club, Stockport, Greater Manchester: Golf Course, green fee from £35"
         },
         {
             "post_id": "20530",
@@ -2234,7 +2720,7 @@
             "access_type": "visitors_some_days",
             "holes": "9",
             "green_fee_from": "40.00",
-            "green_fee_from_covers": "(1st Oct - 31st Mar) 9 Holes 18 Holes Visitor £20.00 £40.00",
+            "green_fee_from_covers": "Visitor, 18 holes, 1 October - 31 March",
             "green_fee_9": "20.00",
             "price_season": "1 October - 31 March",
             "price_notes": "The from price is for: Visitor, 18 holes (two loops of the 9), 1 October - 31 March. Visitor 1 Oct-31 Mar: 9 holes £20, 18 holes £40; 1 Apr-30 Sep: £28 / £56. 18 holes means booking a second tee time for the back 9.",
@@ -2245,7 +2731,14 @@
             "last_checked": "2026-11-18",
             "website": "https://www.halegolfclub.com/",
             "url": "http://localhost:8083/golf/hale-golf-club/",
-            "address_display": "Rappax Road, Hale, Altrincham, Greater Manchester WA15 0NU"
+            "address_display": "Rappax Road, Hale, Altrincham, Greater Manchester WA15 0NU",
+            "from_price_display": "20",
+            "from_holes_display": "9",
+            "price_notes_display": "Visitor 1 Oct-31 Mar: 9 holes £20, 18 holes £40.",
+            "season_end": "2027-03-31",
+            "seo_title": "Hale Golf Club, Altrincham: Golf Course | UK Golf Map",
+            "seo_description": "Hale Golf Club, Altrincham, Greater Manchester: visitors some days. Green fee from £20 (9 holes, 1 October - 31 March). 9 holes. Pro shop, bar / food.",
+            "og_title": "Hale Golf Club, Altrincham, Greater Manchester: Golf Course, green fee from £20"
         },
         {
             "post_id": "20531",
@@ -2263,7 +2756,7 @@
             "access_type": "visitors_welcome",
             "holes": "18",
             "green_fee_from": "45.00",
-            "green_fee_from_covers": "Green Fees 2026 Standard Green Fees (Mon – Fri) – full days play £45.00",
+            "green_fee_from_covers": "Standard green fee, Monday - Friday, full day's play, 2026",
             "price_season": "2026",
             "price_notes": "The from price is for: Visitor, full day's play, Monday-Friday (2026). 2026: Mon-Fri full day £45; Sundays and bank holidays full day £55. Buggy £30.",
             "prices_checked": "2026-11-18",
@@ -2274,7 +2767,13 @@
             "website": "https://www.salegolfclub.com/",
             "booking_url": "https://www.brsgolf.com/sale/visitor_home.php",
             "url": "http://localhost:8083/golf/sale-golf-club/",
-            "address_display": "Sale Lodge, Golf Road, Sale, Cheshire, Greater Manchester M33 2XU"
+            "address_display": "Sale Lodge, Golf Road, Sale, Cheshire, Greater Manchester M33 2XU",
+            "from_price_display": "45",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Visitor, full day's play, Monday-Friday (2026). 2026: Mon-Fri full day £45. Sundays and bank holidays full day £55. Buggy £30.",
+            "seo_title": "Sale Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Sale Golf Club, Sale, Greater Manchester: visitors welcome. Green fee from £45 (Standard green fee, Monday - Friday, full day's play, 2026). 18 holes. Buggy hire, pro shop, bar / food.",
+            "og_title": "Sale Golf Club, Sale, Greater Manchester: Golf Course, green fee from £45"
         },
         {
             "post_id": "20532",
@@ -2294,7 +2793,7 @@
             "par": "71",
             "yardage": "6404",
             "green_fee_from": "35.00",
-            "green_fee_from_covers": "Winter green fees (1st October- 31st March) ... Monday to Friday All day £35",
+            "green_fee_from_covers": "Monday to Friday, all day, winter (1 October - 31 March)",
             "green_fee_junior": "20.00",
             "price_season": "1 October - 31 March",
             "price_notes": "The from price is for: Visitor, Monday-Friday all day (winter, 1 October - 31 March). Winter (1 Oct-31 Mar): Mon-Fri £35, weekends from 1pm £35. Summer (1 Apr-30 Sep): Mon-Fri £39, weekends from 1.30pm £45. Visitor buggy £25.",
@@ -2305,7 +2804,14 @@
             "last_checked": "2026-11-18",
             "website": "https://www.darringtongolfclub.com/",
             "url": "http://localhost:8083/golf/darrington-golf-club/",
-            "address_display": "Havercroft Lane, Darrington, Pontefract, West Yorkshire WF8 3BP"
+            "address_display": "Havercroft Lane, Darrington, Pontefract, West Yorkshire WF8 3BP",
+            "from_price_display": "35",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Visitor, Monday-Friday all day (winter, 1 October - 31 March). Winter (1 Oct-31 Mar): Mon-Fri £35, weekends from 1pm £35. Summer (1 Apr-30 Sep): Mon-Fri £39, weekends from 1.30pm £45. Visitor buggy £25.",
+            "season_end": "2027-03-31",
+            "seo_title": "Darrington Golf Club, Pontefract: Golf Course | UK Golf Map",
+            "seo_description": "Darrington Golf Club, Pontefract, West Yorkshire: visitors welcome; also driving range. Green fee from £35. 18 holes. Par 71. Buggy hire, driving range, pro shop, lessons.",
+            "og_title": "Darrington Golf Club, Pontefract, West Yorkshire: Golf Course, green fee from £35"
         },
         {
             "post_id": "20534",
@@ -2335,7 +2841,13 @@
             "website": "https://lowlaithesgolfclub.co.uk/",
             "booking_url": "https://lowlaithes.hub.clubv1.com/visitors/booking",
             "url": "http://localhost:8083/golf/low-laithes-golf-club/",
-            "address_display": "Golf House, Park Mill Lane, Flushdyke, Ossett, West Yorkshire WF5 9AP"
+            "address_display": "Golf House, Park Mill Lane, Flushdyke, Ossett, West Yorkshire WF5 9AP",
+            "from_price_display": "25",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: Visitor, 18 holes, Monday-Friday (2026/27 rate). Weekend and bank holiday £30 (9 holes same price). Junior visitor (under 18) £15. Members' guest £17.50 weekday / £20 weekend.",
+            "seo_title": "Low Laithes Golf Club, Ossett: Golf Course | UK Golf Map",
+            "seo_description": "Low Laithes Golf Club, Ossett, West Yorkshire: visitors welcome. Green fee from £25 (Visitor, Monday - Friday - 18 Holes, Green Fee Rate 2026/27). 18 holes. Buggy hire, trolley hire, pro shop, lessons.",
+            "og_title": "Low Laithes Golf Club, Ossett, West Yorkshire: Golf Course, green fee from £25"
         },
         {
             "post_id": "20537",
@@ -2366,7 +2878,13 @@
             "last_checked": "2026-11-18",
             "website": "https://www.wakefield.gov.uk/",
             "url": "http://localhost:8083/golf/city-of-wakefield-golf-course/",
-            "address_display": "Horbury Road, Wakefield, West Yorkshire WF2 8QS"
+            "address_display": "Horbury Road, Wakefield, West Yorkshire WF2 8QS",
+            "from_price_display": "16",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: Adult pay and play, 18 holes, Monday to Friday, winter. Adult weekend 18 holes £18. Juniors 18 holes £9. Buggy £25 non-member. Trolley hire £3.80.",
+            "seo_title": "City of Wakefield Golf Course: Golf Course | UK Golf Map",
+            "seo_description": "City of Wakefield Golf Course, Wakefield, West Yorkshire: pay and play. Green fee from £16 (Adults, Monday to Friday 18 holes, Winter Pay and Play). 18 holes. Par 72. Buggy hire, trolley hire, practice ground, pro shop.",
+            "og_title": "City of Wakefield Golf Course, Wakefield, West Yorkshire: Golf Course, green fee from £16"
         },
         {
             "post_id": "20539",
@@ -2384,7 +2902,7 @@
             "access_type": "visitors_welcome",
             "holes": "18,9",
             "green_fee_from": "46.50",
-            "green_fee_from_covers": "Main Course Midweek ... £46.50 for 18 Holes",
+            "green_fee_from_covers": "Main Course, 18 holes, midweek",
             "price_season": "from 1 April 2026",
             "price_notes": "The from price is for: Main Course, 18 holes, midweek (from 1 April 2026). Main Course: midweek £46.50 (18) / £26 (9), weekend £57 / £31; day ticket £68 / £78. The Lodge: 9 holes £19.50 midweek / £22 weekend. Buggy £32; electric trolley £10; pull trolleys and club hire free.",
             "prices_checked": "2026-11-18",
@@ -2394,7 +2912,13 @@
             "last_checked": "2026-11-18",
             "website": "https://woolleyparkgolfclub.co.uk/",
             "url": "http://localhost:8083/golf/woolley-park-golf-club/",
-            "address_display": "New Road, Woolley, Wakefield, West Yorkshire WF4 2JJ"
+            "address_display": "New Road, Woolley, Wakefield, West Yorkshire WF4 2JJ",
+            "from_price_display": "46.5",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: Main Course, 18 holes, midweek (from 1 April 2026). Day ticket £68 / £78. The Lodge: 9 holes £19.50 midweek / £22 weekend. Buggy £32. Electric trolley £10. Pull trolleys and club hire free.",
+            "seo_title": "Woolley Park Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Woolley Park Golf Club, Wakefield, West Yorkshire: visitors welcome; also driving range. Green fee from £46.50 (Main Course, 18 holes, midweek). 18 and 9 holes. Buggy hire, trolley hire, driving range, pro shop.",
+            "og_title": "Woolley Park Golf Club, Wakefield, West Yorkshire: Golf Course, green fee from £46.50"
         },
         {
             "post_id": "20544",
@@ -2424,7 +2948,14 @@
             "website": "https://www.poultonparkgolfclub.co.uk/",
             "booking_url": "https://www.brsgolf.com/poultonpark/visitor_home.php",
             "url": "http://localhost:8083/golf/poulton-park-golf-club/",
-            "address_display": "Crab Lane, Cinnamon Brow, Warrington, Cheshire WA2 0SH"
+            "address_display": "Crab Lane, Cinnamon Brow, Warrington, Cheshire WA2 0SH",
+            "from_price_display": "15",
+            "from_holes_display": "9",
+            "price_notes_display": "The £25 fee is for: Visitor, 18 holes, Monday-Friday (24 Oct 2026 - 31 Mar 2027). Weekends and bank holidays £30. 9 holes £15 Mon-Fri / £20 weekends. Guest with a member 9 holes £12, 18 holes weekends £24.",
+            "season_end": "2027-03-31",
+            "seo_title": "Poulton Park Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Poulton Park Golf Club, Warrington, Cheshire: visitors welcome. Green fee from £15 (9 holes, 24 October 2026 - 31 March 2027). 9 holes. Short-game area, pro shop, lessons, bar / food.",
+            "og_title": "Poulton Park Golf Club, Warrington, Cheshire: Golf Course, green fee from £15"
         },
         {
             "post_id": "20757",
@@ -2454,7 +2985,14 @@
             "website": "https://www.standrews.com/golf/courses",
             "booking_url": "https://www.standrews.com/request-a-tee-time",
             "url": "http://localhost:8083/golf/st-andrews-links/",
-            "address_display": "St Andrews Links Clubhouse, West Sands Road, St Andrews, Fife KY16 9XL"
+            "address_display": "St Andrews Links Clubhouse, West Sands Road, St Andrews, Fife KY16 9XL",
+            "from_price_display": "30",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: Strathtyrum Course, adult, 1 Nov 2026 - 31 Mar 2027, fairway mats in use. Same period: Old Course £180, New and Jubilee £80, Eden £40. Balgove (9 holes) £8. High season 2027 (19 April - 17 October): Old £380, New and Jubilee £165, Eden £85, Strathtyrum £65. Under-16 rates on each course page (under-18 from 1 April 2027).",
+            "season_end": "2027-03-31",
+            "seo_title": "St Andrews Links: Golf Course | UK Golf Map",
+            "seo_description": "St Andrews Links, St Andrews, Fife, Scotland: Links, visitors welcome; also driving range. Green fee from £30. 18 holes. Trolley hire, club hire, driving range, short-game area.",
+            "og_title": "St Andrews Links, St Andrews, Fife, Scotland: Golf Course, green fee from £30"
         },
         {
             "post_id": "20761",
@@ -2484,7 +3022,14 @@
             "website": "https://www.formbygolfclub.co.uk/",
             "booking_url": "https://www.brsgolf.com/formby/visitor_home.php",
             "url": "http://localhost:8083/golf/formby-golf-club/",
-            "address_display": "Golf Road, Freshfield, Liverpool, Merseyside L37 1LQ"
+            "address_display": "Golf Road, Freshfield, Liverpool, Merseyside L37 1LQ",
+            "from_price_display": "155",
+            "from_holes_display": "0",
+            "price_notes_display": "The from price is for: adult, Monday to Friday, November 2026 - February 2027. Same period Saturday/Sunday £175. Juniors half price (£77.50 weekday). March 2027 £180 weekday / £205 weekend. April-September 2027 £320 / £350. Winter course work may bring temporary greens, bunker closures or a shorter course.",
+            "season_end": "2027-02-28",
+            "seo_title": "Formby Golf Club, Liverpool: Golf Course | UK Golf Map",
+            "seo_description": "Formby Golf Club, Liverpool, Merseyside: Links, visitors welcome. Green fee from £155 (adult, Monday to Friday, November 2026 - February 2027). 18 holes. Trolley hire, pro shop, lessons, bar / food.",
+            "og_title": "Formby Golf Club, Liverpool, Merseyside: Golf Course, green fee from £155"
         },
         {
             "post_id": "20838",
@@ -2514,7 +3059,13 @@
             "website": "https://fulneckgolfclub.co.uk/",
             "booking_url": "https://www.brsgolf.com/fulneck18/visitor_home.php",
             "url": "http://localhost:8083/golf/fulneck-golf-club/",
-            "address_display": "Fulneck Golf Course, New Pudsey, Pudsey, West Yorkshire LS28 8NT"
+            "address_display": "Fulneck Golf Course, New Pudsey, Pudsey, West Yorkshire LS28 8NT",
+            "from_price_display": "16",
+            "from_holes_display": "9",
+            "price_notes_display": "'From' prices (vary by time of day): 9 holes from £16 Mon-Fri, from £20 weekends and bank holidays. 18 holes from £21 Mon-Fri, from £26 weekends and bank holidays.",
+            "seo_title": "Fulneck Golf Club, Pudsey: Golf Course | UK Golf Map",
+            "seo_description": "Fulneck Golf Club, Pudsey, West Yorkshire: Parkland, visitors welcome. Green fee from £16 (9 holes). 9 holes. Bar / food.",
+            "og_title": "Fulneck Golf Club, Pudsey, West Yorkshire: Golf Course, green fee from £16"
         },
         {
             "post_id": "20861",
@@ -2548,7 +3099,14 @@
             "website": "https://www.royalporthcawl.com/",
             "booking_url": "https://royalporthcawl.intelligentgolf.co.uk/visitorbooking/",
             "url": "http://localhost:8083/golf/royal-porthcawl-golf-club/",
-            "address_display": "Rest Bay, Porthcawl, Mid Glamorgan, Bridgend CF36 3UW"
+            "address_display": "Rest Bay, Porthcawl, Mid Glamorgan, Bridgend CF36 3UW",
+            "from_price_display": "138",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: 18 holes, weekdays, winter (Jan-Feb and Nov-Dec 2026). No weekend visitor rate in those months. March 2026 £165 weekdays and weekends. Summer 2026: £250 April and October, £275 May-September. Sunday twilight after 3pm £195. 2027 winter £150 (March £185). 2027 summer £275 / £295. Winter weekday rates include coffee and a bacon roll. Summer weekday rates include a Welsh breakfast or lunch. Juniors half the adult rate.",
+            "season_end": "2026-12-31",
+            "seo_title": "Royal Porthcawl Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Royal Porthcawl Golf Club, Porthcawl, Bridgend, Wales: Links, visitors welcome; also driving range, par 3 / pitch and putt. Green fee from £138. 18 holes. Par 72. Driving range, practice ground, pro shop, lessons.",
+            "og_title": "Royal Porthcawl Golf Club, Porthcawl, Bridgend, Wales: Golf Course, green fee from £138"
         },
         {
             "post_id": "21636",
@@ -2576,7 +3134,12 @@
             "website": "https://www.martonmeadows.co.uk/",
             "booking_url": "https://visitors.brsgolf.com/martonmeadows18",
             "url": "http://localhost:8083/golf/marton-meadows-golf-course/",
-            "address_display": "Congleton Road, Marton, Macclesfield, Cheshire SK11 9HF"
+            "address_display": "Congleton Road, Marton, Macclesfield, Cheshire SK11 9HF",
+            "from_price_display": "12.5",
+            "from_holes_display": "9",
+            "seo_title": "Marton Meadows Golf Course: Golf Course | UK Golf Map",
+            "seo_description": "Marton Meadows Golf Course, Macclesfield, Cheshire: pay and play; also driving range. Green fee from £12.50 (Adults, 9 holes). 9 holes. Driving range, lessons, golf simulators.",
+            "og_title": "Marton Meadows Golf Course, Macclesfield, Cheshire: Golf Course, green fee from £12.50"
         },
         {
             "post_id": "21653",
@@ -2603,7 +3166,12 @@
             "last_checked": "2026-11-18",
             "website": "https://waltonhallgardens.co.uk/walton-hall-golf-course/",
             "url": "http://localhost:8083/golf/walton-hall-golf-course/",
-            "address_display": "Walton Lea Road, Higher Walton, Warrington, Cheshire WA4 6SN"
+            "address_display": "Walton Lea Road, Higher Walton, Warrington, Cheshire WA4 6SN",
+            "from_price_display": "25",
+            "from_holes_display": "0",
+            "seo_title": "Walton Hall Golf Course: Golf Course | UK Golf Map",
+            "seo_description": "Walton Hall Golf Course, Warrington, Cheshire: pay and play. Green fee from £25 (Weekday adult). 18 holes. Buggy hire, trolley hire, pro shop, lessons.",
+            "og_title": "Walton Hall Golf Course, Warrington, Cheshire: Golf Course, green fee from £25"
         },
         {
             "post_id": "21655",
@@ -2633,7 +3201,14 @@
             "website": "https://www.ellandgolfclub.co.uk/",
             "booking_url": "https://elland.hub.clubv1.com/Visitors/booking",
             "url": "http://localhost:8083/golf/elland-golf-club/",
-            "address_display": "Hammerstone Leach Lane, Elland, West Yorkshire HX5 0TA"
+            "address_display": "Hammerstone Leach Lane, Elland, West Yorkshire HX5 0TA",
+            "from_price_display": "15",
+            "from_holes_display": "9",
+            "price_notes_display": "The from price is for: 9 holes, midweek or weekend, winter (4 Oct 2026 - 31 Mar 2027). 18 holes £25.",
+            "season_end": "2027-03-31",
+            "seo_title": "Elland Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Elland Golf Club, Elland, West Yorkshire: visitors welcome. Green fee from £15 (9 Hole Rates, midweek or weekend). 9 holes. Bar / food.",
+            "og_title": "Elland Golf Club, Elland, West Yorkshire: Golf Course, green fee from £15"
         },
         {
             "post_id": "21754",
@@ -2665,7 +3240,13 @@
             "website": "https://www.rishtongolfclub.co.uk/",
             "booking_url": "https://visitors.brsgolf.com/rishton",
             "url": "http://localhost:8083/golf/rishton-golf-club/",
-            "address_display": "Rishton, Lancashire BB1 4EE"
+            "address_display": "Rishton, Lancashire BB1 4EE",
+            "from_price_display": "25",
+            "from_holes_display": "18",
+            "price_notes_display": "The from price is for: 18 holes, Mon-Fri and Sun (from; varies). 9 holes from £20. Twilight from £10.",
+            "seo_title": "Rishton Golf Club: Golf Course | UK Golf Map",
+            "seo_description": "Rishton Golf Club, Rishton, Lancashire: visitors welcome. Green fee from £25 (18 holes, Mon-Fri and Sun, from; varies). 18 holes. Par 70. Bar / food.",
+            "og_title": "Rishton Golf Club, Rishton, Lancashire: Golf Course, green fee from £25"
         },
         {
             "post_id": "21757",
@@ -2683,16 +3264,28 @@
             "access_type": "pay_and_play",
             "holes": "9",
             "green_fee_from": "15.00",
+            "green_fee_from_covers": "Adult, 9 holes, Monday - Friday",
+            "green_fee_weekday": "20.00",
+            "green_fee_weekend": "22.00",
+            "green_fee_9": "15.00",
+            "green_fee_twilight": "15.00",
+            "green_fee_junior": "9.00",
             "price_season": "current (undated)",
-            "price_notes": "The from price is for: Adult 9 holes, Mon-Fri.",
-            "prices_checked": "2026-11-18",
+            "price_notes": "The from price is for: Adult, 9 holes, Monday - Friday. 18 holes £20 Monday - Friday. Weekends and bank holidays: 9 holes £16, 18 holes £22. OAPs and concessions: 9 holes £14, 18 holes £17.50 Monday - Friday; £15 and £19 at weekends. Twilight (9 or 18 holes after 3pm) £15, kids £9. Kids 6-12 £9. Trolley hire £4.50, buggy hire £20 (18 holes).",
+            "prices_checked": "2026-11-28",
             "prices_url": "https://brandonandthevillagegolfcourses.co.uk/village-prices-and-times/",
             "source_url": "https://brandonandthevillagegolfcourses.co.uk/",
             "source_type": "official_site",
             "last_checked": "2026-11-18",
             "website": "https://brandonandthevillagegolfcourses.co.uk/",
             "url": "http://localhost:8083/golf/the-village-golf-course/",
-            "address_display": "Backstonegill Lane, Wike, Leeds, West Yorkshire LS17 9JS"
+            "address_display": "Backstonegill Lane, Wike, Leeds, West Yorkshire LS17 9JS",
+            "from_price_display": "15",
+            "from_holes_display": "9",
+            "price_notes_display": "The from price is for: Adult, 9 holes, Monday - Friday. 18 holes £20 Monday - Friday. Weekends and bank holidays: 9 holes £16, 18 holes £22. OAPs and concessions: 9 holes £14, 18 holes £17.50 Monday - Friday. £15 and £19 at weekends. Kids 6-12 £9. Trolley hire £4.50, buggy hire £20 (18 holes).",
+            "seo_title": "The Village Golf Course, Leeds: Golf Course | UK Golf Map",
+            "seo_description": "The Village Golf Course, Leeds, West Yorkshire: pay and play. Green fee from £15 (Adult, 9 holes, Monday - Friday). 9 holes. Buggy hire, trolley hire, club hire, bar / food.",
+            "og_title": "The Village Golf Course, Leeds, West Yorkshire: Golf Course, green fee from £15"
         },
         {
             "post_id": "21812",
@@ -2709,11 +3302,11 @@
             "course_status": "open",
             "access_type": "visitors_some_days",
             "holes": "9",
-            "green_fee_from": "15.00",
-            "green_fee_from_covers": "Visitor without a member, 18 holes, winter rates (using mats)",
+            "green_fee_from": "12.00",
+            "green_fee_from_covers": "9 holes, winter rates (using mats)",
             "green_fee_9": "12.00",
             "price_season": "Winter rates (using mats), undated",
-            "price_notes": "The from price is for: Visitor without a member, 18 holes, winter (using mats). Winter 9 holes £12; with a member £12 (18) / £10 (9). Summer without a member: 18 holes £20 weekday / £25 weekend, 9 holes £15 / £20.",
+            "price_notes": "The from price is for: 9 holes, winter rates (using mats). Visitor without a member, 18 holes, winter: £15. With a member: £12 (18 holes) / £10 (9 holes). Summer without a member: 18 holes £20 weekday / £25 weekend, 9 holes £15 / £20.",
             "prices_checked": "2026-11-18",
             "prices_url": "https://www.marsdengolfclub.co.uk/visitor-green-fees/",
             "source_url": "https://www.marsdengolfclub.co.uk/visitor-green-fees/",
@@ -2722,7 +3315,13 @@
             "website": "https://www.marsdengolfclub.co.uk/",
             "booking_url": "https://visitors.brsgolf.com/marsden",
             "url": "http://localhost:8083/golf/marsden-golf-club/",
-            "address_display": "Mount Road, Hemplow, Huddersfield, West Yorkshire HD7 6NN"
+            "address_display": "Mount Road, Hemplow, Huddersfield, West Yorkshire HD7 6NN",
+            "from_price_display": "12",
+            "from_holes_display": "9",
+            "price_notes_display": "The from price is for: 9 holes, winter rates (using mats). Visitor without a member, 18 holes, winter: £15. With a member: £12 (18 holes) / £10 (9 holes). Summer without a member: 18 holes £20 weekday / £25 weekend, 9 holes £15 / £20.",
+            "seo_title": "Marsden Golf Club, Huddersfield: Golf Course | UK Golf Map",
+            "seo_description": "Marsden Golf Club, Huddersfield, West Yorkshire: visitors some days. Green fee from £12 (9 holes, winter rates, using mats). 9 holes. Practice ground, bar / food.",
+            "og_title": "Marsden Golf Club, Huddersfield, West Yorkshire: Golf Course, green fee from £12"
         }
     ]
 }

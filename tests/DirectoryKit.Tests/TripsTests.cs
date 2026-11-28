@@ -105,4 +105,42 @@ public class TripsTests
         Assert.Equal(plan.Ranked.Select(i => i.RankPrice).OrderBy(x => x), plan.Ranked.Select(i => i.RankPrice));
         Assert.All(plan.Ranked.Concat(plan.Unranked), i => Assert.True(i.Reasons.Count >= 3));
     }
+
+    // FSR 28 Nov, MUST 2: an out-of-date official fee is never ranked; it moves to "not ranked" with the site's note.
+    [Fact]
+    public void Out_of_date_fee_is_not_ranked_and_says_why()
+    {
+        var old = V("9", "Ended Summer", 0.02, 30);
+        old = old with { Fee = old.Fee with { OutOfDate = "Summer 2026 rate (1 April – 31 October 2026), now ended. Check the current price on the club's website before you go." } };
+        var plan = P.Plan([old, V("2", "Current", 0.03, 40)], Req());
+        Assert.Equal(["2"], plan.Ranked.Select(i => i.Id));
+        var u = Assert.Single(plan.Unranked);
+        Assert.Contains(u.Reasons, r => r == "Not ranked: its published green fee is out of date (summer 2026 rate (1 April – 31 October 2026), now ended), so it can't be compared");
+        Assert.Contains(u.Cautions, c => c.StartsWith("Summer 2026 rate (1 April – 31 October 2026), now ended. Check the current price"));
+        // with a budget it is not "within budget" either
+        Assert.Empty(P.Plan([old], Req(budget: 50)).Ranked);
+    }
+
+    // FSR 28 Nov polish: an undated price list that a person checked is ranked and says the list is undated, not "not yet checked".
+    [Fact]
+    public void Undated_list_checked_on_a_day_ranks_and_says_so()
+    {
+        var v = V("5", "Fulneck", 0.02, 20);
+        v = v with { Fee = v.Fee with { ListUndated = true, Season = "current (undated 'from' prices)" } };
+        var it = Assert.Single(P.Plan([v], Req()).Ranked);
+        Assert.Contains(it.Reasons, r => r.EndsWith("checked on the club's price list 18 Nov 2026 (the club doesn't date its price list)"));
+        Assert.Contains(it.Cautions, c => c == "Price list: current (the club doesn't date this price list)");
+        Assert.DoesNotContain(it.Cautions, c => c.Contains("undated"));
+    }
+
+    // FSR 28 Nov polish: a day limit on the from fee is shown with it (Bradley Park "£15 (Mondays only)").
+    [Fact]
+    public void From_fee_day_limit_is_shown()
+    {
+        var v = V("6", "Bradley Park", 0.02, 15, kind: "from");
+        v = v with { Fee = v.Fee with { FromDays = "Mondays only" } };
+        var it = Assert.Single(P.Plan([v], Req()).Ranked);
+        Assert.Equal("From £15 (Mondays only)", it.FeeSummary);
+        Assert.Contains(it.Reasons, r => r.Contains("From £15 (Mondays only)"));
+    }
 }

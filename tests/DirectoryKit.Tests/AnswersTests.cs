@@ -25,10 +25,10 @@ public class AnswersTests
         var v = Venue(F("fee", "9 holes", "£16"), F("website", "Website", "https://test.example/"));
         var none = await new ListingAnswerer(Profile).AnswerAsync(v, "what's the dress code?");
         Assert.Equal(AnswerStatus.NotStated, none.Status);
-        Assert.Contains("doesn't say the dress code", none.Text);
+        Assert.Contains("The dress code? The club's listing doesn't say. Check with the club.", none.Text);
         var part = await new ListingAnswerer(Profile).AnswerAsync(v, "green fee and dress code?");
         Assert.Equal(AnswerStatus.Answered, part.Status);
-        Assert.Contains("doesn't say the dress code", part.Text);
+        Assert.Contains("The dress code? The club's listing doesn't say. Check with the club.", part.Text);
     }
 
     [Theory]
@@ -81,5 +81,39 @@ public class AnswersTests
         public IAsyncEnumerable<ChatResponseUpdate> GetStreamingResponseAsync(IEnumerable<ChatMessage> m, ChatOptions? o = null, CancellationToken ct = default) => throw new NotSupportedException();
         public object? GetService(Type t, object? k = null) => null;
         public void Dispose() { }
+    }
+
+    // FSR 28 Nov polish: every uncovered part of a question is named, and a broad topic never answers a narrower word
+    // with an unrelated fact (a bar fact is not a pro-shop answer).
+    [Fact]
+    public async Task Each_uncovered_part_is_named_and_specific_words_get_specific_facts()
+    {
+        var v = Venue(F("hire", "Hire", "For hire: buggies"), F("facilities", "Bar / food", "Yes"), F("phone", "Phone", "0113 000 0000"));
+        var a = await new ListingAnswerer(Profile).AnswerAsync(v, "Can I hire a buggy and is there a pro shop?");
+        Assert.Equal(AnswerStatus.Answered, a.Status);
+        Assert.Contains("For hire: buggies", a.Text);
+        Assert.Contains("Pro shop? The club's listing doesn't say. Check with the club.", a.Text);
+        Assert.DoesNotContain("Bar / food", a.Text);
+        var b = await new ListingAnswerer(Profile).AnswerAsync(v, "What's the phone number and email?");
+        Assert.Contains("0113 000 0000", b.Text);
+        Assert.Contains("Email address? The club's listing doesn't say.", b.Text);
+        var c = await new ListingAnswerer(Profile).AnswerAsync(v, "Are dogs allowed and is there a senior rate?");
+        Assert.Equal(AnswerStatus.NotStated, c.Status);
+        Assert.Contains("Dogs? The club's listing doesn't say.", c.Text);
+        Assert.Contains("Senior rates? The club's listing doesn't say.", c.Text);
+        var d = await new ListingAnswerer(Profile).AnswerAsync(v, "Is it good for beginners and is it beautiful?");
+        Assert.Contains("Beginners? The club's listing doesn't say.", d.Text);
+        Assert.Contains("What the course is like? The club's listing doesn't say.", d.Text);
+    }
+
+    [Fact]
+    public async Task Fee_figures_come_from_price_details_when_no_fee_fields_exist()
+    {
+        var v = Venue(F("fee_season", "Price list", "Green fees Nov 2026 - Oct 2027"), F("fee_details", "Price details", "Visitor green fee March 2027 £320. April - September 2027 £420."));
+        var a = await new ListingAnswerer(Profile).AnswerAsync(v, "How much is a round?");
+        Assert.Contains("March 2027 £320", a.Text);
+        var w = Venue(F("fee", "9 holes", "£16"), F("fee_details", "Price details", "Seniors £12 midweek."));
+        Assert.DoesNotContain("Seniors £12", (await new ListingAnswerer(Profile).AnswerAsync(w, "How much is a round?")).Text);
+        Assert.Contains("Seniors £12", (await new ListingAnswerer(Profile).AnswerAsync(w, "Is there a senior rate?")).Text);
     }
 }

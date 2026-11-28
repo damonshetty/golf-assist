@@ -39,6 +39,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "Monday to Friday and Sundays",
                 "source_url": "https://www.gantongolfclub.com/visitors/request-a-tee-time/",
                 "season": "12th October 2026 to 28th February 2027",
                 "from_covers": "1 round, Monday to Friday and Sundays from 11am, 12 October 2026 - 28 February 2027 (GB&I golf union members with a WHS number only)"
@@ -77,9 +80,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://www.bradfordmoorgolfclub.co.uk/visitors",
                 "season": "31 October - 31 March (undated)",
-                "from_covers": "Visitors, 18 holes (9-hole course), 31 Oct - 31 March"
+                "from_covers": "Visitors, 18 holes, 9-hole course, 31 Oct - 31 March"
             }
         },
         {
@@ -115,6 +121,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-10-08",
+                "list_undated": false,
+                "out_of_date": "2026 rate (1 April – 30 September 2026), now ended. Check the current price on the club’s website before you go.",
+                "from_days": "midweek",
                 "source_url": "https://www.keighleygolfclub.com/green_fees",
                 "season": "Green fees 2026 (1st April - 30th September); winter rate not published",
                 "from_covers": "Midweek, peak times"
@@ -153,9 +162,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "Mon to Friday",
                 "source_url": "https://queensburygc.co.uk/fees-%26-opens",
                 "season": "Visitor green fees 1st April 2026 - 31 Mar 2027",
-                "from_covers": "Mon to Friday, 18 holes (9-hole course)"
+                "from_covers": "Mon to Friday, 18 holes, 9-hole course"
             }
         },
         {
@@ -191,9 +203,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://www.lightcliffegolfclub.co.uk/green-fees",
                 "season": "Winter Green Fees (1st November 2026 to 31st March 2027), published as 'from' price",
-                "from_covers": "Visitor, 18 holes, from (9-hole course), Winter Green Fees"
+                "from_covers": "Visitor, 18 holes on the 9-hole course, winter"
             }
         },
         {
@@ -224,6 +239,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-10-08",
+                "list_undated": false,
+                "out_of_date": "2024 prices, not this year’s. Check the current price on the club’s website before you go.",
+                "from_days": null,
                 "source_url": "https://gottsparkgolfclub.co.uk/prices-2023/",
                 "season": "Prices 2024 (no newer list published)",
                 "from_covers": ""
@@ -257,9 +275,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "Monday to Friday",
                 "source_url": "https://horsforthgolfclub.co.uk/visitors/green-fees/",
                 "season": "Individual Green Fees, Monday to Friday (November to March), 'From £25'",
-                "from_covers": "Visitor, Monday to Friday (November to March), 'From £25'"
+                "from_covers": "Visitor, Monday to Friday, November to March"
             }
         },
         {
@@ -295,6 +316,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://www.leedsgolfcentre.com/play/fees",
                 "season": "current (undated), Wike Ridge, Monday to Friday morning (before 1pm)",
                 "from_covers": ""
@@ -328,6 +352,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "Monday to Friday",
                 "source_url": "https://www.sandmoorgolf.co.uk/visitors/green-fees/",
                 "season": "Winter 2026/27 rate, 1st November 2026 to 31st March 2027",
                 "from_covers": "Monday to Friday, Winter 2026/27 rate"
@@ -361,9 +388,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": "Summer 2026 rate (until 31 October 2026), now ended. Check the current price on the club’s website before you go.",
+                "from_days": "Monday - Thursday",
                 "source_url": "https://themanorleeds.co.uk/golf/green-fees/",
                 "season": "Summer 2026",
-                "from_covers": "Visitor, weekday 18 holes (Monday - Thursday), Summer 2026"
+                "from_covers": "Visitor, weekday 18 holes, Monday - Thursday, Summer 2026"
             }
         },
         {
@@ -394,6 +424,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "Sunday to Friday",
                 "source_url": "https://www.wetherbygolfclub.co.uk/wp-content/uploads/2025/10/Visitors-Pricelist-2026.pdf",
                 "season": "Wetherby Golf Club 2026 - Visitors Pricelist, November & December",
                 "from_covers": "Sunday to Friday, 18 holes, November & December 2026"
@@ -432,6 +465,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-10-08",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://teetimegolfcentre.com/prices/",
                 "season": "2026 Prices (members price; free membership available)",
                 "from_covers": "18 holes, 9-hole short course"
@@ -465,6 +501,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-10-08",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://douglasvalleygolfclub.co.uk/green-fees/",
                 "season": "Winter Green Fees (from November 1st 2026)",
                 "from_covers": "Adults (18 and over), Winter Green Fees (from November 1st 2026)"
@@ -503,6 +542,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-10-08",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "weekday",
                 "source_url": "https://www.westhoughtongolfclub.co.uk/",
                 "season": "Winter Green Fees",
                 "from_covers": "Weekday and weekend visitors, 18 holes, Winter Green Fees"
@@ -536,6 +578,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-10-08",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://www.wigangolfclub.co.uk/green_fees",
                 "season": "Winter Rates 2nd November 2026 - 25th April 2027",
                 "from_covers": "Monday - Sunday, per round, Winter Rates"
@@ -567,8 +612,11 @@
                         "amount": 30
                     }
                 ],
-                "hand_checked": false,
-                "checked_on": null,
+                "hand_checked": true,
+                "checked_on": "2026-10-08",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": "midweek",
                 "source_url": "https://www.burygolfclub.com/green-fees/",
                 "season": "current (undated); 'Midweek from £30' (green fees vary by time of day)",
                 "from_covers": "Without a member, midweek"
@@ -602,6 +650,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": "Mon - Fri",
                 "source_url": "https://www.accringtongolfclub.com/green_fees",
                 "season": "Winter Rates Nov 1st - Mar 31st (current, undated)",
                 "from_covers": "Per round 18 holes, Mon - Fri, Winter Rates"
@@ -635,9 +686,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-10-08",
+                "list_undated": false,
+                "out_of_date": "2026 rate (1 October – 30 October 2026), now ended. Check the current price on the club’s website before you go.",
+                "from_days": "weekday",
                 "source_url": "https://www.lancastergc.co.uk/visitors_and_golf_days",
                 "season": "Green Fees 1st October to the 30th October",
-                "from_covers": "Weekday, Green Fees 1st October to the 30th October"
+                "from_covers": "Weekday, 1 - 30 October"
             }
         },
         {
@@ -668,9 +722,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://www.ashtonleagolfclub.co.uk/green_fees_and_booking",
                 "season": "2026 Visitor Green Fee Rates, 1st October Onwards (Winter Rate)",
-                "from_covers": "2026 Visitor Green Fee Rates, 1st October Onwards (Winter Rate)"
+                "from_covers": "Visitor, winter rate from 1 October 2026"
             }
         },
         {
@@ -699,8 +756,11 @@
                         "amount": 17
                     }
                 ],
-                "hand_checked": false,
-                "checked_on": null,
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": "Monday - Friday",
                 "source_url": "https://www.bacupgolfclub.co.uk/visitors",
                 "season": "current (undated)",
                 "from_covers": "Monday - Friday"
@@ -734,9 +794,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "midweek",
                 "source_url": "https://www.burnleygolfclub.com/green_fees",
                 "season": "This season, 'mid-week green fees from £22.50 pp'",
-                "from_covers": "This season, 'mid-week green fees from £22.50 pp'"
+                "from_covers": "Visitor, midweek, this season"
             }
         },
         {
@@ -765,8 +828,11 @@
                         "amount": 45
                     }
                 ],
-                "hand_checked": false,
-                "checked_on": null,
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": "weekdays",
                 "source_url": "https://www.chorleygolfclub.co.uk/green-fees-and-booking",
                 "season": "current (undated), weekdays until 12pm",
                 "from_covers": "Visitor 18 holes, weekdays until 12pm"
@@ -800,6 +866,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://colnegolfclub.com/",
                 "season": "current (undated)",
                 "from_covers": "Visitor"
@@ -833,6 +902,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://www.loyalteegolf.co.uk/duxbury-park-golf-course/pay-play/",
                 "season": "current (undated), 'Prices from £20 per person', book online for best price",
                 "from_covers": "Green fee per person"
@@ -871,9 +943,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "midweek",
                 "source_url": "https://www.garstanggolf.co.uk/",
                 "season": "Pay & Play 2026 Tariffs",
-                "from_covers": "Midweek 18 holes, Pay & Play 2026 Tariffs"
+                "from_covers": "Midweek, 18 holes, pay and play, 2026"
             }
         },
         {
@@ -909,9 +984,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-10-08",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://www.ghyllgolfclub.co.uk/green-fees",
                 "season": "2026 Green Fees",
-                "from_covers": "Visitor 18 holes, 2026 Green Fees"
+                "from_covers": "Visitor, 18 holes, 2026"
             }
         },
         {
@@ -947,6 +1025,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://highfieldgolfcourse.co.uk/green-fees/",
                 "season": "current (undated)",
                 "from_covers": "18 holes"
@@ -985,6 +1066,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "weekday",
                 "source_url": "https://www.morecambegolfclub.com/green_fees",
                 "season": "Green Fees Winter 2026 & 2027 (1st November 2026 - 31st March 2027)",
                 "from_covers": "Visitors 18 holes weekday, per person, winter 2026-27"
@@ -1018,9 +1102,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "weekday",
                 "source_url": "https://www.mytton-golf.co.uk/green-fees",
                 "season": "Winter season (16 holes), 1 November to mid-March (weather dependent)",
-                "from_covers": "Weekday, winter season (16 holes), 1 November to mid-March"
+                "from_covers": "Weekday, winter season, 16 holes, 1 November to mid-March"
             }
         },
         {
@@ -1056,6 +1143,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://poultonlefyldegolfclub.co.uk/book-a-round/",
                 "season": "current (undated)",
                 "from_covers": "18 holes"
@@ -1089,6 +1179,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": "Summer 2026 rate (31 March – 25 October 2026), now ended. Check the current price on the club’s website before you go.",
+                "from_days": "Monday to Friday",
                 "source_url": "https://www.prestongolfclub.com/visitors",
                 "season": "Summer Green Fees, 31 March 26 to 25 October 2026",
                 "from_covers": "Standard rate, Monday to Friday, 18 holes, summer 31 March - 25 October 2026"
@@ -1122,6 +1215,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-10-08",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "Monday to Friday",
                 "source_url": "https://www.royallytham.org/golf/green-fees/",
                 "season": "March 2027 (closed to visitors 30 Oct 2026 - 8 Mar 2027)",
                 "from_covers": "Monday to Friday green fee, March 2027"
@@ -1155,9 +1251,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-10-08",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "Mon - Fri",
                 "source_url": "https://www.stannesoldlinks.com/2021_and_2022_green_fees",
                 "season": "Nov/Dec 2026",
-                "from_covers": "18 holes (morning), Mon - Fri, Nov/Dec 2026"
+                "from_covers": "18 holes, morning, Mon - Fri, Nov/Dec 2026"
             }
         },
         {
@@ -1193,6 +1292,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://www.whalleygolfclub.co.uk/visitors/",
                 "season": "current (undated)",
                 "from_covers": "Visitors 18 holes per round"
@@ -1226,6 +1328,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "Monday - Friday",
                 "source_url": "https://www.wilpshiregolfclub.co.uk/green-fees",
                 "season": "Visitor Green Fees 2026 (winter rate until 31st March)",
                 "from_covers": "Monday - Friday, per person"
@@ -1259,6 +1364,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "weekdays",
                 "source_url": "https://www.northendengolfclub.com/green_fees",
                 "season": "Summer and Winter: 1st April 2026 - 31st March 2027",
                 "from_covers": "Weekdays, per round"
@@ -1292,9 +1400,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "weekday",
                 "source_url": "https://www.saddleworthgolfclub.org.uk/greenfees",
                 "season": "Green Fees 2025 / 2026, WEF 1st April 2026",
-                "from_covers": "Visitors weekday, Green Fees 2025 / 2026, WEF 1st April 2026"
+                "from_covers": "Visitor, weekday, from 1 April 2026"
             }
         },
         {
@@ -1330,6 +1441,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://cheadlegolf.com/play/green-fees/",
                 "season": "Winter season 1st November 2026 to 31st March 2027",
                 "from_covers": "18 holes, standard price, winter 2026-27"
@@ -1363,6 +1477,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": "Mon - Fri",
                 "source_url": "https://www.houldsworthgolfclub.co.uk/green-fees",
                 "season": "current (undated), page updated 22 Oct 2026",
                 "from_covers": "Mon - Fri, without a member"
@@ -1396,6 +1513,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-10-08",
+                "list_undated": false,
+                "out_of_date": "2026 rate (until 31 October 2026), now ended. Check the current price on the club’s website before you go.",
+                "from_days": "weekday",
                 "source_url": "https://www.marplegolfclub.co.uk/green-fees",
                 "season": "April - October Green Fees (page updated 26 Feb 2026)",
                 "from_covers": "Weekday AM"
@@ -1427,11 +1547,14 @@
                         "amount": 27
                     }
                 ],
-                "hand_checked": false,
-                "checked_on": null,
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": "Monday to Friday",
                 "source_url": "https://www.gathurstgc.co.uk/golf/visitors-green-fees/",
                 "season": "Winter Rates (Nov-Mar), current (undated)",
-                "from_covers": "Monday to Friday, Winter Rates (Nov-Mar)"
+                "from_covers": "Monday to Friday, Winter Rates, Nov-Mar"
             }
         },
         {
@@ -1462,6 +1585,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "weekday",
                 "source_url": "https://www.haydockparkgc.co.uk/visitors_info",
                 "season": "Green Fee - winter 26",
                 "from_covers": "Weekday, 18 holes per person, Green Fee - winter 26"
@@ -1493,8 +1619,11 @@
                         "amount": 35
                     }
                 ],
-                "hand_checked": false,
-                "checked_on": null,
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": "Monday to Friday",
                 "source_url": "https://www.hindleyhallgolfclub.co.uk/green_fees",
                 "season": "current (undated)",
                 "from_covers": "Standard visitor, 18 holes, Monday to Friday"
@@ -1522,6 +1651,9 @@
                 "items": [],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://www.royal-liverpool-golf.com/Visitor-Tee-Booking",
                 "season": "Green fees Nov 2026 - Oct 2027",
                 "from_covers": ""
@@ -1558,8 +1690,11 @@
                         "amount": 28
                     }
                 ],
-                "hand_checked": false,
-                "checked_on": null,
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://adlingtongolfcentre.co.uk/prices/",
                 "season": "current (undated), Heritage Course standard price",
                 "from_covers": "Heritage Course, 18 holes"
@@ -1598,6 +1733,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "Monday, Tuesday, Thursday",
                 "source_url": "https://www.knutsfordgolf.com/green-fees",
                 "season": "Visitors' Winter Rates - 1st November 2026 to 31st March 2027",
                 "from_covers": "Visitor 18 holes, Monday, Tuesday, Thursday, winter 2026-27"
@@ -1631,6 +1769,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://sandbachgolfclub.co.uk/greenfees",
                 "season": "current (page updated 08 Apr 2026)",
                 "from_covers": "18 holes, non member"
@@ -1674,6 +1815,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "weekday",
                 "source_url": "https://www.alderseygreengolfclub.co.uk/visitors/visitors-green-fees/",
                 "season": "Green Fees – From 1st April 2026, weekday before 10 am",
                 "from_covers": "Visitor, weekday before 10 am, from 1st April 2026"
@@ -1701,6 +1845,9 @@
                 "items": [],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": "2025 prices (May – September 2025), not this year’s. Check the current price on the club’s website before you go.",
+                "from_days": null,
                 "source_url": "https://www.delameregolf.co.uk/golf/visitors-green-fees/",
                 "season": "May – September 2025 – Rates Per Round",
                 "from_covers": ""
@@ -1732,8 +1879,11 @@
                         "amount": 60
                     }
                 ],
-                "hand_checked": false,
-                "checked_on": null,
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": "weekdays",
                 "source_url": "https://www.eatongolfclub.co.uk/green-fees",
                 "season": "Day Visitors In The Winter (1st Oct - 31st March), current (undated)",
                 "from_covers": "Over 18, weekdays"
@@ -1772,6 +1922,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-02",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "Monday to Thursday",
                 "source_url": "https://www.helsbygolfclub.org/green-fee-rates-20262027",
                 "season": "Winter Rates 26/27",
                 "from_covers": "Monday to Thursday, 18 holes"
@@ -1805,6 +1958,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "weekday",
                 "source_url": "https://www.birchwoodgolfclub.co.uk/greenfees",
                 "season": "1st Nov 2026 - 28 Feb 2027",
                 "from_covers": "Weekday casual visitor, 18 holes, 1st Nov 2026 - 28 Feb 2027"
@@ -1836,11 +1992,14 @@
                         "amount": 25
                     }
                 ],
-                "hand_checked": false,
-                "checked_on": null,
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": "weekday",
                 "source_url": "https://www.turtongolfclub.com/green_fees_and_societies",
                 "season": "Autumn/Winter season, 1 October - 31 March (year not stated, undated)",
-                "from_covers": "Autumn/Winter Season 1st October to 31st March £25 (weekday)"
+                "from_covers": "Weekday, autumn/winter season, 1 October - 31 March"
             }
         },
         {
@@ -1869,11 +2028,14 @@
                         "amount": 20
                     }
                 ],
-                "hand_checked": false,
-                "checked_on": null,
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": "Monday - Thursday",
                 "source_url": "https://greatleverandfarnworthgolfclub.co.uk/visitor-fees/",
                 "season": "current (undated)",
-                "from_covers": "Visitor Fees ... Monday – Thursday £20"
+                "from_covers": "Visitor, Monday - Thursday"
             }
         },
         {
@@ -1902,8 +2064,11 @@
                         "amount": 20
                     }
                 ],
-                "hand_checked": false,
-                "checked_on": null,
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": "Monday - Friday",
                 "source_url": "https://pikefold.co.uk/greenfees",
                 "season": "1 November - 31 March (undated)",
                 "from_covers": "Monday - Friday without a member, 18 holes, winter (1 Nov - 31 Mar)"
@@ -1937,9 +2102,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://www.bradleyhallgolf.co.uk/greenfees",
                 "season": "2026",
-                "from_covers": "Green Fee Rates 2026 ... Visitor Price after 1300h £25.00 - £32.00"
+                "from_covers": "Visitor after 1pm, 2026 rates"
             }
         },
         {
@@ -1973,8 +2141,11 @@
                         "amount": 30
                     }
                 ],
-                "hand_checked": false,
-                "checked_on": null,
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": "Mon - Fri",
                 "source_url": "https://www.aegc.co.uk/visitors/",
                 "season": "Winter rates, 1 November - 31 March (undated)",
                 "from_covers": "Visitor, 18 holes (twice round), Mon - Fri, Winter Rates 1 Nov - 31 Mar"
@@ -2008,9 +2179,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://www.astburygolfclub.com/green-fees",
                 "season": "Winter, 1 October 2026 - end March 2027",
-                "from_covers": "Winter (Oct - March) ... Casual and Small Groups (up to 2 Tee Slots) - Standard Rate ... £50 per person"
+                "from_covers": "Casual visitor, standard rate, winter, October - March"
             }
         },
         {
@@ -2039,11 +2213,14 @@
                         "amount": 27
                     }
                 ],
-                "hand_checked": false,
-                "checked_on": null,
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": "weekday",
                 "source_url": "https://www.maccgolfclub.co.uk/greenfees",
                 "season": "Winter, 1 October - 31 March (undated)",
-                "from_covers": "Winter Green Fees 1st October to 31st March ... 18 Holes ... Weekday ... 1 Ball £27.00"
+                "from_covers": "Weekday, 18 holes, 1 ball, winter, 1 October - 31 March"
             }
         },
         {
@@ -2072,11 +2249,14 @@
                         "amount": 24.1
                     }
                 ],
-                "hand_checked": false,
-                "checked_on": null,
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": "weekday",
                 "source_url": "https://www.woodsidegolf.co.uk/download/woodside-green-fees.pdf",
                 "season": "current (undated)",
-                "from_covers": "Weekday Green Fees Non-members ... 18 holes Adults £24.10"
+                "from_covers": "Adult non-member, 18 holes, weekday"
             }
         },
         {
@@ -2107,9 +2287,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "Monday - Friday",
                 "source_url": "https://www.pryorshayes.co.uk/green-fees",
                 "season": "Summer 2026 (stated as current)",
-                "from_covers": "Below you will find our current Green Fees for the Summer 2026. Visitor SUMMER Rates 18 HOLES Monday - Friday = £35"
+                "from_covers": "Visitor, 18 holes, Monday - Friday, Summer 2026"
             }
         },
         {
@@ -2148,8 +2331,11 @@
                         "amount": 40
                     }
                 ],
-                "hand_checked": false,
-                "checked_on": null,
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": "midweek",
                 "source_url": "https://www.harwoodgolfclub.com/visitors/",
                 "season": "current (undated)",
                 "from_covers": "18 holes, visitor without a member, midweek"
@@ -2183,6 +2369,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "Monday - Friday",
                 "source_url": "https://alsagergolfclub.co.uk/green-fees/",
                 "season": "Winter Green Fees (page updated 15 Oct 2026)",
                 "from_covers": "Weekday visitor, Monday - Friday, Winter Green Fees"
@@ -2210,6 +2399,9 @@
                 "items": [],
                 "hand_checked": false,
                 "checked_on": null,
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://www.fairmont.com/en/hotels/mere/fairmont-cheshire-the-mere/offers/pay-and-play-offer.html",
                 "season": "",
                 "from_covers": ""
@@ -2248,9 +2440,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-10-08",
+                "list_undated": false,
+                "out_of_date": "Summer 2026 rate (1 April – 31 October 2026), now ended. Check the current price on the club’s website before you go.",
+                "from_days": "weekends",
                 "source_url": "https://sandiwaygolf.co.uk/visit/",
                 "season": "Summer 2026 (1 April - 31 October)",
-                "from_covers": "Green Fees 2026 ... Weekdays Weekends & Holidays Summer Season (1st April - 31st October) 18 Holes £130 £120"
+                "from_covers": "Visitor, 18 holes, weekends and holidays, summer season (1 April - 31 October)"
             }
         },
         {
@@ -2286,9 +2481,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "Mondays only",
                 "source_url": "https://kal.org.uk/bpgc/bpgc-payp/",
                 "season": "",
-                "from_covers": "Pay As You Play Pricing 18 Holes (Mondays) Adult - £15"
+                "from_covers": "Adult, 18 holes, Mondays only, pay as you play"
             }
         },
         {
@@ -2319,9 +2517,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "Monday - Friday",
                 "source_url": "https://cleckheatongolfclub.co.uk/visitors/green-fees/",
                 "season": "",
-                "from_covers": "Mon - Fri: £45 Per Round or £70 for a Full Day"
+                "from_covers": "Visitor, Monday - Friday, per round"
             }
         },
         {
@@ -2357,6 +2558,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://www.fleetwoodgolf.co.uk/visitor_information",
                 "season": "Winter programme, 1 November 2026 - 28 February 2027",
                 "from_covers": "18 holes, per person for one to three golfers, winter 1 November 2026 - 28 February 2027"
@@ -2395,9 +2599,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-10-08",
+                "list_undated": false,
+                "out_of_date": "2026 rate (1 April – 31 October 2026), now ended. Check the current price on the club’s website before you go.",
+                "from_days": "Monday - Friday",
                 "source_url": "https://www.cookridgehall.co.uk/golf/the-course/tariffs-fees",
                 "season": "1 April 2026 - 31 October 2026",
-                "from_covers": "2026 Green Fee Rates Monday – Friday – 1 st April 2026 – 31 st October 2026 ... Monday – Friday (until 4.00pm) ... Visitor £34.00"
+                "from_covers": "Visitor, Monday - Friday until 4pm, 1 April - 31 October 2026"
             }
         },
         {
@@ -2428,9 +2635,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-10-08",
+                "list_undated": false,
+                "out_of_date": "Summer 2026 rate (until 31 October 2026), now ended. Check the current price on the club’s website before you go.",
+                "from_days": null,
                 "source_url": "https://www.howleyhall.co.uk/green-fees",
                 "season": "October (Summer 2026 rates)",
-                "from_covers": "Greenfee Rates Summer 2026 ... Green Fees * April £60.00 * May – September £70.00 * October £50.00"
+                "from_covers": "Visitor, October, Summer 2026 rates"
             }
         },
         {
@@ -2461,6 +2671,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://www.moortown-golf-club.co.uk/visitors/visitors-green-fees/",
                 "season": "November 2026 - February 2027",
                 "from_covers": "Visitor who is a member of a UK & Ireland golf club, 18 holes, November 2026 - February 2027"
@@ -2499,9 +2712,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "Monday - Friday",
                 "source_url": "https://www.oldhamgolfclub.com/green-fees-2/",
                 "season": "",
-                "from_covers": "Prices Monday – Friday Single round 18 holes: without a member £20"
+                "from_covers": "Without a member, Monday - Friday, single round, 18 holes"
             }
         },
         {
@@ -2532,9 +2748,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "weekday",
                 "source_url": "https://www.blackleygolfclub.com/green_fees",
                 "season": "",
-                "from_covers": "Visitors (Weekday) ... Golf Round Weekday - £35"
+                "from_covers": "Visitor, weekday round"
             }
         },
         {
@@ -2565,9 +2784,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "Fridays only",
                 "source_url": "https://www.mellorgolf.co.uk/green-fees",
                 "season": "Winter (November to March)",
-                "from_covers": "Fridays, Winter Green Fees (November to March)"
+                "from_covers": "Fridays, Winter Green Fees, November to March"
             }
         },
         {
@@ -2598,6 +2820,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "weekday",
                 "source_url": "https://www.rvgc.co.uk/visitors/green-fees/",
                 "season": "1 November 2026 - 31 March 2027",
                 "from_covers": "Visitor, 18 holes, weekday, 1st November 2026 to 31st March 2027"
@@ -2636,9 +2861,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://www.halegolfclub.com/greenfees",
                 "season": "1 October - 31 March",
-                "from_covers": "(1st Oct - 31st Mar) 9 Holes 18 Holes Visitor £20.00 £40.00"
+                "from_covers": "Visitor, 18 holes, 1 October - 31 March"
             }
         },
         {
@@ -2669,9 +2897,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "Monday - Friday",
                 "source_url": "https://www.salegolfclub.com/visitors/green-fees/",
                 "season": "2026",
-                "from_covers": "Green Fees 2026 Standard Green Fees (Mon – Fri) – full days play £45.00"
+                "from_covers": "Standard green fee, Monday - Friday, full day's play, 2026"
             }
         },
         {
@@ -2702,9 +2933,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "Monday to Friday",
                 "source_url": "https://www.darringtongolfclub.com/golf/visitor-information/",
                 "season": "1 October - 31 March",
-                "from_covers": "Winter green fees (1st October- 31st March) ... Monday to Friday All day £35"
+                "from_covers": "Monday to Friday, all day, winter, 1 October - 31 March"
             }
         },
         {
@@ -2735,9 +2969,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "Monday - Friday",
                 "source_url": "https://lowlaithesgolfclub.co.uk/greenfees",
                 "season": "Green Fee Rate 2026/27",
-                "from_covers": "Visitor (Monday - Friday) - 18 Holes, Green Fee Rate 2026/27"
+                "from_covers": "Visitor, Monday - Friday - 18 Holes, Green Fee Rate 2026/27"
             }
         },
         {
@@ -2766,11 +3003,14 @@
                         "amount": 16
                     }
                 ],
-                "hand_checked": false,
-                "checked_on": null,
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": "Monday to Friday",
                 "source_url": "https://www.wakefield.gov.uk/sport-and-leisure/sport-activities-and-classes/golf/golf-prices",
                 "season": "Winter Pay and Play prices (undated)",
-                "from_covers": "Adults (Monday to Friday) 18 holes, Winter Pay and Play"
+                "from_covers": "Adults, Monday to Friday 18 holes, Winter Pay and Play"
             }
         },
         {
@@ -2801,9 +3041,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "midweek",
                 "source_url": "https://woolleyparkgolfclub.co.uk/prices",
                 "season": "from 1 April 2026",
-                "from_covers": "Main Course Midweek ... £46.50 for 18 Holes"
+                "from_covers": "Main Course, 18 holes, midweek"
             }
         },
         {
@@ -2839,6 +3082,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "Monday - Friday",
                 "source_url": "https://www.poultonparkgolfclub.co.uk/green-fees-and-booking",
                 "season": "24 October 2026 - 31 March 2027",
                 "from_covers": "18 Hole, Monday - Friday, 24 October 2026 - 31 March 2027"
@@ -2872,6 +3118,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://www.standrews.com/golf/courses/old-course",
                 "season": "Low season, 1 November 2026 - 31 March 2027",
                 "from_covers": "Strathtyrum Course, adult, 18 holes, 1 November 2026 - 31 March 2027 (fairway mats in use)"
@@ -2905,6 +3154,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "Monday to Friday",
                 "source_url": "https://www.formbygolfclub.co.uk/play/play-formby/",
                 "season": "November & December 2026, January & February 2027",
                 "from_covers": "adult, Monday to Friday, November 2026 - February 2027"
@@ -2946,8 +3198,11 @@
                         "amount": 16
                     }
                 ],
-                "hand_checked": false,
-                "checked_on": null,
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://fulneckgolfclub.co.uk/the-course/fulneck-golf-club-green-fees/",
                 "season": "current (undated 'from' prices)",
                 "from_covers": ""
@@ -2991,6 +3246,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "weekdays",
                 "source_url": "https://www.royalporthcawl.com/course/green-fees/",
                 "season": "2026 rates (2027 also published)",
                 "from_covers": "18 holes, winter weekdays"
@@ -3024,6 +3282,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://www.martonmeadows.co.uk/",
                 "season": "Pricing as of April 2026",
                 "from_covers": "Adults, 9 holes"
@@ -3055,8 +3316,11 @@
                         "amount": 25
                     }
                 ],
-                "hand_checked": false,
-                "checked_on": null,
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": "weekday",
                 "source_url": "https://waltonhallgardens.co.uk/walton-hall-golf-course/",
                 "season": "current (undated)",
                 "from_covers": "Weekday adult"
@@ -3090,6 +3354,9 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": false,
+                "out_of_date": null,
+                "from_days": "midweek",
                 "source_url": "https://www.ellandgolfclub.co.uk/greenfees",
                 "season": "Winter Rates 4th Oct 2026 to 31st Mar 2027",
                 "from_covers": "9 Hole Rates, midweek or weekend"
@@ -3128,9 +3395,12 @@
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": "Mon-Fri and Sun",
                 "source_url": "https://www.rishtongolfclub.co.uk/visitors",
                 "season": "current (undated)",
-                "from_covers": "18 holes, Mon-Fri and Sun (from; varies)"
+                "from_covers": "18 holes, Mon-Fri and Sun, from; varies"
             }
         },
         {
@@ -3154,16 +3424,39 @@
             "fee": {
                 "items": [
                     {
+                        "kind": "weekday",
+                        "label": "18 holes, weekday",
+                        "amount": 20
+                    },
+                    {
+                        "kind": "weekend",
+                        "label": "18 holes, weekend",
+                        "amount": 22
+                    },
+                    {
+                        "kind": "nine",
+                        "label": "9 holes",
+                        "amount": 15
+                    },
+                    {
+                        "kind": "twilight",
+                        "label": "Twilight",
+                        "amount": 15
+                    },
+                    {
                         "kind": "from",
                         "label": "From",
                         "amount": 15
                     }
                 ],
                 "hand_checked": true,
-                "checked_on": "2026-11-18",
+                "checked_on": "2026-11-28",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": "Monday - Friday",
                 "source_url": "https://brandonandthevillagegolfcourses.co.uk/village-prices-and-times/",
                 "season": "current (undated)",
-                "from_covers": ""
+                "from_covers": "Adult, 9 holes, Monday - Friday"
             }
         },
         {
@@ -3194,14 +3487,17 @@
                     {
                         "kind": "from",
                         "label": "From",
-                        "amount": 15
+                        "amount": 12
                     }
                 ],
                 "hand_checked": true,
                 "checked_on": "2026-11-18",
+                "list_undated": true,
+                "out_of_date": null,
+                "from_days": null,
                 "source_url": "https://www.marsdengolfclub.co.uk/visitor-green-fees/",
                 "season": "Winter rates (using mats), undated",
-                "from_covers": "Visitor without a member, 18 holes, winter rates (using mats)"
+                "from_covers": "9 holes, winter rates, using mats"
             }
         }
     ]

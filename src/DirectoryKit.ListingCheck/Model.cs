@@ -15,6 +15,8 @@ public sealed class Listing
     public Listing(IDictionary<string, string> fields) => _f = new(fields, StringComparer.OrdinalIgnoreCase);
     public string? this[string key] => _f.TryGetValue(key, out var v) && !string.IsNullOrWhiteSpace(v) ? v.Trim() : null;
     public IEnumerable<KeyValuePair<string, string>> Fields => _f;
+    /// <summary>True when the export carries the field at all (an empty value means "the page shows nothing").</summary>
+    public bool Has(string key) => _f.ContainsKey(key);
 }
 
 public sealed class ListingDocument
@@ -84,6 +86,17 @@ public sealed class CheckProfile
     public string? AddressDisplayField { get; init; } = "address_display";
     public string PostcodePattern { get; init; } = @"^(GIR 0AA|[A-PR-UWYZ][A-HK-Y]?\d[A-Z\d]? ?\d[ABD-HJLNP-UW-Z]{2})$";
     public string? CheckedField { get; init; } = "last_checked";
+    /// <summary>Optional, exporter-computed: the price notes as the page shows them, the page's "From" price and the hole
+    /// count it buys (9 / 18 / 0 unknown). Used by price-from-text-holes.</summary>
+    public string? PriceNotesDisplayField { get; init; } = "price_notes_display";
+    public string? FromHolesField { get; init; } = "from_holes_display";
+    /// <summary>Optional: the stored end date of the "from" fee's season (YYYY-MM-DD) and the out-of-date note the page shows.</summary>
+    public string? SeasonEndField { get; init; } = "season_end";
+    public string? OutOfDateNoteField { get; init; } = "fee_out_of_date";
+    /// <summary>Optional: the page's title / meta description / og:title / JSON-LD priceRange, as rendered.</summary>
+    public string[] SeoFields { get; init; } = ["seo_title", "seo_description", "og_title", "jsonld_price_range"];
+    /// <summary>Lead phrase of the notes that describes the "from" price ("The from price is for:").</summary>
+    public string FromTextLead { get; init; } = "The from price is for:";
 
     public static CheckProfile Load(string json) =>
         JsonSerializer.Deserialize<CheckProfile>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true, ReadCommentHandling = JsonCommentHandling.Skip })

@@ -40,6 +40,21 @@ foreach ( $rows as $r ) {
 			$fees[] = array( 'kind' => $x[0], 'label' => $x[1], 'amount' => $v );
 		}
 	}
+	// 0.4.7 (FSR 28 Nov): "date not given, seen on the club's site on 2026-11-18" is a hand check on 18 Nov of a price
+	// list the club doesn't date (Fulneck, City of Wakefield): checked, with list_undated, not "not yet checked".
+	$pcraw   = trim( (string) $r['prices_checked'] );
+	$pcdate  = $iso( $pcraw ) ?? ( preg_match( '/seen on the [a-z]+\W?s (?:own )?site on (\d{4}-\d\d-\d\d)/i', $pcraw, $pm ) ? $pm[1] : null );
+	$undated = null === $iso( $pcraw ) && null !== $pcdate || (bool) preg_match( '/undated|not dated/i', (string) $r['price_season'] );
+	$vr      = function_exists( 'dirs_venue_row' ) ? dirs_venue_row( (int) $r['post_id'] ) : null;
+	$old     = $vr && function_exists( 'dirs_fee_old_info' ) ? dirs_fee_old_info( $vr ) : null;
+	// any day limit on the "from" fee, in the club's words ("Mondays only", "Monday - Friday")
+	$days    = '';
+	$D       = '(?:mon|tue|tues|wed|wednes|thu|thur|thurs|fri|sat|satur|sun)(?:day)?s?\b';
+	if ( preg_match( '/\b(' . $D . '(?:\s*(?:,|-|–|to|and|&)\s*' . $D . ')*)(\s+only)?/i', (string) $r['green_fee_from_covers'], $dm ) && ! preg_match( '/^mon\w*\s*(?:-|–|to)\s*sun/i', $dm[1] ) ) {
+		$days = $dm[1] . ( ! empty( $dm[2] ) || ( preg_match( '/days$/i', $dm[1] ) && ! preg_match( '/-|–|,|\bto\b|and|&/', $dm[1] ) ) ? ' only' : '' );
+	} elseif ( preg_match( '/\b(weekdays?|midweek|weekends?)\b/i', (string) $r['green_fee_from_covers'], $dm ) ) {
+		$days = strtolower( $dm[1] );
+	}
 	$list[] = array(
 		'id'            => (string) $r['post_id'],
 		'name'          => html_entity_decode( $r['post_title'], ENT_QUOTES ),
@@ -60,11 +75,14 @@ foreach ( $rows as $r ) {
 		'stays'         => (string) $r['stays'],
 		'fee'           => array(
 			'items'        => $fees,
-			'hand_checked' => null !== $iso( $r['prices_checked'] ),
-			'checked_on'   => $iso( $r['prices_checked'] ),
+			'hand_checked' => null !== $pcdate,
+			'checked_on'   => $pcdate,
+			'list_undated' => $undated,
+			'out_of_date'  => $old ? $old['note'] : null,
+			'from_days'    => '' !== $days ? $days : null,
 			'source_url'   => (string) ( $r['prices_url'] ?: $src ),
 			'season'       => (string) $r['price_season'],
-			'from_covers'  => (string) $r['green_fee_from_covers'],
+			'from_covers'  => ( function_exists( 'dirs_fee_covers' ) && $vr ? dirs_fee_covers( $vr ) : '' ) ?: (string) $r['green_fee_from_covers'],
 		),
 	);
 }

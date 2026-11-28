@@ -1,0 +1,771 @@
+{
+    "meta": {
+        "generated": "2026-11-28",
+        "count": 109
+    },
+    "targets": [
+        {
+            "id": "18918",
+            "name": "Ganton Golf Club",
+            "topic": "fees",
+            "url": "https://www.gantongolfclub.com/visitors/request-a-tee-time/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19230",
+            "name": "Bradford Moor Golf Club",
+            "topic": "fees",
+            "url": "https://www.bradfordmoorgolfclub.co.uk/visitors",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19230",
+            "name": "Bradford Moor Golf Club",
+            "topic": "visitors",
+            "url": "https://www.bradfordmoorgolfclub.co.uk/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19235",
+            "name": "Keighley Golf Club",
+            "topic": "fees",
+            "url": "https://www.keighleygolfclub.com/green_fees",
+            "listing_checked_on": "2026-10-08"
+        },
+        {
+            "id": "19237",
+            "name": "Queensbury Golf Club",
+            "topic": "fees",
+            "url": "https://queensburygc.co.uk/fees-%26-opens",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19242",
+            "name": "Lightcliffe Golf Club",
+            "topic": "fees",
+            "url": "https://www.lightcliffegolfclub.co.uk/green-fees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19242",
+            "name": "Lightcliffe Golf Club",
+            "topic": "visitors",
+            "url": "https://www.lightcliffegolfclub.co.uk/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19263",
+            "name": "Gotts Park Golf Club",
+            "topic": "fees",
+            "url": "https://gottsparkgolfclub.co.uk/prices-2023/",
+            "listing_checked_on": "2026-10-08"
+        },
+        {
+            "id": "19263",
+            "name": "Gotts Park Golf Club",
+            "topic": "visitors",
+            "url": "https://gottsparkgolfclub.co.uk/",
+            "listing_checked_on": "2026-10-08"
+        },
+        {
+            "id": "19264",
+            "name": "Horsforth Golf Club",
+            "topic": "fees",
+            "url": "https://horsforthgolfclub.co.uk/visitors/green-fees/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19264",
+            "name": "Horsforth Golf Club",
+            "topic": "visitors",
+            "url": "https://horsforthgolfclub.co.uk/visitors/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19265",
+            "name": "Leeds Golf Centre",
+            "topic": "fees",
+            "url": "https://www.leedsgolfcentre.com/play/fees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19268",
+            "name": "Sand Moor Golf Course",
+            "topic": "fees",
+            "url": "https://www.sandmoorgolf.co.uk/visitors/green-fees/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19271",
+            "name": "The Manor Golf Club",
+            "topic": "fees",
+            "url": "https://themanorleeds.co.uk/golf/green-fees/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19271",
+            "name": "The Manor Golf Club",
+            "topic": "visitors",
+            "url": "https://themanorleeds.co.uk/golf/the-course/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19272",
+            "name": "Wetherby Golf Club",
+            "topic": "fees",
+            "url": "https://www.wetherbygolfclub.co.uk/wp-content/uploads/2025/10/Visitors-Pricelist-2026.pdf",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19272",
+            "name": "Wetherby Golf Club",
+            "topic": "visitors",
+            "url": "https://www.wetherbygolfclub.co.uk/visitors/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19351",
+            "name": "Tee Time Golf Centre",
+            "topic": "fees",
+            "url": "https://teetimegolfcentre.com/prices/",
+            "listing_checked_on": "2026-10-08"
+        },
+        {
+            "id": "19352",
+            "name": "Douglas Valley Golf Club",
+            "topic": "fees",
+            "url": "https://douglasvalleygolfclub.co.uk/green-fees/",
+            "listing_checked_on": "2026-10-08"
+        },
+        {
+            "id": "19352",
+            "name": "Douglas Valley Golf Club",
+            "topic": "visitors",
+            "url": "https://douglasvalleygolfclub.co.uk/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19354",
+            "name": "Westhoughton Golf Club",
+            "topic": "fees",
+            "url": "https://www.westhoughtongolfclub.co.uk/",
+            "listing_checked_on": "2026-10-08"
+        },
+        {
+            "id": "19356",
+            "name": "Wigan Golf Club",
+            "topic": "fees",
+            "url": "https://www.wigangolfclub.co.uk/green_fees",
+            "listing_checked_on": "2026-10-08"
+        },
+        {
+            "id": "19357",
+            "name": "Bury Golf Club",
+            "topic": "fees",
+            "url": "https://www.burygolfclub.com/green-fees/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19360",
+            "name": "Accrington & District Golf Club",
+            "topic": "fees",
+            "url": "https://www.accringtongolfclub.com/green_fees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19360",
+            "name": "Accrington & District Golf Club",
+            "topic": "visitors",
+            "url": "https://www.accringtongolfclub.com/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19361",
+            "name": "Lancaster Golf Club",
+            "topic": "fees",
+            "url": "https://www.lancastergc.co.uk/visitors_and_golf_days",
+            "listing_checked_on": "2026-10-08"
+        },
+        {
+            "id": "19362",
+            "name": "Ashton & Lea Golf Club",
+            "topic": "fees",
+            "url": "https://www.ashtonleagolfclub.co.uk/green_fees_and_booking",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19363",
+            "name": "Bacup Golf Club",
+            "topic": "fees",
+            "url": "https://www.bacupgolfclub.co.uk/visitors",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19363",
+            "name": "Bacup Golf Club",
+            "topic": "visitors",
+            "url": "https://www.bacupgolfclub.co.uk/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19365",
+            "name": "Burnley Golf Club",
+            "topic": "fees",
+            "url": "https://www.burnleygolfclub.com/green_fees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19366",
+            "name": "Chorley Golf Club",
+            "topic": "fees",
+            "url": "https://www.chorleygolfclub.co.uk/green-fees-and-booking",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19368",
+            "name": "Colne Golf Club",
+            "topic": "fees",
+            "url": "https://colnegolfclub.com/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19370",
+            "name": "Duxbury Park Golf Course",
+            "topic": "fees",
+            "url": "https://www.loyalteegolf.co.uk/duxbury-park-golf-course/pay-play/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19372",
+            "name": "Garstang Golf Centre",
+            "topic": "fees",
+            "url": "https://www.garstanggolf.co.uk/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19373",
+            "name": "Ghyll Golf Club",
+            "topic": "fees",
+            "url": "https://www.ghyllgolfclub.co.uk/green-fees",
+            "listing_checked_on": "2026-10-08"
+        },
+        {
+            "id": "19378",
+            "name": "Highfield Golf Course",
+            "topic": "fees",
+            "url": "https://highfieldgolfcourse.co.uk/green-fees/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19378",
+            "name": "Highfield Golf Course",
+            "topic": "visitors",
+            "url": "https://highfieldgolfcourse.co.uk/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19383",
+            "name": "Morecambe Golf Club",
+            "topic": "fees",
+            "url": "https://www.morecambegolfclub.com/green_fees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19385",
+            "name": "Mytton Fold Golf Club",
+            "topic": "fees",
+            "url": "https://www.mytton-golf.co.uk/green-fees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19389",
+            "name": "Poulton le Fylde Golf Club",
+            "topic": "fees",
+            "url": "https://poultonlefyldegolfclub.co.uk/book-a-round/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19390",
+            "name": "Preston Golf Club",
+            "topic": "fees",
+            "url": "https://www.prestongolfclub.com/visitors",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19392",
+            "name": "Royal Lytham & St Annes Golf Club",
+            "topic": "fees",
+            "url": "https://www.royallytham.org/golf/green-fees/",
+            "listing_checked_on": "2026-10-08"
+        },
+        {
+            "id": "19395",
+            "name": "St Annes Old Links Golf Club",
+            "topic": "fees",
+            "url": "https://www.stannesoldlinks.com/2021_and_2022_green_fees",
+            "listing_checked_on": "2026-10-08"
+        },
+        {
+            "id": "19399",
+            "name": "Whalley Golf Club",
+            "topic": "fees",
+            "url": "https://www.whalleygolfclub.co.uk/visitors/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19400",
+            "name": "Wilpshire Golf Club",
+            "topic": "fees",
+            "url": "https://www.wilpshiregolfclub.co.uk/green-fees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19404",
+            "name": "Northenden Golf Club",
+            "topic": "fees",
+            "url": "https://www.northendengolfclub.com/green_fees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19407",
+            "name": "Saddleworth Golf Club",
+            "topic": "fees",
+            "url": "https://www.saddleworthgolfclub.org.uk/greenfees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19424",
+            "name": "Cheadle Golf Club",
+            "topic": "fees",
+            "url": "https://cheadlegolf.com/play/green-fees/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19425",
+            "name": "Houldsworth Golf Club",
+            "topic": "fees",
+            "url": "https://www.houldsworthgolfclub.co.uk/green-fees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19426",
+            "name": "Marple Golf Club",
+            "topic": "fees",
+            "url": "https://www.marplegolfclub.co.uk/green-fees",
+            "listing_checked_on": "2026-10-08"
+        },
+        {
+            "id": "19433",
+            "name": "Gathurst Golf Club",
+            "topic": "fees",
+            "url": "https://www.gathurstgc.co.uk/golf/visitors-green-fees/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19435",
+            "name": "Haydock Park Golf Club",
+            "topic": "fees",
+            "url": "https://www.haydockparkgc.co.uk/visitors_info",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19436",
+            "name": "Hindley Hall Golf Club",
+            "topic": "fees",
+            "url": "https://www.hindleyhallgolfclub.co.uk/green_fees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19442",
+            "name": "Royal Liverpool Golf Club",
+            "topic": "fees",
+            "url": "https://www.royal-liverpool-golf.com/Visitor-Tee-Booking",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19464",
+            "name": "Adlington Golf Centre",
+            "topic": "fees",
+            "url": "https://adlingtongolfcentre.co.uk/prices/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19464",
+            "name": "Adlington Golf Centre",
+            "topic": "visitors",
+            "url": "https://adlingtongolfcentre.co.uk/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19468",
+            "name": "Knutsford Golf Club",
+            "topic": "fees",
+            "url": "https://www.knutsfordgolf.com/green-fees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19470",
+            "name": "Sandbach Golf Club",
+            "topic": "fees",
+            "url": "https://sandbachgolfclub.co.uk/greenfees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19471",
+            "name": "Aldersey Green Golf Club",
+            "topic": "fees",
+            "url": "https://www.alderseygreengolfclub.co.uk/visitors/visitors-green-fees/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19474",
+            "name": "Delamere Forest Golf Club",
+            "topic": "fees",
+            "url": "https://www.delameregolf.co.uk/golf/visitors-green-fees/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19475",
+            "name": "Eaton Golf Club",
+            "topic": "fees",
+            "url": "https://www.eatongolfclub.co.uk/green-fees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "19476",
+            "name": "Helsby Golf Club",
+            "topic": "fees",
+            "url": "https://www.helsbygolfclub.org/green-fee-rates-20262027",
+            "listing_checked_on": "2026-11-02"
+        },
+        {
+            "id": "19536",
+            "name": "Birchwood Golf Club",
+            "topic": "fees",
+            "url": "https://www.birchwoodgolfclub.co.uk/greenfees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20103",
+            "name": "Turton Golf Club",
+            "topic": "fees",
+            "url": "https://www.turtongolfclub.com/green_fees_and_societies",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20104",
+            "name": "Great Lever and Farnworth Golf Club",
+            "topic": "fees",
+            "url": "https://greatleverandfarnworthgolfclub.co.uk/visitor-fees/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20128",
+            "name": "Pike Fold Golf Club",
+            "topic": "fees",
+            "url": "https://pikefold.co.uk/greenfees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20130",
+            "name": "Halifax Bradley Hall Golf Club",
+            "topic": "fees",
+            "url": "https://www.bradleyhallgolf.co.uk/greenfees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20136",
+            "name": "Alderley Edge Golf Club",
+            "topic": "fees",
+            "url": "https://www.aegc.co.uk/visitors/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20137",
+            "name": "Astbury Golf Club",
+            "topic": "fees",
+            "url": "https://www.astburygolfclub.com/green-fees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20137",
+            "name": "Astbury Golf Club",
+            "topic": "visitors",
+            "url": "https://www.astburygolfclub.com/greenfees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20138",
+            "name": "Macclesfield Golf Club",
+            "topic": "fees",
+            "url": "https://www.maccgolfclub.co.uk/greenfees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20144",
+            "name": "Woodside Golf",
+            "topic": "fees",
+            "url": "https://www.woodsidegolf.co.uk/download/woodside-green-fees.pdf",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20148",
+            "name": "Pryors Hayes Golf Club",
+            "topic": "fees",
+            "url": "https://www.pryorshayes.co.uk/green-fees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20182",
+            "name": "Harwood Golf Club",
+            "topic": "fees",
+            "url": "https://www.harwoodgolfclub.com/visitors/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20196",
+            "name": "Alsager Golf and Country Club",
+            "topic": "fees",
+            "url": "https://alsagergolfclub.co.uk/green-fees/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20197",
+            "name": "Fairmont Cheshire, The Mere",
+            "topic": "visitors",
+            "url": "https://www.fairmont.com/en/hotels/mere/fairmont-cheshire-the-mere/offers/pay-and-play-offer.html",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20198",
+            "name": "Sandiway Golf Club",
+            "topic": "fees",
+            "url": "https://sandiwaygolf.co.uk/visit/",
+            "listing_checked_on": "2026-10-08"
+        },
+        {
+            "id": "20357",
+            "name": "Bradley Park Golf Course",
+            "topic": "fees",
+            "url": "https://kal.org.uk/bpgc/bpgc-payp/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20358",
+            "name": "Cleckheaton Golf Club",
+            "topic": "fees",
+            "url": "https://cleckheatongolfclub.co.uk/visitors/green-fees/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20362",
+            "name": "Fleetwood Golf Club",
+            "topic": "fees",
+            "url": "https://www.fleetwoodgolf.co.uk/visitor_information",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20365",
+            "name": "Cookridge Hall Golf Club",
+            "topic": "fees",
+            "url": "https://www.cookridgehall.co.uk/golf/the-course/tariffs-fees",
+            "listing_checked_on": "2026-10-08"
+        },
+        {
+            "id": "20366",
+            "name": "Howley Hall Golf Club",
+            "topic": "fees",
+            "url": "https://www.howleyhall.co.uk/green-fees",
+            "listing_checked_on": "2026-10-08"
+        },
+        {
+            "id": "20367",
+            "name": "Moortown Golf Club",
+            "topic": "fees",
+            "url": "https://www.moortown-golf-club.co.uk/visitors/visitors-green-fees/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20417",
+            "name": "Oldham Golf Club",
+            "topic": "fees",
+            "url": "https://www.oldhamgolfclub.com/green-fees-2/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20427",
+            "name": "Blackley Golf Club",
+            "topic": "fees",
+            "url": "https://www.blackleygolfclub.com/green_fees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20487",
+            "name": "Mellor Golf Club",
+            "topic": "fees",
+            "url": "https://www.mellorgolf.co.uk/green-fees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20488",
+            "name": "Reddish Vale Golf Club",
+            "topic": "fees",
+            "url": "https://www.rvgc.co.uk/visitors/green-fees/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20530",
+            "name": "Hale Golf Club",
+            "topic": "fees",
+            "url": "https://www.halegolfclub.com/greenfees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20531",
+            "name": "Sale Golf Club",
+            "topic": "fees",
+            "url": "https://www.salegolfclub.com/visitors/green-fees/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20532",
+            "name": "Darrington Golf Club",
+            "topic": "fees",
+            "url": "https://www.darringtongolfclub.com/golf/visitor-information/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20534",
+            "name": "Low Laithes Golf Club",
+            "topic": "fees",
+            "url": "https://lowlaithesgolfclub.co.uk/greenfees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20537",
+            "name": "City of Wakefield Golf Course",
+            "topic": "fees",
+            "url": "https://www.wakefield.gov.uk/sport-and-leisure/sport-activities-and-classes/golf/golf-prices",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20539",
+            "name": "Woolley Park Golf Club",
+            "topic": "fees",
+            "url": "https://woolleyparkgolfclub.co.uk/prices",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20544",
+            "name": "Poulton Park Golf Club",
+            "topic": "fees",
+            "url": "https://www.poultonparkgolfclub.co.uk/green-fees-and-booking",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20544",
+            "name": "Poulton Park Golf Club",
+            "topic": "visitors",
+            "url": "https://www.poultonparkgolfclub.co.uk/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20757",
+            "name": "St Andrews Links",
+            "topic": "fees",
+            "url": "https://www.standrews.com/golf/courses/old-course",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20761",
+            "name": "Formby Golf Club",
+            "topic": "fees",
+            "url": "https://www.formbygolfclub.co.uk/play/play-formby/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20838",
+            "name": "Fulneck Golf Club",
+            "topic": "fees",
+            "url": "https://fulneckgolfclub.co.uk/the-course/fulneck-golf-club-green-fees/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20838",
+            "name": "Fulneck Golf Club",
+            "topic": "visitors",
+            "url": "https://fulneckgolfclub.co.uk/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20861",
+            "name": "Royal Porthcawl Golf Club",
+            "topic": "fees",
+            "url": "https://www.royalporthcawl.com/course/green-fees/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "20861",
+            "name": "Royal Porthcawl Golf Club",
+            "topic": "visitors",
+            "url": "https://www.royalporthcawl.com/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "21636",
+            "name": "Marton Meadows Golf Course",
+            "topic": "fees",
+            "url": "https://www.martonmeadows.co.uk/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "21653",
+            "name": "Walton Hall Golf Course",
+            "topic": "fees",
+            "url": "https://waltonhallgardens.co.uk/walton-hall-golf-course/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "21655",
+            "name": "Elland Golf Club",
+            "topic": "fees",
+            "url": "https://www.ellandgolfclub.co.uk/greenfees",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "21655",
+            "name": "Elland Golf Club",
+            "topic": "visitors",
+            "url": "https://www.ellandgolfclub.co.uk/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "21754",
+            "name": "Rishton Golf Club",
+            "topic": "fees",
+            "url": "https://www.rishtongolfclub.co.uk/visitors",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "21757",
+            "name": "The Village Golf Course",
+            "topic": "fees",
+            "url": "https://brandonandthevillagegolfcourses.co.uk/village-prices-and-times/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "21757",
+            "name": "The Village Golf Course",
+            "topic": "visitors",
+            "url": "https://brandonandthevillagegolfcourses.co.uk/",
+            "listing_checked_on": "2026-11-18"
+        },
+        {
+            "id": "21812",
+            "name": "Marsden Golf Club",
+            "topic": "fees",
+            "url": "https://www.marsdengolfclub.co.uk/visitor-green-fees/",
+            "listing_checked_on": "2026-11-18"
+        }
+    ]
+}

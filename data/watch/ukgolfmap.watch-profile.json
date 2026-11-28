@@ -1,0 +1,13 @@
+{
+  "productToken": "UKGolfMapChangeWatcher",
+  "userAgent": "UKGolfMapChangeWatcher/0.1 (+https://ukgolfmap.co.uk/report-a-change/; flags changes on clubs' fee and visitor pages for a person to recheck; at most weekly)",
+  "minSecondsBetweenRequests": 10,
+  "timeoutSeconds": 20,
+  "maxBytes": 2000000,
+  "maxTargetsPerRun": 40,
+  "dryRunMaxSites": 5,
+  "topicWords": {
+    "fees": ["green fee", "green fees", "visitor", "twilight", "holes", "round", "weekday", "weekend", "junior", "price", "rate", "£"],
+    "visitors": ["visitor", "visitors", "handicap", "dress", "tee time", "society", "guest", "times"]
+  }
+}

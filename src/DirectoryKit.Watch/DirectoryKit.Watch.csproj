@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Site-neutral change watcher: fetches each listing's official fee / visitor page politely (robots.txt per
+       RFC 9309, honest User-Agent, >= 10 s between requests, one request at a time per host), hashes the normalised
+       text of the relevant part, and FLAGS changes to a manual recheck tracker (CSV). It never edits a listing. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+</Project>

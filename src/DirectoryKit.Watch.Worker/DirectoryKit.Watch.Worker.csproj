@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Local host for the change watcher, shaped like an Azure Functions timer trigger (ChangeWatchFunction.Run takes a
+       TimerInfo) but with no Functions SDK and no Azure dependency: runs one tick per invocation. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>change-watch</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DirectoryKit.Watch\DirectoryKit.Watch.csproj" />
+  </ItemGroup>
+</Project>

@@ -7,6 +7,8 @@
     <Project Path="src/DirectoryKit.ListingCheck.Cli/DirectoryKit.ListingCheck.Cli.csproj" />
     <Project Path="src/DirectoryKit.ListingCheck/DirectoryKit.ListingCheck.csproj" />
     <Project Path="src/DirectoryKit.Trips/DirectoryKit.Trips.csproj" />
+    <Project Path="src/DirectoryKit.Watch.Worker/DirectoryKit.Watch.Worker.csproj" />
+    <Project Path="src/DirectoryKit.Watch/DirectoryKit.Watch.csproj" />
     <Project Path="src/GolfAssist.Api/GolfAssist.Api.csproj" />
     <Project Path="src/GolfAssist.Core/GolfAssist.Core.csproj" />
     <Project Path="src/GolfAssist.FactCheck/GolfAssist.FactCheck.csproj" />

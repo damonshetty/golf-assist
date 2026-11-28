@@ -18,5 +18,7 @@
     <ProjectReference Include="..\..\src\DirectoryKit.ListingCheck\DirectoryKit.ListingCheck.csproj" />
     <ProjectReference Include="..\..\src\DirectoryKit.Answers\DirectoryKit.Answers.csproj" />
     <ProjectReference Include="..\..\src\DirectoryKit.Trips\DirectoryKit.Trips.csproj" />
+    <ProjectReference Include="..\..\src\DirectoryKit.Watch\DirectoryKit.Watch.csproj" />
+    <ProjectReference Include="..\..\src\DirectoryKit.Watch.Worker\DirectoryKit.Watch.Worker.csproj" />
   </ItemGroup>
 </Project>

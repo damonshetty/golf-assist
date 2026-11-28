@@ -27,7 +27,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "12th October 2026 to 28th February 2027",
+                    "value": "12 October 2026 – 28 February 2027",
                     "source_url": "https://www.gantongolfclub.com/visitors/request-a-tee-time/",
                     "checked_on": "2026-11-18"
                 },
@@ -251,28 +251,28 @@
                 {
                     "key": "fee",
                     "label": "Standard visitor green fee",
-                    "value": "£37.50 (Midweek, peak times) (2026 rate, now ended)",
+                    "value": "£37.50 (Midweek, peak times) (Summer 2026 rate, now ended)",
                     "source_url": "https://www.keighleygolfclub.com/green_fees",
                     "checked_on": "2026-10-08"
                 },
                 {
                     "key": "fee",
                     "label": "Twilight",
-                    "value": "£25 (2026 rate, now ended)",
+                    "value": "£25 (Summer 2026 rate, now ended)",
                     "source_url": "https://www.keighleygolfclub.com/green_fees",
                     "checked_on": "2026-10-08"
                 },
                 {
                     "key": "fee_status",
                     "label": "Price status",
-                    "value": "2026 rate (1 April – 30 September 2026), now ended. Check the current price on the club’s website before you go.",
+                    "value": "Summer 2026 rate (1 April – 30 September 2026), now ended. Check the current price on the club’s website before you go.",
                     "source_url": "https://www.keighleygolfclub.com/green_fees",
                     "checked_on": "2026-10-08"
                 },
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Green fees 2026 (1st April - 30th September); winter rate not published",
+                    "value": "Summer 2026 (1 April – 30 September); winter rate not published",
                     "source_url": "https://www.keighleygolfclub.com/green_fees",
                     "checked_on": "2026-10-08"
                 },
@@ -377,7 +377,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Visitor green fees 1st April 2026 - 31 Mar 2027",
+                    "value": "1 April 2026 – 31 March 2027",
                     "source_url": "https://queensburygc.co.uk/fees-%26-opens",
                     "checked_on": "2026-11-18"
                 },
@@ -496,7 +496,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Winter Green Fees (1st November 2026 to 31st March 2027), published as 'from' price",
+                    "value": "Winter, 1 November 2026 – 31 March 2027",
                     "source_url": "https://www.lightcliffegolfclub.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -587,7 +587,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Prices 2024 (no newer list published)",
+                    "value": "2024 (no newer list published)",
                     "source_url": "https://gottsparkgolfclub.co.uk/prices-2023/",
                     "checked_on": "2026-10-08"
                 },
@@ -664,7 +664,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Individual Green Fees, Monday to Friday (November to March), 'From £25'",
+                    "value": "Monday to Friday, November to March",
                     "source_url": "https://horsforthgolfclub.co.uk/visitors/green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -797,7 +797,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current, Wike Ridge, Monday to Friday morning (before 1pm) (the club doesn’t date this price list)",
+                    "value": "Wike Ridge course, Monday to Friday before 1pm (the club doesn’t date this price list)",
                     "source_url": "https://www.leedsgolfcentre.com/play/fees",
                     "checked_on": "2026-11-18"
                 },
@@ -902,7 +902,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Winter 2026/27 rate, 1st November 2026 to 31st March 2027",
+                    "value": "Winter 2026/27, 1 November 2026 – 31 March 2027",
                     "source_url": "https://www.sandmoorgolf.co.uk/visitors/green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -1161,7 +1161,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Wetherby Golf Club 2026 - Visitors Pricelist, November & December",
+                    "value": "November and December 2026",
                     "source_url": "https://www.wetherbygolfclub.co.uk/wp-content/uploads/2025/10/Visitors-Pricelist-2026.pdf",
                     "checked_on": "2026-11-18"
                 },
@@ -1273,7 +1273,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "2026 Prices (members price; free membership available)",
+                    "value": "2026, members’ price (membership is free)",
                     "source_url": "https://teetimegolfcentre.com/prices/",
                     "checked_on": "2026-10-08"
                 },
@@ -1385,7 +1385,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Winter Green Fees (from November 1st 2026)",
+                    "value": "Winter, from 1 November 2026",
                     "source_url": "https://douglasvalleygolfclub.co.uk/green-fees/",
                     "checked_on": "2026-10-08"
                 },
@@ -1518,7 +1518,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Winter Green Fees",
+                    "value": "Winter",
                     "source_url": "https://www.westhoughtongolfclub.co.uk/",
                     "checked_on": "2026-10-08"
                 },
@@ -1616,7 +1616,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Winter Rates 2nd November 2026 - 25th April 2027",
+                    "value": "Winter, 2 November 2026 – 25 April 2027",
                     "source_url": "https://www.wigangolfclub.co.uk/green_fees",
                     "checked_on": "2026-10-08"
                 },
@@ -1742,7 +1742,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current; 'Midweek from £30' (green fees vary by time of day) (the club doesn’t date this price list)",
+                    "value": "current; fees vary by time of day (the club doesn’t date this price list)",
                     "source_url": "https://www.burygolfclub.com/green-fees/",
                     "checked_on": "2026-10-08"
                 },
@@ -1861,7 +1861,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Winter Rates Nov 1st - Mar 31st (the club doesn’t date this price list)",
+                    "value": "Winter, 1 November – 31 March (the club doesn’t date this price list)",
                     "source_url": "https://www.accringtongolfclub.com/green_fees",
                     "checked_on": "2026-11-18"
                 },
@@ -1966,14 +1966,14 @@
                 {
                     "key": "fee_status",
                     "label": "Price status",
-                    "value": "2026 rate (1 October – 30 October 2026), now ended. Check the current price on the club’s website before you go.",
+                    "value": "2026 rate (until 30 October 2026), now ended. Check the current price on the club’s website before you go.",
                     "source_url": "https://www.lancastergc.co.uk/visitors_and_golf_days",
                     "checked_on": "2026-10-08"
                 },
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Green Fees 1st October to the 30th October",
+                    "value": "1 – 30 October",
                     "source_url": "https://www.lancastergc.co.uk/visitors_and_golf_days",
                     "checked_on": "2026-10-08"
                 },
@@ -2106,7 +2106,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "2026 Visitor Green Fee Rates, 1st October Onwards (Winter Rate)",
+                    "value": "Winter 2026, from 1 October",
                     "source_url": "https://www.ashtonleagolfclub.co.uk/green_fees_and_booking",
                     "checked_on": "2026-11-18"
                 },
@@ -2344,7 +2344,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "This season, 'mid-week green fees from £22.50 pp'",
+                    "value": "This season, midweek",
                     "source_url": "https://www.burnleygolfclub.com/green_fees",
                     "checked_on": "2026-11-18"
                 },
@@ -2442,7 +2442,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current, weekdays until 12pm (the club doesn’t date this price list)",
+                    "value": "Weekdays until 12pm (the club doesn’t date this price list)",
                     "source_url": "https://www.chorleygolfclub.co.uk/green-fees-and-booking",
                     "checked_on": "2026-11-18"
                 },
@@ -2673,7 +2673,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current, 'Prices from £20 per person', book online for best price (the club doesn’t date this price list)",
+                    "value": "Current (the club doesn’t date this price list)",
                     "source_url": "https://www.loyalteegolf.co.uk/duxbury-park-golf-course/pay-play/",
                     "checked_on": "2026-11-18"
                 },
@@ -2792,7 +2792,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Pay & Play 2026 Tariffs",
+                    "value": "Pay and play 2026",
                     "source_url": "https://www.garstanggolf.co.uk/",
                     "checked_on": "2026-11-18"
                 },
@@ -2918,7 +2918,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "2026 Green Fees",
+                    "value": "2026",
                     "source_url": "https://www.ghyllgolfclub.co.uk/green-fees",
                     "checked_on": "2026-10-08"
                 },
@@ -3135,7 +3135,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Green Fees Winter 2026 & 2027 (1st November 2026 - 31st March 2027)",
+                    "value": "Winter 2026/27 (1 November 2026 – 31 March 2027)",
                     "source_url": "https://www.morecambegolfclub.com/green_fees",
                     "checked_on": "2026-11-18"
                 },
@@ -3527,7 +3527,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Summer Green Fees, 31 March 26 to 25 October 2026",
+                    "value": "Summer, 31 March – 25 October 2026",
                     "source_url": "https://www.prestongolfclub.com/visitors",
                     "checked_on": "2026-11-18"
                 },
@@ -3667,7 +3667,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "March 2027 (closed to visitors 30 Oct 2026 - 8 Mar 2027)",
+                    "value": "March 2027 (closed to visitors 30 October 2026 – 8 March 2027)",
                     "source_url": "https://www.royallytham.org/golf/green-fees/",
                     "checked_on": "2026-10-08"
                 },
@@ -3800,7 +3800,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Nov/Dec 2026",
+                    "value": "November and December 2026",
                     "source_url": "https://www.stannesoldlinks.com/2021_and_2022_green_fees",
                     "checked_on": "2026-10-08"
                 },
@@ -4066,7 +4066,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Visitor Green Fees 2026 (winter rate until 31st March)",
+                    "value": "2026 (winter rate until 31 March)",
                     "source_url": "https://www.wilpshiregolfclub.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -4157,7 +4157,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Summer and Winter: 1st April 2026 - 31st March 2027",
+                    "value": "Summer and winter, 1 April 2026 – 31 March 2027",
                     "source_url": "https://www.northendengolfclub.com/green_fees",
                     "checked_on": "2026-11-18"
                 },
@@ -4276,7 +4276,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Green Fees 2025 / 2026, WEF 1st April 2026",
+                    "value": "2025/26 list, from 1 April 2026",
                     "source_url": "https://www.saddleworthgolfclub.org.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -4395,7 +4395,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Winter season 1st November 2026 to 31st March 2027",
+                    "value": "Winter, 1 November 2026 – 31 March 2027",
                     "source_url": "https://cheadlegolf.com/play/green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -4507,7 +4507,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current, page updated 22 Oct 2026 (the club doesn’t date this price list)",
+                    "value": "current, club page updated 22 October 2026 (the club doesn’t date this price list)",
                     "source_url": "https://www.houldsworthgolfclub.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -4598,7 +4598,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "April - October Green Fees (page updated 26 Feb 2026)",
+                    "value": "April – October (club page updated 26 February 2026)",
                     "source_url": "https://www.marplegolfclub.co.uk/green-fees",
                     "checked_on": "2026-10-08"
                 },
@@ -4696,7 +4696,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Winter Rates (Nov-Mar), current (the club doesn’t date this price list)",
+                    "value": "Winter, November to March (the club doesn’t date this price list)",
                     "source_url": "https://www.gathurstgc.co.uk/golf/visitors-green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -4829,7 +4829,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Green Fee - winter 26",
+                    "value": "Winter 2026",
                     "source_url": "https://www.haydockparkgc.co.uk/visitors_info",
                     "checked_on": "2026-11-18"
                 },
@@ -5039,7 +5039,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Green fees Nov 2026 - Oct 2027",
+                    "value": "November 2026 – October 2027",
                     "source_url": "https://www.royal-liverpool-golf.com/Visitor-Tee-Booking",
                     "checked_on": "2026-11-18"
                 },
@@ -5186,7 +5186,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current, Heritage Course standard price (the club doesn’t date this price list)",
+                    "value": "Heritage Course standard price (the club doesn’t date this price list)",
                     "source_url": "https://adlingtongolfcentre.co.uk/prices/",
                     "checked_on": "2026-11-18"
                 },
@@ -5284,7 +5284,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Visitors' Winter Rates - 1st November 2026 to 31st March 2027",
+                    "value": "Winter, 1 November 2026 – 31 March 2027",
                     "source_url": "https://www.knutsfordgolf.com/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -5382,7 +5382,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "current (page updated 08 Apr 2026)",
+                    "value": "current (club page updated 8 April 2026)",
                     "source_url": "https://sandbachgolfclub.co.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -5494,7 +5494,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Green Fees – From 1st April 2026, weekday before 10 am",
+                    "value": "From 1 April 2026, weekdays before 10am",
                     "source_url": "https://www.alderseygreengolfclub.co.uk/visitors/visitors-green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -5599,7 +5599,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "May – September 2025 – Rates Per Round",
+                    "value": "May – September 2025, per round",
                     "source_url": "https://www.delameregolf.co.uk/golf/visitors-green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -5725,7 +5725,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Day Visitors In The Winter (1st Oct - 31st March), current (the club doesn’t date this price list)",
+                    "value": "Winter day visitors, 1 October – 31 March (the club doesn’t date this price list)",
                     "source_url": "https://www.eatongolfclub.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -5830,7 +5830,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Winter Rates 26/27",
+                    "value": "Winter 2026/27",
                     "source_url": "https://www.helsbygolfclub.org/green-fee-rates-20262027",
                     "checked_on": "2026-11-02"
                 },
@@ -5949,7 +5949,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "1st Nov 2026 - 28 Feb 2027",
+                    "value": "1 November 2026 – 28 February 2027",
                     "source_url": "https://www.birchwoodgolfclub.co.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -6047,7 +6047,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Autumn/Winter season, 1 October - 31 March (the club doesn’t date this price list)",
+                    "value": "Autumn and winter, 1 October – 31 March (the club doesn’t date this price list)",
                     "source_url": "https://www.turtongolfclub.com/green_fees_and_societies",
                     "checked_on": "2026-11-18"
                 },
@@ -6943,7 +6943,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Summer 2026 (stated as current)",
+                    "value": "Summer 2026 (the club says it is current)",
                     "source_url": "https://www.pryorshayes.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -7223,7 +7223,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Winter Green Fees (page updated 15 Oct 2026)",
+                    "value": "Winter (club page updated 15 October 2026)",
                     "source_url": "https://alsagergolfclub.co.uk/green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -7776,7 +7776,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Winter programme, 1 November 2026 - 28 February 2027",
+                    "value": "Winter, 1 November 2026 – 28 February 2027",
                     "source_url": "https://www.fleetwoodgolf.co.uk/visitor_information",
                     "checked_on": "2026-11-18"
                 },
@@ -9022,7 +9022,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Green Fee Rate 2026/27",
+                    "value": "2026/27",
                     "source_url": "https://lowlaithesgolfclub.co.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -9148,7 +9148,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Winter Pay and Play prices (the club doesn’t date this price list)",
+                    "value": "Winter pay and play (the club doesn’t date this price list)",
                     "source_url": "https://www.wakefield.gov.uk/sport-and-leisure/sport-activities-and-classes/golf/golf-prices",
                     "checked_on": "2026-11-18"
                 },
@@ -9652,7 +9652,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "November & December 2026, January & February 2027",
+                    "value": "November 2026 – February 2027",
                     "source_url": "https://www.formbygolfclub.co.uk/play/play-formby/",
                     "checked_on": "2026-11-18"
                 },
@@ -9925,7 +9925,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "2026 rates (2027 also published)",
+                    "value": "2026 (2027 rates also published)",
                     "source_url": "https://www.royalporthcawl.com/course/green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -10072,7 +10072,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Pricing as of April 2026",
+                    "value": "From April 2026",
                     "source_url": "https://www.martonmeadows.co.uk/",
                     "checked_on": "2026-11-18"
                 },
@@ -10268,7 +10268,7 @@
                 {
                     "key": "fee_season",
                     "label": "Price list",
-                    "value": "Winter Rates 4th Oct 2026 to 31st Mar 2027",
+                    "value": "Winter, 4 October 2026 – 31 March 2027",
                     "source_url": "https://www.ellandgolfclub.co.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },

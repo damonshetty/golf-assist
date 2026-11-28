@@ -36,6 +36,7 @@ builder.Services.AddMcpServer(o => o.ServerInfo = new() { Name = "golf-assist", 
 builder.Services.AddHostedService<QueueWorker>();
 builder.Services.AddSingleton<RequestGate>();
 builder.Services.AddSingleton<GolfAssist.Api.ListingAskService>();
+builder.Services.AddSingleton<GolfAssist.Api.TripPlanService>();
 builder.Services.AddSingleton<PublicRequestGate>();
 static string RetryText(int secs) => secs <= 120 ? $"{secs} seconds" : secs < 7200 ? $"{(secs + 59) / 60} minutes" : $"{(secs + 3599) / 3600} hours";
 static bool Limited(HttpContext ctx) => !PublicView.IsPublic(ctx) && (ctx.Request.Path.StartsWithSegments("/api") || ctx.Request.Path.StartsWithSegments("/mcp"));
@@ -239,6 +240,14 @@ api.MapPost("/listings/{id}/ask", async (string id, GolfAssist.Api.ListingAskReq
     if (id.Length > 12 || !svc.Has(id)) return Results.NotFound(new ApiError("not_found", "No such listing."));
     if (string.IsNullOrWhiteSpace(req.Question)) return Results.BadRequest(new ApiError("bad_request", "question is required"));
     return Results.Ok(await svc.AskAsync(id, req.Question, ct));
+});
+// Trip planner behind /trip-planner/: why each course is listed; ranks only on hand-checked fees; no model call.
+api.MapGet("/trips/plan", (GolfAssist.Api.TripPlanService svc, [FromQuery] double? lat, [FromQuery] double? lon, [FromQuery] double? r,
+    [FromQuery] int? days, [FromQuery] decimal? budget, [FromQuery(Name = "base")] string? baseName) =>
+{
+    if (svc.Error is not null) return Results.Json(new ApiError("not_configured", svc.Error), statusCode: StatusCodes.Status503ServiceUnavailable);
+    if (GolfAssist.Api.TripPlanService.Validate(lat, lon, r, days, budget, baseName) is { } err) return Results.BadRequest(new ApiError("bad_request", err));
+    return Results.Ok(svc.Plan(new DirectoryKit.Trips.TripRequest(lat!.Value, lon!.Value, r ?? 20, days ?? 2, budget, baseName)));
 });
 api.MapPost("/feedback", async (FeedbackRequest req, IEventStream events) =>
 {

@@ -17,8 +17,8 @@ public sealed class ListingAskService
     public ListingAskService(IConfiguration cfg, IWebHostEnvironment env)
     {
         _listings = new Dictionary<string, ListingFacts>();
-        var facts = Find(cfg["GolfAssist:ListingFactsPath"], "data/listing-facts/launch92.json", env.ContentRootPath);
-        var prof = Find(cfg["GolfAssist:ListingAnswerProfile"], "data/listing-facts/ukgolfmap.answer-profile.json", env.ContentRootPath);
+        var facts = FindFile(cfg["GolfAssist:ListingFactsPath"], "data/listing-facts/launch92.json", env.ContentRootPath);
+        var prof = FindFile(cfg["GolfAssist:ListingAnswerProfile"], "data/listing-facts/ukgolfmap.answer-profile.json", env.ContentRootPath);
         if (facts is null || prof is null) { Error = "listing facts not configured"; return; }
         _listings = ListingFactsFile.Parse(File.ReadAllText(facts));
         _answerer = new ListingAnswerer(AnswerProfile.Load(File.ReadAllText(prof)), chat: null, otherVenueNames: _listings.Values.Select(l => l.Name));
@@ -29,7 +29,7 @@ public sealed class ListingAskService
     public Task<ScopedAnswer> AskAsync(string id, string question, CancellationToken ct) =>
         _answerer!.AnswerAsync(_listings[id], question, ct);
 
-    private static string? Find(string? configured, string rel, string contentRoot)
+    internal static string? FindFile(string? configured, string rel, string contentRoot)
     {
         if (!string.IsNullOrWhiteSpace(configured)) return File.Exists(configured) ? Path.GetFullPath(configured) : null;
         foreach (var start in new[] { contentRoot, AppContext.BaseDirectory, Directory.GetCurrentDirectory() })

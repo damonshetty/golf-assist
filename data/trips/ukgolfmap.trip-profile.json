@@ -1,0 +1,11 @@
+{
+  "kind": "golf",
+  "one": "course",
+  "many": "courses",
+  "owner": "club",
+  "visitorAccess": ["visitors_welcome", "visitors_some_days", "pay_and_play"],
+  "rankFeeKinds": ["weekday", "from", "weekend"],
+  "shortRoundWords": ["9 hole", "9-hole", "nine hole"],
+  "fullRoundWords": ["18 hole", "twice round"],
+  "fullRoundLabel": "18 holes"
+}

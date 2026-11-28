@@ -48,3 +48,39 @@ public class ListingAskApiTests
         Assert.DoesNotContain("Par:", j.GetProperty("text").GetString());
     }
 }
+
+public class TripPlanApiTests
+{
+    private static WebApplicationFactory<Program> App() => new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
+    {
+        b.UseEnvironment("Testing");
+        b.UseSetting("GolfAssist:DataPath", SampleData.Instance.Value.CoursesPath);
+        b.UseSetting("GolfAssist:Messaging:RunWorkers", "false");
+    });
+
+    [Fact]
+    public async Task Plans_with_reasons_and_ranks_only_hand_checked()
+    {
+        using var app = App();
+        var r = await app.CreateClient().GetAsync("/api/trips/plan?lat=53.7997&lon=-1.5492&r=20&days=2&base=Leeds");
+        Assert.Equal(HttpStatusCode.OK, r.StatusCode);
+        var j = await r.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.StartsWith("Ranked only on green fees a person checked", j.GetProperty("ranking_rule").GetString());
+        var ranked = j.GetProperty("ranked").EnumerateArray().ToList();
+        Assert.NotEmpty(ranked);
+        Assert.All(ranked, x => Assert.Matches(@"^\d{4}-\d\d-\d\d$", x.GetProperty("fee_checked_on").GetString()!));
+        Assert.Equal(2, j.GetProperty("days").GetArrayLength());
+        Assert.All(j.GetProperty("unranked").EnumerateArray(), x => Assert.Equal(JsonValueKind.Null, x.GetProperty("rank").ValueKind));
+    }
+
+    [Theory]
+    [InlineData("/api/trips/plan?lat=10&lon=0")]
+    [InlineData("/api/trips/plan?lat=53.8&lon=-1.5&days=30")]
+    [InlineData("/api/trips/plan?lat=53.8&lon=-1.5&budget=-5")]
+    [InlineData("/api/trips/plan")]
+    public async Task Bad_queries_are_400(string url)
+    {
+        using var app = App();
+        Assert.Equal(HttpStatusCode.BadRequest, (await app.CreateClient().GetAsync(url)).StatusCode);
+    }
+}

@@ -1,0 +1,3208 @@
+{
+    "meta": {
+        "site_name": "UK Golf Map",
+        "generated": "2026-11-28",
+        "count": 92,
+        "kind_noun": {
+            "golf": [
+                "course",
+                "courses"
+            ]
+        }
+    },
+    "venues": [
+        {
+            "id": "18918",
+            "name": "Ganton Golf Club",
+            "url": "http://localhost:8083/golf/ganton-golf-club/",
+            "kind": "golf",
+            "town": "Ganton",
+            "lat": 54.190953,
+            "lon": -0.494115,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_some_days",
+            "access_label": "Visitors on set days or times only",
+            "source_url": "https://www.gantongolfclub.com/visitors/request-a-tee-time/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Monday-Friday; Sundays from 11am; Saturdays from 1.30pm (summer)",
+            "booking_url": "https://www.brsgolf.com/ganton/visitor_home.php",
+            "stays": "hotel,stayplay",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 120
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.gantongolfclub.com/visitors/request-a-tee-time/",
+                "season": "12th October 2026 to 28th February 2027",
+                "from_covers": "1 round, Monday to Friday and Sundays from 11am, 12 October 2026 - 28 February 2027 (GB&I golf union members with a WHS number only)"
+            }
+        },
+        {
+            "id": "19230",
+            "name": "Bradford Moor Golf Club",
+            "url": "http://localhost:8083/golf/bradford-moor-golf-club/",
+            "kind": "golf",
+            "town": "Bradford",
+            "lat": 53.805259,
+            "lon": -1.727398,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "pay_and_play",
+            "access_label": "Pay and play: no membership needed",
+            "source_url": "https://www.bradfordmoorgolfclub.co.uk/",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "Any available tee time during the week; after 1.00pm at weekends; after 3.30pm during club competitions",
+            "booking_url": "https://visitors.brsgolf.com/bradfordmoor",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "nine",
+                        "label": "9 holes",
+                        "amount": 10
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 20
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.bradfordmoorgolfclub.co.uk/visitors",
+                "season": "31 October - 31 March (undated)",
+                "from_covers": "Visitors, 18 holes (9-hole course), 31 Oct - 31 March"
+            }
+        },
+        {
+            "id": "19235",
+            "name": "Keighley Golf Club",
+            "url": "http://localhost:8083/golf/keighley-golf-club/",
+            "kind": "golf",
+            "town": "Keighley",
+            "lat": 53.886359,
+            "lon": -1.918233,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_some_days",
+            "access_label": "Visitors on set days or times only",
+            "source_url": "https://www.keighleygolfclub.com/green_fees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Not Saturdays before 1pm, Sundays before 9.30am or during fixed competitions; book online up to 14 days ahead",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "twilight",
+                        "label": "Twilight",
+                        "amount": 25
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 37.5
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-10-08",
+                "source_url": "https://www.keighleygolfclub.com/green_fees",
+                "season": "Green fees 2026 (1st April - 30th September); winter rate not published",
+                "from_covers": "Midweek, peak times"
+            }
+        },
+        {
+            "id": "19237",
+            "name": "Queensbury Golf Club",
+            "url": "http://localhost:8083/golf/queensbury-golf-club/",
+            "kind": "golf",
+            "town": "Queensbury",
+            "lat": 53.763807,
+            "lon": -1.838292,
+            "pin_confirmed": false,
+            "status": "open",
+            "access": "visitors_some_days",
+            "access_label": "Visitors on set days or times only",
+            "source_url": "https://queensburygc.co.uk/fees-%26-opens",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "Mon - Fri; Saturdays after 4pm; Sundays after 2pm (pre-booked only)",
+            "booking_url": "https://queensbury.hub.clubv1.com/Visitors/Booking",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "nine",
+                        "label": "9 holes",
+                        "amount": 15
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 25
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://queensburygc.co.uk/fees-%26-opens",
+                "season": "Visitor green fees 1st April 2026 - 31 Mar 2027",
+                "from_covers": "Mon to Friday, 18 holes (9-hole course)"
+            }
+        },
+        {
+            "id": "19242",
+            "name": "Lightcliffe Golf Club",
+            "url": "http://localhost:8083/golf/lightcliffe-golf-club/",
+            "kind": "golf",
+            "town": "Halifax",
+            "lat": 53.728076,
+            "lon": -1.799594,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.lightcliffegolfclub.co.uk/",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "",
+            "booking_url": "https://visitors.brsgolf.com/lightcliffe",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "nine",
+                        "label": "9 holes",
+                        "amount": 17.5
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 22.5
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.lightcliffegolfclub.co.uk/green-fees",
+                "season": "Winter Green Fees (1st November 2026 to 31st March 2027), published as 'from' price",
+                "from_covers": "Visitor, 18 holes, from (9-hole course), Winter Green Fees"
+            }
+        },
+        {
+            "id": "19263",
+            "name": "Gotts Park Golf Club",
+            "url": "http://localhost:8083/golf/gotts-park-golf-club/",
+            "kind": "golf",
+            "town": "Leeds",
+            "lat": 53.804408,
+            "lon": -1.604719,
+            "pin_confirmed": false,
+            "status": "open",
+            "access": "pay_and_play",
+            "access_label": "Pay and play: no membership needed",
+            "source_url": "https://gottsparkgolfclub.co.uk/",
+            "checked_on": "2026-10-08",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "twilight",
+                        "label": "Twilight",
+                        "amount": 11
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-10-08",
+                "source_url": "https://gottsparkgolfclub.co.uk/prices-2023/",
+                "season": "Prices 2024 (no newer list published)",
+                "from_covers": ""
+            }
+        },
+        {
+            "id": "19264",
+            "name": "Horsforth Golf Club",
+            "url": "http://localhost:8083/golf/horsforth-golf-club/",
+            "kind": "golf",
+            "town": "Yeadon",
+            "lat": 53.850132,
+            "lon": -1.657031,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://horsforthgolfclub.co.uk/visitors/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "https://brsgolf.com/horsforth/opens_home.php",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 25
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://horsforthgolfclub.co.uk/visitors/green-fees/",
+                "season": "Individual Green Fees, Monday to Friday (November to March), 'From £25'",
+                "from_covers": "Visitor, Monday to Friday (November to March), 'From £25'"
+            }
+        },
+        {
+            "id": "19265",
+            "name": "Leeds Golf Centre",
+            "url": "http://localhost:8083/golf/leeds-golf-centre/",
+            "kind": "golf",
+            "town": "Leeds",
+            "lat": 53.873557,
+            "lon": -1.490262,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "pay_and_play",
+            "access_label": "Pay and play: no membership needed",
+            "source_url": "https://www.leedsgolfcentre.com/play/fees",
+            "checked_on": "2026-11-18",
+            "holes": "18,12",
+            "visitor_times": "",
+            "booking_url": "https://visitors.brsgolf.com/leedsgolfcentre",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "twilight",
+                        "label": "Twilight",
+                        "amount": 22.5
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 35
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.leedsgolfcentre.com/play/fees",
+                "season": "current (undated), Wike Ridge, Monday to Friday morning (before 1pm)",
+                "from_covers": ""
+            }
+        },
+        {
+            "id": "19268",
+            "name": "Sand Moor Golf Course",
+            "url": "http://localhost:8083/golf/sand-moor-golf-course/",
+            "kind": "golf",
+            "town": "Leeds",
+            "lat": 53.861872,
+            "lon": -1.539162,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.sandmoorgolf.co.uk/visitors/green-fees/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "https://visitors.brsgolf.com/sandmoor",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 85
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.sandmoorgolf.co.uk/visitors/green-fees/",
+                "season": "Winter 2026/27 rate, 1st November 2026 to 31st March 2027",
+                "from_covers": "Monday to Friday, Winter 2026/27 rate"
+            }
+        },
+        {
+            "id": "19271",
+            "name": "The Manor Golf Club",
+            "url": "http://localhost:8083/golf/the-manor-golf-club/",
+            "kind": "golf",
+            "town": "Bradford",
+            "lat": 53.759736,
+            "lon": -1.670118,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://themanorleeds.co.uk/golf/the-course/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "https://visitors.brsgolf.com/themanor",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 33
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://themanorleeds.co.uk/golf/green-fees/",
+                "season": "Summer 2026",
+                "from_covers": "Visitor, weekday 18 holes (Monday - Thursday), Summer 2026"
+            }
+        },
+        {
+            "id": "19272",
+            "name": "Wetherby Golf Club",
+            "url": "http://localhost:8083/golf/wetherby-golf-club/",
+            "kind": "golf",
+            "town": "Wetherby",
+            "lat": 53.925867,
+            "lon": -1.402715,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.wetherbygolfclub.co.uk/visitors/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "https://wetherby.hub.clubv1.com/",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 35
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.wetherbygolfclub.co.uk/wp-content/uploads/2025/10/Visitors-Pricelist-2026.pdf",
+                "season": "Wetherby Golf Club 2026 - Visitors Pricelist, November & December",
+                "from_covers": "Sunday to Friday, 18 holes, November & December 2026"
+            }
+        },
+        {
+            "id": "19351",
+            "name": "Tee Time Golf Centre",
+            "url": "http://localhost:8083/golf/tee-time-golf-centre/",
+            "kind": "golf",
+            "town": "Cleveleys",
+            "lat": 53.86216,
+            "lon": -3.035638,
+            "pin_confirmed": false,
+            "status": "open",
+            "access": "pay_and_play",
+            "access_label": "Pay and play: no membership needed",
+            "source_url": "https://teetimegolfcentre.com/prices/",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "Mon-Fri 9am-8:30pm; Sat-Sun and BH 9am-6pm",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "nine",
+                        "label": "9 holes",
+                        "amount": 6
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 10
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-10-08",
+                "source_url": "https://teetimegolfcentre.com/prices/",
+                "season": "2026 Prices (members price; free membership available)",
+                "from_covers": "18 holes, 9-hole short course"
+            }
+        },
+        {
+            "id": "19352",
+            "name": "Douglas Valley Golf Club",
+            "url": "http://localhost:8083/golf/douglas-valley-golf-club/",
+            "kind": "golf",
+            "town": "Bolton",
+            "lat": 53.600326,
+            "lon": -2.586227,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "pay_and_play",
+            "access_label": "Pay and play: no membership needed",
+            "source_url": "https://douglasvalleygolfclub.co.uk/",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "Book a tee time in advance. Winter tee times sunrise to sunset; golf shop Mon-Fri 9.30am-8.30pm, Sat-Sun 9am-6pm.",
+            "booking_url": "https://visitors.brsgolf.com/douglasvalley",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 15
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-10-08",
+                "source_url": "https://douglasvalleygolfclub.co.uk/green-fees/",
+                "season": "Winter Green Fees (from November 1st 2026)",
+                "from_covers": "Adults (18 and over), Winter Green Fees (from November 1st 2026)"
+            }
+        },
+        {
+            "id": "19354",
+            "name": "Westhoughton Golf Club",
+            "url": "http://localhost:8083/golf/westhoughton-golf-club/",
+            "kind": "golf",
+            "town": "Westhoughton",
+            "lat": 53.552405,
+            "lon": -2.532808,
+            "pin_confirmed": false,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.westhoughtongolfclub.co.uk/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "https://westhoughton.hub.clubv1.com/Visitors/Booking",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "nine",
+                        "label": "9 holes",
+                        "amount": 10
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 18
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-10-08",
+                "source_url": "https://www.westhoughtongolfclub.co.uk/",
+                "season": "Winter Green Fees",
+                "from_covers": "Weekday and weekend visitors, 18 holes, Winter Green Fees"
+            }
+        },
+        {
+            "id": "19356",
+            "name": "Wigan Golf Club",
+            "url": "http://localhost:8083/golf/wigan-golf-club/",
+            "kind": "golf",
+            "town": "Wigan",
+            "lat": 53.590587,
+            "lon": -2.622911,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.wigangolfclub.co.uk/green_fees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 25
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-10-08",
+                "source_url": "https://www.wigangolfclub.co.uk/green_fees",
+                "season": "Winter Rates 2nd November 2026 - 25th April 2027",
+                "from_covers": "Monday - Sunday, per round, Winter Rates"
+            }
+        },
+        {
+            "id": "19357",
+            "name": "Bury Golf Club",
+            "url": "http://localhost:8083/golf/bury-golf-club/",
+            "kind": "golf",
+            "town": "Bury",
+            "lat": 53.565842,
+            "lon": -2.291631,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.burygolfclub.com/green-fees/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "https://bury.hub.clubv1.com/visitors/booking",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 30
+                    }
+                ],
+                "hand_checked": false,
+                "checked_on": null,
+                "source_url": "https://www.burygolfclub.com/green-fees/",
+                "season": "current (undated); 'Midweek from £30' (green fees vary by time of day)",
+                "from_covers": "Without a member, midweek"
+            }
+        },
+        {
+            "id": "19360",
+            "name": "Accrington & District Golf Club",
+            "url": "http://localhost:8083/golf/accrington-district-golf-club/",
+            "kind": "golf",
+            "town": "Accrington",
+            "lat": 53.761554,
+            "lon": -2.416302,
+            "pin_confirmed": false,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.accringtongolfclub.com/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 25
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.accringtongolfclub.com/green_fees",
+                "season": "Winter Rates Nov 1st - Mar 31st (current, undated)",
+                "from_covers": "Per round 18 holes, Mon - Fri, Winter Rates"
+            }
+        },
+        {
+            "id": "19361",
+            "name": "Lancaster Golf Club",
+            "url": "http://localhost:8083/golf/lancaster-golf-club/",
+            "kind": "golf",
+            "town": "Lancaster",
+            "lat": 54.00783,
+            "lon": -2.825359,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.lancastergc.co.uk/visitors_and_golf_days",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "",
+            "stays": "hotel",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 60
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-10-08",
+                "source_url": "https://www.lancastergc.co.uk/visitors_and_golf_days",
+                "season": "Green Fees 1st October to the 30th October",
+                "from_covers": "Weekday, Green Fees 1st October to the 30th October"
+            }
+        },
+        {
+            "id": "19362",
+            "name": "Ashton & Lea Golf Club",
+            "url": "http://localhost:8083/golf/ashton-lea-golf-club/",
+            "kind": "golf",
+            "town": "Preston",
+            "lat": 53.770501,
+            "lon": -2.770302,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.ashtonleagolfclub.co.uk/green_fees_and_booking",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Tee times weekdays and weekends subject to availability; book by phoning the pro shop (the club says online visitor booking is currently unavailable).",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 35
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.ashtonleagolfclub.co.uk/green_fees_and_booking",
+                "season": "2026 Visitor Green Fee Rates, 1st October Onwards (Winter Rate)",
+                "from_covers": "2026 Visitor Green Fee Rates, 1st October Onwards (Winter Rate)"
+            }
+        },
+        {
+            "id": "19363",
+            "name": "Bacup Golf Club",
+            "url": "http://localhost:8083/golf/bacup-golf-club/",
+            "kind": "golf",
+            "town": "Bacup",
+            "lat": 53.701686,
+            "lon": -2.204893,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.bacupgolfclub.co.uk/",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "Seven days a week, except member-only tee times.",
+            "booking_url": "https://www.masterscoreboard.co.uk/bookgen/ClubBookings.php?CWID=1074&Visitor",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 17
+                    }
+                ],
+                "hand_checked": false,
+                "checked_on": null,
+                "source_url": "https://www.bacupgolfclub.co.uk/visitors",
+                "season": "current (undated)",
+                "from_covers": "Monday - Friday"
+            }
+        },
+        {
+            "id": "19365",
+            "name": "Burnley Golf Club",
+            "url": "http://localhost:8083/golf/burnley-golf-club/",
+            "kind": "golf",
+            "town": "Burnley",
+            "lat": 53.772947,
+            "lon": -2.251696,
+            "pin_confirmed": false,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.burnleygolfclub.com/green_fees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 22.5
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.burnleygolfclub.com/green_fees",
+                "season": "This season, 'mid-week green fees from £22.50 pp'",
+                "from_covers": "This season, 'mid-week green fees from £22.50 pp'"
+            }
+        },
+        {
+            "id": "19366",
+            "name": "Chorley Golf Club",
+            "url": "http://localhost:8083/golf/chorley-golf-club/",
+            "kind": "golf",
+            "town": "Chorley",
+            "lat": 53.635379,
+            "lon": -2.59867,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.chorleygolfclub.co.uk/green-fees-and-booking",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Book up to 5 days ahead midweek and 3 days for Sunday",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 45
+                    }
+                ],
+                "hand_checked": false,
+                "checked_on": null,
+                "source_url": "https://www.chorleygolfclub.co.uk/green-fees-and-booking",
+                "season": "current (undated), weekdays until 12pm",
+                "from_covers": "Visitor 18 holes, weekdays until 12pm"
+            }
+        },
+        {
+            "id": "19368",
+            "name": "Colne Golf Club",
+            "url": "http://localhost:8083/golf/colne-golf-club/",
+            "kind": "golf",
+            "town": "Colne",
+            "lat": 53.867236,
+            "lon": -2.139579,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://colnegolfclub.com/",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "Visitor tee times Monday - Friday 10am - 5pm, Sunday 8am - 6pm; book online.",
+            "booking_url": "https://www.masterscoreboard.co.uk/bookgen/ClubBookings.php?CWID=1411",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 25
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://colnegolfclub.com/",
+                "season": "current (undated)",
+                "from_covers": "Visitor"
+            }
+        },
+        {
+            "id": "19370",
+            "name": "Duxbury Park Golf Course",
+            "url": "http://localhost:8083/golf/duxbury-park-golf-course/",
+            "kind": "golf",
+            "town": "Chorley",
+            "lat": 53.631085,
+            "lon": -2.625434,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.loyalteegolf.co.uk/duxbury-park-golf-course/pay-play/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "https://duxbury.intelligentgolf.co.uk/visitorbooking/",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 20
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.loyalteegolf.co.uk/duxbury-park-golf-course/pay-play/",
+                "season": "current (undated), 'Prices from £20 per person', book online for best price",
+                "from_covers": "Green fee per person"
+            }
+        },
+        {
+            "id": "19372",
+            "name": "Garstang Golf Centre",
+            "url": "http://localhost:8083/golf/garstang-golf-centre/",
+            "kind": "golf",
+            "town": "Preston",
+            "lat": 53.889292,
+            "lon": -2.771598,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "pay_and_play",
+            "access_label": "Pay and play: no membership needed",
+            "source_url": "https://www.garstanggolf.co.uk/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "https://www.garstanggolf.co.uk/golf/",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "nine",
+                        "label": "9 holes",
+                        "amount": 14
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 26
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.garstanggolf.co.uk/",
+                "season": "Pay & Play 2026 Tariffs",
+                "from_covers": "Midweek 18 holes, Pay & Play 2026 Tariffs"
+            }
+        },
+        {
+            "id": "19373",
+            "name": "Ghyll Golf Club",
+            "url": "http://localhost:8083/golf/ghyll-golf-club/",
+            "kind": "golf",
+            "town": "Barnoldswick",
+            "lat": 53.930652,
+            "lon": -2.163255,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.ghyllgolfclub.co.uk/green-fees",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "Visitors cannot book on Tuesdays, Thursday mornings or Saturday/Sunday mornings",
+            "booking_url": "https://ghyll.hub.clubv1.com/Visitors/Booking",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "nine",
+                        "label": "9 holes",
+                        "amount": 15
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 30
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-10-08",
+                "source_url": "https://www.ghyllgolfclub.co.uk/green-fees",
+                "season": "2026 Green Fees",
+                "from_covers": "Visitor 18 holes, 2026 Green Fees"
+            }
+        },
+        {
+            "id": "19378",
+            "name": "Highfield Golf Course",
+            "url": "http://localhost:8083/golf/highfield-golf-course/",
+            "kind": "golf",
+            "town": "Chorley",
+            "lat": 53.694845,
+            "lon": -2.587975,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "pay_and_play",
+            "access_label": "Pay and play: no membership needed",
+            "source_url": "https://highfieldgolfcourse.co.uk/",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "No need to book; turn up and play.",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "nine",
+                        "label": "9 holes",
+                        "amount": 10
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 16
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://highfieldgolfcourse.co.uk/green-fees/",
+                "season": "current (undated)",
+                "from_covers": "18 holes"
+            }
+        },
+        {
+            "id": "19383",
+            "name": "Morecambe Golf Club",
+            "url": "http://localhost:8083/golf/morecambe-golf-club/",
+            "kind": "golf",
+            "town": "Morecambe",
+            "lat": 54.081103,
+            "lon": -2.836348,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.morecambegolfclub.com/green_fees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "twilight",
+                        "label": "Twilight",
+                        "amount": 25
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 30
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.morecambegolfclub.com/green_fees",
+                "season": "Green Fees Winter 2026 & 2027 (1st November 2026 - 31st March 2027)",
+                "from_covers": "Visitors 18 holes weekday, per person, winter 2026-27"
+            }
+        },
+        {
+            "id": "19385",
+            "name": "Mytton Fold Golf Club",
+            "url": "http://localhost:8083/golf/mytton-fold-golf-club/",
+            "kind": "golf",
+            "town": "Blackburn",
+            "lat": 53.809502,
+            "lon": -2.440615,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.mytton-golf.co.uk/green-fees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "https://visitors.brsgolf.com/myttonfold",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 19
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.mytton-golf.co.uk/green-fees",
+                "season": "Winter season (16 holes), 1 November to mid-March (weather dependent)",
+                "from_covers": "Weekday, winter season (16 holes), 1 November to mid-March"
+            }
+        },
+        {
+            "id": "19389",
+            "name": "Poulton le Fylde Golf Club",
+            "url": "http://localhost:8083/golf/poulton-le-fylde-golf-club/",
+            "kind": "golf",
+            "town": "Poulton-le-Fylde",
+            "lat": 53.852983,
+            "lon": -2.988822,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "pay_and_play",
+            "access_label": "Pay and play: no membership needed",
+            "source_url": "https://poultonlefyldegolfclub.co.uk/book-a-round/",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "Pay and play - everybody welcome; members have reserved tee times.",
+            "booking_url": "https://www.brsgolf.com/poultonlefylde9/visitor_home.php",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "nine",
+                        "label": "9 holes",
+                        "amount": 14
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 24
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://poultonlefyldegolfclub.co.uk/book-a-round/",
+                "season": "current (undated)",
+                "from_covers": "18 holes"
+            }
+        },
+        {
+            "id": "19390",
+            "name": "Preston Golf Club",
+            "url": "http://localhost:8083/golf/preston-golf-club/",
+            "kind": "golf",
+            "town": "Preston",
+            "lat": 53.783427,
+            "lon": -2.686347,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.prestongolfclub.com/visitors",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "https://visitors.brsgolf.com/preston",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 75
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.prestongolfclub.com/visitors",
+                "season": "Summer Green Fees, 31 March 26 to 25 October 2026",
+                "from_covers": "Standard rate, Monday to Friday, 18 holes, summer 31 March - 25 October 2026"
+            }
+        },
+        {
+            "id": "19392",
+            "name": "Royal Lytham & St Annes Golf Club",
+            "url": "http://localhost:8083/golf/royal-lytham-st-annes-golf-club/",
+            "kind": "golf",
+            "town": "Lytham St Annes",
+            "lat": 53.749768,
+            "lon": -3.018112,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_some_days",
+            "access_label": "Visitors on set days or times only",
+            "source_url": "https://www.royallytham.org/golf/green-fees/",
+            "checked_on": "2026-11-18",
+            "holes": "",
+            "visitor_times": "Closed to visitors from 30 October 2026 to 8 March 2027. Otherwise Monday to Friday; weekend and bank holiday rounds subject to availability; select tee times released on the first Monday of each month (April - September 2027).",
+            "booking_url": "https://www.brsgolf.com/royallytham/visitor_home.php",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 280
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-10-08",
+                "source_url": "https://www.royallytham.org/golf/green-fees/",
+                "season": "March 2027 (closed to visitors 30 Oct 2026 - 8 Mar 2027)",
+                "from_covers": "Monday to Friday green fee, March 2027"
+            }
+        },
+        {
+            "id": "19395",
+            "name": "St Annes Old Links Golf Club",
+            "url": "http://localhost:8083/golf/st-annes-old-links-golf-club/",
+            "kind": "golf",
+            "town": "Lytham St Annes",
+            "lat": 53.762663,
+            "lon": -3.038535,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_some_days",
+            "access_label": "Visitors on set days or times only",
+            "source_url": "https://www.stannesoldlinks.com/2021_and_2022_green_fees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Mon & Thu 10:00-12:00 and from 13:40; Tue from 14:00; Wed from 13:40; Fri 10:00-12:00 and from 13:40; Sat limited from 16:00 in summer; Sun from 14:00",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 80
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-10-08",
+                "source_url": "https://www.stannesoldlinks.com/2021_and_2022_green_fees",
+                "season": "Nov/Dec 2026",
+                "from_covers": "18 holes (morning), Mon - Fri, Nov/Dec 2026"
+            }
+        },
+        {
+            "id": "19399",
+            "name": "Whalley Golf Club",
+            "url": "http://localhost:8083/golf/whalley-golf-club/",
+            "kind": "golf",
+            "town": "Whalley",
+            "lat": 53.819289,
+            "lon": -2.385912,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.whalleygolfclub.co.uk/visitors/",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "",
+            "booking_url": "https://www.brsgolf.com/whalley/visitor_home.php",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "nine",
+                        "label": "9 holes",
+                        "amount": 18
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 25
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.whalleygolfclub.co.uk/visitors/",
+                "season": "current (undated)",
+                "from_covers": "Visitors 18 holes per round"
+            }
+        },
+        {
+            "id": "19400",
+            "name": "Wilpshire Golf Club",
+            "url": "http://localhost:8083/golf/wilpshire-golf-club/",
+            "kind": "golf",
+            "town": "Blackburn",
+            "lat": 53.788812,
+            "lon": -2.473867,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.wilpshiregolfclub.co.uk/green-fees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 55
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.wilpshiregolfclub.co.uk/green-fees",
+                "season": "Visitor Green Fees 2026 (winter rate until 31st March)",
+                "from_covers": "Monday - Friday, per person"
+            }
+        },
+        {
+            "id": "19404",
+            "name": "Northenden Golf Club",
+            "url": "http://localhost:8083/golf/northenden-golf-club/",
+            "kind": "golf",
+            "town": "Manchester",
+            "lat": 53.412029,
+            "lon": -2.254379,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.northendengolfclub.com/green_fees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 40
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.northendengolfclub.com/green_fees",
+                "season": "Summer and Winter: 1st April 2026 - 31st March 2027",
+                "from_covers": "Weekdays, per round"
+            }
+        },
+        {
+            "id": "19407",
+            "name": "Saddleworth Golf Club",
+            "url": "http://localhost:8083/golf/saddleworth-golf-club/",
+            "kind": "golf",
+            "town": "Uppermill",
+            "lat": 53.548755,
+            "lon": -2.010739,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.saddleworthgolfclub.org.uk/greenfees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Weekend visitors afternoon only",
+            "booking_url": "https://www.brsgolf.com/saddleworth/visitor_home.php",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 40
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.saddleworthgolfclub.org.uk/greenfees",
+                "season": "Green Fees 2025 / 2026, WEF 1st April 2026",
+                "from_covers": "Visitors weekday, Green Fees 2025 / 2026, WEF 1st April 2026"
+            }
+        },
+        {
+            "id": "19424",
+            "name": "Cheadle Golf Club",
+            "url": "http://localhost:8083/golf/cheadle-golf-club/",
+            "kind": "golf",
+            "town": "Cheadle",
+            "lat": 53.386774,
+            "lon": -2.207175,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://cheadlegolf.com/play/green-fees/",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "",
+            "booking_url": "https://cheadle.hub.clubv1.com/visitors/booking",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "nine",
+                        "label": "9 holes",
+                        "amount": 14
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 20
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://cheadlegolf.com/play/green-fees/",
+                "season": "Winter season 1st November 2026 to 31st March 2027",
+                "from_covers": "18 holes, standard price, winter 2026-27"
+            }
+        },
+        {
+            "id": "19425",
+            "name": "Houldsworth Golf Club",
+            "url": "http://localhost:8083/golf/houldsworth-golf-club/",
+            "kind": "golf",
+            "town": "Stockport",
+            "lat": 53.438673,
+            "lon": -2.166394,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.houldsworthgolfclub.co.uk/green-fees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "https://houldsworth.hub.clubv1.com/visitors/booking",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 27.5
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.houldsworthgolfclub.co.uk/green-fees",
+                "season": "current (undated), page updated 22 Oct 2026",
+                "from_covers": "Mon - Fri, without a member"
+            }
+        },
+        {
+            "id": "19426",
+            "name": "Marple Golf Club",
+            "url": "http://localhost:8083/golf/marple-golf-club/",
+            "kind": "golf",
+            "town": "Marple",
+            "lat": 53.383069,
+            "lon": -2.070335,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.marplegolfclub.co.uk/green-fees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "https://visitors.brsgolf.com/marple",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 40
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-10-08",
+                "source_url": "https://www.marplegolfclub.co.uk/green-fees",
+                "season": "April - October Green Fees (page updated 26 Feb 2026)",
+                "from_covers": "Weekday AM"
+            }
+        },
+        {
+            "id": "19433",
+            "name": "Gathurst Golf Club",
+            "url": "http://localhost:8083/golf/gathurst-golf-club/",
+            "kind": "golf",
+            "town": "Wigan",
+            "lat": 53.570829,
+            "lon": -2.699181,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_some_days",
+            "access_label": "Visitors on set days or times only",
+            "source_url": "https://www.gathurstgc.co.uk/golf/visitors-green-fees/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Monday to Friday, booking required",
+            "booking_url": "https://gathurst.hub.clubv1.com/Visitors/Booking",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 27
+                    }
+                ],
+                "hand_checked": false,
+                "checked_on": null,
+                "source_url": "https://www.gathurstgc.co.uk/golf/visitors-green-fees/",
+                "season": "Winter Rates (Nov-Mar), current (undated)",
+                "from_covers": "Monday to Friday, Winter Rates (Nov-Mar)"
+            }
+        },
+        {
+            "id": "19435",
+            "name": "Haydock Park Golf Club",
+            "url": "http://localhost:8083/golf/haydock-park-golf-club/",
+            "kind": "golf",
+            "town": "Newton-le-Willows",
+            "lat": 53.463232,
+            "lon": -2.610345,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.haydockparkgc.co.uk/visitors_info",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Book online or through the professional up to 5 days ahead.",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 35
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.haydockparkgc.co.uk/visitors_info",
+                "season": "Green Fee - winter 26",
+                "from_covers": "Weekday, 18 holes per person, Green Fee - winter 26"
+            }
+        },
+        {
+            "id": "19436",
+            "name": "Hindley Hall Golf Club",
+            "url": "http://localhost:8083/golf/hindley-hall-golf-club/",
+            "kind": "golf",
+            "town": "Hindley",
+            "lat": 53.549056,
+            "lon": -2.57976,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.hindleyhallgolfclub.co.uk/green_fees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 35
+                    }
+                ],
+                "hand_checked": false,
+                "checked_on": null,
+                "source_url": "https://www.hindleyhallgolfclub.co.uk/green_fees",
+                "season": "current (undated)",
+                "from_covers": "Standard visitor, 18 holes, Monday to Friday"
+            }
+        },
+        {
+            "id": "19442",
+            "name": "Royal Liverpool Golf Club",
+            "url": "http://localhost:8083/golf/royal-liverpool-golf-club/",
+            "kind": "golf",
+            "town": "Hoylake",
+            "lat": 53.37899,
+            "lon": -3.188679,
+            "pin_confirmed": false,
+            "status": "open",
+            "access": "visitors_some_days",
+            "access_label": "Visitors on set days or times only",
+            "source_url": "https://www.royal-liverpool-golf.com/Visitor-Tee-Booking",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Visiting golfer allocation on Monday, Tuesday and Friday in normal weeks, subject to availability. Visitor play at weekends is not normally allowed; Thursday is Ladies' Day. No visitor green fees November 2026 - February 2027.",
+            "booking_url": "http://www.brsgolf.com/royalliverpool/visitor_home.php",
+            "stays": "",
+            "fee": {
+                "items": [],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.royal-liverpool-golf.com/Visitor-Tee-Booking",
+                "season": "Green fees Nov 2026 - Oct 2027",
+                "from_covers": ""
+            }
+        },
+        {
+            "id": "19464",
+            "name": "Adlington Golf Centre",
+            "url": "http://localhost:8083/golf/adlington-golf-centre/",
+            "kind": "golf",
+            "town": "Macclesfield",
+            "lat": 53.332987,
+            "lon": -2.136445,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "pay_and_play",
+            "access_label": "Pay and play: no membership needed",
+            "source_url": "https://adlingtongolfcentre.co.uk/",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "nine",
+                        "label": "9 holes",
+                        "amount": 16.5
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 28
+                    }
+                ],
+                "hand_checked": false,
+                "checked_on": null,
+                "source_url": "https://adlingtongolfcentre.co.uk/prices/",
+                "season": "current (undated), Heritage Course standard price",
+                "from_covers": "Heritage Course, 18 holes"
+            }
+        },
+        {
+            "id": "19468",
+            "name": "Knutsford Golf Club",
+            "url": "http://localhost:8083/golf/knutsford-golf-club/",
+            "kind": "golf",
+            "town": "Knutsford",
+            "lat": 53.308386,
+            "lon": -2.375485,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.knutsfordgolf.com/green-fees",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "",
+            "booking_url": "https://knutsford.hub.clubv1.com/visitors/booking",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "twilight",
+                        "label": "Twilight",
+                        "amount": 40
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 45
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.knutsfordgolf.com/green-fees",
+                "season": "Visitors' Winter Rates - 1st November 2026 to 31st March 2027",
+                "from_covers": "Visitor 18 holes, Monday, Tuesday, Thursday, winter 2026-27"
+            }
+        },
+        {
+            "id": "19470",
+            "name": "Sandbach Golf Club",
+            "url": "http://localhost:8083/golf/sandbach-golf-club/",
+            "kind": "golf",
+            "town": "Sandbach",
+            "lat": 53.14525,
+            "lon": -2.37611,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_some_days",
+            "access_label": "Visitors on set days or times only",
+            "source_url": "https://sandbachgolfclub.co.uk/greenfees",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "Monday to Friday from 11:00 only.",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 40
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://sandbachgolfclub.co.uk/greenfees",
+                "season": "current (page updated 08 Apr 2026)",
+                "from_covers": "18 holes, non member"
+            }
+        },
+        {
+            "id": "19471",
+            "name": "Aldersey Green Golf Club",
+            "url": "http://localhost:8083/golf/aldersey-green-golf-club/",
+            "kind": "golf",
+            "town": "Chester",
+            "lat": 53.10764,
+            "lon": -2.802917,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.alderseygreengolfclub.co.uk/visitors/visitors-green-fees/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "https://visitors.brsgolf.com/alderseygreen",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "nine",
+                        "label": "9 holes",
+                        "amount": 20
+                    },
+                    {
+                        "kind": "twilight",
+                        "label": "Twilight",
+                        "amount": 22
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 38
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.alderseygreengolfclub.co.uk/visitors/visitors-green-fees/",
+                "season": "Green Fees – From 1st April 2026, weekday before 10 am",
+                "from_covers": "Visitor, weekday before 10 am, from 1st April 2026"
+            }
+        },
+        {
+            "id": "19474",
+            "name": "Delamere Forest Golf Club",
+            "url": "http://localhost:8083/golf/delamere-forest-golf-club/",
+            "kind": "golf",
+            "town": "Delamere",
+            "lat": 53.226423,
+            "lon": -2.659301,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.delameregolf.co.uk/golf/visitors-green-fees/",
+            "checked_on": "2026-11-18",
+            "holes": "",
+            "visitor_times": "Tee times until 9:30 normally reserved for members",
+            "booking_url": "http://www.brsgolf.com/delamereforest/visitor_home.php?framed=false",
+            "stays": "",
+            "fee": {
+                "items": [],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.delameregolf.co.uk/golf/visitors-green-fees/",
+                "season": "May – September 2025 – Rates Per Round",
+                "from_covers": ""
+            }
+        },
+        {
+            "id": "19475",
+            "name": "Eaton Golf Club",
+            "url": "http://localhost:8083/golf/eaton-golf-club/",
+            "kind": "golf",
+            "town": "Chester",
+            "lat": 53.172961,
+            "lon": -2.803383,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.eatongolfclub.co.uk/green-fees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Book with the pro shop before playing.",
+            "booking_url": "https://www.brsgolf.com/eatoncheshire/opens_home.php",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 60
+                    }
+                ],
+                "hand_checked": false,
+                "checked_on": null,
+                "source_url": "https://www.eatongolfclub.co.uk/green-fees",
+                "season": "Day Visitors In The Winter (1st Oct - 31st March), current (undated)",
+                "from_covers": "Over 18, weekdays"
+            }
+        },
+        {
+            "id": "19476",
+            "name": "Helsby Golf Club",
+            "url": "http://localhost:8083/golf/helsby-golf-club/",
+            "kind": "golf",
+            "town": "Helsby",
+            "lat": 53.261251,
+            "lon": -2.778768,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.helsbygolfclub.org/green-fee-rates-20262027",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "https://helsby.hub.clubv1.com/visitors/booking",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "weekday",
+                        "label": "18 holes, weekday",
+                        "amount": 30
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 30
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-02",
+                "source_url": "https://www.helsbygolfclub.org/green-fee-rates-20262027",
+                "season": "Winter Rates 26/27",
+                "from_covers": "Monday to Thursday, 18 holes"
+            }
+        },
+        {
+            "id": "19536",
+            "name": "Birchwood Golf Club",
+            "url": "http://localhost:8083/golf/birchwood-golf-club/",
+            "kind": "golf",
+            "town": "Warrington",
+            "lat": 53.431137,
+            "lon": -2.530955,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.birchwoodgolfclub.co.uk/greenfees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Visitor tee times can be booked up to 9 days in advance",
+            "booking_url": "https://www.brsgolf.com/birchwood/visitor_menu.php",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 20
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.birchwoodgolfclub.co.uk/greenfees",
+                "season": "1st Nov 2026 - 28 Feb 2027",
+                "from_covers": "Weekday casual visitor, 18 holes, 1st Nov 2026 - 28 Feb 2027"
+            }
+        },
+        {
+            "id": "20103",
+            "name": "Turton Golf Club",
+            "url": "http://localhost:8083/golf/turton-golf-club/",
+            "kind": "golf",
+            "town": "Bolton",
+            "lat": 53.629108,
+            "lon": -2.420128,
+            "pin_confirmed": false,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.turtongolfclub.com/green_fees_and_societies",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 25
+                    }
+                ],
+                "hand_checked": false,
+                "checked_on": null,
+                "source_url": "https://www.turtongolfclub.com/green_fees_and_societies",
+                "season": "Autumn/Winter season, 1 October - 31 March (year not stated, undated)",
+                "from_covers": "Autumn/Winter Season 1st October to 31st March £25 (weekday)"
+            }
+        },
+        {
+            "id": "20104",
+            "name": "Great Lever and Farnworth Golf Club",
+            "url": "http://localhost:8083/golf/great-lever-and-farnworth-golf-club/",
+            "kind": "golf",
+            "town": "Farnworth",
+            "lat": 53.551809,
+            "lon": -2.442013,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://greatleverandfarnworthgolfclub.co.uk/visitor-fees/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "https://visitors.brsgolf.com/greatleverfarnworth",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 20
+                    }
+                ],
+                "hand_checked": false,
+                "checked_on": null,
+                "source_url": "https://greatleverandfarnworthgolfclub.co.uk/visitor-fees/",
+                "season": "current (undated)",
+                "from_covers": "Visitor Fees ... Monday – Thursday £20"
+            }
+        },
+        {
+            "id": "20128",
+            "name": "Pike Fold Golf Club",
+            "url": "http://localhost:8083/golf/pike-fold-golf-club/",
+            "kind": "golf",
+            "town": "Bury",
+            "lat": 53.557925,
+            "lon": -2.266871,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://pikefold.co.uk/greenfees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Restricted times for non-members on Saturday and Sunday; contact the Pro Shop",
+            "booking_url": "https://www.brsgolf.com/pikefold/visitor_home.php",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 20
+                    }
+                ],
+                "hand_checked": false,
+                "checked_on": null,
+                "source_url": "https://pikefold.co.uk/greenfees",
+                "season": "1 November - 31 March (undated)",
+                "from_covers": "Monday - Friday without a member, 18 holes, winter (1 Nov - 31 Mar)"
+            }
+        },
+        {
+            "id": "20130",
+            "name": "Halifax Bradley Hall Golf Club",
+            "url": "http://localhost:8083/golf/halifax-bradley-hall-golf-club/",
+            "kind": "golf",
+            "town": "Halifax",
+            "lat": 53.680333,
+            "lon": -1.873514,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_some_days",
+            "access_label": "Visitors on set days or times only",
+            "source_url": "https://www.bradleyhallgolf.co.uk/greenfees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "No visitors on Saturdays",
+            "booking_url": "https://brsgolf.com/bradleyhall/visitor_month.php?course_id=1",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 25
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.bradleyhallgolf.co.uk/greenfees",
+                "season": "2026",
+                "from_covers": "Green Fee Rates 2026 ... Visitor Price after 1300h £25.00 - £32.00"
+            }
+        },
+        {
+            "id": "20136",
+            "name": "Alderley Edge Golf Club",
+            "url": "http://localhost:8083/golf/alderley-edge-golf-club/",
+            "kind": "golf",
+            "town": "Alderley Edge",
+            "lat": 53.310214,
+            "lon": -2.253497,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.aegc.co.uk/visitors/",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "",
+            "booking_url": "https://www.brsgolf.com/alderleyedge/visitor_home.php",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "nine",
+                        "label": "9 holes",
+                        "amount": 22
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 30
+                    }
+                ],
+                "hand_checked": false,
+                "checked_on": null,
+                "source_url": "https://www.aegc.co.uk/visitors/",
+                "season": "Winter rates, 1 November - 31 March (undated)",
+                "from_covers": "Visitor, 18 holes (twice round), Mon - Fri, Winter Rates 1 Nov - 31 Mar"
+            }
+        },
+        {
+            "id": "20137",
+            "name": "Astbury Golf Club",
+            "url": "http://localhost:8083/golf/astbury-golf-club/",
+            "kind": "golf",
+            "town": "Congleton",
+            "lat": 53.155591,
+            "lon": -2.212234,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_some_days",
+            "access_label": "Visitors on set days or times only",
+            "source_url": "https://www.astburygolfclub.com/greenfees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Visitors welcome during the weekdays Monday to Friday",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 50
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.astburygolfclub.com/green-fees",
+                "season": "Winter, 1 October 2026 - end March 2027",
+                "from_covers": "Winter (Oct - March) ... Casual and Small Groups (up to 2 Tee Slots) - Standard Rate ... £50 per person"
+            }
+        },
+        {
+            "id": "20138",
+            "name": "Macclesfield Golf Club",
+            "url": "http://localhost:8083/golf/macclesfield-golf-club/",
+            "kind": "golf",
+            "town": "Macclesfield",
+            "lat": 53.251387,
+            "lon": -2.11256,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.maccgolfclub.co.uk/greenfees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Tee times every day; Saturdays, Wednesdays and Thursdays are the main competition days.",
+            "booking_url": "https://macclesfield.hub.clubv1.com/Visitors/booking",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 27
+                    }
+                ],
+                "hand_checked": false,
+                "checked_on": null,
+                "source_url": "https://www.maccgolfclub.co.uk/greenfees",
+                "season": "Winter, 1 October - 31 March (undated)",
+                "from_covers": "Winter Green Fees 1st October to 31st March ... 18 Holes ... Weekday ... 1 Ball £27.00"
+            }
+        },
+        {
+            "id": "20144",
+            "name": "Woodside Golf",
+            "url": "http://localhost:8083/golf/woodside-golf/",
+            "kind": "golf",
+            "town": "Holmes Chapel",
+            "lat": 53.222964,
+            "lon": -2.380972,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "pay_and_play",
+            "access_label": "Pay and play: no membership needed",
+            "source_url": "https://www.woodsidegolf.co.uk/download/woodside-green-fees.pdf",
+            "checked_on": "2026-11-18",
+            "holes": "18,9",
+            "visitor_times": "",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 24.1
+                    }
+                ],
+                "hand_checked": false,
+                "checked_on": null,
+                "source_url": "https://www.woodsidegolf.co.uk/download/woodside-green-fees.pdf",
+                "season": "current (undated)",
+                "from_covers": "Weekday Green Fees Non-members ... 18 holes Adults £24.10"
+            }
+        },
+        {
+            "id": "20148",
+            "name": "Pryors Hayes Golf Club",
+            "url": "http://localhost:8083/golf/pryors-hayes-golf-club/",
+            "kind": "golf",
+            "town": "Chester",
+            "lat": 53.193789,
+            "lon": -2.734109,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.pryorshayes.co.uk/green-fees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Monday to Sunday. Winter course hours 7.30am - 5pm; bar 9am - 4pm.",
+            "booking_url": "https://visitors.brsgolf.com/pryorshayes",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 35
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.pryorshayes.co.uk/green-fees",
+                "season": "Summer 2026 (stated as current)",
+                "from_covers": "Below you will find our current Green Fees for the Summer 2026. Visitor SUMMER Rates 18 HOLES Monday - Friday = £35"
+            }
+        },
+        {
+            "id": "20182",
+            "name": "Harwood Golf Club",
+            "url": "http://localhost:8083/golf/harwood-golf-club/",
+            "kind": "golf",
+            "town": "Bolton",
+            "lat": 53.600162,
+            "lon": -2.368872,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.harwoodgolfclub.com/visitors/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "https://www.brsgolf.com/harwood/visitor_home.php",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "weekday",
+                        "label": "18 holes, weekday",
+                        "amount": 40
+                    },
+                    {
+                        "kind": "weekend",
+                        "label": "18 holes, weekend",
+                        "amount": 55
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 40
+                    }
+                ],
+                "hand_checked": false,
+                "checked_on": null,
+                "source_url": "https://www.harwoodgolfclub.com/visitors/",
+                "season": "current (undated)",
+                "from_covers": "18 holes, visitor without a member, midweek"
+            }
+        },
+        {
+            "id": "20196",
+            "name": "Alsager Golf and Country Club",
+            "url": "http://localhost:8083/golf/alsager-golf-and-country-club/",
+            "kind": "golf",
+            "town": "Stoke-on-Trent",
+            "lat": 53.087278,
+            "lon": -2.294535,
+            "pin_confirmed": false,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://alsagergolfclub.co.uk/green-fees/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Open to visitors all year round",
+            "booking_url": "https://www.brsgolf.com/alsager/visitor_home.php",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 35
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://alsagergolfclub.co.uk/green-fees/",
+                "season": "Winter Green Fees (page updated 15 Oct 2026)",
+                "from_covers": "Weekday visitor, Monday - Friday, Winter Green Fees"
+            }
+        },
+        {
+            "id": "20197",
+            "name": "Fairmont Cheshire, The Mere",
+            "url": "http://localhost:8083/golf/fairmont-cheshire-the-mere/",
+            "kind": "golf",
+            "town": "Knutsford",
+            "lat": 53.331204,
+            "lon": -2.410629,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.fairmont.com/en/hotels/mere/fairmont-cheshire-the-mere/offers/pay-and-play-offer.html",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "https://www.chronogolf.com/club/19879/widget?medium=widget&source=club",
+            "stays": "stayplay",
+            "fee": {
+                "items": [],
+                "hand_checked": false,
+                "checked_on": null,
+                "source_url": "https://www.fairmont.com/en/hotels/mere/fairmont-cheshire-the-mere/offers/pay-and-play-offer.html",
+                "season": "",
+                "from_covers": ""
+            }
+        },
+        {
+            "id": "20198",
+            "name": "Sandiway Golf Club",
+            "url": "http://localhost:8083/golf/sandiway-golf-club/",
+            "kind": "golf",
+            "town": "Northwich",
+            "lat": 53.235437,
+            "lon": -2.575927,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://sandiwaygolf.co.uk/visit/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "https://sandiway.intelligentgolf.co.uk/visitorbooking/",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "twilight",
+                        "label": "Twilight",
+                        "amount": 100
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 120
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-10-08",
+                "source_url": "https://sandiwaygolf.co.uk/visit/",
+                "season": "Summer 2026 (1 April - 31 October)",
+                "from_covers": "Green Fees 2026 ... Weekdays Weekends & Holidays Summer Season (1st April - 31st October) 18 Holes £130 £120"
+            }
+        },
+        {
+            "id": "20357",
+            "name": "Bradley Park Golf Course",
+            "url": "http://localhost:8083/golf/bradley-park-golf-course/",
+            "kind": "golf",
+            "town": "Huddersfield",
+            "lat": 53.681691,
+            "lon": -1.761795,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "pay_and_play",
+            "access_label": "Pay and play: no membership needed",
+            "source_url": "https://kal.org.uk/bpgc/bpgc-payp/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "twilight",
+                        "label": "Twilight",
+                        "amount": 14
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 15
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://kal.org.uk/bpgc/bpgc-payp/",
+                "season": "",
+                "from_covers": "Pay As You Play Pricing 18 Holes (Mondays) Adult - £15"
+            }
+        },
+        {
+            "id": "20358",
+            "name": "Cleckheaton Golf Club",
+            "url": "http://localhost:8083/golf/cleckheaton-golf-club/",
+            "kind": "golf",
+            "town": "Cleckheaton",
+            "lat": 53.739231,
+            "lon": -1.730306,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://cleckheatongolfclub.co.uk/visitors/green-fees/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 45
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://cleckheatongolfclub.co.uk/visitors/green-fees/",
+                "season": "",
+                "from_covers": "Mon - Fri: £45 Per Round or £70 for a Full Day"
+            }
+        },
+        {
+            "id": "20362",
+            "name": "Fleetwood Golf Club",
+            "url": "http://localhost:8083/golf/fleetwood-golf-club/",
+            "kind": "golf",
+            "town": "Fleetwood",
+            "lat": 53.917498,
+            "lon": -3.042603,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.fleetwoodgolf.co.uk/visitor_information",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Winter (1 Nov 2026 - 28 Feb 2027): visitor tee slots Monday, Tuesday, Thursday, Friday and Sunday, 11:00am-12:30pm. Only slots not allocated to members; contact the pro shop to book.",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "nine",
+                        "label": "9 holes",
+                        "amount": 20
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 40
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.fleetwoodgolf.co.uk/visitor_information",
+                "season": "Winter programme, 1 November 2026 - 28 February 2027",
+                "from_covers": "18 holes, per person for one to three golfers, winter 1 November 2026 - 28 February 2027"
+            }
+        },
+        {
+            "id": "20365",
+            "name": "Cookridge Hall Golf Club",
+            "url": "http://localhost:8083/golf/cookridge-hall-golf-club/",
+            "kind": "golf",
+            "town": "Leeds",
+            "lat": 53.861931,
+            "lon": -1.615181,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.cookridgehall.co.uk/golf/the-course/tariffs-fees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Saturdays and Sundays visitors may only play after 12pm",
+            "booking_url": "https://visitors.brsgolf.com/cookridgehall",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "twilight",
+                        "label": "Twilight",
+                        "amount": 25
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 34
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-10-08",
+                "source_url": "https://www.cookridgehall.co.uk/golf/the-course/tariffs-fees",
+                "season": "1 April 2026 - 31 October 2026",
+                "from_covers": "2026 Green Fee Rates Monday – Friday – 1 st April 2026 – 31 st October 2026 ... Monday – Friday (until 4.00pm) ... Visitor £34.00"
+            }
+        },
+        {
+            "id": "20366",
+            "name": "Howley Hall Golf Club",
+            "url": "http://localhost:8083/golf/howley-hall-golf-club/",
+            "kind": "golf",
+            "town": "Morley",
+            "lat": 53.725908,
+            "lon": -1.616862,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.howleyhall.co.uk/green-fees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "https://howleyhall.hub.clubv1.com/",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 50
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-10-08",
+                "source_url": "https://www.howleyhall.co.uk/green-fees",
+                "season": "October (Summer 2026 rates)",
+                "from_covers": "Greenfee Rates Summer 2026 ... Green Fees * April £60.00 * May – September £70.00 * October £50.00"
+            }
+        },
+        {
+            "id": "20367",
+            "name": "Moortown Golf Club",
+            "url": "http://localhost:8083/golf/moortown-golf-club/",
+            "kind": "golf",
+            "town": "Leeds",
+            "lat": 53.85676,
+            "lon": -1.530644,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.moortown-golf-club.co.uk/visitors/visitors-green-fees/",
+            "checked_on": "2026-11-18",
+            "holes": "",
+            "visitor_times": "Tee times throughout the week and at limited times at the weekend",
+            "booking_url": "http://www.brsgolf.com/moortown/visitor_home.php",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 100
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.moortown-golf-club.co.uk/visitors/visitors-green-fees/",
+                "season": "November 2026 - February 2027",
+                "from_covers": "Visitor who is a member of a UK & Ireland golf club, 18 holes, November 2026 - February 2027"
+            }
+        },
+        {
+            "id": "20417",
+            "name": "Oldham Golf Club",
+            "url": "http://localhost:8083/golf/oldham-golf-club/",
+            "kind": "golf",
+            "town": "Oldham",
+            "lat": 53.52999,
+            "lon": -2.06903,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.oldhamgolfclub.com/green-fees-2/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Every day of the week",
+            "booking_url": "https://visitors.brsgolf.com/oldham",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "twilight",
+                        "label": "Twilight",
+                        "amount": 14
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 20
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.oldhamgolfclub.com/green-fees-2/",
+                "season": "",
+                "from_covers": "Prices Monday – Friday Single round 18 holes: without a member £20"
+            }
+        },
+        {
+            "id": "20427",
+            "name": "Blackley Golf Club",
+            "url": "http://localhost:8083/golf/blackley-golf-club/",
+            "kind": "golf",
+            "town": "Manchester",
+            "lat": 53.532517,
+            "lon": -2.193559,
+            "pin_confirmed": false,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.blackleygolfclub.com/green_fees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 35
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.blackleygolfclub.com/green_fees",
+                "season": "",
+                "from_covers": "Visitors (Weekday) ... Golf Round Weekday - £35"
+            }
+        },
+        {
+            "id": "20487",
+            "name": "Mellor Golf Club",
+            "url": "http://localhost:8083/golf/mellor-golf-club/",
+            "kind": "golf",
+            "town": "Stockport",
+            "lat": 53.388682,
+            "lon": -2.03234,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.mellorgolf.co.uk/green-fees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 20
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.mellorgolf.co.uk/green-fees",
+                "season": "Winter (November to March)",
+                "from_covers": "Fridays, Winter Green Fees (November to March)"
+            }
+        },
+        {
+            "id": "20488",
+            "name": "Reddish Vale Golf Club",
+            "url": "http://localhost:8083/golf/reddish-vale-golf-club/",
+            "kind": "golf",
+            "town": "Stockport",
+            "lat": 53.431277,
+            "lon": -2.144807,
+            "pin_confirmed": false,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.rvgc.co.uk/visitors/green-fees/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Monday to Friday; Saturday after the club competition; Sunday afternoons",
+            "booking_url": "http://www.brsgolf.com/reddishvale/visitor_home.php",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 35
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.rvgc.co.uk/visitors/green-fees/",
+                "season": "1 November 2026 - 31 March 2027",
+                "from_covers": "Visitor, 18 holes, weekday, 1st November 2026 to 31st March 2027"
+            }
+        },
+        {
+            "id": "20530",
+            "name": "Hale Golf Club",
+            "url": "http://localhost:8083/golf/hale-golf-club/",
+            "kind": "golf",
+            "town": "Altrincham",
+            "lat": 53.366955,
+            "lon": -2.328431,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_some_days",
+            "access_label": "Visitors on set days or times only",
+            "source_url": "https://www.halegolfclub.com/greenfees",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "Book through the club professional; no visitors at weekends or on bank holiday mornings",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "nine",
+                        "label": "9 holes",
+                        "amount": 20
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 40
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.halegolfclub.com/greenfees",
+                "season": "1 October - 31 March",
+                "from_covers": "(1st Oct - 31st Mar) 9 Holes 18 Holes Visitor £20.00 £40.00"
+            }
+        },
+        {
+            "id": "20531",
+            "name": "Sale Golf Club",
+            "url": "http://localhost:8083/golf/sale-golf-club/",
+            "kind": "golf",
+            "town": "Sale",
+            "lat": 53.423756,
+            "lon": -2.290948,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.salegolfclub.com/visitors/green-fees/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Tee off 10am - 12 noon and after 1.30pm. The tee is reserved for ladies on Thursdays 9.30am - 11.30am.",
+            "booking_url": "https://www.brsgolf.com/sale/visitor_home.php",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 45
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.salegolfclub.com/visitors/green-fees/",
+                "season": "2026",
+                "from_covers": "Green Fees 2026 Standard Green Fees (Mon – Fri) – full days play £45.00"
+            }
+        },
+        {
+            "id": "20532",
+            "name": "Darrington Golf Club",
+            "url": "http://localhost:8083/golf/darrington-golf-club/",
+            "kind": "golf",
+            "town": "Pontefract",
+            "lat": 53.678003,
+            "lon": -1.257623,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.darringtongolfclub.com/golf/visitor-information/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Weekend visitor tee times from 1.30pm",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 35
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.darringtongolfclub.com/golf/visitor-information/",
+                "season": "1 October - 31 March",
+                "from_covers": "Winter green fees (1st October- 31st March) ... Monday to Friday All day £35"
+            }
+        },
+        {
+            "id": "20534",
+            "name": "Low Laithes Golf Club",
+            "url": "http://localhost:8083/golf/low-laithes-golf-club/",
+            "kind": "golf",
+            "town": "Ossett",
+            "lat": 53.690322,
+            "lon": -1.553875,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://lowlaithesgolfclub.co.uk/greenfees",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Bookable up to 5 days ahead online or through the pro shop",
+            "booking_url": "https://lowlaithes.hub.clubv1.com/visitors/booking",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 25
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://lowlaithesgolfclub.co.uk/greenfees",
+                "season": "Green Fee Rate 2026/27",
+                "from_covers": "Visitor (Monday - Friday) - 18 Holes, Green Fee Rate 2026/27"
+            }
+        },
+        {
+            "id": "20537",
+            "name": "City of Wakefield Golf Course",
+            "url": "http://localhost:8083/golf/city-of-wakefield-golf-course/",
+            "kind": "golf",
+            "town": "Wakefield",
+            "lat": 53.666417,
+            "lon": -1.524327,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "pay_and_play",
+            "access_label": "Pay and play: no membership needed",
+            "source_url": "https://www.wakefield.gov.uk/sport-and-leisure/sport-activities-and-classes/golf/golf-prices",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Open every day 6am-7pm; phone bookings from 6.30am, up to 6 days ahead",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 16
+                    }
+                ],
+                "hand_checked": false,
+                "checked_on": null,
+                "source_url": "https://www.wakefield.gov.uk/sport-and-leisure/sport-activities-and-classes/golf/golf-prices",
+                "season": "Winter Pay and Play prices (undated)",
+                "from_covers": "Adults (Monday to Friday) 18 holes, Winter Pay and Play"
+            }
+        },
+        {
+            "id": "20539",
+            "name": "Woolley Park Golf Club",
+            "url": "http://localhost:8083/golf/woolley-park-golf-club/",
+            "kind": "golf",
+            "town": "Wakefield",
+            "lat": 53.61161,
+            "lon": -1.505011,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://woolleyparkgolfclub.co.uk/prices",
+            "checked_on": "2026-11-18",
+            "holes": "18,9",
+            "visitor_times": "",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 46.5
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://woolleyparkgolfclub.co.uk/prices",
+                "season": "from 1 April 2026",
+                "from_covers": "Main Course Midweek ... £46.50 for 18 Holes"
+            }
+        },
+        {
+            "id": "20544",
+            "name": "Poulton Park Golf Club",
+            "url": "http://localhost:8083/golf/poulton-park-golf-club/",
+            "kind": "golf",
+            "town": "Warrington",
+            "lat": 53.419557,
+            "lon": -2.550332,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.poultonparkgolfclub.co.uk/",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "",
+            "booking_url": "https://www.brsgolf.com/poultonpark/visitor_home.php",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "nine",
+                        "label": "9 holes",
+                        "amount": 15
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 25
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.poultonparkgolfclub.co.uk/green-fees-and-booking",
+                "season": "24 October 2026 - 31 March 2027",
+                "from_covers": "18 Hole, Monday - Friday, 24 October 2026 - 31 March 2027"
+            }
+        },
+        {
+            "id": "20757",
+            "name": "St Andrews Links",
+            "url": "http://localhost:8083/golf/st-andrews-links/",
+            "kind": "golf",
+            "town": "St Andrews",
+            "lat": 56.349334,
+            "lon": -2.809943,
+            "pin_confirmed": false,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.standrews.com/golf/courses/old-course",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Visitor tee times from 09:12 (Eden), 09:36 (New, Jubilee) and 10:08 (Strathtyrum); earlier times are for St Andrews Links Ticketholders.",
+            "booking_url": "https://www.standrews.com/request-a-tee-time",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 30
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.standrews.com/golf/courses/old-course",
+                "season": "Low season, 1 November 2026 - 31 March 2027",
+                "from_covers": "Strathtyrum Course, adult, 18 holes, 1 November 2026 - 31 March 2027 (fairway mats in use)"
+            }
+        },
+        {
+            "id": "20761",
+            "name": "Formby Golf Club",
+            "url": "http://localhost:8083/golf/formby-golf-club/",
+            "kind": "golf",
+            "town": "Liverpool",
+            "lat": 53.56762,
+            "lon": -3.074376,
+            "pin_confirmed": false,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.formbygolfclub.co.uk/play/play-formby/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Saturday and Sunday are members' competition days; check the online booking for availability.",
+            "booking_url": "https://www.brsgolf.com/formby/visitor_home.php",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 155
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.formbygolfclub.co.uk/play/play-formby/",
+                "season": "November & December 2026, January & February 2027",
+                "from_covers": "adult, Monday to Friday, November 2026 - February 2027"
+            }
+        },
+        {
+            "id": "20838",
+            "name": "Fulneck Golf Club",
+            "url": "http://localhost:8083/golf/fulneck-golf-club/",
+            "kind": "golf",
+            "town": "Pudsey",
+            "lat": 53.783778,
+            "lon": -1.669898,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://fulneckgolfclub.co.uk/",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "",
+            "booking_url": "https://www.brsgolf.com/fulneck18/visitor_home.php",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "weekday",
+                        "label": "18 holes, weekday",
+                        "amount": 21
+                    },
+                    {
+                        "kind": "weekend",
+                        "label": "18 holes, weekend",
+                        "amount": 26
+                    },
+                    {
+                        "kind": "nine",
+                        "label": "9 holes",
+                        "amount": 16
+                    }
+                ],
+                "hand_checked": false,
+                "checked_on": null,
+                "source_url": "https://fulneckgolfclub.co.uk/the-course/fulneck-golf-club-green-fees/",
+                "season": "current (undated 'from' prices)",
+                "from_covers": ""
+            }
+        },
+        {
+            "id": "20861",
+            "name": "Royal Porthcawl Golf Club",
+            "url": "http://localhost:8083/golf/royal-porthcawl-golf-club/",
+            "kind": "golf",
+            "town": "Porthcawl",
+            "lat": 51.49084,
+            "lon": -3.724743,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.royalporthcawl.com/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "Best visitor availability on Tuesdays, Thursdays and Sundays",
+            "booking_url": "https://royalporthcawl.intelligentgolf.co.uk/visitorbooking/",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "weekday",
+                        "label": "18 holes, weekday",
+                        "amount": 275
+                    },
+                    {
+                        "kind": "twilight",
+                        "label": "Twilight",
+                        "amount": 195
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 138
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.royalporthcawl.com/course/green-fees/",
+                "season": "2026 rates (2027 also published)",
+                "from_covers": "18 holes, winter weekdays"
+            }
+        },
+        {
+            "id": "21636",
+            "name": "Marton Meadows Golf Course",
+            "url": "http://localhost:8083/golf/marton-meadows-golf-course/",
+            "kind": "golf",
+            "town": "Macclesfield",
+            "lat": 53.210091,
+            "lon": -2.225712,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "pay_and_play",
+            "access_label": "Pay and play: no membership needed",
+            "source_url": "https://www.martonmeadows.co.uk/",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "",
+            "booking_url": "https://visitors.brsgolf.com/martonmeadows18",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 12.5
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.martonmeadows.co.uk/",
+                "season": "Pricing as of April 2026",
+                "from_covers": "Adults, 9 holes"
+            }
+        },
+        {
+            "id": "21653",
+            "name": "Walton Hall Golf Course",
+            "url": "http://localhost:8083/golf/walton-hall-golf-course/",
+            "kind": "golf",
+            "town": "Warrington",
+            "lat": 53.354321,
+            "lon": -2.604802,
+            "pin_confirmed": false,
+            "status": "open",
+            "access": "pay_and_play",
+            "access_label": "Pay and play: no membership needed",
+            "source_url": "https://waltonhallgardens.co.uk/walton-hall-golf-course/",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 25
+                    }
+                ],
+                "hand_checked": false,
+                "checked_on": null,
+                "source_url": "https://waltonhallgardens.co.uk/walton-hall-golf-course/",
+                "season": "current (undated)",
+                "from_covers": "Weekday adult"
+            }
+        },
+        {
+            "id": "21655",
+            "name": "Elland Golf Club",
+            "url": "http://localhost:8083/golf/elland-golf-club/",
+            "kind": "golf",
+            "town": "Elland",
+            "lat": 53.678852,
+            "lon": -1.854286,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.ellandgolfclub.co.uk/",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "",
+            "booking_url": "https://elland.hub.clubv1.com/Visitors/booking",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 15
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.ellandgolfclub.co.uk/greenfees",
+                "season": "Winter Rates 4th Oct 2026 to 31st Mar 2027",
+                "from_covers": "9 Hole Rates, midweek or weekend"
+            }
+        },
+        {
+            "id": "21754",
+            "name": "Rishton Golf Club",
+            "url": "http://localhost:8083/golf/rishton-golf-club/",
+            "kind": "golf",
+            "town": "Rishton",
+            "lat": 53.770845,
+            "lon": -2.416708,
+            "pin_confirmed": false,
+            "status": "open",
+            "access": "visitors_welcome",
+            "access_label": "Visitors welcome",
+            "source_url": "https://www.rishtongolfclub.co.uk/visitors",
+            "checked_on": "2026-11-18",
+            "holes": "18",
+            "visitor_times": "",
+            "booking_url": "https://visitors.brsgolf.com/rishton",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "twilight",
+                        "label": "Twilight",
+                        "amount": 10
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 25
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.rishtongolfclub.co.uk/visitors",
+                "season": "current (undated)",
+                "from_covers": "18 holes, Mon-Fri and Sun (from; varies)"
+            }
+        },
+        {
+            "id": "21757",
+            "name": "The Village Golf Course",
+            "url": "http://localhost:8083/golf/the-village-golf-course/",
+            "kind": "golf",
+            "town": "Leeds",
+            "lat": 53.86988,
+            "lon": -1.481521,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "pay_and_play",
+            "access_label": "Pay and play: no membership needed",
+            "source_url": "https://brandonandthevillagegolfcourses.co.uk/",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "Open to the public; no booking needed, pay and play.",
+            "booking_url": "",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 15
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://brandonandthevillagegolfcourses.co.uk/village-prices-and-times/",
+                "season": "current (undated)",
+                "from_covers": ""
+            }
+        },
+        {
+            "id": "21812",
+            "name": "Marsden Golf Club",
+            "url": "http://localhost:8083/golf/marsden-golf-club/",
+            "kind": "golf",
+            "town": "Huddersfield",
+            "lat": 53.591506,
+            "lon": -1.936089,
+            "pin_confirmed": true,
+            "status": "open",
+            "access": "visitors_some_days",
+            "access_label": "Visitors on set days or times only",
+            "source_url": "https://www.marsdengolfclub.co.uk/visitor-green-fees/",
+            "checked_on": "2026-11-18",
+            "holes": "9",
+            "visitor_times": "Mondays, Wednesdays and Fridays anytime; Tuesdays and Thursdays after 13:00; Saturdays after 15:00; Sundays 08:00-12:00 and from 14:00. Pre-booking online encouraged.",
+            "booking_url": "https://visitors.brsgolf.com/marsden",
+            "stays": "",
+            "fee": {
+                "items": [
+                    {
+                        "kind": "nine",
+                        "label": "9 holes",
+                        "amount": 12
+                    },
+                    {
+                        "kind": "from",
+                        "label": "From",
+                        "amount": 15
+                    }
+                ],
+                "hand_checked": true,
+                "checked_on": "2026-11-18",
+                "source_url": "https://www.marsdengolfclub.co.uk/visitor-green-fees/",
+                "season": "Winter rates (using mats), undated",
+                "from_covers": "Visitor without a member, 18 holes, winter rates (using mats)"
+            }
+        }
+    ]
+}

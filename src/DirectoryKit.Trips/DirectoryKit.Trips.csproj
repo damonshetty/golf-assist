@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Site-neutral trip planner: which listings fit a trip from a base point, and WHY each one is listed.
+       Ranks ONLY on hand-checked prices (a person confirmed them on the venue's own price list); everything else
+       (distance, approximate pins, auto-read or undated prices, visitor notes) can make a venue eligible or add a
+       caution, but never moves it up or down. No network, no model. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+</Project>

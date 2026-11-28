@@ -3,6 +3,7 @@
   <ItemGroup>
     <ProjectReference Include="..\GolfAssist.Mcp\GolfAssist.Mcp.csproj" />
     <ProjectReference Include="..\DirectoryKit.Answers\DirectoryKit.Answers.csproj" />
+    <ProjectReference Include="..\DirectoryKit.Trips\DirectoryKit.Trips.csproj" />
     <ProjectReference Include="..\GolfAssist.Providers\GolfAssist.Providers.csproj" />
   </ItemGroup>
 

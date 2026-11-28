@@ -23,7 +23,7 @@ public class ListingCheckTests
     public void Seeded_fixture_fails_with_exit_code_1() => Assert.Equal(1, RunFile("seeded-bugs.json").ExitCode);
 
     [Fact]
-    public void Clean_listing_has_no_findings() => Assert.Empty(RunFile("seeded-bugs.json").Findings.Where(f => f.ListingId == "1"));
+    public void Clean_listing_has_no_findings() => Assert.DoesNotContain(RunFile("seeded-bugs.json").Findings, f => f.ListingId == "1");
 
     [Theory]
     [InlineData("2", "map-missing")]

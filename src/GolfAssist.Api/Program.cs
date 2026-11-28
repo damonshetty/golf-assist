@@ -35,6 +35,7 @@ builder.Services.AddMcpServer(o => o.ServerInfo = new() { Name = "golf-assist", 
     .WithTools<AskTools>(GolfAssist.Core.Data.Json.Options);
 builder.Services.AddHostedService<QueueWorker>();
 builder.Services.AddSingleton<RequestGate>();
+builder.Services.AddSingleton<GolfAssist.Api.ListingAskService>();
 builder.Services.AddSingleton<PublicRequestGate>();
 static string RetryText(int secs) => secs <= 120 ? $"{secs} seconds" : secs < 7200 ? $"{(secs + 59) / 60} minutes" : $"{(secs + 3599) / 3600} hours";
 static bool Limited(HttpContext ctx) => !PublicView.IsPublic(ctx) && (ctx.Request.Path.StartsWithSegments("/api") || ctx.Request.Path.StartsWithSegments("/mcp"));
@@ -230,6 +231,14 @@ api.MapPost("/ask", async (AskRequest req, AnswerService answers, IEventStream e
     if (evalRun == null) // eval runs are kept out of the activity stream / analytics
         await Publish(events, EventKinds.Ask, req.Question, sw.Elapsed.TotalMilliseconds, r.Citations.Count, r.Mode, null, id);
     return Results.Ok(new AskApiResponse(id, r) { TraceId = http.Items["trace_id"] as string ?? "" });
+});
+// "Ask about this course": one listing's checked facts only, every answer with its sources; no model call.
+api.MapPost("/listings/{id}/ask", async (string id, GolfAssist.Api.ListingAskRequest req, GolfAssist.Api.ListingAskService svc, CancellationToken ct) =>
+{
+    if (svc.Error is not null) return Results.Json(new ApiError("not_configured", svc.Error), statusCode: StatusCodes.Status503ServiceUnavailable);
+    if (id.Length > 12 || !svc.Has(id)) return Results.NotFound(new ApiError("not_found", "No such listing."));
+    if (string.IsNullOrWhiteSpace(req.Question)) return Results.BadRequest(new ApiError("bad_request", "question is required"));
+    return Results.Ok(await svc.AskAsync(id, req.Question, ct));
 });
 api.MapPost("/feedback", async (FeedbackRequest req, IEventStream events) =>
 {

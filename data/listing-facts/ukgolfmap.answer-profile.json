@@ -1,0 +1,22 @@
+{
+  // UK Golf Map topics for "Ask about this course". Keywords are matched as word starts in the lower-cased question.
+  "venueNoun": "club",
+  "topics": [
+    { "name": "fees", "noun": "green fees", "keywords": ["green fee", "fee", "price", "cost", "how much", "charge", "pay", "£", "cheap", "expensive", "twilight", "rate"], "factKeys": ["fee", "fee_season"] },
+    { "name": "visitors", "noun": "visitor access", "keywords": ["visitor", "visit", "non member", "nonmember", "public", "can i play", "can we play", "open to", "members only", "pay and play"], "factKeys": ["access", "visitor_times", "visitor_rules"] },
+    { "name": "times", "noun": "visitor times", "keywords": ["when", "what days", "which days", "weekend", "weekday", "saturday", "sunday", "times", "tee time"], "factKeys": ["visitor_times", "opening"] },
+    { "name": "handicap", "noun": "handicap rules", "keywords": ["handicap", "certificate", "beginner", "novice", "competent"], "factKeys": ["handicap", "visitor_rules"] },
+    { "name": "dress", "noun": "the dress code", "keywords": ["dress", "wear", "jeans", "shorts", "shoes", "clothing", "attire"], "factKeys": ["dress_code"] },
+    { "name": "holes", "noun": "the number of holes", "keywords": ["hole", "9 hole", "18 hole", "nine", "eighteen"], "factKeys": ["holes"] },
+    { "name": "par", "noun": "par", "keywords": ["par "], "factKeys": ["par"] },
+    { "name": "length", "noun": "course length", "keywords": ["yard", "length", "long is", "how long", "distance"], "factKeys": ["yardage"] },
+    { "name": "hire", "noun": "buggy and trolley hire", "keywords": ["buggy", "buggies", "cart", "trolley", "hire", "rent", "caddie", "club hire"], "factKeys": ["hire"] },
+    { "name": "practice", "noun": "practice facilities", "keywords": ["driving range", "range", "practice", "putting green", "short game"], "factKeys": ["practice"] },
+    { "name": "facilities", "noun": "facilities", "keywords": ["bar", "food", "cafe", "restaurant", "pro shop", "shop", "lesson", "coach", "stay", "accommodation", "disabled", "accessible", "wheelchair"], "factKeys": ["facilities"] },
+    { "name": "juniors", "noun": "junior rules", "keywords": ["junior", "kid", "child", "children", "under 18", "son", "daughter"], "factKeys": ["juniors"] },
+    { "name": "booking", "noun": "booking", "keywords": ["book", "booking", "reserve"], "factKeys": ["booking", "phone"] },
+    { "name": "address", "noun": "the address", "keywords": ["where", "address", "postcode", "location", "directions", "find it", "get there"], "factKeys": ["address"] },
+    { "name": "contact", "noun": "contact details", "keywords": ["phone", "call", "contact", "number", "website"], "factKeys": ["phone", "website"] },
+    { "name": "status", "noun": "whether it is open", "keywords": ["open", "closed", "shut"], "factKeys": ["status", "opening"] }
+  ]
+}

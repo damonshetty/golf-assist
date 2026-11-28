@@ -3,6 +3,7 @@
     <Project Path="eval/GolfAssist.Eval/GolfAssist.Eval.csproj" />
   </Folder>
   <Folder Name="/src/">
+    <Project Path="src/DirectoryKit.Answers/DirectoryKit.Answers.csproj" />
     <Project Path="src/DirectoryKit.ListingCheck.Cli/DirectoryKit.ListingCheck.Cli.csproj" />
     <Project Path="src/DirectoryKit.ListingCheck/DirectoryKit.ListingCheck.csproj" />
     <Project Path="src/GolfAssist.Api/GolfAssist.Api.csproj" />

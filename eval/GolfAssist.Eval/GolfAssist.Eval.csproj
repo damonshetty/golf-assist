@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\GolfAssist.Mcp\GolfAssist.Mcp.csproj" />
+    <ProjectReference Include="..\..\src\DirectoryKit.Answers\DirectoryKit.Answers.csproj" />
     <ProjectReference Include="..\..\src\GolfAssist.Providers\GolfAssist.Providers.csproj" />
     <ProjectReference Include="..\..\src\GolfAssist.Api\GolfAssist.Api.csproj" Aliases="api" />
   </ItemGroup>

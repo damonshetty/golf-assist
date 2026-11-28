@@ -37,6 +37,8 @@ jobs:
         run: |
           dotnet run --project eval/GolfAssist.Eval -c Release --no-build -- --redteam --out eval/results/redteam.json
           python3 tools/eval/compare_redteam.py eval/results/redteam.json eval/redteam-baseline.json | tee eval/results/redteam-gate.txt
+      - name: Ask-about-this-course gate (DirectoryKit.Answers; golden + red-team + controls; no model, no Azure)
+        run: dotnet run --project eval/GolfAssist.Eval -c Release --no-build -- --listing-ask --out eval/results/listing-ask.json
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4

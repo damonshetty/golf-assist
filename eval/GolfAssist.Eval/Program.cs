@@ -17,6 +17,8 @@ GolfAssist.Core.EnvFile.LoadLocal();
 
 if (args.Contains("--redteam"))
     return await RedTeamEval.Run(args);
+if (args.Contains("--listing-ask"))
+    return await ListingAskEval.Run(args);
 
 var indexOnly = args.Contains("--index-only");
 var opts = ParseArgs(args.Where(a => a != "--index-only").ToArray());

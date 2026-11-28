@@ -16,5 +16,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\DirectoryKit.ListingCheck\DirectoryKit.ListingCheck.csproj" />
+    <ProjectReference Include="..\..\src\DirectoryKit.Answers\DirectoryKit.Answers.csproj" />
   </ItemGroup>
 </Project>

@@ -1,0 +1,42 @@
+name: listing-check
+
+# Listing data checker (DirectoryKit.ListingCheck): fails the build on the bug types Fishing Site Reviewer found on
+# UK Golf Map (brand leftovers, missing/placeholder pins, broken yardages, malformed/unsourced/contradictory prices,
+# address problems). Runs against the committed export; refresh it with
+#   wp eval-file tools/listing-check/export-listings.php data/listing-check/launch92.json
+on:
+  push:
+    branches: [main]
+    paths: ["src/DirectoryKit.ListingCheck/**", "src/DirectoryKit.ListingCheck.Cli/**", "tests/DirectoryKit.Tests/**", "data/listing-check/**", ".github/workflows/listing-check.yml"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DOTNET_NOLOGO: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Unit tests (rules + seeded-bug fixture)
+        run: dotnet test tests/DirectoryKit.Tests -c Release
+      - name: Seeded-bug fixture must FAIL (proves the gate can fail)
+        run: |
+          set +e
+          dotnet run --project src/DirectoryKit.ListingCheck.Cli -c Release -- --data data/listing-check/seeded-bugs.json --profile data/listing-check/ukgolfmap.profile.json --today 2026-11-28
+          test $? -eq 1
+      - name: Listing data check (committed export; fails on any error)
+        run: dotnet run --project src/DirectoryKit.ListingCheck.Cli -c Release -- --data data/listing-check/launch92.json --profile data/listing-check/ukgolfmap.profile.json --json listing-check-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: listing-check-report
+          path: listing-check-report.json

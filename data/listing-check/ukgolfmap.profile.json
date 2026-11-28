@@ -1,0 +1,30 @@
+{
+  // UK Golf Map profile for the site-neutral listing checker. Another directory ships its own profile.
+  "idField": "post_id",
+  "nameField": "post_title",
+  "expectedSiteName": "UK Golf Map",
+  "bannedBrandNames": ["Fairway Friends", "Golf Gazetteer", "Directory Starter"],
+  "bounds": [49.8, 61.0, -8.7, 2.0],
+  "placeholderCoords": [[0, 0], [54.0, -2.0], [51.5072, -0.1276]],
+  "yardageField": "yardage",
+  "holesField": "holes",
+  "yardageRange": [500, 8500],
+  "priceFields": ["green_fee_from", "green_fee_weekday", "green_fee_weekend", "green_fee_9", "green_fee_twilight", "green_fee_junior"],
+  "priceLabelFields": ["green_fee_from_covers", "price_season"],
+  "priceNotesField": "price_notes",
+  "nineHolePriceField": "green_fee_9",
+  "priceSourceFields": ["prices_url", "source_url"],
+  "priceCheckedField": "prices_checked",
+  "maxPrice": 1000,
+  "freeAllowedFields": ["green_fee_junior"],
+  "exceptions": [
+    { "id": "19263", "rule": "address-no-postcode", "reason": "Gotts Park's own site (home and contact page, read 28 Nov 2026) gives no street or postcode; unknowns stay hidden, pin is the OS access point." }
+  ],
+  "sourceTypeField": "source_type",
+  "officialSourceTypes": ["official_site"],
+  "streetField": "street",
+  "townField": "city",
+  "regionField": "region",
+  "postcodeField": "zip",
+  "checkedField": "last_checked"
+}

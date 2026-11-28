@@ -1,0 +1,21 @@
+{
+  "meta": { "site_name": "Fairway Friends" },
+  "listings": [
+    { "post_id": "1", "post_title": "Good Course", "street": "Links Road", "city": "Hoylake", "region": "Merseyside", "zip": "CH47 4AL",
+      "latitude": "53.39", "longitude": "-3.18", "holes": "18", "yardage": "Green 6,800; Yellow 6,300 (tees of the day)",
+      "green_fee_from": "45.00", "prices_url": "https://good.example/fees", "prices_checked": "2026-11-18", "source_type": "official_site",
+      "last_checked": "2026-11-18", "address_display": "Links Road, Hoylake, Merseyside CH47 4AL" },
+    { "post_id": "2", "post_title": "No Pin", "city": "Leeds", "zip": "LS1 1AA", "last_checked": "2026-11-18" },
+    { "post_id": "3", "post_title": "Placeholder Pin", "city": "Leeds", "zip": "LS1 1AA", "latitude": "0", "longitude": "0", "last_checked": "2026-11-18" },
+    { "post_id": "4", "post_title": "Swapped Pin", "city": "Leeds", "zip": "LS1 1AA", "latitude": "-1.5", "longitude": "53.8", "last_checked": "2026-11-18" },
+    { "post_id": "5", "post_title": "Comma Space Yards", "city": "Leeds", "zip": "LS1 1AA", "latitude": "53.8", "longitude": "-1.5", "yardage": "Green 6, 800; Yellow 6, 300", "last_checked": "2026-11-18" },
+    { "post_id": "6", "post_title": "Tiny Yards", "city": "Leeds", "zip": "LS1 1AA", "latitude": "53.8", "longitude": "-1.5", "yardage": "68", "last_checked": "2026-11-18" },
+    { "post_id": "7", "post_title": "Bad Price", "city": "Leeds", "zip": "LS1 1AA", "latitude": "53.8", "longitude": "-1.5", "green_fee_from": "£4O", "prices_url": "https://x.example/", "prices_checked": "2026-11-18", "source_type": "official_site", "last_checked": "2026-11-18" },
+    { "post_id": "8", "post_title": "Unsourced Price", "city": "Leeds", "zip": "LS1 1AA", "latitude": "53.8", "longitude": "-1.5", "green_fee_from": "30.00", "source_type": "aggregator", "last_checked": "2026-11-18" },
+    { "post_id": "9", "post_title": "Double Paren", "city": "Leeds", "zip": "LS1 1AA", "latitude": "53.8", "longitude": "-1.5", "green_fee_from": "138.00", "green_fee_from_covers": "18 holes (winter 2026))", "prices_url": "https://x.example/", "prices_checked": "2026-11-18", "source_type": "official_site", "last_checked": "2026-11-18" },
+    { "post_id": "10", "post_title": "Hidden Nine", "city": "Halifax", "zip": "HX3 8SW", "latitude": "53.7", "longitude": "-1.8", "holes": "9", "green_fee_from": "22.50", "price_notes": "18 holes winter. 9 holes from £17.50; juniors £12.50.", "prices_url": "https://x.example/", "prices_checked": "2026-11-18", "source_type": "official_site", "last_checked": "2026-11-18" },
+    { "post_id": "11", "post_title": "Town Twice", "street": "Meols Drive, Hoylake, Wirral, Hoylake", "city": "Hoylake", "zip": "CH47 4AL", "latitude": "53.39", "longitude": "-3.18", "address_display": "Meols Drive, Hoylake, Wirral, Hoylake CH47 4AL", "last_checked": "2026-11-18" },
+    { "post_id": "12", "post_title": "Bad Postcode", "city": "Leeds", "zip": "LS1", "latitude": "53.8", "longitude": "-1.5", "last_checked": "2026-11-18" },
+    { "post_id": "13", "post_title": "Fairway Friends Test Course", "city": "Leeds", "zip": "LS1 1AA", "latitude": "53.8", "longitude": "-1.5", "last_checked": "2027-01-01" }
+  ]
+}

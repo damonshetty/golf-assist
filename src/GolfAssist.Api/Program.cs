@@ -233,14 +233,17 @@ api.MapPost("/ask", async (AskRequest req, AnswerService answers, IEventStream e
         await Publish(events, EventKinds.Ask, req.Question, sw.Elapsed.TotalMilliseconds, r.Citations.Count, r.Mode, null, id);
     return Results.Ok(new AskApiResponse(id, r) { TraceId = http.Items["trace_id"] as string ?? "" });
 });
-// "Ask about this course": one listing's checked facts only, every answer with its sources; no model call.
-api.MapPost("/listings/{id}/ask", async (string id, GolfAssist.Api.ListingAskRequest req, GolfAssist.Api.ListingAskService svc, CancellationToken ct) =>
+async Task<IResult> ListingAsk(string id, GolfAssist.Api.ListingAskRequest req, GolfAssist.Api.ListingAskService svc, CancellationToken ct)
 {
     if (svc.Error is not null) return Results.Json(new ApiError("not_configured", svc.Error), statusCode: StatusCodes.Status503ServiceUnavailable);
     if (id.Length > 12 || !svc.Has(id)) return Results.NotFound(new ApiError("not_found", "No such listing."));
     if (string.IsNullOrWhiteSpace(req.Question)) return Results.BadRequest(new ApiError("bad_request", "question is required"));
     return Results.Ok(await svc.AskAsync(id, req.Question, ct));
-});
+}
+// "Ask about this course": one listing's checked facts only, every answer with its sources; no model call.
+api.MapPost("/listings/{id}/ask", ListingAsk);
+// Carp Directory.Engine alias (GOLF-REUSE.md): same handler, same contract.
+api.MapPost("/venues/{id}/ask", ListingAsk);
 // Trip planner behind /trip-planner/: why each course is listed; ranks only on hand-checked fees; no model call.
 api.MapGet("/trips/plan", (GolfAssist.Api.TripPlanService svc, [FromQuery] double? lat, [FromQuery] double? lon, [FromQuery] double? r,
     [FromQuery] int? days, [FromQuery] decimal? budget, [FromQuery(Name = "base")] string? baseName) =>

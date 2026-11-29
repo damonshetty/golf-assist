@@ -1,0 +1,182 @@
+{
+ "idField": "post_id",
+ "nameField": "post_title",
+ "typeField": "course_type",
+ "websiteField": "website",
+ "sourceUrlsField": "source_urls",
+ "lastCheckedField": "last_checked",
+ "officialFlagField": "source_official",
+ "fields": [
+  {
+   "key": "green_fee_from",
+   "label": "Green fee from",
+   "category": "price",
+   "unit": "GBP"
+  },
+  {
+   "key": "green_fee_from_covers",
+   "label": "From price covers",
+   "category": "price"
+  },
+  {
+   "key": "green_fee_weekday",
+   "label": "Weekday green fee",
+   "category": "price",
+   "unit": "GBP"
+  },
+  {
+   "key": "green_fee_weekend",
+   "label": "Weekend green fee",
+   "category": "price",
+   "unit": "GBP"
+  },
+  {
+   "key": "green_fee_9",
+   "label": "9-hole green fee",
+   "category": "price",
+   "unit": "GBP"
+  },
+  {
+   "key": "green_fee_twilight",
+   "label": "Twilight green fee",
+   "category": "price",
+   "unit": "GBP"
+  },
+  {
+   "key": "green_fee_junior",
+   "label": "Junior green fee",
+   "category": "price",
+   "unit": "GBP"
+  },
+  {
+   "key": "price_season",
+   "label": "Price list season",
+   "category": "price"
+  },
+  {
+   "key": "price_notes",
+   "label": "Price details",
+   "category": "price"
+  },
+  {
+   "key": "holes",
+   "label": "Holes",
+   "category": "general"
+  },
+  {
+   "key": "par",
+   "label": "Par",
+   "category": "general"
+  },
+  {
+   "key": "yardage",
+   "label": "Yardage",
+   "category": "general"
+  },
+  {
+   "key": "access_type",
+   "label": "Visitor access",
+   "category": "rule"
+  },
+  {
+   "key": "dress_code",
+   "label": "Dress code",
+   "category": "rule"
+  },
+  {
+   "key": "visitor_times",
+   "label": "Visitor times",
+   "category": "rule"
+  },
+  {
+   "key": "visitor_rules",
+   "label": "Visitor rules",
+   "category": "rule"
+  },
+  {
+   "key": "handicap",
+   "label": "Handicap",
+   "category": "rule"
+  },
+  {
+   "key": "juniors",
+   "label": "Juniors",
+   "category": "rule"
+  },
+  {
+   "key": "booking_url",
+   "label": "Book a tee time",
+   "category": "booking"
+  },
+  {
+   "key": "bar_food",
+   "label": "Bar / food",
+   "category": "facility"
+  },
+  {
+   "key": "pro_shop",
+   "label": "Pro shop",
+   "category": "facility"
+  },
+  {
+   "key": "lessons",
+   "label": "Lessons",
+   "category": "facility"
+  },
+  {
+   "key": "practice",
+   "label": "Practice",
+   "category": "facility"
+  },
+  {
+   "key": "accommodation",
+   "label": "Places to stay on site",
+   "category": "facility"
+  },
+  {
+   "key": "disabled_access",
+   "label": "Disabled access",
+   "category": "facility"
+  },
+  {
+   "key": "street",
+   "label": "Address",
+   "category": "location"
+  },
+  {
+   "key": "city",
+   "label": "Town",
+   "category": "location"
+  },
+  {
+   "key": "county",
+   "label": "County",
+   "category": "location"
+  },
+  {
+   "key": "zip",
+   "label": "Postcode",
+   "category": "location"
+  },
+  {
+   "key": "phone",
+   "label": "Phone",
+   "category": "contact"
+  },
+  {
+   "key": "email",
+   "label": "Email",
+   "category": "contact"
+  },
+  {
+   "key": "open_hours",
+   "label": "Opening times",
+   "category": "openingTimes"
+  },
+  {
+   "key": "course_status",
+   "label": "Status",
+   "category": "general"
+  }
+ ]
+}

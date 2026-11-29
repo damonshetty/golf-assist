@@ -40,6 +40,17 @@ public class ListingAskApiTests
     }
 
     [Fact]
+    public async Task Venues_ask_alias_matches_listings_ask()
+    {
+        using var app = App();
+        var c = app.CreateClient();
+        var a = await (await c.PostAsJsonAsync("/api/listings/20838/ask", new { question = "How much is 9 holes?" })).Content.ReadFromJsonAsync<JsonElement>();
+        var b = await (await c.PostAsJsonAsync("/api/venues/20838/ask", new { question = "How much is 9 holes?" })).Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal(a.GetProperty("status").GetString(), b.GetProperty("status").GetString());
+        Assert.Equal(a.GetProperty("text").GetString(), b.GetProperty("text").GetString());
+    }
+
+    [Fact]
     public async Task Not_stated_is_never_guessed()
     {
         using var app = App();

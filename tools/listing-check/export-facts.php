@@ -7,7 +7,8 @@
  * One record per published listing: { id, name, url, facts: [ { key, label, value, source_url, checked_on } ] }.
  * Only stored facts that came from the venue's own site, each with the URL it came from and the date it was read.
  * A fact with no official source URL or no checked date is left out (so it can never be answered).
- * Never exports email addresses, research notes, IPs or owner details. Phone is the club's published business line.
+ * Exports the club's published business phone and, when present, the official club email shown on the listing page.
+ * Never exports research notes, IPs, owner details or personal (non-club) addresses.
  */
 defined( 'ABSPATH' ) || exit( 1 );
 $out = (string) ( $args[0] ?? '' );
@@ -59,7 +60,7 @@ foreach ( $rows as $r ) {
 		// with the same labels as the listing page (theme functions), never raw scraped text:
 		//  - the page's "From" fee leads; when the 9-hole fee is cheaper it is the lead and the stored from fee is named by
 		//    what it covers ("Visitor, 18 holes, Monday to Friday: £28");
-		//  - "Standard" (not "Cheapest") when a cheaper twilight fee exists;
+		//  - "Standard" (not "Cheapest") when any cheaper public visitor fee exists;
 		//  - an out-of-date fee (season ended, or an earlier year's list) keeps its figure with the note beside it.
 		$vr    = function_exists( 'dirs_venue_row' ) ? dirs_venue_row( (int) $r['post_id'] ) : null;
 		$vr    = $vr ? $vr : $r;
@@ -73,7 +74,8 @@ foreach ( $rows as $r ) {
 		$fees  = array();
 		if ( null !== $gf ) {
 			$lead  = null === $g9 || $g9 >= $gf - 0.005;
-			$flab  = $lead ? ( null !== $tw && $tw < $gf - 0.005 ? 'Standard visitor green fee' : 'Green fee from' ) : ( '' !== $cov ? ucfirst( $cov ) : 'Visitor green fee' );
+			$cheaper = function_exists( 'dirs_has_cheaper_public_fee' ) ? dirs_has_cheaper_public_fee( $vr, $gf ) : ( null !== $tw && $tw < $gf - 0.005 );
+			$flab  = $lead ? ( $cheaper ? 'Standard visitor green fee' : 'Green fee from' ) : ( '' !== $cov ? ucfirst( $cov ) : 'Visitor green fee' );
 			$fees[] = array( $lead ? 0 : 1, $flab, $money( $gf ) . ( $lead && '' !== $cov ? ' (' . $cov . ')' : '' ) );
 		}
 		if ( null !== $g9 && ( null === $gf || abs( $g9 - $gf ) >= 0.005 ) ) {
@@ -132,6 +134,11 @@ foreach ( $rows as $r ) {
 	$addr = function_exists( 'dirs_addr_join' ) ? dirs_addr_join( array( $r['street'], $r['city'], $r['county'] ?: $r['region'] ) ) : implode( ', ', array_filter( array( $r['street'], $r['city'] ) ) );
 	$add( 'address', 'Address', trim( $addr . ' ' . $r['zip'] ) );
 	$add( 'phone', 'Phone', $r['phone'] );
+	// 0.4.12 (FSR 29 Nov): the official club email shown on the listing (Fulneck hello@fulneckgolfclub.co.uk).
+	$em = strtolower( trim( (string) ( $r['email'] ?? '' ) ) );
+	if ( is_email( $em ) && ! preg_match( '/@(gmail|googlemail|hotmail|outlook|live|yahoo|icloud|me)\./i', $em ) ) {
+		$add( 'email', 'Email', $em );
+	}
 	$add( 'website', 'Website', $r['website'] );
 	if ( preg_match( '#^(https?://\S+)\s*\((\d{4}-\d\d-\d\d)\)#', (string) $r['junior_source'], $js ) ) {
 		$add( 'juniors', 'Juniors', $r['junior_policy'], $js[1], $js[2] );

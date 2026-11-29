@@ -1,7 +1,7 @@
 {
     "meta": {
         "site_name": "UK Golf Map",
-        "generated": "2026-11-28",
+        "generated": "2026-11-29",
         "count": 92
     },
     "listings": [
@@ -228,6 +228,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "info@bradfordmoorgolfclub.co.uk",
+                    "source_url": "https://www.bradfordmoorgolfclub.co.uk/",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.bradfordmoorgolfclub.co.uk/",
@@ -336,6 +343,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01535 604778",
+                    "source_url": "https://www.keighleygolfclub.com/green_fees",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "manager@keighleygolfclub.com",
                     "source_url": "https://www.keighleygolfclub.com/green_fees",
                     "checked_on": "2026-11-18"
                 },
@@ -872,6 +886,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "info@leedsgolfcentre.com",
+                    "source_url": "https://www.leedsgolfcentre.com/play/fees",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.leedsgolfcentre.com/",
@@ -1020,7 +1041,7 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
+                    "label": "Standard visitor green fee",
                     "value": "£33 (Visitor, weekday 18 holes, Monday - Thursday, Summer 2026) (Summer 2026 rate, now ended)",
                     "source_url": "https://themanorleeds.co.uk/golf/green-fees/",
                     "checked_on": "2026-11-18"
@@ -1131,6 +1152,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "contact@themanorleeds.co.uk",
+                    "source_url": "https://themanorleeds.co.uk/golf/the-course/",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://themanorleeds.co.uk/",
@@ -1232,6 +1260,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01937 580089",
+                    "source_url": "https://www.wetherbygolfclub.co.uk/visitors/",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "info@wetherbygolfclub.co.uk",
                     "source_url": "https://www.wetherbygolfclub.co.uk/visitors/",
                     "checked_on": "2026-11-18"
                 },
@@ -1348,6 +1383,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "info@teetimegolfcentre.com",
+                    "source_url": "https://teetimegolfcentre.com/prices/",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://teetimegolfcentre.com/",
@@ -1370,7 +1412,7 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
+                    "label": "Standard visitor green fee",
                     "value": "£15",
                     "source_url": "https://douglasvalleygolfclub.co.uk/green-fees/",
                     "checked_on": "2026-10-08"
@@ -1470,6 +1512,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01257 474844",
+                    "source_url": "https://douglasvalleygolfclub.co.uk/",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "enquiries@douglasvalleygolfclub.co.uk",
                     "source_url": "https://douglasvalleygolfclub.co.uk/",
                     "checked_on": "2026-11-18"
                 },
@@ -1582,6 +1631,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01942 811085",
+                    "source_url": "https://www.westhoughtongolfclub.co.uk/",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "secretary@westhoughtongolfclub.co.uk",
                     "source_url": "https://www.westhoughtongolfclub.co.uk/",
                     "checked_on": "2026-11-18"
                 },
@@ -1708,6 +1764,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01257 421360",
+                    "source_url": "https://www.wigangolfclub.co.uk/green_fees",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "info@wigangolfclub.co.uk",
                     "source_url": "https://www.wigangolfclub.co.uk/green_fees",
                     "checked_on": "2026-11-18"
                 },
@@ -1853,7 +1916,7 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
+                    "label": "Standard visitor green fee",
                     "value": "£25 (Per round 18 holes, Mon - Fri, Winter Rates)",
                     "source_url": "https://www.accringtongolfclub.com/green_fees",
                     "checked_on": "2026-11-18"
@@ -1932,6 +1995,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01254 381614",
+                    "source_url": "https://www.accringtongolfclub.com/",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "info@accringtongolfclub.com",
                     "source_url": "https://www.accringtongolfclub.com/",
                     "checked_on": "2026-11-18"
                 },
@@ -2076,6 +2146,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "enquiries@lancastergc.co.uk",
+                    "source_url": "https://www.lancastergc.co.uk/visitors_and_golf_days",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.lancastergc.co.uk/",
@@ -2209,6 +2286,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "office@ashtonleagolfclub.co.uk",
+                    "source_url": "https://www.ashtonleagolfclub.co.uk/green_fees_and_booking",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.ashtonleagolfclub.co.uk/",
@@ -2303,6 +2387,13 @@
                     "key": "address",
                     "label": "Address",
                     "value": "Maden Road, Bacup, Lancashire OL13 8HN",
+                    "source_url": "https://www.bacupgolfclub.co.uk/",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "secretary@bacupgolfclub.co.uk",
                     "source_url": "https://www.bacupgolfclub.co.uk/",
                     "checked_on": "2026-11-18"
                 },
@@ -2412,6 +2503,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "secretary@burnleygolfclub.com",
+                    "source_url": "https://www.burnleygolfclub.com/green_fees",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.burnleygolfclub.com/",
@@ -2434,7 +2532,7 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
+                    "label": "Standard visitor green fee",
                     "value": "£45 (Visitor 18 holes, weekdays until 12pm)",
                     "source_url": "https://www.chorleygolfclub.co.uk/green-fees-and-booking",
                     "checked_on": "2026-11-18"
@@ -2534,6 +2632,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01257 480263",
+                    "source_url": "https://www.chorleygolfclub.co.uk/green-fees-and-booking",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "admin@chorleygolfclub.co.uk",
                     "source_url": "https://www.chorleygolfclub.co.uk/green-fees-and-booking",
                     "checked_on": "2026-11-18"
                 },
@@ -2639,6 +2744,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01282 863391",
+                    "source_url": "https://colnegolfclub.com/",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "secretary@colnegolfclub.com",
                     "source_url": "https://colnegolfclub.com/",
                     "checked_on": "2026-11-18"
                 },
@@ -2881,6 +2993,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "info@garstanggolf.co.uk",
+                    "source_url": "https://www.garstanggolf.co.uk/",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.garstanggolf.co.uk/",
@@ -3003,6 +3122,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01282 842466",
+                    "source_url": "https://www.ghyllgolfclub.co.uk/green-fees",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "secretary@ghyllgolfclub.co.uk",
                     "source_url": "https://www.ghyllgolfclub.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -3203,6 +3329,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "secretary@morecambegolfclub.com",
+                    "source_url": "https://www.morecambegolfclub.com/green_fees",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.morecambegolfclub.com/",
@@ -3225,7 +3358,7 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
+                    "label": "Standard visitor green fee",
                     "value": "£19 (Weekday, winter season, 16 holes, 1 November to mid-March)",
                     "source_url": "https://www.mytton-golf.co.uk/green-fees",
                     "checked_on": "2026-11-18"
@@ -3483,6 +3616,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "info@poultonlefyldegolfclub.co.uk",
+                    "source_url": "https://poultonlefyldegolfclub.co.uk/book-a-round/",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://poultonlefyldegolfclub.co.uk/",
@@ -3512,7 +3652,7 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
+                    "label": "Standard visitor green fee",
                     "value": "£75 (Summer 2026 rate, now ended)",
                     "source_url": "https://www.prestongolfclub.com/visitors",
                     "checked_on": "2026-11-18"
@@ -3770,6 +3910,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "enquiries@royallytham.org",
+                    "source_url": "https://www.royallytham.org/golf/green-fees/",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.royallytham.org/",
@@ -3899,6 +4046,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01253 723597",
+                    "source_url": "https://www.stannesoldlinks.com/2021_and_2022_green_fees",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "golf@stannesoldlinks.com",
                     "source_url": "https://www.stannesoldlinks.com/2021_and_2022_green_fees",
                     "checked_on": "2026-11-18"
                 },
@@ -4036,6 +4190,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "secretary@whalleygolfclub.com",
+                    "source_url": "https://www.whalleygolfclub.co.uk/visitors/",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.whalleygolfclub.co.uk/",
@@ -4127,6 +4288,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "admin@wilpshiregolfclub.co.uk",
+                    "source_url": "https://www.wilpshiregolfclub.co.uk/green-fees",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.wilpshiregolfclub.co.uk/",
@@ -4149,7 +4317,7 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
+                    "label": "Standard visitor green fee",
                     "value": "£40 (Weekdays, per round)",
                     "source_url": "https://www.northendengolfclub.com/green_fees",
                     "checked_on": "2026-11-18"
@@ -4246,6 +4414,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "secretary@northendengolfclub.com",
+                    "source_url": "https://www.northendengolfclub.com/green_fees",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.northendengolfclub.com/",
@@ -4268,7 +4443,7 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
+                    "label": "Standard visitor green fee",
                     "value": "£40 (Visitor, weekday, from 1 April 2026)",
                     "source_url": "https://www.saddleworthgolfclub.org.uk/greenfees",
                     "checked_on": "2026-11-18"
@@ -4354,6 +4529,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01457 873653",
+                    "source_url": "https://www.saddleworthgolfclub.org.uk/greenfees",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "secretary@saddleworthgolfclub.org.uk",
                     "source_url": "https://www.saddleworthgolfclub.org.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -4477,6 +4659,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "pro@cheadlegolf.com",
+                    "source_url": "https://cheadlegolf.com/play/green-fees/",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://cheadlegolf.com/",
@@ -4583,7 +4772,7 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
+                    "label": "Standard visitor green fee",
                     "value": "£40 (Weekday AM) (2026 rate, now ended)",
                     "source_url": "https://www.marplegolfclub.co.uk/green-fees",
                     "checked_on": "2026-10-08"
@@ -4662,6 +4851,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "0161 427 1195",
+                    "source_url": "https://www.marplegolfclub.co.uk/green-fees",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "membership@marple-golf-club.co.uk",
                     "source_url": "https://www.marplegolfclub.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -4925,6 +5121,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "secretary@haydockparkgc.co.uk",
+                    "source_url": "https://www.haydockparkgc.co.uk/visitors_info",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.haydockparkgc.co.uk/",
@@ -5012,6 +5215,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01942 255131",
+                    "source_url": "https://www.hindleyhallgolfclub.co.uk/green_fees",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "info@hindleyhallgolfclub.co.uk",
                     "source_url": "https://www.hindleyhallgolfclub.co.uk/green_fees",
                     "checked_on": "2026-11-18"
                 },
@@ -5240,6 +5450,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "mail@adlingtongolfcentre.com",
+                    "source_url": "https://adlingtongolfcentre.co.uk/",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://adlingtongolfcentre.co.uk/",
@@ -5352,6 +5569,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "secretary@knutsfordgolf.com",
+                    "source_url": "https://www.knutsfordgolf.com/green-fees",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.knutsfordgolf.com/",
@@ -5446,6 +5670,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01270 762117",
+                    "source_url": "https://sandbachgolfclub.co.uk/greenfees",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "sec@sandbachgolfclub.co.uk",
                     "source_url": "https://sandbachgolfclub.co.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -5800,6 +6031,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "office@eatongolfclub.co.uk",
+                    "source_url": "https://www.eatongolfclub.co.uk/green-fees",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.eatongolfclub.co.uk/",
@@ -5919,6 +6157,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "secretary@helsbygolfclub.org",
+                    "source_url": "https://www.helsbygolfclub.org/green-fee-rates-20262027",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.helsbygolfclub.org/",
@@ -5941,7 +6186,7 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
+                    "label": "Standard visitor green fee",
                     "value": "£20 (Weekday casual visitor, 18 holes, 1st Nov 2026 - 28 Feb 2027)",
                     "source_url": "https://www.birchwoodgolfclub.co.uk/greenfees",
                     "checked_on": "2026-11-18"
@@ -6013,6 +6258,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01925 818819",
+                    "source_url": "https://www.birchwoodgolfclub.co.uk/greenfees",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "enquiries@birchwoodgolfclub.co.uk",
                     "source_url": "https://www.birchwoodgolfclub.co.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -6125,6 +6377,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01204 852235",
+                    "source_url": "https://www.turtongolfclub.com/green_fees_and_societies",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "office@turtongolfclub.co.uk",
                     "source_url": "https://www.turtongolfclub.com/green_fees_and_societies",
                     "checked_on": "2026-11-18"
                 },
@@ -6349,6 +6608,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "0161 766 3561",
+                    "source_url": "https://pikefold.co.uk/greenfees",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "secretary@pikefold.co.uk",
                     "source_url": "https://pikefold.co.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -6606,7 +6872,7 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
+                    "label": "Standard visitor green fee",
                     "value": "£50 (Casual visitor, standard rate, winter, October - March)",
                     "source_url": "https://www.astburygolfclub.com/green-fees",
                     "checked_on": "2026-11-18"
@@ -6682,6 +6948,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "admin@astburygolfclub.com",
+                    "source_url": "https://www.astburygolfclub.com/greenfees",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.astburygolfclub.com/",
@@ -6704,7 +6977,7 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
+                    "label": "Standard visitor green fee",
                     "value": "£27 (Weekday, 18 holes, 1 ball, winter, 1 October - 31 March)",
                     "source_url": "https://www.maccgolfclub.co.uk/greenfees",
                     "checked_on": "2026-11-18"
@@ -6787,6 +7060,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "secretary@maccgolfclub.co.uk",
+                    "source_url": "https://www.maccgolfclub.co.uk/greenfees",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.maccgolfclub.co.uk/",
@@ -6809,7 +7089,7 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
+                    "label": "Standard visitor green fee",
                     "value": "£24.10 (Adult non-member, 18 holes, weekday)",
                     "source_url": "https://www.woodsidegolf.co.uk/download/woodside-green-fees.pdf",
                     "checked_on": "2026-11-18"
@@ -6906,6 +7186,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "info@woodsidegolf.co.uk",
+                    "source_url": "https://www.woodsidegolf.co.uk/download/woodside-green-fees.pdf",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.woodsidegolf.co.uk/",
@@ -6935,7 +7222,7 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
+                    "label": "Standard visitor green fee",
                     "value": "£35 (Visitor, 18 holes, Monday - Friday, Summer 2026)",
                     "source_url": "https://www.pryorshayes.co.uk/green-fees",
                     "checked_on": "2026-11-18"
@@ -7028,6 +7315,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01829 741250",
+                    "source_url": "https://www.pryorshayes.co.uk/green-fees",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "info@pryorshayes.co.uk",
                     "source_url": "https://www.pryorshayes.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -7193,6 +7487,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "secretary@harwoodgolfclub.co.uk",
+                    "source_url": "https://www.harwoodgolfclub.com/visitors/",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.harwoodgolfclub.com/",
@@ -7298,6 +7599,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "admin@alsagergolfclub.co.uk",
+                    "source_url": "https://alsagergolfclub.co.uk/green-fees/",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://alsagergolfclub.co.uk/",
@@ -7399,6 +7707,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01565 830155",
+                    "source_url": "https://www.fairmont.com/en/hotels/mere/fairmont-cheshire-the-mere/offers/pay-and-play-offer.html",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "golf.themere@fairmont.com",
                     "source_url": "https://www.fairmont.com/en/hotels/mere/fairmont-cheshire-the-mere/offers/pay-and-play-offer.html",
                     "checked_on": "2026-11-18"
                 },
@@ -7543,6 +7858,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "admin@sandiwaygolf.co.uk",
+                    "source_url": "https://sandiwaygolf.co.uk/visit/",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://sandiwaygolf.co.uk/",
@@ -7648,6 +7970,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "contact.centre@kal.org.uk",
+                    "source_url": "https://kal.org.uk/bpgc/bpgc-payp/",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://kal.org.uk/",
@@ -7735,6 +8064,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01274 851266",
+                    "source_url": "https://cleckheatongolfclub.co.uk/visitors/green-fees/",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "info@cleckheatongolfclub.co.uk",
                     "source_url": "https://cleckheatongolfclub.co.uk/visitors/green-fees/",
                     "checked_on": "2026-11-18"
                 },
@@ -7861,6 +8197,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01253 773573",
+                    "source_url": "https://www.fleetwoodgolf.co.uk/visitor_information",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "info@fleetwoodgolf.co.uk",
                     "source_url": "https://www.fleetwoodgolf.co.uk/visitor_information",
                     "checked_on": "2026-11-18"
                 },
@@ -8028,7 +8371,7 @@
                 {
                     "key": "fee",
                     "label": "Green fee from",
-                    "value": "£50 (Visitor, October, Summer 2026 rates) (Summer 2026 rate, now ended)",
+                    "value": "£50 (October) (Summer 2026 rate, now ended)",
                     "source_url": "https://www.howleyhall.co.uk/green-fees",
                     "checked_on": "2026-10-08"
                 },
@@ -8134,6 +8477,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01924 350100",
+                    "source_url": "https://www.howleyhall.co.uk/green-fees",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "office@howleyhall.co.uk",
                     "source_url": "https://www.howleyhall.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -8453,6 +8803,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "office@blackleygolfclub.com",
+                    "source_url": "https://www.blackleygolfclub.com/green_fees",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.blackleygolfclub.com/",
@@ -8533,6 +8890,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "0161 427 2208",
+                    "source_url": "https://www.mellorgolf.co.uk/green-fees",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "secretary@mellorgolf.co.uk",
                     "source_url": "https://www.mellorgolf.co.uk/green-fees",
                     "checked_on": "2026-11-18"
                 },
@@ -8743,6 +9107,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "0161 980 4225",
+                    "source_url": "https://www.halegolfclub.com/greenfees",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "secretary@halegolfclub.com",
                     "source_url": "https://www.halegolfclub.com/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -8985,6 +9356,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "accounts@darringtongolfclub.co.uk",
+                    "source_url": "https://www.darringtongolfclub.com/golf/visitor-information/",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.darringtongolfclub.com/",
@@ -9107,6 +9485,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01924 266067",
+                    "source_url": "https://lowlaithesgolfclub.co.uk/greenfees",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "info@lowlaithesgolfclub.co.uk",
                     "source_url": "https://lowlaithesgolfclub.co.uk/greenfees",
                     "checked_on": "2026-11-18"
                 },
@@ -9266,7 +9651,7 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
+                    "label": "Standard visitor green fee",
                     "value": "£46.50 (Main Course, 18 holes, midweek)",
                     "source_url": "https://woolleyparkgolfclub.co.uk/prices",
                     "checked_on": "2026-11-18"
@@ -9338,6 +9723,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01226 380144",
+                    "source_url": "https://woolleyparkgolfclub.co.uk/prices",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "enquiries@woolleyparkgolfclub.co.uk",
                     "source_url": "https://woolleyparkgolfclub.co.uk/prices",
                     "checked_on": "2026-11-18"
                 },
@@ -9461,6 +9853,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "secretary@poultonparkgolfclub.co.uk",
+                    "source_url": "https://www.poultonparkgolfclub.co.uk/",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.poultonparkgolfclub.co.uk/",
@@ -9483,7 +9882,7 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
+                    "label": "Standard visitor green fee",
                     "value": "£30",
                     "source_url": "https://www.standrews.com/golf/courses/old-course",
                     "checked_on": "2026-11-18"
@@ -9604,6 +10003,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01334 466718",
+                    "source_url": "https://www.standrews.com/golf/courses/old-course",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "reservations@standrews.com",
                     "source_url": "https://www.standrews.com/golf/courses/old-course",
                     "checked_on": "2026-11-18"
                 },
@@ -9769,6 +10175,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "enquiries@formbygolfclub.co.uk",
+                    "source_url": "https://www.formbygolfclub.co.uk/play/play-formby/",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.formbygolfclub.co.uk/",
@@ -9870,6 +10283,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "0113 256 5191",
+                    "source_url": "https://fulneckgolfclub.co.uk/",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "hello@fulneckgolfclub.co.uk",
                     "source_url": "https://fulneckgolfclub.co.uk/",
                     "checked_on": "2026-11-18"
                 },
@@ -10126,6 +10546,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "enquiries@martonmeadows.co.uk",
+                    "source_url": "https://www.martonmeadows.co.uk/",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.martonmeadows.co.uk/",
@@ -10322,6 +10749,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "secretary@ellandgolfclub.co.uk",
+                    "source_url": "https://www.ellandgolfclub.co.uk/",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.ellandgolfclub.co.uk/",
@@ -10434,6 +10868,13 @@
                     "checked_on": "2026-11-18"
                 },
                 {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "info@rishtongolfclub.co.uk",
+                    "source_url": "https://www.rishtongolfclub.co.uk/visitors",
+                    "checked_on": "2026-11-18"
+                },
+                {
                     "key": "website",
                     "label": "Website",
                     "value": "https://www.rishtongolfclub.co.uk/",
@@ -10456,7 +10897,7 @@
                 },
                 {
                     "key": "fee",
-                    "label": "Green fee from",
+                    "label": "Standard visitor green fee",
                     "value": "£15 (Adult, 9 holes, Monday - Friday)",
                     "source_url": "https://brandonandthevillagegolfcourses.co.uk/village-prices-and-times/",
                     "checked_on": "2026-11-28"
@@ -10661,6 +11102,13 @@
                     "key": "phone",
                     "label": "Phone",
                     "value": "01484 844253",
+                    "source_url": "https://www.marsdengolfclub.co.uk/visitor-green-fees/",
+                    "checked_on": "2026-11-18"
+                },
+                {
+                    "key": "email",
+                    "label": "Email",
+                    "value": "secretary@marsdengolfclub.co.uk",
                     "source_url": "https://www.marsdengolfclub.co.uk/visitor-green-fees/",
                     "checked_on": "2026-11-18"
                 },

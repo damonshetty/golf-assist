@@ -10,7 +10,7 @@ namespace GolfAssist.Core.Events;
 /// (emails, phone-like digit runs and the inward half of postcodes are removed).
 /// </summary>
 public sealed record ActivityEvent(
-    DateTimeOffset At, string Kind, string? Text, double LatencyMs, int ResultCount, string? Mode, int? Rating, string? AnswerId, string? ModelId = null);
+    DateTimeOffset At, string Kind, string? Text, double LatencyMs, int ResultCount, string? Mode, int? Rating, string? AnswerId, string? ModelId = null, bool UsedFallback = false);
 
 public static class EventKinds
 {
@@ -85,7 +85,7 @@ public sealed record ModelCount(string ModelId, int Questions);
 public sealed record ActivityAggregates(
     DateTimeOffset From, DateTimeOffset To, int Events, IReadOnlyList<HourCount> QuestionsPerHour,
     double? LatencyP50Ms, double? LatencyP95Ms, int RatingsUp, int RatingsDown, double? RatingRatio,
-    string? CurrentModel = null, IReadOnlyList<ModelCount>? QuestionsByModel = null);
+    string? CurrentModel = null, IReadOnlyList<ModelCount>? QuestionsByModel = null, int Fallbacks = 0);
 
 public static class ActivityAggregator
 {
@@ -104,9 +104,10 @@ public static class ActivityAggregator
             .ThenBy(g => g.Key, StringComparer.Ordinal)
             .Select(g => new ModelCount(g.Key, g.Count()))
             .ToList();
+        var fallbacks = list.Count(e => e.Kind == EventKinds.Ask && e.UsedFallback);
         return new(from, now, list.Count, perHour, Percentile(lat, 0.50), Percentile(lat, 0.95), up, down,
             up + down == 0 ? null : Math.Round((double)up / (up + down), 3),
-            currentModel, byModel);
+            currentModel, byModel, fallbacks);
     }
 
     /// <summary>Nearest-rank percentile.</summary>

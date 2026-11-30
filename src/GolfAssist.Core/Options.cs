@@ -96,6 +96,8 @@ public sealed class AiOptions
 {
     /// <summary>None (grounded no-LLM, default and CI) | Ollama | AzureOpenAI (mock until AzureLive) | AzureFoundryClaude (Foundry Messages API; mock until AzureLive).</summary>
     public string ChatProvider { get; set; } = "None";
+    /// <summary>Optional failover chat provider (typically AzureFoundryClaude). Default None: no fallback. Tried once, only after a transient failure of ChatProvider (timeout, 429, 5xx, network). Not a per-question router.</summary>
+    public string FallbackChatProvider { get; set; } = "None";
     /// <summary>Local (hashing, default and CI) | Ollama | AzureOpenAI (mock vectors until AzureLive).</summary>
     public string EmbeddingProvider { get; set; } = "Local";
     /// <summary>InMemory (default) | AzureAISearch (config-only in Phase 0).</summary>

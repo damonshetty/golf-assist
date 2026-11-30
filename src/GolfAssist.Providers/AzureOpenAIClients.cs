@@ -86,12 +86,28 @@ public sealed class MockAzureEmbeddingGenerator : IEmbeddingGenerator<string, Em
     public void Dispose() { }
 }
 
-/// <summary>Live Azure OpenAI chat. Constructed only when AzureLive and AllowAzure are set. Not used by tests or CI.</summary>
-public sealed class AzureOpenAIChatClient(string endpoint, string deployment, string apiVersion, string apiStyle, Func<CancellationToken, Task<string>> auth) : IChatClient
+/// <summary>Live Azure OpenAI chat. Constructed only when AzureLive and AllowAzure are set. Tests may inject a fake HTTP handler; CI never calls Azure.</summary>
+public sealed class AzureOpenAIChatClient : IChatClient
 {
-    private readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(30) };
-    private readonly ChatClientMetadata _meta = new("azure-openai", new Uri(AzureOpenAIEndpoints.Trim(endpoint)), deployment);
-    private readonly bool _v1 = AzureOpenAIEndpoints.UseOpenAIV1(endpoint, apiStyle);
+    private readonly HttpClient _http;
+    private readonly ChatClientMetadata _meta;
+    private readonly bool _v1;
+    private readonly string _endpoint, _deployment, _apiVersion, _apiStyle;
+    private readonly Func<CancellationToken, Task<string>> _auth;
+
+    public AzureOpenAIChatClient(string endpoint, string deployment, string apiVersion, string apiStyle, Func<CancellationToken, Task<string>> auth, HttpMessageHandler? handler = null, TimeSpan? timeout = null)
+    {
+        _endpoint = endpoint;
+        _deployment = deployment;
+        _apiVersion = apiVersion;
+        _apiStyle = apiStyle;
+        _auth = auth;
+        _http = handler is null
+            ? new HttpClient { Timeout = timeout ?? TimeSpan.FromSeconds(30) }
+            : new HttpClient(handler, disposeHandler: false) { Timeout = timeout ?? TimeSpan.FromSeconds(30) };
+        _meta = new("azure-openai", new Uri(AzureOpenAIEndpoints.Trim(endpoint)), deployment);
+        _v1 = AzureOpenAIEndpoints.UseOpenAIV1(endpoint, apiStyle);
+    }
 
     public async Task<ChatResponse> GetResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default)
     {
@@ -102,9 +118,9 @@ public sealed class AzureOpenAIChatClient(string endpoint, string deployment, st
             ["max_tokens"] = options?.MaxOutputTokens ?? 400,
             ["response_format"] = new { type = "json_object" },
         };
-        if (_v1) payload["model"] = deployment;
+        if (_v1) payload["model"] = _deployment;
         var json = JsonSerializer.Serialize(payload);
-        var url = AzureOpenAIEndpoints.ChatUrl(endpoint, deployment, apiVersion, apiStyle);
+        var url = AzureOpenAIEndpoints.ChatUrl(_endpoint, _deployment, _apiVersion, _apiStyle);
         using var res = await AzureOpenAIHttp.SendAsync(_http, async ct =>
         {
             var req = new HttpRequestMessage(HttpMethod.Post, url) { Content = new StringContent(json, Encoding.UTF8, "application/json") };
@@ -119,7 +135,7 @@ public sealed class AzureOpenAIChatClient(string endpoint, string deployment, st
         long input = root.TryGetProperty("usage", out var u) && u.TryGetProperty("prompt_tokens", out var p) ? p.GetInt64() : 0;
         long output = u.ValueKind == JsonValueKind.Object && u.TryGetProperty("completion_tokens", out var c) ? c.GetInt64() : 0;
         AzureTokenMeter.AddChat(input, output);
-        return new ChatResponse(new ChatMessage(ChatRole.Assistant, text)) { ModelId = deployment, Usage = new UsageDetails { InputTokenCount = input, OutputTokenCount = output } };
+        return new ChatResponse(new ChatMessage(ChatRole.Assistant, text)) { ModelId = _deployment, Usage = new UsageDetails { InputTokenCount = input, OutputTokenCount = output } };
     }
 
     public IAsyncEnumerable<ChatResponseUpdate> GetStreamingResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default) =>
@@ -129,7 +145,7 @@ public sealed class AzureOpenAIChatClient(string endpoint, string deployment, st
 
     private async Task Authorize(HttpRequestMessage req, CancellationToken ct)
     {
-        var token = await auth(ct);
+        var token = await _auth(ct);
         if (token.StartsWith("api-key:", StringComparison.Ordinal)) req.Headers.Add("api-key", token["api-key:".Length..]);
         else req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
     }

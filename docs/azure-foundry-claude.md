@@ -71,3 +71,21 @@ Override with `GolfAssist__Ai__PriceGbpPer1MInput` / `Output` if the sheet chang
 Docs: [Claude in Foundry](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-claude),
 [region availability](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-from-partners),
 [CCU billing](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/claude-models-billing).
+
+## Why fallback, not routing
+
+This is failover, not a model router. Every question still starts on the primary chat
+model (`ChatProvider`, default `gpt-4.1-mini`). Claude is tried only when that primary
+call fails for a *transient* reason (timeout, 429, 5xx, or a network error), and only
+once. Validation errors and content-filter blocks are not retried on the other model:
+we do not shop for a model that will say yes after a safety or schema refusal, and a
+single attempt avoids a retry storm when both providers are unhealthy. The text that
+comes back, from either model, still has to pass the same groundedness guard before
+it is served. `GolfAssist:Ai:FallbackChatProvider` is off (`None`) by default.
+
+Each activity event records which model answered (`model_id`) and whether the fallback
+was used (`used_fallback`). `/dashboard` shows a 24-hour fallback count. Logs record a
+short reason code (`timeout`, `rate_limit`, `server_error`, `network`, `circuit_open`,
+`validation`, `content_filter`, `client_error`, `cancelled`) and never the exception
+message or a key.
+

@@ -71,7 +71,7 @@ public class PublicReadOnlyTests
         }
         var health = await c.GetFromJsonAsync<JsonElement>("/healthz");
         Assert.True(health.GetProperty("ops_public_read_only").GetBoolean());
-        Assert.Equal("1.7", health.GetProperty("interface_revision").GetString());
+        Assert.Equal("1.8", health.GetProperty("interface_revision").GetString());
     }
 
     [Fact]
@@ -188,7 +188,7 @@ public class PublicReadOnlyTests
         Assert.True(agg.GetProperty("questions_per_hour").EnumerateArray().Sum(h => h.GetProperty("questions").GetInt32()) >= 4);
         Assert.Equal(1, agg.GetProperty("ratings_up").GetInt32());
         // Field allow-lists: a new field on a public endpoint must be audited before it ships.
-        Assert.Equal(["current_model", "events", "from", "latency_p50_ms", "latency_p95_ms", "questions_by_model", "questions_per_hour", "rating_ratio", "ratings_down", "ratings_up", "to"],
+        Assert.Equal(["current_model", "events", "fallbacks", "from", "latency_p50_ms", "latency_p95_ms", "questions_by_model", "questions_per_hour", "rating_ratio", "ratings_down", "ratings_up", "to"],
             agg.EnumerateObject().Select(x => x.Name).Order().ToArray());
         foreach (var row in agg.GetProperty("questions_by_model").EnumerateArray())
             Assert.Equal(["model_id", "questions"], row.EnumerateObject().Select(x => x.Name).Order().ToArray());

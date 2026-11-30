@@ -7,7 +7,7 @@ suite) call. It describes code at `src/GolfAssist.Api/Program.cs`, `src/GolfAssi
 
 **Compatibility rule:** `interface_version` is `"1"`. Within v1, fields are only ever *added*; nothing is renamed,
 removed or changes meaning. A breaking change bumps the version and this document. Additive revisions are reported in
-`interface_revision` (now `"1.7"`); `interface_version` stays `"1"` so v1 clients keep matching. Section 7 lists what
+`interface_revision` (now `"1.8"`); `interface_version` stays `"1"` so v1 clients keep matching. Section 7 lists what
 1.1 added (requested by the Carp Directory suite), section 8 what 1.2 changed (fixes for the bugs Carp's 17 Nov eval
 found) and section 10 what 1.3 added, section 11 the 1.3.1 change, section 12 the 1.4 red-team fixes (one behaviour change: `X-Eval-Run` now needs a token), section 13 the 1.4.1 fixes, section 14 the 1.5 Azure mock, section 15 the 1.6 greeting reply, section 16 the 1.7 public read-only dashboard; `tests/GolfAssist.Tests/InterfaceV11Tests.cs`, `InterfaceV12Tests.cs` and
 `InterfaceV13Tests.cs` / `InterfaceV131Tests.cs` / `InterfaceV14Tests.cs` / `InterfaceV141Tests.cs` pin them. The changelog is section 9.
@@ -94,7 +94,7 @@ All JSON is `snake_case`. Every response has headers `X-Trace-Id` (W3C trace id,
 
 ```json
 { "status": "ok", "courses": 59, "indexed": 59, "data_generated_on": "2026-11-16",
-  "interface_version": "1", "interface_revision": "1.7", "data_sha256": "<64 hex>", "prompt_version": "answer-2026-11-17.3",
+  "interface_version": "1", "interface_revision": "1.8", "data_sha256": "<64 hex>", "prompt_version": "answer-2026-11-17.3",
   "eval_budget_per_day": 500, "eval_token_required": true, "eval_budget_enabled": false, "untrusted_fields_removed": 0,
   "service_version": "0.2.0", "kill_switch": false,
   "chat_model": null, "modes": ["no-llm"] }
@@ -442,3 +442,13 @@ Public reads have their own budget (`Ops:PublicPerIpPerMinute`, default 60; `Ops
 `GET /healthz` adds `ops_public_read_only` (bool). `GolfAssist:Events:StoreText` (default `true`) set to `false` keeps
 no question text in the Local activity ring. `interface_revision` is `"1.7"`. Tests:
 `tests/GolfAssist.Tests/PublicReadOnlyTests.cs`; probe: `tools/redteam/public_view_probe.py` (`docs/red-team.md` section 10).
+
+## 17. Revision 1.8 (30 Nov 2026, additive model fallback)
+
+`GolfAssist:Ai:FallbackChatProvider` (default `"None"`) is an optional failover chat
+provider, tried once after a transient failure of `ChatProvider` (timeout, 429, 5xx,
+network). It is not a per-question router. `/api/ask` adds `used_fallback` (bool).
+Activity events add the same flag; `GET /api/activity/aggregates` adds `fallbacks`
+(count of ask events that used the fallback in the window). `GET /healthz` adds
+`fallback_chat`. `interface_revision` is `"1.8"`. Tests: `tests/GolfAssist.Tests/FallbackChatTests.cs`.
+

@@ -54,6 +54,19 @@ public sealed record ModelPrice(decimal InputPer1M, decimal OutputPer1M)
 
     public decimal Cost(long input, long output) => Math.Round((input * InputPer1M + output * OutputPer1M) / 1_000_000m, 6);
 
+    /// <summary>Use Claude list rates when the answering model is Claude, otherwise the configured (usually primary) price.</summary>
+    public static ModelPrice ForChatModel(string? modelId, ModelPrice configured)
+    {
+        if (configured != Free && configured != AzureGpt41MiniGlobal && configured != AzureClaudeHaiku55Global)
+            return configured; // an explicit PriceGbpPer1M* override applies to both
+        if (configured == Free) return Free; // mocks and local stay free
+        if (modelId != null && modelId.Contains("claude", StringComparison.OrdinalIgnoreCase))
+            return AzureClaudeHaiku55Global;
+        if (modelId != null && (modelId.Contains("gpt-4.1-mini", StringComparison.OrdinalIgnoreCase) || modelId.Contains("azure-openai", StringComparison.OrdinalIgnoreCase)))
+            return AzureGpt41MiniGlobal;
+        return configured;
+    }
+
     /// <summary>Use configured prices when set; otherwise the known Azure Global gpt-4.1-mini rates if Azure is live. Local stays free.</summary>
     public static ModelPrice FromConfig(AiOptions ai)
     {

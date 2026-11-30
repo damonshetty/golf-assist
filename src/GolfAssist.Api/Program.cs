@@ -187,7 +187,7 @@ app.MapGet("/healthz", (CourseStore s, CourseIndex i, AnswerService a, IOptionsM
     eval_token_required = true, eval_budget_enabled = !string.IsNullOrEmpty(o.CurrentValue.RateLimit.EvalToken) && o.CurrentValue.RateLimit.EvalPerDay > 0,
     untrusted_fields_removed = s.UntrustedFieldsRemoved, service_version = ApiInfo.ServiceVersion, kill_switch = o.CurrentValue.KillSwitch,
     chat_model = a.ChatModelId, modes = a.ChatModelId == null ? new[] { "no-llm" } : new[] { "no-llm", "llm" },
-    azure_live = o.CurrentValue.Ai.AzureLive, azure_chat = o.CurrentValue.Ai.ChatProvider, azure_embeddings = o.CurrentValue.Ai.EmbeddingProvider,
+    azure_live = o.CurrentValue.Ai.AzureLive, azure_chat = o.CurrentValue.Ai.ChatProvider, fallback_chat = o.CurrentValue.Ai.FallbackChatProvider, azure_embeddings = o.CurrentValue.Ai.EmbeddingProvider,
     mcp_auth_required = !string.IsNullOrEmpty(o.CurrentValue.Mcp.Token), ops_login_required = o.CurrentValue.Ops.RequireLogin,
     ops_public_read_only = o.CurrentValue.Ops.PublicReadOnly,
     private_access_required = !string.IsNullOrEmpty(o.CurrentValue.Private.Token),
@@ -230,7 +230,7 @@ api.MapPost("/ask", async (AskRequest req, AnswerService answers, IEventStream e
     http.Items["slo.abstained"] = r.Abstained;
     http.Items["slo.invented"] = answers.InventedFeesIn(r);
     if (evalRun == null) // eval runs are kept out of the activity stream / analytics
-        await Publish(events, EventKinds.Ask, req.Question, sw.Elapsed.TotalMilliseconds, r.Citations.Count, r.Mode, null, id, r.ModelId);
+        await Publish(events, EventKinds.Ask, req.Question, sw.Elapsed.TotalMilliseconds, r.Citations.Count, r.Mode, null, id, r.ModelId, r.UsedFallback);
     return Results.Ok(new AskApiResponse(id, r) { TraceId = http.Items["trace_id"] as string ?? "" });
 });
 async Task<IResult> ListingAsk(string id, GolfAssist.Api.ListingAskRequest req, GolfAssist.Api.ListingAskService svc, CancellationToken ct)
@@ -363,10 +363,10 @@ static string OpsLoginPage(string? error = null) =>
     + (error == null ? "" : "<p>" + System.Net.WebUtility.HtmlEncode(error) + "</p>")
     + "<form method=post action=/ops/login><label>Token <input name=token type=password autocomplete=current-password></label> <button>Sign in</button></form>";
 
-static async Task Publish(IEventStream s, string kind, string? text, double ms, int n, string? mode, int? rating, string? answerId, string? modelId = null)
+static async Task Publish(IEventStream s, string kind, string? text, double ms, int n, string? mode, int? rating, string? answerId, string? modelId = null, bool usedFallback = false)
 {
     if (!s.Enabled) return;
-    try { await s.PublishAsync(new GolfAssist.Core.Events.ActivityEvent(DateTimeOffset.UtcNow, kind, Anonymiser.Scrub(text), Math.Round(ms, 1), n, mode, rating, answerId, modelId)); }
+    try { await s.PublishAsync(new GolfAssist.Core.Events.ActivityEvent(DateTimeOffset.UtcNow, kind, Anonymiser.Scrub(text), Math.Round(ms, 1), n, mode, rating, answerId, modelId, usedFallback)); }
     catch { /* activity streaming must never break a visitor's request */ }
 }
 

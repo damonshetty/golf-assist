@@ -38,10 +38,14 @@ public sealed record ScopedAnswer(
 /// means ("pro shop" -> "Pro shop", so a bar fact never answers a pro-shop question); <c>ValueWords</c> keeps only facts
 /// whose value mentions one of them (senior rates); <c>FallbackKeys</c> answer only when no FactKeys fact exists
 /// (fee figures kept in the price details).
+/// <c>DetailKeys</c> (30 Nov, seasonal fees) are added when an answering fact is only valid on some days or in one
+/// season (its value matches <c>DetailWhen</c>, or by default a weekday, weekend, month or season word), so a winter
+/// weekday price is never served without the weekend and summer prices the listing also holds. Never invented: they
+/// are the listing's own facts.
 /// </remarks>
 public sealed record Topic(string Name, string Noun, string[] Keywords, string[] FactKeys,
     Dictionary<string, string>? KeywordNouns = null, Dictionary<string, string>? KeywordLabels = null,
-    string[]? ValueWords = null, string[]? FallbackKeys = null);
+    string[]? ValueWords = null, string[]? FallbackKeys = null, string[]? DetailKeys = null, string[]? DetailWhen = null);
 
 /// <summary>Per-site wording and topics (JSON). Carp, golf or any directory ships its own.</summary>
 public sealed class AnswerProfile

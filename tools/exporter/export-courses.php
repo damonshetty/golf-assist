@@ -45,7 +45,7 @@ foreach ( (array) get_terms( array( 'taxonomy' => 'gd_placecategory', 'hide_empt
 $rows = $wpdb->get_results(
 	"SELECT d.post_id, d.post_title, d.post_category, d.city, d.region, d.county, d.country, d.zip, d.latitude, d.longitude,
 	        d.access_type, d.course_status, d.holes, d.par, d.yardage, d.handicap_certificate, d.handicap_limit, d.dress_code,
-	        d.visitor_times, d.visitor_rules, d.green_fee_from, d.green_fee_from_covers, d.price_season, d.prices_checked,
+	        d.visitor_times, d.visitor_rules, d.green_fee_from, d.green_fee_from_covers, d.price_season, d.prices_checked, d.price_notes,
 	        d.pro_shop, d.lessons, d.bar_food, d.accommodation, d.disabled_access, d.par3_course, d.footgolf, d.adventure_golf,
 	        d.simulators, d.hire, d.website, d.prices_url, d.source_url, d.source_type, d.last_checked, d.links_wording
 	   FROM {$t} d JOIN {$wpdb->posts} p ON p.ID = d.post_id
@@ -148,6 +148,29 @@ foreach ( $rows as $r ) {
 		}
 	}
 
+	// 30 Nov: the club's other published prices (weekend, junior, later seasons) exactly as the listing shows them,
+	// so a seasonal or weekday-only fee is never quoted without them. Only for a listing whose fees can be quoted;
+	// sentences with an email address, phone number or link are left out (this exporter never exports contacts).
+	$fee_details = null;
+	if ( $fee_ok ) {
+		$notes = (string) ( $r['price_notes'] ?? '' );
+		if ( function_exists( 'dirs_note_safe_parts' ) ) {
+			$notes = (string) dirs_note_safe_parts( $notes )[0];
+		}
+		if ( function_exists( 'dirs_price_notes_display' ) ) {
+			$vr    = function_exists( 'dirs_venue_row' ) ? dirs_venue_row( $id ) : null;
+			$notes = (string) dirs_price_notes_display( $vr ? $vr : $r, $notes );
+		}
+		$keep = array();
+		foreach ( (array) preg_split( '/(?<=[.!?])\s+/', trim( wp_strip_all_tags( $notes ) ) ) as $sentence ) {
+			if ( '' === trim( (string) $sentence ) || preg_match( '/@|https?:|www\.|\b0\d{3,4}\s?\d{3}\s?\d{3,4}\b|\+44/i', (string) $sentence ) ) {
+				continue;
+			}
+			$keep[] = trim( (string) $sentence );
+		}
+		$fee_details = $clean( implode( ' ', $keep ) );
+	}
+
 	$fac = array();
 	foreach ( $fac_keys as $k ) {
 		if ( 'yes' === strtolower( (string) $r[ $k ] ) ) {
@@ -184,6 +207,7 @@ foreach ( $rows as $r ) {
 		),
 		'facilities'      => $fac,
 		'fees'            => $fees,
+		'fee_details'     => $fee_details,
 		'last_checked'    => $is_date( $r['last_checked'] ) ? trim( $r['last_checked'] ) : null,
 		'source_url'      => $clean( $r['source_url'] ),
 		'source_type'     => $clean( $r['source_type'] ),

@@ -2,7 +2,7 @@
   // UK Golf Map topics for "Ask about this course". Keywords are matched as word starts in the lower-cased question.
   "venueNoun": "club",
   "topics": [
-    { "name": "fees", "noun": "green fees", "keywords": ["green fee", "fee", "price", "cost", "how much", "charge", "pay", "£", "cheap", "expensive", "twilight", "rate"], "factKeys": ["fee", "fee_status", "fee_season"], "fallbackKeys": ["fee_details"] },
+    { "name": "fees", "noun": "green fees", "keywords": ["green fee", "fee", "price", "cost", "how much", "charge", "pay", "£", "cheap", "expensive", "twilight", "rate"], "factKeys": ["fee", "fee_status", "fee_season"], "fallbackKeys": ["fee_details"], "detailKeys": ["fee_details"] },
     { "name": "seniors", "noun": "senior rates", "keywords": ["senior", "pensioner", "oap", "over 60", "over 65", "concession"], "factKeys": ["fee", "fee_details"], "valueWords": ["senior", "pensioner", "concession", "over 60", "over 65"] },
     { "name": "visitors", "noun": "visitor access", "keywords": ["visitor", "visit", "non member", "nonmember", "public", "can i play", "can we play", "open to", "members only", "pay and play"], "factKeys": ["access", "visitor_times", "visitor_rules"] },
     { "name": "times", "noun": "visitor times", "keywords": ["when", "what days", "which days", "weekend", "weekday", "saturday", "sunday", "times", "tee time"], "factKeys": ["visitor_times", "opening"] },

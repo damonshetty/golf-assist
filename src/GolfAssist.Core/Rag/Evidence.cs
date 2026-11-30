@@ -379,6 +379,9 @@ public sealed partial class SnapshotQuoteSource : IFeeQuoteSource
 
 public static class EvidenceBuilder
 {
+    /// <summary>Snapshot status of an amount that is one of a course's other published bands (<see cref="FeeRules.OtherBands"/>).</summary>
+    public const string OtherBandStatus = "other_published_band";
+
     /// <summary>One entry per amount in the answer (in order), matched to a re-checked fee of a cited course.</summary>
     public static IReadOnlyList<AmountEvidence> For(string answer, IEnumerable<Course> cited, IFeeQuoteSource? quotes)
     {
@@ -392,6 +395,16 @@ public static class EvidenceBuilder
             var matches = courses.SelectMany(c => FeeRules.Rankable(c).Where(f => f.Gbp == a.Gbp).Select(f => (c, f))).ToList();
             if (matches.Count == 0)
             {
+                // 30 Nov: another band the club publishes beside a current seasonal/day fee (weekend, junior, summer),
+                // from the listing's price details read on the same re-check. The record is the evidence.
+                var band = courses.Where(c => FeeRules.OtherBandAmounts(c).Contains(a.Gbp))
+                    .OrderByDescending(c => before.LastIndexOf(c.Name, StringComparison.OrdinalIgnoreCase)).FirstOrDefault();
+                if (band != null && FeeRules.Rankable(band).FirstOrDefault(FeeRules.IsQualified) is { } cur)
+                {
+                    list.Add(new AmountEvidence(a.Text, a.Gbp, band.Id, cur.SourceUrl, cur.CheckedOn, "other published price (listing price details)",
+                        null, OtherBandStatus, null, null));
+                    continue;
+                }
                 list.Add(new AmountEvidence(a.Text, a.Gbp, null, null, null, null, null, "no_matching_fee", null, null) { QuoteVerified = false });
                 continue;
             }

@@ -1,7 +1,7 @@
 {
     "meta": {
         "site_name": "UK Golf Map",
-        "generated": "2026-11-28",
+        "generated": "2026-11-30",
         "count": 92,
         "kind_noun": {
             "golf": [
@@ -423,7 +423,7 @@
                     }
                 ],
                 "hand_checked": true,
-                "checked_on": "2026-11-18",
+                "checked_on": "2026-11-30",
                 "list_undated": false,
                 "out_of_date": null,
                 "from_days": "Sunday to Friday",
@@ -1065,7 +1065,7 @@
                     }
                 ],
                 "hand_checked": true,
-                "checked_on": "2026-11-18",
+                "checked_on": "2026-11-30",
                 "list_undated": false,
                 "out_of_date": null,
                 "from_days": "weekday",
@@ -1957,7 +1957,7 @@
                     }
                 ],
                 "hand_checked": true,
-                "checked_on": "2026-11-18",
+                "checked_on": "2026-11-30",
                 "list_undated": false,
                 "out_of_date": null,
                 "from_days": "weekday",
@@ -2640,7 +2640,7 @@
                 "from_days": null,
                 "source_url": "https://www.howleyhall.co.uk/green-fees",
                 "season": "October (Summer 2026 rates)",
-                "from_covers": "Visitor, October, Summer 2026 rates"
+                "from_covers": "October"
             }
         },
         {
@@ -2670,7 +2670,7 @@
                     }
                 ],
                 "hand_checked": true,
-                "checked_on": "2026-11-18",
+                "checked_on": "2026-11-30",
                 "list_undated": false,
                 "out_of_date": null,
                 "from_days": null,
@@ -2819,7 +2819,7 @@
                     }
                 ],
                 "hand_checked": true,
-                "checked_on": "2026-11-18",
+                "checked_on": "2026-11-30",
                 "list_undated": false,
                 "out_of_date": null,
                 "from_days": "weekday",
@@ -3153,7 +3153,7 @@
                     }
                 ],
                 "hand_checked": true,
-                "checked_on": "2026-11-18",
+                "checked_on": "2026-11-29",
                 "list_undated": false,
                 "out_of_date": null,
                 "from_days": "Monday to Friday",

@@ -65,6 +65,8 @@ public sealed partial class ListingAnswerer(AnswerProfile profile, IChatClient? 
             var fs = Pick(t.FactKeys).ToList();
             if (t.FallbackKeys is { Length: > 0 } fb && t.FactKeys.Length > 0 && !fs.Any(f => f.Key.Equals(t.FactKeys[0], StringComparison.OrdinalIgnoreCase)))
                 fs.AddRange(Pick(fb)); // e.g. no fee figures stored, but the price details give them with their dates
+            if (t.DetailKeys is { Length: > 0 } dk && fs.Any(f => Qualified(f.Value, t.DetailWhen)))
+                fs.AddRange(Pick(dk).Where(f => !fs.Contains(f))); // a seasonal/day price brings the listing's other bands
             if (labels.Count > 0)
             {
                 foreach (var lab in labels)
@@ -118,6 +120,13 @@ public sealed partial class ListingAnswerer(AnswerProfile profile, IChatClient? 
 
     /// <summary>"Pro shop? The club's listing doesn't say. Check with the club." (never "Pro shop:", which reads like a fact)</summary>
     private string Part(string noun) => $"{Cap(noun)}? The {profile.VenueNoun}'s listing doesn't say. Check with the {profile.VenueNoun}.";
+
+    [GeneratedRegex(@"\b(mon|tues?|wed|thur?s?|fri|sat|sun)(day)?s?\b|\bweekdays?\b|\bweekends?\b|\b(winter|summer|spring|autumn|season|seasonal|peak|off[- ]peak)\b|\b(january|february|march|april|may|june|july|august|september|october|november|december)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex DayOrSeason();
+
+    /// <summary>True when a fact value only holds on some days or in one season.</summary>
+    public static bool Qualified(string value, string[]? when) =>
+        when is { Length: > 0 } ? when.Any(w => value.Contains(w, StringComparison.OrdinalIgnoreCase)) : DayOrSeason().IsMatch(value);
 
     private static string Cap(string s) => s.Length == 0 ? s : char.ToUpperInvariant(s[0]) + s[1..];
 

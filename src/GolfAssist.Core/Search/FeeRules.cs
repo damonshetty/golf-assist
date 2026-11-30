@@ -38,6 +38,58 @@ public static class FeeRules
         return a.Count > 0 ? a : second;
     }
 
+    private static readonly System.Text.RegularExpressions.Regex Qualifier = new(
+        @"\b(mon|tues?|wed|thur?s?|fri|sat|sun)(day)?s?\b|\bweekdays?\b|\bweekends?\b|\bwinter\b|\bsummer\b|\bspring\b|\bautumn\b|\bseason|\b(january|february|march|april|may|june|july|august|september|october|november|december)\b|\bpeak\b|\boff[- ]peak\b",
+        System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+    /// <summary>The season of a fee without a trailing price ("November 2026 - February 2027: £155" -> "November 2026 - February 2027"). Null for "Current" or empty.</summary>
+    public static string? SeasonLabel(Fee f)
+    {
+        var s = System.Text.RegularExpressions.Regex.Replace(f.Season ?? "", @"\s*[:,;-]?\s*£\s?\d[\d,]*(\.\d{1,2})?\s*$", "").Trim().TrimEnd(':', ',', ';').Trim();
+        return s.Length == 0 || s.Equals("current", StringComparison.OrdinalIgnoreCase) ? null : s;
+    }
+
+    /// <summary>True when the fee only applies on some days or in one season (its covers or season names a day, weekday/weekend, month or season).</summary>
+    public static bool IsQualified(Fee f) => SeasonLabel(f) != null || (f.Covers != null && Qualifier.IsMatch(f.Covers));
+
+    /// <summary>
+    /// "adult Monday - Friday; November 2026 - February 2027": what the fee covers and when, from the record only.
+    /// Null when the record says neither.
+    /// </summary>
+    public static string? Basis(Fee f)
+    {
+        var covers = f.Covers?.Trim();
+        if (covers != null && System.Text.RegularExpressions.Regex.IsMatch(covers, @"£\s?\d")) covers = null; // a price, not a basis
+        static string N(string x) => System.Text.RegularExpressions.Regex.Replace(x.Replace('\u2013', '-').Replace('\u2014', '-'), @"\s+", " ");
+        var season = SeasonLabel(f);
+        var parts = new[] { string.IsNullOrWhiteSpace(covers) ? null : covers, season }
+            .Where(x => x != null && !(x == season && covers != null && N(covers).Contains(N(season!), StringComparison.OrdinalIgnoreCase))).ToList();
+        return parts.Count == 0 ? null : string.Join("; ", parts);
+    }
+
+    /// <summary>
+    /// The club's other published prices for a course, but only when its quoted current fee is seasonal or day-dependent
+    /// and re-checked (so a winter weekday rate is never shown without the weekend and summer bands the club publishes).
+    /// Null otherwise. Never invents a band: the text is the listing's own price details, unchanged.
+    /// </summary>
+    public static string? OtherBands(Course c, Fee? quoted)
+    {
+        if (quoted == null || string.IsNullOrWhiteSpace(c.FeeDetails) || !IsQualified(quoted)) return null;
+        if (!Rankable(c).Contains(quoted)) return null;
+        var d = System.Text.RegularExpressions.Regex.Replace(c.FeeDetails, @"\s+", " ").Trim();
+        return d.Length == 0 ? null : d.TrimEnd('.') + ".";
+    }
+
+    /// <summary>£ amounts in <see cref="OtherBands"/> for a course (empty unless the bands may be quoted). The groundedness guard accepts these.</summary>
+    public static IEnumerable<decimal> OtherBandAmounts(Course c)
+    {
+        var quoted = Rankable(c).FirstOrDefault(IsQualified);
+        var d = OtherBands(c, quoted);
+        if (d == null) yield break;
+        foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(d, @"£\s?(\d{1,3}(,\d{3})*(\.\d{1,2})?|\d+(\.\d{1,2})?)"))
+            if (decimal.TryParse(m.Groups[1].Value.Replace(",", ""), System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out var v)) yield return v;
+    }
+
     public static string Money(decimal v) => v == Math.Floor(v) ? $"£{v:0}" : $"£{v:0.00}";
 
     /// <summary>What a re-checked fee covers, for prompts and answers. Null when the listing does not say 9 or 18 holes. Never returns "unspecified".</summary>

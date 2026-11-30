@@ -48,6 +48,12 @@ public sealed record Course
     public VisitorPolicy VisitorPolicy { get; init; } = new();
     public string[] Facilities { get; init; } = [];
     public Fee[] Fees { get; init; } = [];
+    /// <summary>
+    /// The club's other published prices, as written on the listing from the club's own price page (weekend, junior,
+    /// later seasons). Read on the same check as the current fee. Quoted only next to a current re-checked fee whose
+    /// basis is seasonal or day-dependent (<see cref="Search.FeeRules.OtherBands"/>); never ranked or filtered.
+    /// </summary>
+    public string? FeeDetails { get; init; }
     public string? LastChecked { get; init; }
     public string? SourceUrl { get; init; }
     public string? SourceType { get; init; }

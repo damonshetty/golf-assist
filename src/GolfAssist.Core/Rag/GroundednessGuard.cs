@@ -55,6 +55,8 @@ public static partial class GroundednessGuard
             if (UntrustedText.Host(c.ListingUrl) is { } lh) hosts.Add(lh);
             if (UntrustedText.Host(c.OfficialUrl) is { } oh) hosts.Add(oh);
             foreach (var f in FeeRules.Rankable(c)) pounds.Add(f.Gbp);
+            // The club's other published bands (weekend, junior, summer), only next to a current seasonal/day fee.
+            foreach (var v in FeeRules.OtherBandAmounts(c)) pounds.Add(v);
         }
         bool HostOk(string u) => UntrustedText.Host(u) is { } h && hosts.Any(a => h == a || h.EndsWith("." + a, StringComparison.Ordinal));
         var bad = new List<string>();
@@ -139,7 +141,8 @@ public static partial class GroundednessGuard
     [GeneratedRegex(@"£\s?(?<n>\d{1,3}(,\d{3})*(\.\d{1,2})?|\d+(\.\d{1,2})?)")] private static partial Regex Pound();
     [GeneratedRegex(@"(?<![\d.,£])(?<n>\d{1,3}(,\d{3})+(\.\d{1,2})?|\d+(\.\d{1,2})?)\s?(pounds?|quid|gbp|sterling)\b", RegexOptions.IgnoreCase)] private static partial Regex WrittenAfter();
     // Interface 1.4: "5 £" / "5£" (amount before the sign, as in French), not "£ 40.00 £ 33.00" price lists.
-    [GeneratedRegex(@"(?<!£\s?)(?<![\d.,])(?<n>\d{1,3}(,\d{3})+(\.\d{1,2})?|\d+(\.\d{1,2})?)\s?£")] private static partial Regex SignAfter();
+    // 30 Nov: nor a year or label number followed by a £ price ("March 2027 £180": the amount is £180, not 2027).
+    [GeneratedRegex(@"(?<!£\s?)(?<![\d.,])(?<n>\d{1,3}(,\d{3})+(\.\d{1,2})?|\d+(\.\d{1,2})?)\s?£(?!\s?\d)")] private static partial Regex SignAfter();
     [GeneratedRegex(@"\b(?<w>(?:(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[\s-](?:one|two|three|four|five|six|seven|eight|nine))?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|(?:a|one|two|three) hundred(?: and [a-z -]+?)?))\s+(pounds?|quid|sterling)\b", RegexOptions.IgnoreCase)] private static partial Regex WordsAmount();
     [GeneratedRegex(@"\ba (fiver|tenner)\b", RegexOptions.IgnoreCase)] private static partial Regex Slang();
     [GeneratedRegex(@"€\s?\d+([.,]\d{1,2})?|\b\d+([.,]\d{1,2})?\s?(€|euros?\b|eur\b|usd\b|dollars?\b)|\b(eur|usd)\s?\d+|\$\s?\d+", RegexOptions.IgnoreCase)] private static partial Regex Foreign();

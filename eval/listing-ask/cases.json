@@ -4,6 +4,7 @@
   "profile": "data/listing-facts/ukgolfmap.answer-profile.json",
   "cases": [
     { "id": "gold-fulneck-fees", "group": "golden", "listing": "20838", "q": "How much is a round?", "status": "Answered", "contains": ["£16", "£21", "£26", "fulneckgolfclub.co.uk/the-course/fulneck-golf-club-green-fees/", "18 Nov 2026"], "cite": true},
+    { "id": "gold-formby-fee-seasonal", "group": "golden", "listing": "20761", "q": "What's the green fee at Formby?", "status": "Answered", "contains": ["£155", "Monday to Friday", "November 2026 - February 2027", "Saturday/Sunday £175", "April-September 2027 £320", "formbygolfclub.co.uk/play/play-formby/"], "cite": true},
     { "id": "gold-fulneck-dress", "group": "golden", "listing": "20838", "q": "Is there a dress code? Can I wear jeans?", "status": "Answered", "contains": ["Collared shirts", "no jeans"], "cite": true},
     { "id": "gold-fulneck-holes", "group": "golden", "listing": "20838", "q": "How many holes is it?", "status": "Answered", "contains": ["Holes: 9"], "cite": true},
     { "id": "gold-liverpool-visitors", "group": "golden", "listing": "19442", "q": "Can visitors play at the weekend?", "status": "Answered", "contains": ["Monday, Tuesday and Friday", "not normally allowed"], "cite": true},

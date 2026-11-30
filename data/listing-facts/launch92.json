@@ -1,7 +1,7 @@
 {
     "meta": {
         "site_name": "UK Golf Map",
-        "generated": "2026-11-29",
+        "generated": "2026-11-30",
         "count": 92
     },
     "listings": [
@@ -1184,21 +1184,21 @@
                     "label": "Green fee from",
                     "value": "£35 (Sunday to Friday, 18 holes, November & December 2026)",
                     "source_url": "https://www.wetherbygolfclub.co.uk/wp-content/uploads/2025/10/Visitors-Pricelist-2026.pdf",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-30"
                 },
                 {
                     "key": "fee_season",
                     "label": "Price list",
                     "value": "November and December 2026",
                     "source_url": "https://www.wetherbygolfclub.co.uk/wp-content/uploads/2025/10/Visitors-Pricelist-2026.pdf",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-30"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor, 18 holes, Sunday to Friday, November & December 2026. 2026 list: January-March £35. April before 1330h £60, after £45. May £68 / £54. June-September £80 before 1330h, £62 1330-1700h, £35 after 1700h. County cards accepted after 1:30pm.",
+                    "value": "The from price is for: Visitor, 18 holes, Sunday to Friday, November & December 2026. 2026 list: January-March £35. April before 1330h £60, after £45. May £68 / £54. June-September £80 before 1330h, £62 1330-1700h, £35 after 1700h. County card discount after 1330h in April, May and October, and 1330h-1700h in June-September.",
                     "source_url": "https://www.wetherbygolfclub.co.uk/wp-content/uploads/2025/10/Visitors-Pricelist-2026.pdf",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-30"
                 },
                 {
                     "key": "access",
@@ -3249,28 +3249,28 @@
                     "label": "Standard visitor green fee",
                     "value": "£30 (Visitors 18 holes weekday, per person, winter 2026-27)",
                     "source_url": "https://www.morecambegolfclub.com/green_fees",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-30"
                 },
                 {
                     "key": "fee",
                     "label": "Twilight",
                     "value": "£25",
                     "source_url": "https://www.morecambegolfclub.com/green_fees",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-30"
                 },
                 {
                     "key": "fee_season",
                     "label": "Price list",
                     "value": "Winter 2026/27 (1 November 2026 – 31 March 2027)",
                     "source_url": "https://www.morecambegolfclub.com/green_fees",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-30"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
                     "value": "The from price is for: Visitors 18 holes weekday, winter (1 Nov 2026 - 31 Mar 2027). Winter weekend £35. Monday special £25. Summer 2026: weekday £40, weekend £45, Monday special £27.50.",
                     "source_url": "https://www.morecambegolfclub.com/green_fees",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-30"
                 },
                 {
                     "key": "access",
@@ -6189,21 +6189,21 @@
                     "label": "Standard visitor green fee",
                     "value": "£20 (Weekday casual visitor, 18 holes, 1st Nov 2026 - 28 Feb 2027)",
                     "source_url": "https://www.birchwoodgolfclub.co.uk/greenfees",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-30"
                 },
                 {
                     "key": "fee_season",
                     "label": "Price list",
                     "value": "1 November 2026 – 28 February 2027",
                     "source_url": "https://www.birchwoodgolfclub.co.uk/greenfees",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-30"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
                     "value": "The from price is for: Weekday casual visitor, 18 holes (1 Nov 2026 - 28 Feb 2027), includes £2 insurance charge. Summer (1 Apr - 30 Sept 2026) £40. March/October £35. All day £50 (summer). With a member £15-£20. Off-peak from £25.",
                     "source_url": "https://www.birchwoodgolfclub.co.uk/greenfees",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-30"
                 },
                 {
                     "key": "access",
@@ -8513,21 +8513,21 @@
                     "label": "Green fee from",
                     "value": "£100",
                     "source_url": "https://www.moortown-golf-club.co.uk/visitors/visitors-green-fees/",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-30"
                 },
                 {
                     "key": "fee_season",
                     "label": "Price list",
                     "value": "November 2026 - February 2027",
                     "source_url": "https://www.moortown-golf-club.co.uk/visitors/visitors-green-fees/",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-30"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
-                    "value": "The from price is for: Visitor who is a member of a UK & Ireland golf club, November 2026 - February 2027. UK&I member rate March £125, April £175, 1-16 May £195, 17 May - 18 Oct £230, 18-31 Oct £195, Nov 2027 - Feb 2028 £125. International / non-UK&I member April - October 2027 £295. County cards midweek from 2pm (max two tee times a day).",
+                    "value": "The from price is for: Visitor who is a member of a UK & Ireland golf club, November 2026 - February 2027. UK&I member rate March £125, April £175, 1-16 May £195, 17 May - 18 Oct £230, 19-31 Oct £195, Nov 2027 - Feb 2028 £125. International / non-UK&I member April - October 2027 £295. County cards midweek from 2pm (max two tee times a day).",
                     "source_url": "https://www.moortown-golf-club.co.uk/visitors/visitors-green-fees/",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-30"
                 },
                 {
                     "key": "access",
@@ -8926,21 +8926,21 @@
                     "label": "Green fee from",
                     "value": "£35",
                     "source_url": "https://www.rvgc.co.uk/visitors/green-fees/",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-30"
                 },
                 {
                     "key": "fee_season",
                     "label": "Price list",
                     "value": "1 November 2026 - 31 March 2027",
                     "source_url": "https://www.rvgc.co.uk/visitors/green-fees/",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-30"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
                     "value": "The from price is for: Visitor, 18 holes, weekday (1 Nov 2026 - 31 Mar 2027). Winter weekends and bank holidays £40. Summer (1 Apr - 31 Oct 2026): weekday 18 holes £50 / day £60. Weekends £60 / £70. County cards accepted.",
                     "source_url": "https://www.rvgc.co.uk/visitors/green-fees/",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-30"
                 },
                 {
                     "key": "access",
@@ -10046,28 +10046,28 @@
                     "label": "Green fee from",
                     "value": "£155 (adult, Monday to Friday, November 2026 - February 2027)",
                     "source_url": "https://www.formbygolfclub.co.uk/play/play-formby/",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-29"
                 },
                 {
                     "key": "fee",
                     "label": "Junior",
                     "value": "£77.50",
                     "source_url": "https://www.formbygolfclub.co.uk/play/play-formby/",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-29"
                 },
                 {
                     "key": "fee_season",
                     "label": "Price list",
                     "value": "November 2026 – February 2027",
                     "source_url": "https://www.formbygolfclub.co.uk/play/play-formby/",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-29"
                 },
                 {
                     "key": "fee_details",
                     "label": "Price details",
                     "value": "The from price is for: adult, Monday to Friday, November 2026 - February 2027. Same period Saturday/Sunday £175. Juniors half price (£77.50 weekday). March 2027 £180 weekday / £205 weekend. April-September 2027 £320 / £350. Winter course work may bring temporary greens, bunker closures or a shorter course.",
                     "source_url": "https://www.formbygolfclub.co.uk/play/play-formby/",
-                    "checked_on": "2026-11-18"
+                    "checked_on": "2026-11-29"
                 },
                 {
                     "key": "access",

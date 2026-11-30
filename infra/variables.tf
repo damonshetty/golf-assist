@@ -151,3 +151,61 @@ variable "enable_subscription_budget" {
   type        = bool
   default     = true
 }
+
+variable "enable_claude_foundry" {
+  description = "Create an optional Microsoft Foundry account in Sweden Central for Claude. Off by default. Do not apply until Damon has a paid PAYG subscription, has accepted the Claude Marketplace offer, and has said yes."
+  type        = bool
+  default     = false
+}
+
+variable "use_claude_chat" {
+  description = "Point the Container App chat provider at AzureFoundryClaude. Off by default so applying enable_claude_foundry alone does not change the live chat model. Requires enable_claude_foundry."
+  type        = bool
+  default     = false
+  validation {
+    condition     = !var.use_claude_chat || var.enable_claude_foundry
+    error_message = "use_claude_chat requires enable_claude_foundry to be true."
+  }
+}
+
+variable "claude_foundry_location" {
+  description = "Azure region for the Claude Foundry account. Europe Global Standard for Claude is Sweden Central only; UK South cannot host Claude."
+  type        = string
+  default     = "swedencentral"
+}
+
+variable "claude_resource_group_name" {
+  description = "Resource group for the optional Sweden Central Foundry account. Separate from the UK South shared group."
+  type        = string
+  default     = "rg-shared-sweden-central"
+}
+
+variable "claude_foundry_account_name" {
+  description = "Microsoft Foundry (AIServices) account name and custom subdomain in Sweden Central."
+  type        = string
+  default     = "aif-shared-swedencentral-damon"
+}
+
+variable "claude_foundry_project_name" {
+  description = "Foundry project under the Sweden Central account."
+  type        = string
+  default     = "ukgolfmap-claude"
+}
+
+variable "claude_model_name" {
+  description = "Claude deployment and model name (Foundry catalog id)."
+  type        = string
+  default     = "claude-haiku-5-5"
+}
+
+variable "claude_model_version" {
+  description = "Foundry Claude model version. 1 is hosted on Anthropic infrastructure (the Europe Global Standard listing for Haiku 5.5)."
+  type        = string
+  default     = "1"
+}
+
+variable "claude_chat_capacity" {
+  description = "Claude Global Standard capacity in thousands of tokens per minute."
+  type        = number
+  default     = 10
+}

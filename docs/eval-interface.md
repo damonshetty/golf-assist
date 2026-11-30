@@ -37,7 +37,7 @@ dotnet run --project src/GolfAssist.Api --no-launch-profile --urls http://127.0.
 | `GolfAssist__RateLimit__GlobalPerDay` | `2000` | All clients per window (cost cap). |
 | `GolfAssist__RateLimit__WindowSeconds` | `86400` | Window length; set e.g. `60` to test limit recovery quickly. |
 | `ASPNETCORE_ENVIRONMENT=Ollama` | off | Loads `appsettings.Ollama.json`: chat + embeddings through Ollama at `http://localhost:11434`. |
-| `GolfAssist__Ai__ChatProvider` | `None` | `None` (grounded only), `Ollama`, `AzureOpenAI` (local mock until `AzureLive`; see `docs/azure-openai.md`). |
+| `GolfAssist__Ai__ChatProvider` | `None` | `None` (grounded only), `Ollama`, `AzureOpenAI` (local mock until `AzureLive`; see `docs/azure-openai.md`), `AzureFoundryClaude` (local mock until `AzureLive`; see `docs/azure-foundry-claude.md`). |
 | `GolfAssist__Ai__EmbeddingProvider` | `Local` | `Local` (deterministic hashing) or `Ollama`. |
 | `GolfAssist__Ai__OllamaChatModel` | `qwen2.5:3b` | Any pulled Ollama model. The box currently has `qwen2.5:1.5b` pulled. |
 | `GolfAssist__Ai__OllamaEmbeddingModel` | `nomic-embed-text` | |

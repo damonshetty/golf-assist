@@ -36,3 +36,10 @@ After import, run `terraform plan` (only when Damon has said yes) and expect dri
 Do **not** import or apply the site resource group `rg-ukgolfmap-uk-south`, Container Apps, Search, Service Bus, or Key Vault — those have not been created.
 
 The OpenAI-compatible inference endpoint is `https://aif-shared-uksouth-damon.services.ai.azure.com/` (`/openai/v1/` for chat and embeddings). Global Standard was used because UK South regional quota was insufficient and Data Zone was unsupported.
+
+## Optional Sweden Central Claude account
+
+`enable_claude_foundry` defaults to **false**. Do not plan or apply it until the Free Trial has been converted to
+paid pay-as-you-go, Damon has accepted the Claude Marketplace offer, and he has said yes. That apply creates a new
+resource group and Foundry account; it is not an import of something that already exists. Leave `use_claude_chat`
+false until the comparison eval has been reviewed, so the Container App keeps `gpt-4.1-mini`.

@@ -10,7 +10,7 @@ namespace GolfAssist.Core.Events;
 /// (emails, phone-like digit runs and the inward half of postcodes are removed).
 /// </summary>
 public sealed record ActivityEvent(
-    DateTimeOffset At, string Kind, string? Text, double LatencyMs, int ResultCount, string? Mode, int? Rating, string? AnswerId);
+    DateTimeOffset At, string Kind, string? Text, double LatencyMs, int ResultCount, string? Mode, int? Rating, string? AnswerId, string? ModelId = null);
 
 public static class EventKinds
 {
@@ -80,13 +80,16 @@ public static partial class Anonymiser
 
 public sealed record HourCount(DateTimeOffset Hour, int Questions);
 
+public sealed record ModelCount(string ModelId, int Questions);
+
 public sealed record ActivityAggregates(
     DateTimeOffset From, DateTimeOffset To, int Events, IReadOnlyList<HourCount> QuestionsPerHour,
-    double? LatencyP50Ms, double? LatencyP95Ms, int RatingsUp, int RatingsDown, double? RatingRatio);
+    double? LatencyP50Ms, double? LatencyP95Ms, int RatingsUp, int RatingsDown, double? RatingRatio,
+    string? CurrentModel = null, IReadOnlyList<ModelCount>? QuestionsByModel = null);
 
 public static class ActivityAggregator
 {
-    public static ActivityAggregates Compute(IEnumerable<ActivityEvent> events, DateTimeOffset now, int hours = 24)
+    public static ActivityAggregates Compute(IEnumerable<ActivityEvent> events, DateTimeOffset now, int hours = 24, string? currentModel = null)
     {
         var from = new DateTimeOffset(now.Year, now.Month, now.Day, now.Hour, 0, 0, now.Offset).AddHours(-(hours - 1));
         var list = events.Where(e => e.At >= from && e.At <= now).ToList();
@@ -95,8 +98,15 @@ public static class ActivityAggregator
             .Select(h => new HourCount(h, questions.Count(e => e.At >= h && e.At < h.AddHours(1)))).ToList();
         var lat = questions.Select(e => e.LatencyMs).OrderBy(x => x).ToList();
         int up = list.Count(e => e.Kind == EventKinds.Rating && e.Rating > 0), down = list.Count(e => e.Kind == EventKinds.Rating && e.Rating < 0);
+        var byModel = questions
+            .GroupBy(e => string.IsNullOrWhiteSpace(e.ModelId) ? "(none)" : e.ModelId)
+            .OrderByDescending(g => g.Count())
+            .ThenBy(g => g.Key, StringComparer.Ordinal)
+            .Select(g => new ModelCount(g.Key, g.Count()))
+            .ToList();
         return new(from, now, list.Count, perHour, Percentile(lat, 0.50), Percentile(lat, 0.95), up, down,
-            up + down == 0 ? null : Math.Round((double)up / (up + down), 3));
+            up + down == 0 ? null : Math.Round((double)up / (up + down), 3),
+            currentModel, byModel);
     }
 
     /// <summary>Nearest-rank percentile.</summary>

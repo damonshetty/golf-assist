@@ -78,6 +78,16 @@ public static class ServiceCollectionExtensions
                         : chat;
                 });
                 break;
+            case "AzureFoundryClaude":
+                if (o.Ai.AzureLive) RequireAzure("Azure Foundry Claude chat");
+                services.AddSingleton<IChatClient>(_ =>
+                {
+                    IChatClient chat = FoundryClaudeFactory.Chat(o.Ai);
+                    return o.Ai.AzureLive && o.Ai.ModelBreakerFailures > 0
+                        ? new CircuitBreakerChatClient(chat, o.Ai.ModelBreakerFailures, TimeSpan.FromSeconds(o.Ai.ModelBreakerOpenSeconds))
+                        : chat;
+                });
+                break;
         }
         services.AddSingleton(sp => new AnswerService(
             sp.GetRequiredService<CourseStore>(), sp.GetRequiredService<CourseSearchService>(), sp.GetRequiredService<CourseIndex>(),

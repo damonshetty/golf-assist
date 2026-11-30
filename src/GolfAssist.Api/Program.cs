@@ -230,7 +230,7 @@ api.MapPost("/ask", async (AskRequest req, AnswerService answers, IEventStream e
     http.Items["slo.abstained"] = r.Abstained;
     http.Items["slo.invented"] = answers.InventedFeesIn(r);
     if (evalRun == null) // eval runs are kept out of the activity stream / analytics
-        await Publish(events, EventKinds.Ask, req.Question, sw.Elapsed.TotalMilliseconds, r.Citations.Count, r.Mode, null, id);
+        await Publish(events, EventKinds.Ask, req.Question, sw.Elapsed.TotalMilliseconds, r.Citations.Count, r.Mode, null, id, r.ModelId);
     return Results.Ok(new AskApiResponse(id, r) { TraceId = http.Items["trace_id"] as string ?? "" });
 });
 async Task<IResult> ListingAsk(string id, GolfAssist.Api.ListingAskRequest req, GolfAssist.Api.ListingAskService svc, CancellationToken ct)
@@ -261,8 +261,8 @@ api.MapPost("/feedback", async (FeedbackRequest req, IEventStream events) =>
 });
 
 // Activity dashboard (off unless GolfAssist:Events:Enabled = true; demos only)
-app.MapGet("/api/activity/aggregates", (IEventStream s, IEventReader r, TimeProvider t, [FromQuery] int? hours) =>
-    !s.Enabled ? Results.NotFound() : Results.Ok(ActivityAggregator.Compute(r.Since(t.GetUtcNow().AddDays(-2)), t.GetUtcNow(), Math.Clamp(hours ?? 24, 1, 48))));
+app.MapGet("/api/activity/aggregates", (IEventStream s, IEventReader r, TimeProvider t, AnswerService answers, [FromQuery] int? hours) =>
+    !s.Enabled ? Results.NotFound() : Results.Ok(ActivityAggregator.Compute(r.Since(t.GetUtcNow().AddDays(-2)), t.GetUtcNow(), Math.Clamp(hours ?? 24, 1, 48), answers.ChatModelId)));
 app.MapGet("/dashboard", (IEventStream s, IWebHostEnvironment env) =>
     !s.Enabled ? Results.NotFound() : Results.File(Path.Combine(env.WebRootPath ?? Path.Combine(AppContext.BaseDirectory, "wwwroot"), "dashboard.html"), "text/html"));
 
@@ -363,10 +363,10 @@ static string OpsLoginPage(string? error = null) =>
     + (error == null ? "" : "<p>" + System.Net.WebUtility.HtmlEncode(error) + "</p>")
     + "<form method=post action=/ops/login><label>Token <input name=token type=password autocomplete=current-password></label> <button>Sign in</button></form>";
 
-static async Task Publish(IEventStream s, string kind, string? text, double ms, int n, string? mode, int? rating, string? answerId)
+static async Task Publish(IEventStream s, string kind, string? text, double ms, int n, string? mode, int? rating, string? answerId, string? modelId = null)
 {
     if (!s.Enabled) return;
-    try { await s.PublishAsync(new GolfAssist.Core.Events.ActivityEvent(DateTimeOffset.UtcNow, kind, Anonymiser.Scrub(text), Math.Round(ms, 1), n, mode, rating, answerId)); }
+    try { await s.PublishAsync(new GolfAssist.Core.Events.ActivityEvent(DateTimeOffset.UtcNow, kind, Anonymiser.Scrub(text), Math.Round(ms, 1), n, mode, rating, answerId, modelId)); }
     catch { /* activity streaming must never break a visitor's request */ }
 }
 

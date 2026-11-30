@@ -14,3 +14,5 @@ openai_chat_capacity        = 10 # set to the portal TPM / 1000 if it is 20
 openai_embedding_capacity   = 10
 auto_stop_threshold_percent = 100
 enable_event_hubs           = false
+enable_claude_foundry       = false
+use_claude_chat             = false

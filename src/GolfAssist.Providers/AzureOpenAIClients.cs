@@ -56,39 +56,8 @@ public sealed class MockAzureChatClient(string deployment) : IChatClient
 {
     private readonly ChatClientMetadata _meta = new("azure-openai-mock", null, deployment);
 
-    public Task<ChatResponse> GetResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        var user = messages.LastOrDefault(m => m.Role == ChatRole.User)?.Text ?? "";
-        var answer = new StringBuilder();
-        var ids = new List<int>();
-        var marker = user.IndexOf("Records:", StringComparison.Ordinal);
-        if (marker >= 0)
-        {
-            try
-            {
-                using var doc = JsonDocument.Parse(user[(marker + "Records:".Length)..].Trim());
-                foreach (var rec in doc.RootElement.EnumerateArray())
-                {
-                    if (rec.TryGetProperty("id", out var id) && id.TryGetInt32(out var n)) ids.Add(n);
-                    var name = rec.TryGetProperty("name", out var nm) ? nm.GetString() : "A course";
-                    decimal? fee = null;
-                    if (rec.TryGetProperty("rechecked_fees", out var fees) && fees.ValueKind == JsonValueKind.Array)
-                        foreach (var f in fees.EnumerateArray())
-                            if (f.TryGetProperty("gbp", out var g) && g.TryGetDecimal(out var gbp)) { fee = gbp; break; }
-                    answer.Append(name).Append(fee is { } v ? $" green fee £{v:0.##}." : " fee unknown, check with the club.");
-                }
-            }
-            catch (JsonException) { /* the service treats a bad model reply as unavailable and uses the grounded answer */ }
-        }
-        var text = answer.Length == 0 ? "Unknown." : answer.ToString().Trim();
-        var json = JsonSerializer.Serialize(new { answer = text, citations = ids });
-        var response = new ChatResponse(new ChatMessage(ChatRole.Assistant, json))
-        {
-            ModelId = deployment,
-            Usage = new UsageDetails { InputTokenCount = user.Length / 4, OutputTokenCount = json.Length / 4 },
-        };
-        return Task.FromResult(response);
-    }
+    public Task<ChatResponse> GetResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default) =>
+        Task.FromResult(MockGroundedChat.Reply(messages, deployment));
 
     public IAsyncEnumerable<ChatResponseUpdate> GetStreamingResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default) =>
         throw new NotSupportedException("The Azure mock does not stream.");

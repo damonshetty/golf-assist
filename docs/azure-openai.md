@@ -76,3 +76,10 @@ Prices for the cost line on each answer are `GolfAssist__Ai__PriceGbpPer1MInput`
 0 until someone sets them from the Azure price sheet. They are not a bill.
 
 Service Bus, AI Search and Event Hubs are still config-only. This switch does not turn those on.
+
+## Foundry Claude (optional chat switch)
+
+A second chat provider, `AzureFoundryClaude`, can sit beside this Azure OpenAI path. Embeddings stay on
+`text-embedding-3-small`. The default model remains `gpt-4.1-mini`. With `AzureLive` false it is a local mock
+and costs nothing. Going live needs a paid PAYG subscription, a Marketplace offer Damon accepts himself, and a
+Sweden Central Foundry account — not the existing UK South one. See `docs/azure-foundry-claude.md`.

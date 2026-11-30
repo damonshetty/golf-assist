@@ -25,7 +25,10 @@
   <div class="card">p50 latency<b id="p50">–</b></div>
   <div class="card">p95 latency<b id="p95">–</b></div>
   <div class="card">Helpful ratio<b id="ratio">–</b><span class="muted" id="votes"></span></div>
+  <div class="card">Current model<b id="model" style="font-size:1rem;word-break:break-word">–</b></div>
 </div>
+<h2 class="muted">Questions by model (24 h)</h2>
+<div class="cards" id="byModel"></div>
 <h2 class="muted">Questions per hour</h2>
 <div class="bars" id="bars"></div>
 <script>
@@ -40,6 +43,19 @@ async function load() {
   document.getElementById('p95').textContent = a.latency_p95_ms == null ? '–' : a.latency_p95_ms + ' ms';
   document.getElementById('ratio').textContent = a.rating_ratio == null ? '–' : Math.round(a.rating_ratio * 100) + '%';
   document.getElementById('votes').textContent = ' ' + a.ratings_up + ' up / ' + a.ratings_down + ' down';
+  document.getElementById('model').textContent = a.current_model || '(none)';
+  const by = document.getElementById('byModel'); by.textContent = '';
+  (a.questions_by_model || []).forEach(row => {
+    const d = document.createElement('div'); d.className = 'card';
+    d.innerHTML = '<span class="muted"></span><b></b>';
+    d.querySelector('span').textContent = row.model_id;
+    d.querySelector('b').textContent = row.questions;
+    by.appendChild(d);
+  });
+  if (!(a.questions_by_model || []).length) {
+    const d = document.createElement('div'); d.className = 'muted'; d.textContent = 'No questions in this window.';
+    by.appendChild(d);
+  }
   const bars = document.getElementById('bars'); bars.textContent = '';
   hours.forEach((h, i) => {
     const d = document.createElement('div'); d.className = 'bar';

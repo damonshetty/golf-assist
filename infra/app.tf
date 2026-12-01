@@ -43,6 +43,32 @@ resource "azurerm_container_app" "api" {
     min_replicas = 0
     max_replicas = 2
 
+    # Defining a cron rule replaces the platform's implicit HTTP rule, so the
+    # HTTP rule is repeated here. Ten concurrent requests is Azure's default.
+    # The replica count is the higher of the rules, then clamped to min and max.
+    # Outside 07:00-23:00 London the cron rule asks for 0 and HTTP can still wake one replica.
+    dynamic "custom_scale_rule" {
+      for_each = var.daytime_warm ? [1] : []
+      content {
+        name             = "daytime"
+        custom_rule_type = "cron"
+        metadata = {
+          timezone        = "Europe/London"
+          start           = "0 7 * * *"
+          end             = "0 23 * * *"
+          desiredReplicas = "1"
+        }
+      }
+    }
+
+    dynamic "http_scale_rule" {
+      for_each = var.daytime_warm ? [1] : []
+      content {
+        name                = "http"
+        concurrent_requests = "10"
+      }
+    }
+
     container {
       name   = "api"
       image  = var.container_image

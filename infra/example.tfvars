@@ -14,3 +14,7 @@ openai_chat_capacity        = 10 # set to the portal TPM / 1000 if it is 20
 openai_embedding_capacity   = 10
 auto_stop_threshold_percent = 100
 enable_event_hubs           = false
+# Daytime only: 1 replica from 07:00 to 23:00 Europe/London, and zero overnight.
+# Off by default so an apply without this flag changes nothing on the app.
+# Do not terraform-apply the live site stack until it has been imported (see IMPORT.md).
+# daytime_warm              = true

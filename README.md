@@ -179,7 +179,7 @@ python3 tools/eval/compare_baseline.py eval/results/ci.json   # the CI quality g
 
 ## Infrastructure (Terraform, validate only)
 
-`infra/` defines Container Apps (Consumption, 0–2 replicas), AI Search Free, the existing Foundry account (Global Standard gpt-4.1-mini + text-embedding-3-small), Service Bus Basic with `course-reindex` and `report-change` queues (max delivery 5, dead-lettering on expiry), optional Event Hubs (`enable_event_hubs`, default off), App Insights + Log Analytics (daily cap), Key Vault (RBAC), a user-assigned managed identity with least-privilege roles, and the budget with alerts and the configurable switch-off. CI runs `terraform fmt -check` and `terraform validate`; nothing is applied.
+`infra/` defines Container Apps (Consumption, 0–2 replicas, with an optional `daytime_warm` cron rule that defaults off; see [docs/azure-keep-warm.md](docs/azure-keep-warm.md)), AI Search Free, the existing Foundry account (Global Standard gpt-4.1-mini + text-embedding-3-small), Service Bus Basic with `course-reindex` and `report-change` queues (max delivery 5, dead-lettering on expiry), optional Event Hubs (`enable_event_hubs`, default off), App Insights + Log Analytics (daily cap), Key Vault (RBAC), a user-assigned managed identity with least-privilege roles, and the budget with alerts and the configurable switch-off. CI runs `terraform fmt -check`, `terraform validate`, and `terraform test` (a mock plan); nothing is applied.
 
 ## Data credit
 

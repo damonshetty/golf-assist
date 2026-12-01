@@ -60,6 +60,10 @@ jobs:
       - run: terraform fmt -check -recursive
       - run: terraform init -backend=false -input=false
       - run: terraform validate
+      # terraform plan against Azure needs a login and imported state.
+      # terraform test plans with a mock provider instead, so CI stays logged out.
+      - name: Plan with a mock provider
+        run: terraform test
 
   terraform-validate-private-demo:
     runs-on: ubuntu-latest

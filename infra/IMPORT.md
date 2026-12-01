@@ -36,3 +36,7 @@ After import, run `terraform plan` (only when Damon has said yes) and expect dri
 Do **not** import or apply the site resource group `rg-ukgolfmap-uk-south`, Container Apps, Search, Service Bus, or Key Vault — those have not been created.
 
 The OpenAI-compatible inference endpoint is `https://aif-shared-uksouth-damon.services.ai.azure.com/` (`/openai/v1/` for chat and embeddings). Global Standard was used because UK South regional quota was insufficient and Data Zone was unsupported.
+
+## Optional daytime keep-warm
+
+`daytime_warm` defaults to **false**. Applying this stack unchanged does not add a scale rule, so the app stays at minimum 0 and maximum 2 with Azure's implicit HTTP rule. Do not import or apply the site Container App until Damon has said yes. To turn the 07:00–23:00 London rule on for the live app, use the Cloud Shell steps in [docs/azure-keep-warm.md](../docs/azure-keep-warm.md) rather than applying the whole site stack.

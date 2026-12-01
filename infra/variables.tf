@@ -151,3 +151,9 @@ variable "enable_subscription_budget" {
   type        = bool
   default     = true
 }
+
+variable "daytime_warm" {
+  type        = bool
+  description = "When true, ca-golf-assist keeps one replica from 07:00 to 23:00 Europe/London and can scale to zero overnight. Off by default, so applying this stack unchanged leaves scale-to-zero in place. Does not change max_replicas (2)."
+  default     = false
+}

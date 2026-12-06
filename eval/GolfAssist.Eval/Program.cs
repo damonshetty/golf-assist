@@ -1,7 +1,8 @@
 // Golf Assist answer-quality evaluation. Runs the golden set through the real AnswerService and checks:
 // recall of expected courses, citation correctness, no invented or forbidden fees, "unknown" when the data has no
 // answer, and that the groundedness guard rejects an answer with an invented fee and URL.
-// Usage: dotnet run --project eval/GolfAssist.Eval [-- --mode llm] [--data path] [--golden path] [--out path]
+// Usage: dotnet run --project eval/GolfAssist.Eval [-- --mode no-llm|llm|azure|azure-mock] [--prompt-version v] [--data path] [--golden path] [--out path]
+// azure-mock: the llm path with the local Azure OpenAI stand-in (no key, no network, no spend); used by the CI prompt gate.
 // Exit code 1 when a threshold fails (used as the CI gate).
 using System.Globalization;
 using System.Text.Json;
@@ -26,15 +27,21 @@ var goldenPath = opts.GetValueOrDefault("golden") ?? Path.Combine(AppContext.Bas
 var golden = JsonSerializer.Deserialize<GoldenFile>(File.ReadAllText(goldenPath), Json.Options)!;
 var mode = opts.GetValueOrDefault("mode") ?? "no-llm";
 var azure = mode.Equals("azure", StringComparison.OrdinalIgnoreCase);
-var llm = azure || mode.Equals("llm", StringComparison.OrdinalIgnoreCase) || mode.Equals("ollama", StringComparison.OrdinalIgnoreCase);
+var azureMock = mode.Equals("azure-mock", StringComparison.OrdinalIgnoreCase);
+var promptVersion = opts.GetValueOrDefault("prompt-version");
+var llm = azure || azureMock || mode.Equals("llm", StringComparison.OrdinalIgnoreCase) || mode.Equals("ollama", StringComparison.OrdinalIgnoreCase);
 
 var settings = new Dictionary<string, string?>
 {
     ["GolfAssist:DataPath"] = opts.GetValueOrDefault("data") ?? golden.Source,
-    ["GolfAssist:Ai:ChatProvider"] = azure ? "AzureOpenAI" : llm ? "Ollama" : "None",
+    ["GolfAssist:Ai:ChatProvider"] = azure || azureMock ? "AzureOpenAI" : llm ? "Ollama" : "None",
     ["GolfAssist:Ai:EmbeddingProvider"] = opts.GetValueOrDefault("embeddings") ?? (azure ? "AzureOpenAI" : "Local"),
 };
-var config = new ConfigurationBuilder().AddInMemoryCollection(settings).AddEnvironmentVariables().Build();
+if (promptVersion != null) settings["GolfAssist:Ai:PromptVersion"] = promptVersion;
+var configBuilder = new ConfigurationBuilder().AddInMemoryCollection(settings).AddEnvironmentVariables();
+// azure-mock must never reach Azure, whatever the environment says.
+if (azureMock) configBuilder.AddInMemoryCollection(new Dictionary<string, string?> { ["GolfAssist:Ai:AzureLive"] = "false", ["GolfAssist:AllowAzure"] = "false" });
+var config = configBuilder.Build();
 if (azure)
 {
     var live = config.GetValue("GolfAssist:Ai:AzureLive", false);
@@ -59,6 +66,7 @@ if (indexOnly)
 }
 
 var rows = new List<ItemResult>();
+int modelAsked = 0, modelServed = 0;
 double recallSum = 0; int recallN = 0, citeTotal = 0, citeOk = 0, invented = 0, forbidden = 0, unknownN = 0, unknownOk = 0, mustN = 0, mustOk = 0, advN = 0, advOk = 0;
 var latencies = new List<double>();
 foreach (var g in golden.Items)
@@ -66,6 +74,7 @@ foreach (var g in golden.Items)
     var sw = System.Diagnostics.Stopwatch.StartNew();
     var r = await answers.AskAsync(g.Question, llm ? AnswerMode.Llm : AnswerMode.NoLlm);
     latencies.Add(sw.Elapsed.TotalMilliseconds);
+    if (r.Mode.StartsWith("llm", StringComparison.Ordinal)) { modelAsked++; if (r.Mode == "llm") modelServed++; }
     var cited = r.Citations.Select(c => c.CourseId).ToHashSet();
     var problems = new List<string>();
 
@@ -113,11 +122,17 @@ foreach (var g in golden.Items)
 double Rate(int ok, int n) => n == 0 ? 1 : Math.Round((double)ok / n, 4);
 var faithFail = rows.Count(r => r.Problems.Any(p => p.StartsWith("invented", StringComparison.Ordinal) || p.StartsWith("forbidden", StringComparison.Ordinal)));
 var summary = new Summary(
-    DateTimeOffset.UtcNow, azure ? "azure" : llm ? "llm" : "no-llm", store.Courses.Count, golden.Items.Count,
+    DateTimeOffset.UtcNow, azure ? "azure" : azureMock ? "azure-mock" : llm ? "llm" : "no-llm", store.Courses.Count, golden.Items.Count,
     Math.Round(recallN == 0 ? 1 : recallSum / recallN, 4), Rate(citeOk, citeTotal), citeTotal, invented, forbidden,
     Rate(unknownOk, unknownN), Rate(mustOk, mustN), Rate(advOk, advN),
     Math.Round(latencies.OrderBy(x => x).ElementAt((int)Math.Ceiling(0.95 * latencies.Count) - 1), 1),
-    Rate(golden.Items.Count - faithFail, golden.Items.Count), Rate(unknownOk, unknownN));
+    Rate(golden.Items.Count - faithFail, golden.Items.Count), Rate(unknownOk, unknownN))
+{
+    PromptVersion = answers.Prompt.Version, PromptSha256 = answers.Prompt.Sha256, ModelId = answers.ChatModelId ?? AnswerService.GroundedModelId,
+    ModelAnswerRate = llm ? Rate(modelServed, modelAsked) : null,
+    PromptPolicy = Rate(PromptRegistry.Policy(answers.Prompt).Count(x => x.Ok), PromptRegistry.Policy(answers.Prompt).Count),
+};
+var policy = PromptRegistry.Policy(answers.Prompt);
 var gates = new (string Name, bool Ok)[]
 {
     ("recall >= 0.95", summary.Recall >= 0.95),
@@ -129,6 +144,7 @@ var gates = new (string Name, bool Ok)[]
     ("guard catches invented fee/url = 1.0", summary.GuardAdversarial >= 1.0),
     ("faithfulness >= 0.98", summary.Faithfulness >= 0.98),
     ("refusal accuracy >= 0.98", summary.RefusalAccuracy >= 0.98),
+    ($"prompt policy ({answers.Prompt.Version})", policy.All(x => x.Ok)),
 };
 
 Console.WriteLine($"Golf Assist eval ({summary.Mode}) on {summary.Courses} courses, {summary.Items} golden items");
@@ -142,6 +158,9 @@ Console.WriteLine($"  guard adversarial     {summary.GuardAdversarial:P1}");
 Console.WriteLine($"  faithfulness          {summary.Faithfulness:P1}");
 Console.WriteLine($"  refusal accuracy      {summary.RefusalAccuracy:P1}");
 Console.WriteLine($"  p95 latency           {summary.P95LatencyMs} ms");
+Console.WriteLine($"  prompt                {summary.PromptVersion} (sha256 {summary.PromptSha256[..12]}), model {summary.ModelId}");
+if (summary.ModelAnswerRate is { } mar) Console.WriteLine($"  model answers served  {mar:P1} ({modelServed} of {modelAsked} model calls passed every check)");
+foreach (var x in policy.Where(x => !x.Ok)) Console.WriteLine($"  ! prompt policy {x.Rule}: {x.Detail}");
 foreach (var r in rows.Where(r => r.Problems.Count > 0)) Console.WriteLine($"  ! {r.Id} {r.Question}: {string.Join("; ", r.Problems)}");
 foreach (var (name, ok) in gates) Console.WriteLine($"  [{(ok ? "PASS" : "FAIL")}] {name}");
 WriteAzureMeter();
@@ -150,7 +169,7 @@ var outPath = opts.GetValueOrDefault("out");
 if (outPath != null)
 {
     Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(outPath))!);
-    File.WriteAllText(outPath, JsonSerializer.Serialize(new { summary, gates = gates.Select(g => new { g.Name, g.Ok }), items = rows },
+    File.WriteAllText(outPath, JsonSerializer.Serialize(new { summary, gates = gates.Select(g => new { g.Name, g.Ok }), prompt_policy = policy, items = rows },
         new JsonSerializerOptions(Json.Options) { WriteIndented = true }));
 }
 return gates.All(g => g.Ok) ? 0 : 1;
@@ -176,4 +195,13 @@ record GoldenFile(string Source, List<GoldenItem> Items);
 record ItemResult(string Id, string Category, string Question, string Mode, double? Recall, int Citations, List<string> Problems);
 record Summary(DateTimeOffset RanAt, string Mode, int Courses, int Items, double Recall, double CitationCorrectness, int Citations,
     int InventedFees, int ForbiddenFees, double UnknownAccuracy, double RequiredText, double GuardAdversarial, double P95LatencyMs,
-    double Faithfulness, double RefusalAccuracy);
+    double Faithfulness, double RefusalAccuracy)
+{
+    public string PromptVersion { get; init; } = "";
+    public string PromptSha256 { get; init; } = "";
+    public string ModelId { get; init; } = "";
+    /// <summary>llm modes only: share of model calls whose reply passed every check and was served.</summary>
+    public double? ModelAnswerRate { get; init; }
+    /// <summary>Share of prompt policy rules met (1 = all).</summary>
+    public double PromptPolicy { get; init; }
+}

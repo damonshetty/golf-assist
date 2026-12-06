@@ -14,4 +14,9 @@
     <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.15" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Versioned model prompts and settings (see src/GolfAssist.Core/Prompts/README.md). -->
+    <EmbeddedResource Include="Prompts\*.json" LogicalName="GolfAssist.Core.Prompts.%(Filename)%(Extension)" />
+  </ItemGroup>
+
 </Project>

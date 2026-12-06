@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Golf Assist: ask (demo)</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; color: #0b0c0c; background: #f6f8f5; }
+  main { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 .25rem; }
+  .muted { color: #505a5f; font-size: .9rem; }
+  label { display: block; font-weight: 700; margin: 1rem 0 .25rem; }
+  input[type=text] { width: 100%; box-sizing: border-box; font: inherit; padding: .5rem; border: 2px solid #0b0c0c; }
+  input[type=text]:focus, button:focus, summary:focus, a:focus { outline: 3px solid #ffdd00; outline-offset: 0; }
+  .row { display: flex; gap: 1rem; align-items: center; margin-top: .75rem; flex-wrap: wrap; }
+  button { font: inherit; font-weight: 700; padding: .5rem 1rem; color: #fff; background: #00703c; border: 0; box-shadow: 0 2px 0 #002d18; cursor: pointer; }
+  #answer { white-space: pre-line; background: #fff; border-left: 5px solid #00703c; padding: .75rem 1rem; margin-top: 1.25rem; }
+  #error { color: #d4351c; font-weight: 700; }
+  details { background: #fff; border: 1px solid #b1b4b6; margin-top: 1rem; padding: .5rem 1rem; }
+  summary { cursor: pointer; font-weight: 700; color: #1d70b8; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; margin: .75rem 0; }
+  dt { font-weight: 700; } dd { margin: 0; overflow-wrap: anywhere; }
+  ul { padding-left: 1.25rem; }
+  code { font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ask Golf Assist</h1>
+  <p class="muted">Demo page. Answers come only from courses checked on the clubs' own websites. Always check with the club before you go.</p>
+  <form id="ask-form">
+    <label for="q">Your question</label>
+    <input type="text" id="q" name="q" maxlength="300" autocomplete="off" required placeholder="e.g. visitor-friendly courses near Wigan under £40">
+    <div class="row">
+      <label class="muted" style="font-weight:400;margin:0"><input type="checkbox" id="llm"> Let the AI model write the summary</label>
+      <button type="submit">Ask</button>
+    </div>
+  </form>
+  <p id="error" role="alert" hidden></p>
+  <div id="result" hidden aria-live="polite">
+    <div id="answer"></div>
+    <details id="about-answer">
+      <summary>About this answer</summary>
+      <dl>
+        <dt>How it was made</dt><dd id="about-how"></dd>
+        <dt>Model</dt><dd id="about-model"></dd>
+        <dt>Prompt version</dt><dd id="about-prompt"></dd>
+        <dt>Model settings</dt><dd id="about-settings"></dd>
+        <dt>Facts checked</dt><dd id="about-checked"></dd>
+        <dt>Data export</dt><dd id="about-export"></dd>
+        <dt>Safety check</dt><dd id="about-guard"></dd>
+      </dl>
+      <p><strong>Sources</strong></p>
+      <ul id="about-sources"></ul>
+    </details>
+  </div>
+</main>
+<script>
+// Every value from the API is written with textContent; links are added only for https URLs. No HTML from the API is rendered.
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var set = function (id, text) { $(id).textContent = text == null || text === "" ? "Not stated" : String(text); };
+  var guardText = { passed: "Passed", fell_back: "The model's reply failed a check, so a rules-based answer was served", failed: "Failed" };
+  function render(j) {
+    var a = j.about || {};
+    $("answer").textContent = j.response && j.response.answer || "";
+    set("about-how", a.how_made);
+    set("about-model", a.model_id === "grounded-composer" ? "None (rules only)" : a.model_id);
+    set("about-prompt", a.prompt_version ? a.prompt_version + " (" + String(a.prompt_sha256 || "").slice(0, 12) + ")" : "");
+    var s = a.model_settings;
+    set("about-settings", s ? "temperature " + s.temperature + ", up to " + s.max_output_tokens + " output tokens, " + s.max_records + " records, " + s.response_format + " reply" : "No model call");
+    set("about-checked", a.oldest_check ? (a.oldest_check === a.newest_check ? a.oldest_check : a.oldest_check + " to " + a.newest_check) : "");
+    set("about-export", a.data_generated_on);
+    set("about-guard", guardText[a.guard_verdict] || a.guard_verdict);
+    var ul = $("about-sources"); ul.textContent = "";
+    (a.sources || []).forEach(function (src) {
+      var li = document.createElement("li");
+      var url = src.official_url && /^https:\/\//i.test(src.official_url) ? src.official_url : null;
+      var name = document.createElement(url ? "a" : "span");
+      name.textContent = src.name;
+      if (url) { name.setAttribute("href", url); name.setAttribute("rel", "noopener nofollow"); }
+      li.appendChild(name);
+      li.appendChild(document.createTextNode(" (club's own site), checked " + (src.checked_on || "date not stated")));
+      ul.appendChild(li);
+    });
+    if (!ul.children.length) { var li = document.createElement("li"); li.textContent = "No course records were used."; ul.appendChild(li); }
+    $("result").hidden = false;
+  }
+  $("ask-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    $("error").hidden = true;
+    fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: $("q").value, mode: $("llm").checked ? "llm" : "no-llm" }) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Request failed"); return j; }); })
+      .then(render)
+      .catch(function (err) { $("error").textContent = err.message; $("error").hidden = false; });
+  });
+})();
+</script>
+</body>
+</html>

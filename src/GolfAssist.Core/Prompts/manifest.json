@@ -1,0 +1,7 @@
+{
+  "_comment": "Locked hashes of released prompt versions (prompt text + model settings). A released file never changes: copy it to a new version instead. Tests fail if a file and its lock disagree, or a file has no lock.",
+  "locked_sha256": {
+    "answer-2026-11-17.3": "c56adbaee841a0eb59b6ef65099284961d25cbb82e58d179cef7a03532d508d4",
+    "answer-2026-11-30.1": "63179595b3bd4a3c198e7287bce7106f437c99158be6cc0fea0db3a5f899c729"
+  }
+}

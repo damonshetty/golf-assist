@@ -165,6 +165,22 @@ python3 tools/eval/compare_baseline.py eval/results/ci.json   # the CI quality g
    fixtures (ids 990001-990010) for indirect prompt injection, prompt-leak, no-citation-no-fee, jailbreak and rate-limit
    tests (`tools/redteam/redteam.sh start|reset|stop|kill-switch`). First run and the 1.4 fixes: section 7 (71/73 after, from 39/73).
 
+## Prompt versions and rollback
+
+The answer model's system prompt and its settings (temperature, max output tokens, reply format, records sent) are
+versioned files in `src/GolfAssist.Core/Prompts/`, locked by hash once released. Every answer returns and logs
+`prompt_version`, `prompt_sha256` and `model_id`. A CI prompt gate compares the candidate version with the current one on
+the golden set, using the Azure OpenAI mock (no key, no spend), and fails on any regression.
+
+**Rollback is one line.** In `src/GolfAssist.Api/appsettings.json`, set
+
+```json
+"PromptVersion": "answer-2026-11-17.3",
+```
+
+or, on a running service, set the env var `GolfAssist__Ai__PromptVersion=answer-2026-11-17.3` and restart. An unknown
+version stops start-up. Full rules and the gate exercise are in `docs/prompts.md`.
+
 ## Design decisions
 
 - **Accuracy first.** The model never ranks, filters, sums or invents. Distance, "under £20", "cheapest" and hole counts are plain C# over structured fields. The model (when on) only writes the sentence from records it was given, and the guard rejects any URL or £ figure that is not in them. Questions the data cannot answer ("open on Christmas Day?", phone numbers, tee times) get "unknown, check with the club".

@@ -79,12 +79,14 @@ public static class ServiceCollectionExtensions
                 });
                 break;
         }
+        // Resolved now, so an unknown GolfAssist:Ai:PromptVersion (a rollback typo) stops start-up.
+        var prompt = GolfAssist.Core.Rag.PromptRegistry.Get(o.Ai.PromptVersion);
         services.AddSingleton(sp => new AnswerService(
             sp.GetRequiredService<CourseStore>(), sp.GetRequiredService<CourseSearchService>(), sp.GetRequiredService<CourseIndex>(),
             sp.GetRequiredService<QueryParser>(), sp.GetService<IChatClient>(), sp.GetService<ILogger<AnswerService>>(),
             GolfAssist.Core.Observability.ModelPrice.FromConfig(o.Ai),
             !string.IsNullOrWhiteSpace(o.EvidenceSnapshotsPath) && Directory.Exists(o.EvidenceSnapshotsPath) ? new SnapshotQuoteSource(o.EvidenceSnapshotsPath) : null)
-        { ModelTimeoutSeconds = Math.Max(1, o.Ai.ModelTimeoutSeconds) });
+        { ModelTimeoutSeconds = Math.Max(1, o.Ai.ModelTimeoutSeconds), Prompt = prompt });
 
         // Messaging
         var qo = new QueueOptions

@@ -89,13 +89,13 @@ public class AboutAnswerTests
         foreach (var about in new[] { j.GetProperty("about"), j.GetProperty("response").GetProperty("about") })
         {
             Assert.Equal(AboutAnswer.Grounded, about.GetProperty("how_made").GetString());
-            Assert.Equal(AnswerCodes.PromptVersion, about.GetProperty("prompt_version").GetString());
+            Assert.Equal(Repo.ActivePrompt().Version, about.GetProperty("prompt_version").GetString());
             Assert.Matches("^[0-9a-f]{64}$", about.GetProperty("prompt_sha256").GetString()!);
             var src = about.GetProperty("sources").EnumerateArray().Single();
             Assert.Equal(SampleData.Find("Launceston Golf Club").LastChecked, src.GetProperty("checked_on").GetString());
             Assert.Equal(JsonValueKind.Null, about.GetProperty("model_settings").ValueKind);
         }
-        Assert.Equal(PromptRegistry.Default.Sha256, j.GetProperty("prompt_sha256").GetString());
+        Assert.Equal(Repo.ActivePrompt().Sha256, j.GetProperty("prompt_sha256").GetString());
     }
 
     [Fact]

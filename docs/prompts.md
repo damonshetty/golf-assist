@@ -44,6 +44,8 @@ The active version is one config value, `GolfAssist:Ai:PromptVersion`:
 - **Roll back a running service without a rebuild:** set the environment variable
   `GolfAssist__Ai__PromptVersion=answer-2026-11-17.3` and restart the app (Container Apps: a new revision). This skips CI,
   so use it only in an emergency and follow up with the one-line PR.
+- Checked on 6 Dec 2026: with only that line changed to `answer-2026-11-17.3`, the full test suite (506 tests) and
+  the prompt gate both pass. API tests expect whichever version `appsettings.json` makes active.
 - An unknown version stops start-up with the list of released versions
   (`PromptVersionTests.Unknown_prompt_version_stops_start_up`). A typo can't leave a service with no prompt.
 

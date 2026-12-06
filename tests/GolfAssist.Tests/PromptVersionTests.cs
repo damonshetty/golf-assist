@@ -55,12 +55,13 @@ public class PromptVersionTests
     }
 
     [Fact]
-    public void Default_prompt_is_the_code_default_and_the_one_appsettings_names()
+    public void Appsettings_names_a_released_prompt_version_so_a_one_line_rollback_needs_no_other_change()
     {
         Assert.Equal(AnswerCodes.PromptVersion, PromptRegistry.Default.Version);
         Assert.Equal(PromptRegistry.Default.SystemPrompt, AnswerService.SystemPrompt);
         using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repo.Root, "src/GolfAssist.Api/appsettings.json")));
-        Assert.Equal(AnswerCodes.PromptVersion, doc.RootElement.GetProperty("GolfAssist").GetProperty("Ai").GetProperty("PromptVersion").GetString());
+        var active = doc.RootElement.GetProperty("GolfAssist").GetProperty("Ai").GetProperty("PromptVersion").GetString();
+        Assert.True(PromptRegistry.TryGet(active, out _), $"appsettings.json names '{active}', which is not a released prompt version");
     }
 
     [Fact]
@@ -160,8 +161,8 @@ public class PromptVersionTests
             b.UseSetting("GolfAssist:Messaging:RunWorkers", "false");
         });
         var j = await app.CreateClient().GetFromJsonAsync<JsonElement>("/healthz");
-        Assert.Equal(AnswerCodes.PromptVersion, j.GetProperty("prompt_version").GetString());
-        Assert.Equal(PromptRegistry.Default.Sha256, j.GetProperty("prompt_sha256").GetString());
+        Assert.Equal(Repo.ActivePrompt().Version, j.GetProperty("prompt_version").GetString());
+        Assert.Equal(Repo.ActivePrompt().Sha256, j.GetProperty("prompt_sha256").GetString());
         Assert.Equal(PromptRegistry.Versions.Select(v => v.Version), j.GetProperty("prompt_versions_available").EnumerateArray().Select(x => x.GetString()!));
     }
 
@@ -201,5 +202,12 @@ public static class Repo
         for (var d = new DirectoryInfo(AppContext.BaseDirectory); d != null; d = d.Parent)
             if (File.Exists(Path.Combine(d.FullName, "GolfAssist.slnx"))) return d.FullName;
         throw new InvalidOperationException("GolfAssist.slnx not found above " + AppContext.BaseDirectory);
+    }
+
+    /// <summary>The prompt version the API's appsettings.json makes active (what API tests should expect after a rollback too).</summary>
+    public static PromptSpec ActivePrompt()
+    {
+        using var doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root, "src/GolfAssist.Api/appsettings.json")));
+        return PromptRegistry.Get(doc.RootElement.GetProperty("GolfAssist").GetProperty("Ai").GetProperty("PromptVersion").GetString());
     }
 }

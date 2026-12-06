@@ -70,7 +70,7 @@ flowchart LR
 | `src/GolfAssist.Api` | HTTP API, MCP over HTTP (`/mcp`), webhooks, admin, workers, dashboard |
 | `src/GolfAssist.Providers` | Provider wiring by configuration: Ollama, and config-only Azure OpenAI, AI Search, Service Bus and Event Hubs |
 | `src/GolfAssist.FactCheck` | `golf-factcheck` CLI: fact-check agent, review queue, audit log, evaluation |
-| `tests/GolfAssist.Tests` | xUnit unit and integration tests (326) |
+| `tests/GolfAssist.Tests` | xUnit unit and integration tests (429) |
 | `eval/GolfAssist.Eval` | Answer-quality evaluation and CI gate |
 | `tools/exporter` | Read-only WP-CLI exporter from the directory database |
 | `infra/` | Terraform skeleton incl. alerts and workbook as code (validated only) |
@@ -82,7 +82,7 @@ flowchart LR
 Needs the .NET 10 SDK. Everything below runs offline on the committed ~60-course sample unless you export the full data.
 
 ```bash
-dotnet test                                   # 326 tests
+dotnet test                                   # 506 tests (429 GolfAssist + 77 DirectoryKit)
 dotnet run --project eval/GolfAssist.Eval     # golden-set evaluation (exit code 1 below threshold)
 
 dotnet run --project src/GolfAssist.Api --urls http://localhost:5177
@@ -138,7 +138,7 @@ HTTP: run the API and point the client at `http://localhost:5177/mcp` (Streamabl
 
 ```bash
 export PATH=$HOME/.dotnet:$PATH
-dotnet test                                            # 326 tests
+dotnet test                                            # 506 tests
 dotnet run --project eval/GolfAssist.Eval -- --out eval/results/ci.json
 python3 tools/eval/compare_baseline.py eval/results/ci.json   # the CI quality gate
 ```

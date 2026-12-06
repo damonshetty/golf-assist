@@ -181,6 +181,18 @@ the golden set, using the Azure OpenAI mock (no key, no spend), and fails on any
 or, on a running service, set the env var `GolfAssist__Ai__PromptVersion=answer-2026-11-17.3` and restart. An unknown
 version stops start-up. Full rules and the gate exercise are in `docs/prompts.md`.
 
+## Model card, risk register and "About this answer"
+
+- `MODEL_CARD.md`: intended use, out-of-scope use, data and licences, eval results and limits.
+- `docs/risk-register.md`: each risk with its control and the tests that enforce it. A test fails the build if a named
+  test stops existing.
+- Every `/api/ask` answer has an `about` object: how it was made (rules or AI model), model, prompt version and hash,
+  model settings, sources with their checked dates, and the guard result. `GET /ask` is a small demo page that shows it as
+  an "About this answer" panel. It's off unless `GolfAssist__Ui__AskPage=true`:
+  ```bash
+  GolfAssist__Ui__AskPage=true dotnet run --project src/GolfAssist.Api --urls http://127.0.0.1:5177   # then open /ask
+  ```
+
 ## Design decisions
 
 - **Accuracy first.** The model never ranks, filters, sums or invents. Distance, "under £20", "cheapest" and hole counts are plain C# over structured fields. The model (when on) only writes the sentence from records it was given, and the guard rejects any URL or £ figure that is not in them. Questions the data cannot answer ("open on Christmas Day?", phone numbers, tee times) get "unknown, check with the club".

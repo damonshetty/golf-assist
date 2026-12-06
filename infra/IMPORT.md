@@ -22,7 +22,7 @@ terraform import 'azurerm_cognitive_account_project.ukgolfmap[0]' /subscriptions
 terraform import 'azurerm_cognitive_deployment.chat[0]' /subscriptions/SUB/resourceGroups/rg-shared-uk-south/providers/Microsoft.CognitiveServices/accounts/aif-shared-uksouth-damon/deployments/gpt-4.1-mini
 terraform import 'azurerm_cognitive_deployment.embed[0]' /subscriptions/SUB/resourceGroups/rg-shared-uk-south/providers/Microsoft.CognitiveServices/accounts/aif-shared-uksouth-damon/deployments/text-embedding-3-small
 
-# Subscription budget (£10, alerts at 50/80/100% to damon_53@hotmail.com)
+# Subscription budget (£10, alerts at 50/80/100% to you@example.com)
 terraform import 'azurerm_consumption_budget_subscription.monthly[0]' /subscriptions/SUB/providers/Microsoft.Consumption/budgets/ukgolfmap-monthly
 ```
 

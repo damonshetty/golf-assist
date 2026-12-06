@@ -13,6 +13,7 @@ mock_provider "azurerm" {
 variables {
   # The budget resource expects a resource id, not a bare UUID.
   subscription_id = "/subscriptions/00000000-0000-0000-0000-000000000000"
+  alert_email     = "you@example.com"
 }
 
 run "default_off_matches_current_scale" {

@@ -2,7 +2,7 @@
 # Do not apply until the existing resources have been imported (see IMPORT.md) and Damon has said yes.
 
 subscription_id             = "00000000-0000-0000-0000-000000000000"
-alert_email                 = "damon_53@hotmail.com"
+alert_email                 = "you@example.com"
 monthly_budget_gbp          = 10
 budget_alert_thresholds     = [50, 80, 100]
 subscription_budget_name    = "ukgolfmap-monthly"

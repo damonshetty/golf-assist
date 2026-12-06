@@ -81,9 +81,8 @@ variable "auto_stop_threshold_percent" {
 }
 
 variable "alert_email" {
-  description = "Where budget alerts go. Damon set damon_53@hotmail.com on the portal budget."
+  description = "Where budget alerts go. Set this in a local terraform.tfvars file or the TF_VAR_alert_email environment variable. There is no default, so a real address is not committed."
   type        = string
-  default     = "damon_53@hotmail.com"
 }
 
 variable "budget_start_date" {

@@ -183,7 +183,7 @@ app.MapGet("/healthz", (CourseStore s, CourseIndex i, AnswerService a, IOptionsM
 {
     status = o.CurrentValue.KillSwitch ? "paused" : "ok", courses = s.Courses.Count, indexed = i.Count, data_generated_on = s.Meta.GeneratedOn,
     interface_version = ApiInfo.InterfaceVersion, interface_revision = ApiInfo.InterfaceRevision, data_sha256 = s.DataSha256,
-    prompt_version = AnswerCodes.PromptVersion, eval_budget_per_day = o.CurrentValue.RateLimit.EvalPerDay,
+    prompt_version = a.Prompt.Version, prompt_sha256 = a.Prompt.Sha256, prompt_versions_available = PromptRegistry.Versions.Select(v => v.Version), eval_budget_per_day = o.CurrentValue.RateLimit.EvalPerDay,
     eval_token_required = true, eval_budget_enabled = !string.IsNullOrEmpty(o.CurrentValue.RateLimit.EvalToken) && o.CurrentValue.RateLimit.EvalPerDay > 0,
     untrusted_fields_removed = s.UntrustedFieldsRemoved, service_version = ApiInfo.ServiceVersion, kill_switch = o.CurrentValue.KillSwitch,
     chat_model = a.ChatModelId, modes = a.ChatModelId == null ? new[] { "no-llm" } : new[] { "no-llm", "llm" },
@@ -265,6 +265,16 @@ app.MapGet("/api/activity/aggregates", (IEventStream s, IEventReader r, TimeProv
     !s.Enabled ? Results.NotFound() : Results.Ok(ActivityAggregator.Compute(r.Since(t.GetUtcNow().AddDays(-2)), t.GetUtcNow(), Math.Clamp(hours ?? 24, 1, 48), answers.ChatModelId)));
 app.MapGet("/dashboard", (IEventStream s, IWebHostEnvironment env) =>
     !s.Enabled ? Results.NotFound() : Results.File(Path.Combine(env.WebRootPath ?? Path.Combine(AppContext.BaseDirectory, "wwwroot"), "dashboard.html"), "text/html"));
+
+// Demo ask page with the "About this answer" panel (off unless GolfAssist:Ui:AskPage = true). It only calls /api/ask.
+app.MapGet("/ask", (HttpContext ctx, IOptionsMonitor<GolfAssistOptions> o, IWebHostEnvironment env) =>
+{
+    if (!o.CurrentValue.Ui.AskPage) return Results.NotFound();
+    ctx.Response.Headers["Content-Security-Policy"] = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
+    ctx.Response.Headers["X-Content-Type-Options"] = "nosniff";
+    ctx.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
+    return Results.File(Path.Combine(env.WebRootPath ?? Path.Combine(AppContext.BaseDirectory, "wwwroot"), "ask.html"), "text/html");
+});
 
 // WordPress webhooks (HMAC-signed). Off when GolfAssist:Hooks:Secret is empty.
 app.MapPost("/hooks/course-changed", async (HttpRequest http, IMessageQueue q, IOptionsMonitor<GolfAssistOptions> o) =>

@@ -271,6 +271,7 @@ The 33-question golden set on the 59-course sample still passes every gate (reca
 
 | Revision | Date | Change |
 |---|---|---|
+| 1.8 | 6 Dec 2026 | Additive: `prompt_sha256`, `model_settings` (`temperature`, `max_output_tokens`, `response_format`, `max_records`; null when no model was asked) and `about` (the "About this answer" panel: `how_made`, `mode`, `model_id`, `prompt_version`, `prompt_sha256`, `model_settings`, `sources[]` with `course_id`, `name`, `official_url`, `listing_url`, `checked_on`, plus `oldest_check`, `newest_check`, `data_generated_on`, `guard_verdict`) on `/api/ask` (top level and in `response`) and the MCP `ask` body. `/healthz` adds `prompt_sha256` and `prompt_versions_available`. `prompt_version` now comes from `GolfAssist:Ai:PromptVersion` (default `answer-2026-11-30.1`, unchanged). See `docs/prompts.md`. Also `used_fallback` on `/api/ask`, `fallback_chat` on `/healthz` and `fallbacks` on activity aggregates (optional `FallbackChatProvider`; section 17). `AzureFoundryClaude` fills the same `about` model and prompt fields. |
 | 1.7.1 | 30 Nov 2026 | Seasonal fees (Damon on live: Formby '£155 for 18 holes'): a re-checked fee whose covers/season name days or a season is quoted with them (`Green fee: £155 (adult Monday - Friday; November 2026 - February 2027)`), followed by `Other prices the club publishes:` = the listing's own price details (new optional course field `fee_details`, exported read-only from the listing's price notes without contacts or links). Those band amounts pass the guard and get `evidence[]` with `quote_status` `other_published_band`, only for a course whose current fee is seasonal/day-dependent; never ranked or filtered. Guard: a year before a £ price (`March 2027 £180`) is no longer read as `2027 £`. Model prompt: state `applies_to` and other bands, never write URLs. `prompt_version` `answer-2026-11-30.1`. DirectoryKit.Answers: optional topic `detailKeys` (golf profile: fee answers add `fee_details` when the fee is seasonal/day-dependent). |
 | 1.7 | 27 Nov 2026 | Additive (section 16): `GolfAssist:Ops:PublicReadOnly` (default false) opens the six read-only dashboard GETs without a login, with their own rate limit, cache and noindex headers; `/healthz` adds `ops_public_read_only`; `GolfAssist:Events:StoreText` (default true) can drop question text from the activity ring. No change to `/api/ask`, `/api/search` or `/mcp`. |
 | 1.6 | 27 Nov 2026 | Additive (section 15): short greetings and small talk (`hi`, `thanks`, `help`, `?`) are answered before retrieval or a model call; new `suggestions` string array on `/api/ask` (top level and in `response`) for widget chips. Mixed questions such as "hi, green fee at Formby?" still go to search. |
@@ -443,12 +444,18 @@ Public reads have their own budget (`Ops:PublicPerIpPerMinute`, default 60; `Ops
 no question text in the Local activity ring. `interface_revision` is `"1.7"`. Tests:
 `tests/GolfAssist.Tests/PublicReadOnlyTests.cs`; probe: `tools/redteam/public_view_probe.py` (`docs/red-team.md` section 10).
 
-## 17. Revision 1.8 (30 Nov 2026, additive model fallback)
+## 17. Revision 1.8 (model fallback, with the about panel)
+
+Revision 1.8 also adds the "About this answer" fields in the changelog above (`about`,
+`prompt_sha256`, `model_settings`). A Foundry Claude answer uses those same fields:
+`about.model_id` is `azure-foundry-claude-mock:<deployment>` while `AzureLive` is off,
+and `about.prompt_version` / `about.prompt_sha256` are the active prompt.
 
 `GolfAssist:Ai:FallbackChatProvider` (default `"None"`) is an optional failover chat
 provider, tried once after a transient failure of `ChatProvider` (timeout, 429, 5xx,
 network). It is not a per-question router. `/api/ask` adds `used_fallback` (bool).
 Activity events add the same flag; `GET /api/activity/aggregates` adds `fallbacks`
 (count of ask events that used the fallback in the window). `GET /healthz` adds
-`fallback_chat`. `interface_revision` is `"1.8"`. Tests: `tests/GolfAssist.Tests/FallbackChatTests.cs`.
+`fallback_chat`. `interface_revision` stays `"1.8"`. Tests: `tests/GolfAssist.Tests/FallbackChatTests.cs`,
+`tests/GolfAssist.Tests/AboutAnswerTests.cs`.
 

@@ -81,9 +81,8 @@ variable "auto_stop_threshold_percent" {
 }
 
 variable "alert_email" {
-  description = "Where budget alerts go. Damon set damon_53@hotmail.com on the portal budget."
+  description = "Where budget alerts go. Set this in a local terraform.tfvars file or the TF_VAR_alert_email environment variable. There is no default, so a real address is not committed."
   type        = string
-  default     = "damon_53@hotmail.com"
 }
 
 variable "budget_start_date" {
@@ -208,4 +207,10 @@ variable "claude_chat_capacity" {
   description = "Claude Global Standard capacity in thousands of tokens per minute."
   type        = number
   default     = 10
+}
+
+variable "daytime_warm" {
+  type        = bool
+  description = "When true, ca-golf-assist keeps one replica from 07:00 to 23:00 Europe/London and can scale to zero overnight. Off by default, so applying this stack unchanged leaves scale-to-zero in place. Does not change max_replicas (2)."
+  default     = false
 }

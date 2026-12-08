@@ -12,7 +12,9 @@ dotnet run --project src/GolfAssist.Api --urls http://127.0.0.1:5177
 ```
 
 `GET /healthz` shows `chat_model` starting with `azure-foundry-claude-mock:` and `azure_chat: AzureFoundryClaude`.
-Ask with `"mode": "llm"`. Embeddings stay on whatever `EmbeddingProvider` is set to; leave them on the existing
+Ask with `"mode": "llm"`. The answer's `about` object (and the top-level `model_id`, `prompt_version` and
+`prompt_sha256`) name this mock, the active prompt version and its hash, the same way an Azure OpenAI mock answer does.
+Embeddings stay on whatever `EmbeddingProvider` is set to; leave them on the existing
 `text-embedding-3-small` (or the local hashing mock) — this switch is chat only.
 
 The default chat provider is unchanged: grounded `None` in CI, and `gpt-4.1-mini` when Azure OpenAI is enabled.

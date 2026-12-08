@@ -70,7 +70,7 @@ flowchart LR
 | `src/GolfAssist.Api` | HTTP API, MCP over HTTP (`/mcp`), webhooks, admin, workers, dashboard |
 | `src/GolfAssist.Providers` | Provider wiring by configuration: Ollama, and config-only Azure OpenAI, AI Search, Service Bus and Event Hubs |
 | `src/GolfAssist.FactCheck` | `golf-factcheck` CLI: fact-check agent, review queue, audit log, evaluation |
-| `tests/GolfAssist.Tests` | xUnit unit and integration tests (326) |
+| `tests/GolfAssist.Tests` | xUnit unit and integration tests (473) |
 | `eval/GolfAssist.Eval` | Answer-quality evaluation and CI gate |
 | `tools/exporter` | Read-only WP-CLI exporter from the directory database |
 | `infra/` | Terraform skeleton incl. alerts and workbook as code (validated only) |
@@ -82,7 +82,7 @@ flowchart LR
 Needs the .NET 10 SDK. Everything below runs offline on the committed ~60-course sample unless you export the full data.
 
 ```bash
-dotnet test                                   # 525 tests
+dotnet test                                   # 550 tests (473 GolfAssist + 77 DirectoryKit)
 dotnet run --project eval/GolfAssist.Eval     # golden-set evaluation (exit code 1 below threshold)
 
 dotnet run --project src/GolfAssist.Api --urls http://localhost:5177
@@ -138,7 +138,7 @@ HTTP: run the API and point the client at `http://localhost:5177/mcp` (Streamabl
 
 ```bash
 export PATH=$HOME/.dotnet:$PATH
-dotnet test                                            # 525 tests
+dotnet test                                            # 550 tests
 dotnet run --project eval/GolfAssist.Eval -- --out eval/results/ci.json
 python3 tools/eval/compare_baseline.py eval/results/ci.json   # the CI quality gate
 ```
@@ -165,6 +165,34 @@ python3 tools/eval/compare_baseline.py eval/results/ci.json   # the CI quality g
    fixtures (ids 990001-990010) for indirect prompt injection, prompt-leak, no-citation-no-fee, jailbreak and rate-limit
    tests (`tools/redteam/redteam.sh start|reset|stop|kill-switch`). First run and the 1.4 fixes: section 7 (71/73 after, from 39/73).
 
+## Prompt versions and rollback
+
+The answer model's system prompt and its settings (temperature, max output tokens, reply format, records sent) are
+versioned files in `src/GolfAssist.Core/Prompts/`, locked by hash once released. Every answer returns and logs
+`prompt_version`, `prompt_sha256` and `model_id`. A CI prompt gate compares the candidate version with the current one on
+the golden set, using the Azure OpenAI mock (no key, no spend), and fails on any regression.
+
+**Rollback is one line.** In `src/GolfAssist.Api/appsettings.json`, set
+
+```json
+"PromptVersion": "answer-2026-11-17.3",
+```
+
+or, on a running service, set the env var `GolfAssist__Ai__PromptVersion=answer-2026-11-17.3` and restart. An unknown
+version stops start-up. Full rules and the gate exercise are in `docs/prompts.md`.
+
+## Model card, risk register and "About this answer"
+
+- `MODEL_CARD.md`: intended use, out-of-scope use, data and licences, eval results and limits.
+- `docs/risk-register.md`: each risk with its control and the tests that enforce it. A test fails the build if a named
+  test stops existing.
+- Every `/api/ask` answer has an `about` object: how it was made (rules or AI model), model, prompt version and hash,
+  model settings, sources with their checked dates, and the guard result. `GET /ask` is a small demo page that shows it as
+  an "About this answer" panel. It's off unless `GolfAssist__Ui__AskPage=true`:
+  ```bash
+  GolfAssist__Ui__AskPage=true dotnet run --project src/GolfAssist.Api --urls http://127.0.0.1:5177   # then open /ask
+  ```
+
 ## Design decisions
 
 - **Accuracy first.** The model never ranks, filters, sums or invents. Distance, "under £20", "cheapest" and hole counts are plain C# over structured fields. The model (when on) only writes the sentence from records it was given, and the guard rejects any URL or £ figure that is not in them. Questions the data cannot answer ("open on Christmas Day?", phone numbers, tee times) get "unknown, check with the club".
@@ -179,7 +207,7 @@ python3 tools/eval/compare_baseline.py eval/results/ci.json   # the CI quality g
 
 ## Infrastructure (Terraform, validate only)
 
-`infra/` defines Container Apps (Consumption, 0–2 replicas), AI Search Free, the existing Foundry account (Global Standard gpt-4.1-mini + text-embedding-3-small), Service Bus Basic with `course-reindex` and `report-change` queues (max delivery 5, dead-lettering on expiry), optional Event Hubs (`enable_event_hubs`, default off), App Insights + Log Analytics (daily cap), Key Vault (RBAC), a user-assigned managed identity with least-privilege roles, and the budget with alerts and the configurable switch-off. CI runs `terraform fmt -check` and `terraform validate`; nothing is applied.
+`infra/` defines Container Apps (Consumption, 0–2 replicas, with an optional `daytime_warm` cron rule that defaults off; see [docs/azure-keep-warm.md](docs/azure-keep-warm.md)), AI Search Free, the existing Foundry account (Global Standard gpt-4.1-mini + text-embedding-3-small), Service Bus Basic with `course-reindex` and `report-change` queues (max delivery 5, dead-lettering on expiry), optional Event Hubs (`enable_event_hubs`, default off), App Insights + Log Analytics (daily cap), Key Vault (RBAC), a user-assigned managed identity with least-privilege roles, and the budget with alerts and the configurable switch-off. CI runs `terraform fmt -check`, `terraform validate`, and `terraform test` (a mock plan); nothing is applied.
 
 ## Data credit
 

@@ -53,7 +53,7 @@ public class InterfaceV11Tests
         Assert.Equal("1.8", j.GetProperty("interface_revision").GetString());
         Assert.Equal([18874], j.GetProperty("retrieved_ids").EnumerateArray().Select(x => x.GetInt32()));
         Assert.Matches("^[0-9a-f]{64}$", j.GetProperty("data_sha256").GetString()!);
-        Assert.Equal(AnswerCodes.PromptVersion, j.GetProperty("prompt_version").GetString());
+        Assert.Equal(Repo.ActivePrompt().Version, j.GetProperty("prompt_version").GetString());
         Assert.False(string.IsNullOrEmpty(j.GetProperty("data_generated_on").GetString()));
         Assert.Equal(JsonValueKind.Null, j.GetProperty("refusal_reason").ValueKind);
         var ev = j.GetProperty("evidence").EnumerateArray().Single();

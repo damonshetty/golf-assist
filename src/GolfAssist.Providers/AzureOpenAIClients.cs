@@ -57,7 +57,7 @@ public sealed class MockAzureChatClient(string deployment) : IChatClient
     private readonly ChatClientMetadata _meta = new("azure-openai-mock", null, deployment);
 
     public Task<ChatResponse> GetResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default) =>
-        Task.FromResult(MockGroundedChat.Reply(messages, deployment));
+        Task.FromResult(MockGroundedChat.Reply(messages, deployment, options));
 
     public IAsyncEnumerable<ChatResponseUpdate> GetStreamingResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default) =>
         throw new NotSupportedException("The Azure mock does not stream.");

@@ -26,6 +26,14 @@ public sealed class GolfAssistOptions
     public OpsOptions Ops { get; set; } = new();
     public McpOptions Mcp { get; set; } = new();
     public PrivateOptions Private { get; set; } = new();
+    public UiOptions Ui { get; set; } = new();
+}
+
+/// <summary>Demo pages served by the API itself (the live site's widget is in the WordPress theme).</summary>
+public sealed class UiOptions
+{
+    /// <summary>GET /ask: a small ask page with the "About this answer" panel. Off unless a demo turns it on.</summary>
+    public bool AskPage { get; set; }
 }
 
 /// <summary>When Token is set, /api, /mcp and /hooks need it (header X-GolfAssist-Token). /healthz stays open for probes. Off when empty, so local and CI stay unchanged.</summary>
@@ -107,6 +115,11 @@ public sealed class AiOptions
     public string OllamaEmbeddingModel { get; set; } = "nomic-embed-text";
     public string? AzureOpenAIEndpoint { get; set; }
     public string AzureChatDeployment { get; set; } = "gpt-4.1-mini";
+    /// <summary>
+    /// Active answer prompt version (a file in src/GolfAssist.Core/Prompts). Rollback is this one line, or the env var
+    /// GolfAssist__Ai__PromptVersion. An unknown version stops start-up instead of serving with no prompt.
+    /// </summary>
+    public string PromptVersion { get; set; } = GolfAssist.Core.Rag.AnswerCodes.PromptVersion;
     public string AzureEmbeddingDeployment { get; set; } = "text-embedding-3-small";
     /// <summary>False (default): Azure OpenAI chat and embeddings are the local mock. No network, no key, no spend.</summary>
     public bool AzureLive { get; set; }

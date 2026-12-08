@@ -7,7 +7,7 @@ namespace GolfAssist.Providers;
 /// <summary>Shared local stand-in: write a short JSON answer from the records in the prompt. No network, no spend.</summary>
 internal static class MockGroundedChat
 {
-    public static ChatResponse Reply(IEnumerable<ChatMessage> messages, string deployment)
+    public static ChatResponse Reply(IEnumerable<ChatMessage> messages, string deployment, ChatOptions? options = null)
     {
         var user = messages.LastOrDefault(m => m.Role == ChatRole.User)?.Text ?? "";
         var answer = new StringBuilder();
@@ -33,6 +33,9 @@ internal static class MockGroundedChat
         }
         var text = answer.Length == 0 ? "Unknown." : answer.ToString().Trim();
         var json = JsonSerializer.Serialize(new { answer = text, citations = ids });
+        // Like a real model, the reply stops at max_output_tokens (about 4 characters a token here), so a too-small setting
+        // in a prompt version shows up in the mock eval as unusable model replies. Shared by the Azure and Claude mocks.
+        if (options?.MaxOutputTokens is int max && max > 0 && json.Length > max * 4) json = json[..(max * 4)];
         return new ChatResponse(new ChatMessage(ChatRole.Assistant, json))
         {
             ModelId = deployment,

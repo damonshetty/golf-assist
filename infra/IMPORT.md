@@ -22,7 +22,7 @@ terraform import 'azurerm_cognitive_account_project.ukgolfmap[0]' /subscriptions
 terraform import 'azurerm_cognitive_deployment.chat[0]' /subscriptions/SUB/resourceGroups/rg-shared-uk-south/providers/Microsoft.CognitiveServices/accounts/aif-shared-uksouth-damon/deployments/gpt-4.1-mini
 terraform import 'azurerm_cognitive_deployment.embed[0]' /subscriptions/SUB/resourceGroups/rg-shared-uk-south/providers/Microsoft.CognitiveServices/accounts/aif-shared-uksouth-damon/deployments/text-embedding-3-small
 
-# Subscription budget (£10, alerts at 50/80/100% to damon_53@hotmail.com)
+# Subscription budget (£10, alerts at 50/80/100% to you@example.com)
 terraform import 'azurerm_consumption_budget_subscription.monthly[0]' /subscriptions/SUB/providers/Microsoft.Consumption/budgets/ukgolfmap-monthly
 ```
 
@@ -43,3 +43,7 @@ The OpenAI-compatible inference endpoint is `https://aif-shared-uksouth-damon.se
 paid pay-as-you-go, Damon has accepted the Claude Marketplace offer, and he has said yes. That apply creates a new
 resource group and Foundry account; it is not an import of something that already exists. Leave `use_claude_chat`
 false until the comparison eval has been reviewed, so the Container App keeps `gpt-4.1-mini`.
+
+## Optional daytime keep-warm
+
+`daytime_warm` defaults to **false**. Applying this stack unchanged does not add a scale rule, so the app stays at minimum 0 and maximum 2 with Azure's implicit HTTP rule. Do not import or apply the site Container App until Damon has said yes. To turn the 07:00–23:00 London rule on for the live app, use the Cloud Shell steps in [docs/azure-keep-warm.md](../docs/azure-keep-warm.md) rather than applying the whole site stack.

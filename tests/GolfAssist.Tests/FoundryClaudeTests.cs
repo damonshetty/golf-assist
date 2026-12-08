@@ -207,6 +207,11 @@ public class FoundryClaudeTests
         var ask = await (await d.PostAsJsonAsync("/api/ask", new { question = "How much is Launceston Golf Club?", mode = "llm" }))
             .Content.ReadFromJsonAsync<JsonElement>();
         Assert.Equal("azure-foundry-claude-mock:claude-haiku-5-5", ask.GetProperty("model_id").GetString());
+        var about = ask.GetProperty("about");
+        Assert.Equal("azure-foundry-claude-mock:claude-haiku-5-5", about.GetProperty("model_id").GetString());
+        Assert.Equal(Repo.ActivePrompt().Version, about.GetProperty("prompt_version").GetString());
+        Assert.Equal(Repo.ActivePrompt().Sha256, about.GetProperty("prompt_sha256").GetString());
+        Assert.Equal(AboutAnswer.ModelWritten, about.GetProperty("how_made").GetString());
 
         var html = await (await d.GetAsync("/dashboard")).Content.ReadAsStringAsync();
         Assert.Contains("Current model", html);

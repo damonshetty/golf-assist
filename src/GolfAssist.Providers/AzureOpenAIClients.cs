@@ -82,6 +82,9 @@ public sealed class MockAzureChatClient(string deployment) : IChatClient
         }
         var text = answer.Length == 0 ? "Unknown." : answer.ToString().Trim();
         var json = JsonSerializer.Serialize(new { answer = text, citations = ids });
+        // Like a real model, the reply stops at max_output_tokens (about 4 characters a token here), so a too-small setting
+        // in a prompt version shows up in the mock eval as unusable model replies.
+        if (options?.MaxOutputTokens is int max && max > 0 && json.Length > max * 4) json = json[..(max * 4)];
         var response = new ChatResponse(new ChatMessage(ChatRole.Assistant, json))
         {
             ModelId = deployment,

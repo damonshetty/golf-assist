@@ -1,5 +1,8 @@
 # Model card: Golf Assist answer and fact-check models
 
+> **Current card:** `MODEL_CARD.md` at the repo root (6 Dec 2026, with prompt versions and the risk register). This file is
+> the Nov 2026 card, kept for its local-model and fact-check results.
+
 > **Self-assessment - not reviewed or published by any government body.** Format loosely follows Mitchell et al.,
 > "Model Cards for Model Reporting" (2019). Owner: **TBC**. All numbers were measured on this repository on a CPU-only
 > Linux box on 16-17 Nov 2026; nothing is quoted from a vendor except where marked.

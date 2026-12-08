@@ -71,7 +71,7 @@ public class PublicReadOnlyTests
         }
         var health = await c.GetFromJsonAsync<JsonElement>("/healthz");
         Assert.True(health.GetProperty("ops_public_read_only").GetBoolean());
-        Assert.Equal("1.7", health.GetProperty("interface_revision").GetString());
+        Assert.Equal("1.8", health.GetProperty("interface_revision").GetString());
     }
 
     [Fact]

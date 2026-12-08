@@ -63,6 +63,24 @@ public class AboutAnswerTests
         Assert.Equal(dates.Last(), about.NewestCheck);
     }
 
+    [Fact]
+    public async Task Claude_answer_reports_prompt_version_hash_and_model()
+    {
+        var a = await SampleData.AnswersAsync(new MockFoundryClaudeChatClient("claude-haiku-5-5"));
+        var r = await a.AskAsync("How much is Launceston Golf Club?", AnswerMode.Llm);
+        var about = r.About!;
+        Assert.Equal("llm", about.Mode);
+        Assert.Equal(AboutAnswer.ModelWritten, about.HowMade);
+        Assert.Equal("azure-foundry-claude-mock:claude-haiku-5-5", r.ModelId);
+        Assert.Equal(r.ModelId, about.ModelId);
+        Assert.Equal(PromptRegistry.Default.Version, about.PromptVersion);
+        Assert.Equal(PromptRegistry.Default.Sha256, about.PromptSha256);
+        Assert.Equal(r.PromptVersion, about.PromptVersion);
+        Assert.Equal(r.PromptSha256, about.PromptSha256);
+        Assert.Equal(PromptRegistry.Default.Settings, about.ModelSettings);
+        Assert.Equal("passed", about.GuardVerdict);
+    }
+
     [Theory]
     [InlineData("llm", AboutAnswer.ModelWritten)]
     [InlineData("llm-fallback", AboutAnswer.ModelFellBack)]

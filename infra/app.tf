@@ -105,7 +105,7 @@ resource "azurerm_container_app" "api" {
       }
       env {
         name  = "GolfAssist__Ai__ChatProvider"
-        value = var.enable_openai ? "AzureOpenAI" : "None"
+        value = var.use_claude_chat ? "AzureFoundryClaude" : (var.enable_openai ? "AzureOpenAI" : "None")
       }
       env {
         name  = "GolfAssist__Ai__AzureOpenAIEndpoint"
@@ -126,6 +126,20 @@ resource "azurerm_container_app" "api" {
       env {
         name  = "GolfAssist__Ai__AzureEmbeddingDeployment"
         value = "text-embedding-3-small"
+      }
+      dynamic "env" {
+        for_each = var.enable_claude_foundry ? [1] : []
+        content {
+          name  = "GolfAssist__Ai__AzureClaudeEndpoint"
+          value = "https://${azurerm_cognitive_account.claude[0].custom_subdomain_name}.services.ai.azure.com/anthropic"
+        }
+      }
+      dynamic "env" {
+        for_each = var.enable_claude_foundry ? [1] : []
+        content {
+          name  = "GolfAssist__Ai__AzureClaudeDeployment"
+          value = var.claude_model_name
+        }
       }
       env {
         name  = "GolfAssist__Ai__VectorStore"

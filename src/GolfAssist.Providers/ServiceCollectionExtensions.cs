@@ -61,23 +61,21 @@ public static class ServiceCollectionExtensions
         services.AddSingleton(_ => new GolfAssist.Mcp.McpCallBudget(Math.Max(1, o.Mcp.PerMinute)));
 
         // Chat (optional: None = grounded no-LLM answers only)
-        switch (o.Ai.ChatProvider)
+        if (!string.Equals(o.Ai.ChatProvider, "None", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(o.Ai.ChatProvider))
         {
-            case "Ollama":
-                services.AddSingleton<IChatClient>(_ => o.Ai.ModelBreakerFailures > 0
-                    ? new CircuitBreakerChatClient(new OllamaApiClient(new Uri(o.Ai.OllamaEndpoint), o.Ai.OllamaChatModel), o.Ai.ModelBreakerFailures, TimeSpan.FromSeconds(o.Ai.ModelBreakerOpenSeconds))
-                    : new OllamaApiClient(new Uri(o.Ai.OllamaEndpoint), o.Ai.OllamaChatModel));
-                break;
-            case "AzureOpenAI":
-                if (o.Ai.AzureLive) RequireAzure("Azure OpenAI chat");
-                services.AddSingleton<IChatClient>(_ =>
-                {
-                    IChatClient chat = AzureOpenAIFactory.Chat(o.Ai);
-                    return o.Ai.AzureLive && o.Ai.ModelBreakerFailures > 0
-                        ? new CircuitBreakerChatClient(chat, o.Ai.ModelBreakerFailures, TimeSpan.FromSeconds(o.Ai.ModelBreakerOpenSeconds))
-                        : chat;
-                });
-                break;
+            if (NeedsAzure(o.Ai.ChatProvider) && o.Ai.AzureLive) RequireAzure(o.Ai.ChatProvider + " chat");
+            var fallbackName = o.Ai.FallbackChatProvider;
+            var useFallback = !string.IsNullOrWhiteSpace(fallbackName)
+                && !string.Equals(fallbackName, "None", StringComparison.OrdinalIgnoreCase)
+                && !string.Equals(fallbackName, o.Ai.ChatProvider, StringComparison.OrdinalIgnoreCase);
+            if (useFallback && NeedsAzure(fallbackName) && o.Ai.AzureLive) RequireAzure(fallbackName + " fallback chat");
+            services.AddSingleton<IChatClient>(sp =>
+            {
+                IChatClient primary = BuildChatClient(o.Ai.ChatProvider, o.Ai);
+                if (!useFallback) return primary;
+                var fallback = BuildChatClient(fallbackName, o.Ai);
+                return new FallbackChatClient(primary, fallback, sp.GetService<ILogger<FallbackChatClient>>());
+            });
         }
         // Resolved now, so an unknown GolfAssist:Ai:PromptVersion (a rollback typo) stops start-up.
         var prompt = GolfAssist.Core.Rag.PromptRegistry.Get(o.Ai.PromptVersion);
@@ -142,5 +140,23 @@ public static class ServiceCollectionExtensions
     {
         var index = sp.GetRequiredService<CourseIndex>();
         if (index.Count == 0) await index.BuildAsync(sp.GetRequiredService<CourseStore>().Courses, ct);
+    }
+
+    static bool NeedsAzure(string provider) =>
+        provider is "AzureOpenAI" or "AzureFoundryClaude";
+
+    static IChatClient BuildChatClient(string provider, AiOptions ai)
+    {
+        IChatClient chat = provider switch
+        {
+            "Ollama" => new OllamaApiClient(new Uri(ai.OllamaEndpoint), ai.OllamaChatModel),
+            "AzureOpenAI" => AzureOpenAIFactory.Chat(ai),
+            "AzureFoundryClaude" => FoundryClaudeFactory.Chat(ai),
+            _ => throw new InvalidOperationException($"Unknown chat provider '{provider}'."),
+        };
+        var wrapBreaker = ai.ModelBreakerFailures > 0 && (provider == "Ollama" || ai.AzureLive);
+        return wrapBreaker
+            ? new CircuitBreakerChatClient(chat, ai.ModelBreakerFailures, TimeSpan.FromSeconds(ai.ModelBreakerOpenSeconds))
+            : chat;
     }
 }

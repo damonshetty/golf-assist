@@ -15,7 +15,7 @@ fine-tune any model.
 |---|---|---|
 | Retrieval and ranking | BM25 plus embeddings, fused with RRF; filters, distance and fee rules in C# | It only selects records |
 | Grounded composer (default, and what CI runs) | Rules that write the answer from the records | Only figures from hand re-checked fees |
-| Answer model (optional, `mode: llm`) | Azure OpenAI `gpt-4.1-mini` (Microsoft Foundry, Global Standard) when `AzureLive=true`; a local mock otherwise; Ollama locally | **No.** The groundedness guard rejects any £ figure, link or "free" claim that isn't in the records, and the grounded answer is served instead |
+| Answer model (optional, `mode: llm`) | Azure OpenAI `gpt-4.1-mini` (Microsoft Foundry, Global Standard) when `AzureLive=true`; a local mock otherwise; Ollama locally. Optional `AzureFoundryClaude` (Claude Haiku 5.5) is the same kind of switch: a local mock until `AzureLive`, and it is not the default | **No.** The groundedness guard rejects any £ figure, link or "free" claim that isn't in the records, and the grounded answer is served instead |
 | Embeddings (optional) | Azure OpenAI `text-embedding-3-small` when live; deterministic hashing embeddings by default | No |
 | Groundedness guard, injection, out-of-scope and prompt-leak checks | Rules, run on every answer | - |
 
@@ -64,9 +64,9 @@ All of these run in CI with no key and no spend (`.github/workflows/ci.yml`).
 | Prompt gate: `answer-2026-11-30.1` vs rollback target `answer-2026-11-17.3` | 33 | no regression on any metric |
 | Unit and integration tests | 506 (429 GolfAssist.Tests, 77 DirectoryKit.Tests) | all passed |
 
-**Not measured here:** the live Azure OpenAI model's answer quality, speed and cost on the golden set. No live run's
-results are committed, and none was run for this card, because it costs money. Mock latency is not a real model's
-latency.
+**Not measured here:** the live Azure OpenAI model's answer quality, speed and cost on the golden set, and the same
+for live Foundry Claude. No live run's results are committed, and none was run for this card, because it costs money.
+Mock latency is not a real model's latency.
 
 ## Limits
 

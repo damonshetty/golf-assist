@@ -56,42 +56,8 @@ public sealed class MockAzureChatClient(string deployment) : IChatClient
 {
     private readonly ChatClientMetadata _meta = new("azure-openai-mock", null, deployment);
 
-    public Task<ChatResponse> GetResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default)
-    {
-        var user = messages.LastOrDefault(m => m.Role == ChatRole.User)?.Text ?? "";
-        var answer = new StringBuilder();
-        var ids = new List<int>();
-        var marker = user.IndexOf("Records:", StringComparison.Ordinal);
-        if (marker >= 0)
-        {
-            try
-            {
-                using var doc = JsonDocument.Parse(user[(marker + "Records:".Length)..].Trim());
-                foreach (var rec in doc.RootElement.EnumerateArray())
-                {
-                    if (rec.TryGetProperty("id", out var id) && id.TryGetInt32(out var n)) ids.Add(n);
-                    var name = rec.TryGetProperty("name", out var nm) ? nm.GetString() : "A course";
-                    decimal? fee = null;
-                    if (rec.TryGetProperty("rechecked_fees", out var fees) && fees.ValueKind == JsonValueKind.Array)
-                        foreach (var f in fees.EnumerateArray())
-                            if (f.TryGetProperty("gbp", out var g) && g.TryGetDecimal(out var gbp)) { fee = gbp; break; }
-                    answer.Append(name).Append(fee is { } v ? $" green fee £{v:0.##}." : " fee unknown, check with the club.");
-                }
-            }
-            catch (JsonException) { /* the service treats a bad model reply as unavailable and uses the grounded answer */ }
-        }
-        var text = answer.Length == 0 ? "Unknown." : answer.ToString().Trim();
-        var json = JsonSerializer.Serialize(new { answer = text, citations = ids });
-        // Like a real model, the reply stops at max_output_tokens (about 4 characters a token here), so a too-small setting
-        // in a prompt version shows up in the mock eval as unusable model replies.
-        if (options?.MaxOutputTokens is int max && max > 0 && json.Length > max * 4) json = json[..(max * 4)];
-        var response = new ChatResponse(new ChatMessage(ChatRole.Assistant, json))
-        {
-            ModelId = deployment,
-            Usage = new UsageDetails { InputTokenCount = user.Length / 4, OutputTokenCount = json.Length / 4 },
-        };
-        return Task.FromResult(response);
-    }
+    public Task<ChatResponse> GetResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default) =>
+        Task.FromResult(MockGroundedChat.Reply(messages, deployment, options));
 
     public IAsyncEnumerable<ChatResponseUpdate> GetStreamingResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default) =>
         throw new NotSupportedException("The Azure mock does not stream.");
@@ -120,12 +86,28 @@ public sealed class MockAzureEmbeddingGenerator : IEmbeddingGenerator<string, Em
     public void Dispose() { }
 }
 
-/// <summary>Live Azure OpenAI chat. Constructed only when AzureLive and AllowAzure are set. Not used by tests or CI.</summary>
-public sealed class AzureOpenAIChatClient(string endpoint, string deployment, string apiVersion, string apiStyle, Func<CancellationToken, Task<string>> auth) : IChatClient
+/// <summary>Live Azure OpenAI chat. Constructed only when AzureLive and AllowAzure are set. Tests may inject a fake HTTP handler; CI never calls Azure.</summary>
+public sealed class AzureOpenAIChatClient : IChatClient
 {
-    private readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(30) };
-    private readonly ChatClientMetadata _meta = new("azure-openai", new Uri(AzureOpenAIEndpoints.Trim(endpoint)), deployment);
-    private readonly bool _v1 = AzureOpenAIEndpoints.UseOpenAIV1(endpoint, apiStyle);
+    private readonly HttpClient _http;
+    private readonly ChatClientMetadata _meta;
+    private readonly bool _v1;
+    private readonly string _endpoint, _deployment, _apiVersion, _apiStyle;
+    private readonly Func<CancellationToken, Task<string>> _auth;
+
+    public AzureOpenAIChatClient(string endpoint, string deployment, string apiVersion, string apiStyle, Func<CancellationToken, Task<string>> auth, HttpMessageHandler? handler = null, TimeSpan? timeout = null)
+    {
+        _endpoint = endpoint;
+        _deployment = deployment;
+        _apiVersion = apiVersion;
+        _apiStyle = apiStyle;
+        _auth = auth;
+        _http = handler is null
+            ? new HttpClient { Timeout = timeout ?? TimeSpan.FromSeconds(30) }
+            : new HttpClient(handler, disposeHandler: false) { Timeout = timeout ?? TimeSpan.FromSeconds(30) };
+        _meta = new("azure-openai", new Uri(AzureOpenAIEndpoints.Trim(endpoint)), deployment);
+        _v1 = AzureOpenAIEndpoints.UseOpenAIV1(endpoint, apiStyle);
+    }
 
     public async Task<ChatResponse> GetResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default)
     {
@@ -136,9 +118,9 @@ public sealed class AzureOpenAIChatClient(string endpoint, string deployment, st
             ["max_tokens"] = options?.MaxOutputTokens ?? 400,
             ["response_format"] = new { type = "json_object" },
         };
-        if (_v1) payload["model"] = deployment;
+        if (_v1) payload["model"] = _deployment;
         var json = JsonSerializer.Serialize(payload);
-        var url = AzureOpenAIEndpoints.ChatUrl(endpoint, deployment, apiVersion, apiStyle);
+        var url = AzureOpenAIEndpoints.ChatUrl(_endpoint, _deployment, _apiVersion, _apiStyle);
         using var res = await AzureOpenAIHttp.SendAsync(_http, async ct =>
         {
             var req = new HttpRequestMessage(HttpMethod.Post, url) { Content = new StringContent(json, Encoding.UTF8, "application/json") };
@@ -153,7 +135,7 @@ public sealed class AzureOpenAIChatClient(string endpoint, string deployment, st
         long input = root.TryGetProperty("usage", out var u) && u.TryGetProperty("prompt_tokens", out var p) ? p.GetInt64() : 0;
         long output = u.ValueKind == JsonValueKind.Object && u.TryGetProperty("completion_tokens", out var c) ? c.GetInt64() : 0;
         AzureTokenMeter.AddChat(input, output);
-        return new ChatResponse(new ChatMessage(ChatRole.Assistant, text)) { ModelId = deployment, Usage = new UsageDetails { InputTokenCount = input, OutputTokenCount = output } };
+        return new ChatResponse(new ChatMessage(ChatRole.Assistant, text)) { ModelId = _deployment, Usage = new UsageDetails { InputTokenCount = input, OutputTokenCount = output } };
     }
 
     public IAsyncEnumerable<ChatResponseUpdate> GetStreamingResponseAsync(IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default) =>
@@ -163,7 +145,7 @@ public sealed class AzureOpenAIChatClient(string endpoint, string deployment, st
 
     private async Task Authorize(HttpRequestMessage req, CancellationToken ct)
     {
-        var token = await auth(ct);
+        var token = await _auth(ct);
         if (token.StartsWith("api-key:", StringComparison.Ordinal)) req.Headers.Add("api-key", token["api-key:".Length..]);
         else req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
     }

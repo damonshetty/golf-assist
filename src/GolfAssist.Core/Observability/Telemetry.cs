@@ -49,8 +49,23 @@ public sealed record ModelPrice(decimal InputPer1M, decimal OutputPer1M)
     public static readonly ModelPrice Free = new(0m, 0m);
     /// <summary>Global Standard gpt-4.1-mini, UK South Retail API GBP, checked 26 Nov 2026 (£0.300741 / £1.2030 per 1M in/out).</summary>
     public static readonly ModelPrice AzureGpt41MiniGlobal = new(0.3007m, 1.2030m);
+    /// <summary>Claude Haiku 5.5 (prompts up to 100k tokens) at Anthropic list rates, same GBP/USD factor as gpt-4.1-mini ($0.10 / $0.50 per 1M → £0.0752 / £0.3759). Checked 30 Nov 2026. Override with PriceGbpPer1M* if rates change.</summary>
+    public static readonly ModelPrice AzureClaudeHaiku55Global = new(0.0752m, 0.3759m);
 
     public decimal Cost(long input, long output) => Math.Round((input * InputPer1M + output * OutputPer1M) / 1_000_000m, 6);
+
+    /// <summary>Use Claude list rates when the answering model is Claude, otherwise the configured (usually primary) price.</summary>
+    public static ModelPrice ForChatModel(string? modelId, ModelPrice configured)
+    {
+        if (configured != Free && configured != AzureGpt41MiniGlobal && configured != AzureClaudeHaiku55Global)
+            return configured; // an explicit PriceGbpPer1M* override applies to both
+        if (configured == Free) return Free; // mocks and local stay free
+        if (modelId != null && modelId.Contains("claude", StringComparison.OrdinalIgnoreCase))
+            return AzureClaudeHaiku55Global;
+        if (modelId != null && (modelId.Contains("gpt-4.1-mini", StringComparison.OrdinalIgnoreCase) || modelId.Contains("azure-openai", StringComparison.OrdinalIgnoreCase)))
+            return AzureGpt41MiniGlobal;
+        return configured;
+    }
 
     /// <summary>Use configured prices when set; otherwise the known Azure Global gpt-4.1-mini rates if Azure is live. Local stays free.</summary>
     public static ModelPrice FromConfig(AiOptions ai)
@@ -59,6 +74,8 @@ public sealed record ModelPrice(decimal InputPer1M, decimal OutputPer1M)
             return new ModelPrice(ai.PriceGbpPer1MInput, ai.PriceGbpPer1MOutput);
         if (ai.AzureLive && string.Equals(ai.ChatProvider, "AzureOpenAI", StringComparison.OrdinalIgnoreCase))
             return AzureGpt41MiniGlobal;
+        if (ai.AzureLive && string.Equals(ai.ChatProvider, "AzureFoundryClaude", StringComparison.OrdinalIgnoreCase))
+            return AzureClaudeHaiku55Global;
         return Free;
     }
 }

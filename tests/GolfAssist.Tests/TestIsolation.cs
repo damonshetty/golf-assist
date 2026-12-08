@@ -15,7 +15,8 @@ internal static class TestIsolation
         {
             var key = (string)entry.Key;
             if (key.StartsWith("GolfAssist__", StringComparison.OrdinalIgnoreCase)
-                || key.StartsWith("AZURE_OPENAI", StringComparison.OrdinalIgnoreCase))
+                || key.StartsWith("AZURE_OPENAI", StringComparison.OrdinalIgnoreCase)
+                || key.StartsWith("AZURE_FOUNDRY_CLAUDE", StringComparison.OrdinalIgnoreCase))
                 Environment.SetEnvironmentVariable(key, null);
         }
     }

@@ -13,13 +13,13 @@ official website, and says **"unknown"** rather than guess.
 
 - **MCP server** on the official [ModelContextProtocol C# SDK](https://github.com/modelcontextprotocol/csharp-sdk) 2.4.0, over **stdio** and **Streamable HTTP**, with three read-only tools: `search_courses`, `get_course`, `list_counties`.
 - **HTTP API** with the same search, a per-IP daily rate limit, a global daily cap and a live **kill switch**.
-- **RAG layer** behind interfaces (`IChatClient` / `IEmbeddingGenerator` from Microsoft.Extensions.AI, plus our `IVectorStore`). Local by default: BM25 + deterministic hashing embeddings + an in-memory vector store, fused with reciprocal rank fusion. A **no-LLM grounded mode** composes the answer from the records (CI default). Ollama (`qwen2.5:3b`, `nomic-embed-text`) can be switched on locally. **Azure OpenAI** (chat + embeddings) is behind the same config: a local mock until Damon turns `AzureLive` on (`docs/azure-openai.md`). No key and no spend until then. Hybrid retrieval uses the mock vectors (same 1,536-wide shape as text-embedding-3-small) or the real deployment once it is live.
+- **RAG layer** behind interfaces (`IChatClient` / `IEmbeddingGenerator` from Microsoft.Extensions.AI, plus our `IVectorStore`). Local by default: BM25 + deterministic hashing embeddings + an in-memory vector store, fused with reciprocal rank fusion. A **no-LLM grounded mode** composes the answer from the records (CI default). Ollama (`qwen2.5:3b`, `nomic-embed-text`) can be switched on locally. **Azure OpenAI** (chat + embeddings) is behind the same config: a local mock until Damon turns `AzureLive` on (`docs/azure-openai.md`). **Foundry Claude** is an optional chat provider (`AzureFoundryClaude`, also mocked until `AzureLive`; `docs/azure-foundry-claude.md`). The default chat model stays `gpt-4.1-mini`. No key and no spend until then. Hybrid retrieval uses the mock vectors (same 1,536-wide shape as text-embedding-3-small) or the real deployment once it is live.
 - **Groundedness guard** on every answer: any URL or £ figure that is not in the source records (and, for £, not a hand re-checked fee) fails the check and the answer becomes *"Unknown: I couldn't confirm that…"*.
 - **Messaging** (`IMessageQueue`, in-memory locally, Azure Service Bus config-only) with three flows:
   1. **Re-index:** WordPress posts a signed webhook when a course is saved; a worker fetches the latest checked fields and re-embeds it.
   2. **Report a change:** a report from the WordPress admin queue goes to a worker that fetches **only the club's official site URL** (robots.txt respected, identified user agent, once), extracts candidate facts with the quote and evidence URL, and stores a suggestion **pending Damon's approval**. It never applies anything and never emails anyone.
   3. **Retries:** exponential backoff, a max delivery count, a dead-letter queue, and admin endpoints to list and replay dead letters.
-- **Optional activity stream** (`IEventStream`, off by default, demos only): anonymised question text (truncated, emails/phone numbers/inward postcodes removed, no IPs), latency, result count and thumbs up/down, with a small dashboard (questions per hour, p50/p95 latency, helpful ratio). Local in-memory/file sink; Azure Event Hubs config-only.
+- **Optional activity stream** (`IEventStream`, off by default, demos only): anonymised question text (truncated, emails/phone numbers/inward postcodes removed, no IPs), latency, result count and thumbs up/down, with a small dashboard (questions per hour, p50/p95 latency, helpful ratio, current model and per-model counts). Local in-memory/file sink; Azure Event Hubs config-only.
 - **Evaluation:** a 33-question golden set built from real records, run in CI, checking recall, citation correctness, no invented fees, "unknown" when the data has no answer, prompt-injection resistance and that the guard catches an invented fee and URL.
 
 ## Architecture
@@ -70,7 +70,7 @@ flowchart LR
 | `src/GolfAssist.Api` | HTTP API, MCP over HTTP (`/mcp`), webhooks, admin, workers, dashboard |
 | `src/GolfAssist.Providers` | Provider wiring by configuration: Ollama, and config-only Azure OpenAI, AI Search, Service Bus and Event Hubs |
 | `src/GolfAssist.FactCheck` | `golf-factcheck` CLI: fact-check agent, review queue, audit log, evaluation |
-| `tests/GolfAssist.Tests` | xUnit unit and integration tests (429) |
+| `tests/GolfAssist.Tests` | xUnit unit and integration tests (473) |
 | `eval/GolfAssist.Eval` | Answer-quality evaluation and CI gate |
 | `tools/exporter` | Read-only WP-CLI exporter from the directory database |
 | `infra/` | Terraform skeleton incl. alerts and workbook as code (validated only) |
@@ -82,7 +82,7 @@ flowchart LR
 Needs the .NET 10 SDK. Everything below runs offline on the committed ~60-course sample unless you export the full data.
 
 ```bash
-dotnet test                                   # 506 tests (429 GolfAssist + 77 DirectoryKit)
+dotnet test                                   # 550 tests (473 GolfAssist + 77 DirectoryKit)
 dotnet run --project eval/GolfAssist.Eval     # golden-set evaluation (exit code 1 below threshold)
 
 dotnet run --project src/GolfAssist.Api --urls http://localhost:5177
@@ -138,7 +138,7 @@ HTTP: run the API and point the client at `http://localhost:5177/mcp` (Streamabl
 
 ```bash
 export PATH=$HOME/.dotnet:$PATH
-dotnet test                                            # 506 tests
+dotnet test                                            # 550 tests
 dotnet run --project eval/GolfAssist.Eval -- --out eval/results/ci.json
 python3 tools/eval/compare_baseline.py eval/results/ci.json   # the CI quality gate
 ```

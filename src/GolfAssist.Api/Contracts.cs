@@ -18,6 +18,8 @@ public sealed record AskApiResponse(string AnswerId, AskResponse Response)
     public string TraceId { get; init; } = "";
     public string Mode => Response.Mode;
     public string ModelId => Response.ModelId;
+    // v1.8 (additive): true when the served model text came from FallbackChatProvider.
+    public bool UsedFallback => Response.UsedFallback;
     public string GuardVerdict => Response.GuardVerdict;
     public bool Abstained => Response.Abstained;
     public double LatencyMs => Response.LatencyMs;

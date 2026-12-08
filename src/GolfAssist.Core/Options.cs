@@ -102,8 +102,10 @@ public sealed class RateLimitOptions
 
 public sealed class AiOptions
 {
-    /// <summary>None (grounded no-LLM, default and CI) | Ollama | AzureOpenAI (mock until AzureLive).</summary>
+    /// <summary>None (grounded no-LLM, default and CI) | Ollama | AzureOpenAI (mock until AzureLive) | AzureFoundryClaude (Foundry Messages API; mock until AzureLive).</summary>
     public string ChatProvider { get; set; } = "None";
+    /// <summary>Optional failover chat provider (typically AzureFoundryClaude). Default None: no fallback. Tried once, only after a transient failure of ChatProvider (timeout, 429, 5xx, network). Not a per-question router.</summary>
+    public string FallbackChatProvider { get; set; } = "None";
     /// <summary>Local (hashing, default and CI) | Ollama | AzureOpenAI (mock vectors until AzureLive).</summary>
     public string EmbeddingProvider { get; set; } = "Local";
     /// <summary>InMemory (default) | AzureAISearch (config-only in Phase 0).</summary>
@@ -130,6 +132,10 @@ public sealed class AiOptions
     /// OpenAIV1 and Deployments force one style.
     /// </summary>
     public string AzureApiStyle { get; set; } = "Auto";
+    /// <summary>Foundry Claude Messages API base, e.g. https://aif-shared-swedencentral-damon.services.ai.azure.com/anthropic. Unused until ChatProvider is AzureFoundryClaude and AzureLive is on.</summary>
+    public string? AzureClaudeEndpoint { get; set; }
+    /// <summary>Claude deployment name in Foundry. Default claude-haiku-5-5. Embeddings stay on AzureEmbeddingDeployment.</summary>
+    public string AzureClaudeDeployment { get; set; } = "claude-haiku-5-5";
     public string? AzureSearchEndpoint { get; set; }
     public string AzureSearchIndex { get; set; } = "courses";
     /// <summary>Per-call chat model timeout in seconds. 20 s (drill 2 action item; was 60): local CPU p95 was 12.9 s in the load test.</summary>

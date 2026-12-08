@@ -37,6 +37,13 @@ Do **not** import or apply the site resource group `rg-ukgolfmap-uk-south`, Cont
 
 The OpenAI-compatible inference endpoint is `https://aif-shared-uksouth-damon.services.ai.azure.com/` (`/openai/v1/` for chat and embeddings). Global Standard was used because UK South regional quota was insufficient and Data Zone was unsupported.
 
+## Optional Sweden Central Claude account
+
+`enable_claude_foundry` defaults to **false**. Do not plan or apply it until the Free Trial has been converted to
+paid pay-as-you-go, Damon has accepted the Claude Marketplace offer, and he has said yes. That apply creates a new
+resource group and Foundry account; it is not an import of something that already exists. Leave `use_claude_chat`
+false until the comparison eval has been reviewed, so the Container App keeps `gpt-4.1-mini`.
+
 ## Optional daytime keep-warm
 
 `daytime_warm` defaults to **false**. Applying this stack unchanged does not add a scale rule, so the app stays at minimum 0 and maximum 2 with Azure's implicit HTTP rule. Do not import or apply the site Container App until Damon has said yes. To turn the 07:00–23:00 London rule on for the live app, use the Cloud Shell steps in [docs/azure-keep-warm.md](../docs/azure-keep-warm.md) rather than applying the whole site stack.

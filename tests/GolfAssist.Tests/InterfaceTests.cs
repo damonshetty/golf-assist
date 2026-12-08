@@ -167,6 +167,8 @@ public class InterfaceTests
         Assert.Equal(ModelPrice.Free, ModelPrice.FromConfig(new AiOptions()));
         Assert.Equal(new ModelPrice(0.3m, 1.2m), ModelPrice.FromConfig(new AiOptions { AzureLive = true, ChatProvider = "AzureOpenAI", PriceGbpPer1MInput = 0.3m, PriceGbpPer1MOutput = 1.2m }));
         Assert.Equal(0.000421m, ModelPrice.AzureGpt41MiniGlobal.Cost(1000, 100)); // (1000*0.3007 + 100*1.2030)/1e6
+        Assert.Equal(ModelPrice.AzureClaudeHaiku55Global, ModelPrice.FromConfig(new AiOptions { AzureLive = true, ChatProvider = "AzureFoundryClaude" }));
+        Assert.Equal(0.000090m, ModelPrice.AzureClaudeHaiku55Global.Cost(900, 60)); // (900*0.0752 + 60*0.3759)/1e6
     }
 
     private sealed class UsageChat(string reply) : IChatClient

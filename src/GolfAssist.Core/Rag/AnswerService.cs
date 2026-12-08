@@ -18,6 +18,8 @@ public sealed record AskResponse(
 {
     /// <summary>"grounded-composer" when no model wrote any text, else "provider:model" (e.g. "ollama:qwen2.5:3b").</summary>
     public string ModelId { get; init; } = AnswerService.GroundedModelId;
+    /// <summary>True when the served model answer came from FallbackChatProvider after a transient primary failure.</summary>
+    public bool UsedFallback { get; init; }
     public AnswerUsage Usage { get; init; } = AnswerUsage.None;
     /// <summary>passed | fell_back (a model answer failed the guard and the grounded answer was served instead).</summary>
     public string GuardVerdict => Guard.FellBack ? "fell_back" : Guard.Passed ? "passed" : "failed";
@@ -112,7 +114,7 @@ public sealed class AnswerService(
     public string? ChatModelId { get; } = chat?.GetService<ChatClientMetadata>() is { } m
         ? $"{(m.ProviderName ?? "chat").ToLowerInvariant()}:{m.DefaultModelId ?? "default"}" : chat == null ? null : "chat:unknown";
 
-    private sealed class UsageBox { public AnswerUsage? Value; }
+    private sealed class UsageBox { public AnswerUsage? Value; public string? ModelId; public bool UsedFallback; }
 
     public async Task<AskResponse> AskAsync(string question, AnswerMode mode = AnswerMode.NoLlm, CancellationToken ct = default, string? evalRun = null)
     {
@@ -124,7 +126,8 @@ public sealed class AnswerService(
         var usage = box.Value ?? AnswerUsage.None;
         r = r with
         {
-            ModelId = r.Mode is "llm" or "llm-fallback" ? ChatModelId ?? GroundedModelId : GroundedModelId, Usage = usage,
+            ModelId = r.Mode is "llm" or "llm-fallback" ? box.ModelId ?? ChatModelId ?? GroundedModelId : GroundedModelId,
+            UsedFallback = box.UsedFallback, Usage = usage,
             TraceId = act?.TraceId.ToHexString() ?? Telemetry.TraceId(),
             Evidence = EvidenceBuilder.For(r.Answer, r.Citations.Select(c => store.Get(c.CourseId)).OfType<Course>(), quotes),
             RefusalReason = AnswerCodes.LooksLikeInjection(question ?? "") ? AnswerCodes.RefusalPromptInjection
@@ -165,6 +168,7 @@ public sealed class AnswerService(
         if (invented > 0) Telemetry.InventedFeesServed.Add(invented);
         act?.SetTag("golfassist.mode", r.Mode);
         act?.SetTag("golfassist.model_id", r.ModelId);
+        act?.SetTag("golfassist.used_fallback", r.UsedFallback);
         act?.SetTag("golfassist.prompt_version", r.PromptVersion);
         // One line per answer with its versions, so any answer can be traced to the prompt and model that wrote it.
         // No question or answer text is logged.
@@ -519,10 +523,14 @@ public sealed class AnswerService(
                     ResponseFormat = Prompt.Settings.ResponseFormat == "json" ? ChatResponseFormat.Json : ChatResponseFormat.Text,
                 }, cts.Token);
             Telemetry.ModelDuration.Record(msw.Elapsed.TotalMilliseconds, new TagList { { "outcome", "ok" } });
+            var answered = ChatCall.ModelIdOf(chat!, resp);
+            box.ModelId = answered;
+            box.UsedFallback = ChatCall.WasFallback(resp);
             long inTok = resp.Usage?.InputTokenCount ?? 0, outTok = resp.Usage?.OutputTokenCount ?? 0;
-            box.Value = new AnswerUsage(inTok, outTok, _price.Cost(inTok, outTok));
-            Telemetry.InputTokens.Add(inTok, new TagList { { "model", ChatModelId } });
-            Telemetry.OutputTokens.Add(outTok, new TagList { { "model", ChatModelId } });
+            var price = ModelPrice.ForChatModel(answered, _price);
+            box.Value = new AnswerUsage(inTok, outTok, price.Cost(inTok, outTok));
+            Telemetry.InputTokens.Add(inTok, new TagList { { "model", answered } });
+            Telemetry.OutputTokens.Add(outTok, new TagList { { "model", answered } });
             ma?.SetTag("gen_ai.usage.input_tokens", inTok);
             ma?.SetTag("gen_ai.usage.output_tokens", outTok);
             var raw = resp.Text.Trim();

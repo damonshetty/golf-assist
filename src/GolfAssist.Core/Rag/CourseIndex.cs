@@ -73,10 +73,17 @@ public sealed class CourseIndex(IEmbeddingGenerator<string, Embedding<float>> em
         return hit.Count == 0 ? 0 : hit[0].Score;
     }
 
-    public async Task<IReadOnlyList<int>> SearchAsync(string query, int k, CancellationToken ct = default)
+    public Task<IReadOnlyList<int>> SearchAsync(string query, int k, CancellationToken ct = default) => SearchAsync(query, k, null, ct);
+
+    /// <summary>Candidate counts from each half of hybrid retrieval, for telemetry (before fusion and the top-k cut).</summary>
+    public sealed record RetrievalStats(int Bm25Hits, int VectorHits);
+
+    /// <summary>Same as <see cref="SearchAsync(string, int, CancellationToken)"/>; when <paramref name="stats"/> is given it reports the BM25 and vector candidate counts.</summary>
+    public async Task<IReadOnlyList<int>> SearchAsync(string query, int k, Action<RetrievalStats>? stats, CancellationToken ct = default)
     {
         var kw = _bm25.Search(query, k * 4);
         var vec = await vectors.SearchAsync(await embedder.EmbedOneAsync(query, ct), k * 4, ct);
+        stats?.Invoke(new RetrievalStats(kw.Count, vec.Count));
         var fused = new Dictionary<int, double>();
         for (var i = 0; i < kw.Count; i++) fused[kw[i].Id] = fused.GetValueOrDefault(kw[i].Id) + 1.0 / (60 + i + 1);
         for (var i = 0; i < vec.Count; i++) fused[vec[i].CourseId] = fused.GetValueOrDefault(vec[i].CourseId) + 1.0 / (60 + i + 1);

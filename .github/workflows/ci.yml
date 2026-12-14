@@ -42,6 +42,9 @@ jobs:
         run: tools/eval/prompt_gate.sh
       - name: Ask-about-this-course gate (DirectoryKit.Answers; golden + red-team + controls; no model, no Azure)
         run: dotnet run --project eval/GolfAssist.Eval -c Release --no-build -- --listing-ask --out eval/results/listing-ask.json
+      - name: Latency and grounding summary (CI artifact and job summary; never fails the build)
+        if: always()
+        run: python3 tools/eval/telemetry_summary.py eval/results || true
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4

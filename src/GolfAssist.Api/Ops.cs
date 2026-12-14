@@ -169,12 +169,14 @@ public static class OpsExtensions
               .AddAspNetCoreInstrumentation(a => a.Filter = ctx => !ctx.Request.Path.StartsWithSegments("/ops"))
               .AddHttpClientInstrumentation();
             if (exporter == "console") tr.AddConsoleExporter();
+            if (exporter == "file") tr.AddProcessor(new OpenTelemetry.SimpleActivityExportProcessor(new JsonFileActivityExporter(FileSink(t))));
             if (exporter == "otlp") tr.AddOtlpExporter(x => x.Endpoint = new Uri(t.OtlpEndpoint));
             if (exporter == "azuremonitor") tr.AddAzureMonitorTraceExporter(x => x.ConnectionString = conn);
         });
         otel.WithMetrics(m =>
         {
             m.SetResourceBuilder(resource).AddMeter(Telemetry.Name).AddAspNetCoreInstrumentation().AddHttpClientInstrumentation();
+            if (exporter == "file") m.AddReader(new PeriodicExportingMetricReader(new JsonFileMetricExporter(FileSink(t)), 5_000));
             if (exporter == "console") m.AddConsoleExporter((_, r) => r.PeriodicExportingMetricReaderOptions.ExportIntervalMilliseconds = 30_000);
             if (exporter == "otlp") m.AddOtlpExporter((x, r) => { x.Endpoint = new Uri(t.OtlpEndpoint); r.PeriodicExportingMetricReaderOptions.ExportIntervalMilliseconds = 5_000; });
             if (exporter == "azuremonitor") m.AddAzureMonitorMetricExporter(x => x.ConnectionString = conn);
@@ -194,6 +196,9 @@ public static class OpsExtensions
         builder.Services.AddHostedService(sp => sp.GetRequiredService<AlertEvaluator>());
         return builder;
     }
+
+    private static JsonLinesFile? _fileSink;
+    private static JsonLinesFile FileSink(TelemetryOptions t) => _fileSink ??= new JsonLinesFile(t.FilePath);
 
     /// <summary>Records every /api and /mcp request into the SLO monitor (status, latency, answer mode/verdict).</summary>
     public static IApplicationBuilder UseSloRecording(this IApplicationBuilder app) => app.Use(async (ctx, next) =>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Golf Assist - AI telemetry</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; color: #1b1b1b; max-width: 72rem; }
+  h1 { font-size: 1.4rem; margin: 0 0 .25rem; } h2 { font-size: 1.05rem; margin: 1.25rem 0 .5rem; }
+  p.note { color: #505a5f; margin: 0 0 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .75rem; }
+  .tile { border: 2px solid #1d70b8; border-radius: 4px; padding: .75rem; }
+  .tile .name { font-size: .85rem; color: #505a5f; } .tile .v { font-size: 1.6rem; font-weight: 700; }
+  .tile .t { font-size: .85rem; color: #505a5f; }
+  table { border-collapse: collapse; width: 100%; } th, td { text-align: left; border-bottom: 1px solid #b1b4b6; padding: .4rem; font-size: .9rem; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.5rem; }
+</style>
+</head>
+<body>
+<h1>Golf Assist: AI telemetry</h1>
+<p class="note" id="meta">Loading /ops/metrics…</p>
+<div class="grid" id="tiles"></div>
+<div class="cols">
+  <div><h2>Evidence guard: result and reason</h2><table id="guard"><thead><tr><th>Result</th><th>Reason</th><th>Answers</th></tr></thead><tbody></tbody></table></div>
+  <div><h2>Retrieval strategy</h2><table id="strategy"><thead><tr><th>Strategy</th><th>Answers</th></tr></thead><tbody></tbody></table>
+       <h2>Refusals and fallbacks</h2><table id="rates"><thead><tr><th>Kind</th><th>Reason</th><th>Answers</th></tr></thead><tbody></tbody></table></div>
+</div>
+<h2>By provider</h2><table id="provider"><thead><tr><th>Provider</th><th>Answers</th><th>Answer p95 (ms)</th><th>Input tokens</th><th>Output tokens</th><th>Estimated cost (£)</th></tr></thead><tbody></tbody></table>
+<h2>By prompt version</h2><table id="version"><thead><tr><th>Prompt version</th><th>Answers</th><th>Guard fail rate</th><th>Refusal rate</th></tr></thead><tbody></tbody></table>
+<script>
+const pct = x => (x * 100).toFixed(1) + '%';
+const gbp = x => '£' + Number(x).toFixed(5);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function rows(id, data) { document.querySelector('#' + id + ' tbody').innerHTML = data.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') || '<tr><td colspan="6">none yet</td></tr>'; }
+async function load() {
+  const r = await fetch('/ops/metrics', { credentials: 'same-origin' });
+  if (!r.ok) { document.getElementById('meta').textContent = 'Could not read /ops/metrics (' + r.status + ').'; return; }
+  const m = await r.json();
+  document.getElementById('meta').textContent = m.answers + ' answers in the in-process window. Active prompt ' + m.active_prompt_version +
+    ', chat provider ' + m.configured_chat_provider + ', Azure live: ' + m.azure_live + '. Aggregates only: no question or answer text.';
+  const t = [
+    ['Answers', m.answers, 'since ' + (m.since ? new Date(m.since).toLocaleTimeString('en-GB') : '-')],
+    ['Answer latency p95', m.latency.answer_p95_ms + ' ms', 'p50 ' + m.latency.answer_p50_ms + ' ms'],
+    ['Retrieval p95', m.latency.retrieval_p95_ms + ' ms', 'p50 ' + m.latency.retrieval_p50_ms + ' ms'],
+    ['Model call p95', m.latency.model_p95_ms + ' ms', m.latency.model_calls + ' model calls'],
+    ['BM25 / vector hits', m.retrieval.avg_bm25_hits + ' / ' + m.retrieval.avg_vector_hits, 'average over ' + m.retrieval.hybrid_queries + ' hybrid queries'],
+    ['Guard pass rate', pct(m.guard.pass_rate), 'fail or fell back ' + pct(m.guard.fail_rate)],
+    ['Refusal rate', pct(m.rates.refusal_rate), 'of all answers'],
+    ['Fallback rate', pct(m.rates.fallback_rate_of_llm_asks), 'of ' + m.rates.llm_asks + ' LLM asks'],
+    ['Tokens', (m.tokens.input_tokens + m.tokens.output_tokens).toLocaleString('en-GB'), m.tokens.avg_tokens_per_answer + ' per answer'],
+    ['Estimated cost', gbp(m.tokens.estimated_cost_gbp), gbp(m.tokens.estimated_cost_per_answer_gbp) + ' per answer'],
+  ];
+  document.getElementById('tiles').innerHTML = t.map(x => '<div class="tile"><div class="name">' + esc(x[0]) + '</div><div class="v">' + esc(x[1]) + '</div><div class="t">' + esc(x[2]) + '</div></div>').join('');
+  rows('guard', m.guard.by_reason.map(g => [g.result, g.reason, g.count]));
+  rows('strategy', Object.entries(m.retrieval.by_strategy));
+  rows('rates', [...Object.entries(m.rates.refusals_by_reason).map(e => ['refusal', e[0], e[1]]), ...Object.entries(m.rates.fallbacks_by_reason).map(e => ['fallback', e[0], e[1]])]);
+  rows('provider', m.by_provider.map(p => [p.provider, p.answers, p.answer_p95_ms, p.input_tokens, p.output_tokens, Number(p.estimated_cost_gbp).toFixed(6)]));
+  rows('version', m.by_prompt_version.map(v => [v.prompt_version, v.answers, pct(v.guard_fail_rate), pct(v.refusal_rate)]));
+}
+load(); setInterval(load, 10000);
+</script>
+</body>
+</html>

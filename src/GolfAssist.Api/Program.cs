@@ -8,6 +8,7 @@ using GolfAssist.Core.Data;
 using GolfAssist.Core.Events;
 using GolfAssist.Core.Messaging;
 using GolfAssist.Core.Rag;
+using GolfAssist.Core.Observability;
 using GolfAssist.Core.Reports;
 using GolfAssist.Core.Search;
 using GolfAssist.Mcp;
@@ -323,6 +324,11 @@ if (opsEnabled)
     app.MapGet("/ops/alerts", (AlertEvaluator a) => { a.EvaluateNow(); return Results.Ok(a.Current); });
     app.MapGet("/ops/dashboard", (IWebHostEnvironment env) =>
         Results.File(Path.Combine(env.WebRootPath ?? Path.Combine(AppContext.BaseDirectory, "wwwroot"), "ops.html"), "text/html"));
+    // AI telemetry summary (14 Dec 2026): aggregates only. Behind the same /ops login; not in the public read-only list.
+    app.MapGet("/ops/metrics", (AnswerService a, IOptionsMonitor<GolfAssistOptions> o) => Results.Ok(
+        AiMetricsWindow.Shared.Summary(a.Prompt.Version, o.CurrentValue.Ai.ChatProvider, o.CurrentValue.Ai.AzureLive)));
+    app.MapGet("/ops/metrics/view", (IWebHostEnvironment env) =>
+        Results.File(Path.Combine(env.WebRootPath ?? Path.Combine(AppContext.BaseDirectory, "wwwroot"), "metrics.html"), "text/html"));
     app.MapGet("/ops/flags", (IOptionsMonitor<GolfAssistOptions> o) => Results.Ok(new
     {
         kill_switch = o.CurrentValue.KillSwitch, llm_answers = o.CurrentValue.Features.LlmAnswers, service_version = ApiInfo.ServiceVersion,

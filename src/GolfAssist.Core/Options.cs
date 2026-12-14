@@ -44,11 +44,13 @@ public sealed class PrivateOptions
 
 public sealed class TelemetryOptions
 {
-    /// <summary>none (default, tests/CI) | console | otlp (local collector / Aspire dashboard) | azuremonitor (Phase 1, needs AllowAzure
+    /// <summary>none (default, tests/CI) | console | file (local JSON Lines, zero cost) | otlp (local collector / Aspire dashboard) | azuremonitor (Phase 1, needs AllowAzure
     /// and the APPLICATIONINSIGHTS_CONNECTION_STRING environment variable; never stored in files).</summary>
     public string Exporter { get; set; } = "none";
     public string OtlpEndpoint { get; set; } = "http://localhost:4317";
     public string ServiceName { get; set; } = "golf-assist";
+    /// <summary>file sink only: JSON Lines file for spans and metrics (relative to the working directory). Default telemetry/golf-assist-otel.jsonl.</summary>
+    public string FilePath { get; set; } = "telemetry/golf-assist-otel.jsonl";
     /// <summary>Trace sampling ratio (parent-based). 1.0 locally; lower in Azure to cap ingestion cost.</summary>
     public double SampleRatio { get; set; } = 1.0;
 }
@@ -140,6 +142,15 @@ public sealed class AiOptions
     /// <summary>Price used for the per-answer cost metric, GBP per 1M tokens. 0 for local models; set from the Azure price sheet in Phase 1.</summary>
     public decimal PriceGbpPer1MInput { get; set; }
     public decimal PriceGbpPer1MOutput { get; set; }
+    /// <summary>Optional price table by chat model id (GBP per 1M tokens), e.g. { "gpt-4.1-mini": { "InputPer1M": 0.3007, "OutputPer1M": 1.2030 } }.
+    /// The single PriceGbpPer1M* values win when set. Estimates only; the Azure bill is the source of truth.</summary>
+    public Dictionary<string, ModelPriceEntry> PriceTable { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+}
+
+public sealed class ModelPriceEntry
+{
+    public decimal InputPer1M { get; set; }
+    public decimal OutputPer1M { get; set; }
 }
 
 public sealed class MessagingOptions

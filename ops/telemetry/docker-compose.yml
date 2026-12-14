@@ -1,0 +1,14 @@
+# Optional local trace/metric viewer for Golf Assist AI telemetry. Local only, no Azure, no cost.
+#   docker compose -f ops/telemetry/docker-compose.yml up -d
+#   Jaeger UI: http://localhost:16686    OTLP gRPC :4317, OTLP HTTP :4318
+# Then run the API with GolfAssist__Telemetry__Exporter=otlp (see docs/telemetry.md).
+# Not run in CI and not tried on the build box (no Docker there); the file sink needs no Docker.
+services:
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true
+    ports:
+      - "16686:16686"
+      - "4317:4317"
+      - "4318:4318"

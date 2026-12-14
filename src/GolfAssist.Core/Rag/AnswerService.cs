@@ -119,6 +119,7 @@ public sealed class AnswerService(
         using var act = Telemetry.Source.StartActivity("answer.ask");
         if (evalRun != null) act?.SetTag("golfassist.eval_run", evalRun);
         var sw = Stopwatch.StartNew();
+        var scope = AiTelemetry.RetrievalScope.Begin();
         var box = new UsageBox();
         var r = await AskCoreAsync(question, mode, box, ct);
         var usage = box.Value ?? AnswerUsage.None;
@@ -175,6 +176,19 @@ public sealed class AnswerService(
         act?.SetTag("golfassist.abstained", r.Abstained);
         act?.SetTag("gen_ai.usage.input_tokens", usage.InputTokens);
         act?.SetTag("gen_ai.usage.output_tokens", usage.OutputTokens);
+        // AI telemetry (14 Dec 2026): retrieval hits, guard reason, provider, prompt version, refusals, fallbacks, cost.
+        var sample = AiTelemetry.Sample(r, scope, ChatModelId is { } cm ? AiTelemetry.ProviderOf(cm) : null);
+        AiTelemetry.Record(sample);
+        act?.SetTag("golfassist.retrieval.strategy", sample.Strategy);
+        if (sample.Bm25Hits is { } bh) act?.SetTag("golfassist.retrieval.bm25_hits", bh);
+        if (sample.VectorHits is { } vh) act?.SetTag("golfassist.retrieval.vector_hits", vh);
+        act?.SetTag("golfassist.guard.reason", sample.GuardReason);
+        act?.SetTag("golfassist.provider", sample.Provider);
+        act?.SetTag("golfassist.refused", sample.Refused);
+        if (sample.RefusalReason != null) act?.SetTag("golfassist.refusal.reason", sample.RefusalReason);
+        act?.SetTag("golfassist.fallback", sample.Fallback);
+        act?.SetTag("golfassist.answer.cost_gbp", (double)sample.CostGbp);
+        AiTelemetry.RetrievalScope.End();
         return r;
     }
 
@@ -222,6 +236,13 @@ public sealed class AnswerService(
         {
             (text, sources, hits, unknowns) = await ComposeAsync(question, p, ct);
             ra?.SetTag("golfassist.sources", sources.Count);
+            if (AiTelemetry.RetrievalScope.Current is { } rs)
+            {
+                rs.DurationMs = rsw.Elapsed.TotalMilliseconds;
+                ra?.SetTag("golfassist.retrieval.strategy", rs.Strategy);
+                if (rs.Bm25Hits is { } b) ra?.SetTag("golfassist.retrieval.bm25_hits", b);
+                if (rs.VectorHits is { } v) ra?.SetTag("golfassist.retrieval.vector_hits", v);
+            }
         }
         Telemetry.RetrievalDuration.Record(rsw.Elapsed.TotalMilliseconds);
 
@@ -337,6 +358,7 @@ public sealed class AnswerService(
         // 1. A named course with no other filters: answer about that course.
         if (p.NamedCourseIds.Count > 0 && p.Location == null && p.MaxFee == null && !p.SortByFee)
         {
+            if (AiTelemetry.RetrievalScope.Current is { } s1) s1.Strategy = "named_course";
             var courses = p.NamedCourseIds.Select(store.Get).OfType<Course>().ToList();
             foreach (var c in courses) DescribeCourse(sb, c, p, unknowns);
             return (sb.ToString().Trim(), courses, courses.Select(c => CourseSearchService.ToHit(c, null, FeeRules.For(c, null))).ToList(), unknowns);
@@ -351,6 +373,7 @@ public sealed class AnswerService(
         // 2. Structured filters: deterministic search.
         if (p.HasFilters)
         {
+            if (AiTelemetry.RetrievalScope.Current is { } s2) s2.Strategy = "structured";
             var r = search.Search(new SearchQuery
             {
                 Location = p.Location, RadiusMiles = p.RadiusMiles ?? 15, Holes = p.Holes, MaxFee = p.MaxFee,
@@ -389,12 +412,16 @@ public sealed class AnswerService(
         // 3. Free text: hybrid keyword + vector retrieval. Vectors only re-rank records that share a word with the
         // question. A question with no lexical hit (the capital of France, a poem the scope check missed) is refused:
         // a nearest vector is not evidence.
+        if (AiTelemetry.RetrievalScope.Current is { } s3) { s3.Strategy = "hybrid"; s3.Bm25Hits = 0; }
         if (index.BestLexical(question) <= 0)
         {
             unknowns.Add("no matching records");
             return ("Unknown: I couldn't find anything about that in our checked records.", [], [], unknowns);
         }
-        var ids = await index.SearchAsync(question, 5, ct);
+        var ids = await index.SearchAsync(question, 5, st =>
+        {
+            if (AiTelemetry.RetrievalScope.Current is { } s4) { s4.Bm25Hits = st.Bm25Hits; s4.VectorHits = st.VectorHits; }
+        }, ct);
         var found = ids.Select(store.Get).OfType<Course>().ToList();
         if (found.Count == 0)
         {
@@ -519,6 +546,7 @@ public sealed class AnswerService(
                     ResponseFormat = Prompt.Settings.ResponseFormat == "json" ? ChatResponseFormat.Json : ChatResponseFormat.Text,
                 }, cts.Token);
             Telemetry.ModelDuration.Record(msw.Elapsed.TotalMilliseconds, new TagList { { "outcome", "ok" } });
+            if (AiTelemetry.RetrievalScope.Current is { } ms1) ms1.ModelMs = Math.Round(msw.Elapsed.TotalMilliseconds, 3);
             long inTok = resp.Usage?.InputTokenCount ?? 0, outTok = resp.Usage?.OutputTokenCount ?? 0;
             box.Value = new AnswerUsage(inTok, outTok, _price.Cost(inTok, outTok));
             Telemetry.InputTokens.Add(inTok, new TagList { { "model", ChatModelId } });
@@ -538,6 +566,7 @@ public sealed class AnswerService(
         catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
         {
             Telemetry.ModelDuration.Record(msw.Elapsed.TotalMilliseconds, new TagList { { "outcome", "error" } });
+            if (AiTelemetry.RetrievalScope.Current is { } ms2) ms2.ModelMs = Math.Round(msw.Elapsed.TotalMilliseconds, 3);
             Telemetry.ModelErrors.Add(1, new TagList { { "error", ex.GetType().Name } });
             ma?.SetStatus(ActivityStatusCode.Error, ex.GetType().Name);
             _log.LogWarning(ex, "Chat model unavailable; using the grounded no-LLM answer");

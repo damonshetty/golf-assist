@@ -84,7 +84,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton(sp => new AnswerService(
             sp.GetRequiredService<CourseStore>(), sp.GetRequiredService<CourseSearchService>(), sp.GetRequiredService<CourseIndex>(),
             sp.GetRequiredService<QueryParser>(), sp.GetService<IChatClient>(), sp.GetService<ILogger<AnswerService>>(),
-            GolfAssist.Core.Observability.ModelPrice.FromConfig(o.Ai),
+            GolfAssist.Core.Observability.ModelPrice.FromConfig(o.Ai, PriceModelKey(o.Ai)),
             !string.IsNullOrWhiteSpace(o.EvidenceSnapshotsPath) && Directory.Exists(o.EvidenceSnapshotsPath) ? new SnapshotQuoteSource(o.EvidenceSnapshotsPath) : null)
         { ModelTimeoutSeconds = Math.Max(1, o.Ai.ModelTimeoutSeconds), Prompt = prompt });
 
@@ -136,6 +136,14 @@ public static class ServiceCollectionExtensions
         }
         return services;
     }
+
+    /// <summary>Key into GolfAssist:Ai:PriceTable for the configured chat provider.</summary>
+    public static string? PriceModelKey(AiOptions ai) => ai.ChatProvider switch
+    {
+        "AzureOpenAI" => ai.AzureChatDeployment,
+        "Ollama" => ai.OllamaChatModel,
+        _ => ai.ChatProvider,
+    };
 
     /// <summary>Builds the retrieval index from the loaded courses. Call once at start-up.</summary>
     public static async Task WarmUpGolfAssistAsync(this IServiceProvider sp, CancellationToken ct = default)

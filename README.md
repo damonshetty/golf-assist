@@ -216,3 +216,5 @@ Course facts are the Golf Directory's own research, checked on each club's offic
 ## Licence
 
 Copyright © 2026 Damon Shetty. All rights reserved. See [LICENSE](LICENSE).
+
+AI telemetry (retrieval, evidence guard, tokens, cost, prompt version, provider, refusals and fallbacks): [docs/telemetry.md](docs/telemetry.md).

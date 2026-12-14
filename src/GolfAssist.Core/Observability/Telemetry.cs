@@ -52,9 +52,17 @@ public sealed record ModelPrice(decimal InputPer1M, decimal OutputPer1M)
 
     public decimal Cost(long input, long output) => Math.Round((input * InputPer1M + output * OutputPer1M) / 1_000_000m, 6);
 
-    /// <summary>Use configured prices when set; otherwise the known Azure Global gpt-4.1-mini rates if Azure is live. Local stays free.</summary>
-    public static ModelPrice FromConfig(AiOptions ai)
+    /// <summary>
+    /// Price table (GolfAssist:Ai:PriceTable), keyed by chat model id, e.g. "gpt-4.1-mini". Used when the single
+    /// PriceGbpPer1MInput/Output values are not set, so switching provider or model picks the right price.
+    /// </summary>
+    public static ModelPrice FromConfig(AiOptions ai, string? model = null)
     {
+        if (!(ai.PriceGbpPer1MInput > 0 || ai.PriceGbpPer1MOutput > 0) && model != null)
+        {
+            var hit = ai.PriceTable.FirstOrDefault(kv => string.Equals(kv.Key, model, StringComparison.OrdinalIgnoreCase));
+            if (hit.Value != null) return new ModelPrice(hit.Value.InputPer1M, hit.Value.OutputPer1M);
+        }
         if (ai.PriceGbpPer1MInput > 0 || ai.PriceGbpPer1MOutput > 0)
             return new ModelPrice(ai.PriceGbpPer1MInput, ai.PriceGbpPer1MOutput);
         if (ai.AzureLive && string.Equals(ai.ChatProvider, "AzureOpenAI", StringComparison.OrdinalIgnoreCase))
